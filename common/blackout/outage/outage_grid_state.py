@@ -8,11 +8,11 @@ from mashumaro.types import SerializationStrategy
 class MyDateTimeStrategy(SerializationStrategy):
   # Serializing datetime to your specific string format
   def serialize(self, value: datetime) -> str:
-    return value.astimezone(timezone.utc).isoformat()
+    return value.astimezone().isoformat()
 
   # Deserializing string back to datetime object
   def deserialize(self, value: str) -> datetime:
-    return datetime.fromisoformat(value).astimezone(timezone.utc)
+    return datetime.fromisoformat(value).astimezone()
 
 @dataclass
 class OutageGridState(DataClassJSONMixin):
