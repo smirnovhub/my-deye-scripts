@@ -4,7 +4,6 @@ import io
 import json
 import os
 import signal
-import sys
 import requests
 import telebot
 import traceback
