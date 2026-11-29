@@ -341,7 +341,7 @@ class TelebotUtils:
   def _format_coroutine_chain(*, task: asyncio.Task[object]) -> str:
     # Walk nested coroutine frames down to the active await point
     lines: list[str] = []
-    coro: object | None = task.get_coro()
+    coro: Optional[object] = task.get_coro()
     depth = 0
 
     while coro is not None:
