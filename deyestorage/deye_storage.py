@@ -1,6 +1,7 @@
 import os
-import logging
 import sys
+import asyncio
+import logging
 import uvicorn
 
 from typing import Dict, Any
@@ -22,7 +23,9 @@ from http_session_singleton_async import HttpSessionSingletonAsync
 config = DeyeStorageConfig()
 
 DATA_DIR = f"data/{config.LOG_NAME}"
+
 # Path for the persistent storage file
+STORAGE_SAVE_FILE_PATH = os.path.join(DATA_DIR, "storage_save.json")
 STORAGE_FILE_PATH = os.path.join(DATA_DIR, "storage.json")
 CACHE_FILE_PATH = os.path.join(DATA_DIR, "cache.json")
 AVERAGE_FILE_PATH = os.path.join(DATA_DIR, "average.json")
@@ -47,6 +50,11 @@ storage_manager = DeyeStorageManager(
   logger = logger,
 )
 
+async def save_storage_with_interval(interval: int) -> None:
+  while True:
+    await asyncio.sleep(interval)
+    storage_manager.save_to_file(STORAGE_FILE_PATH)
+
 # Define the lifespan context manager
 @asynccontextmanager
 async def lifespan_handler(app: FastAPI):
@@ -66,30 +74,38 @@ async def lifespan_handler(app: FastAPI):
   logger.info(f"Listening on: {actual_ip}:{config.SERVER_PORT}")
 
   # Storage restoring logic
-  storage_manager.load_from_file(STORAGE_FILE_PATH)
+  storage_manager.load_from_file(STORAGE_SAVE_FILE_PATH)
+
+  # Launch the periodic storage saving
+  save_task = asyncio.create_task(save_storage_with_interval(300))
 
   # The application runs here
-  yield
-
   try:
-    # Ensure directory exists before saving
-    os.makedirs(DATA_DIR, exist_ok = True)
-  except Exception:
-    pass
+    yield
+  finally:
+    # This code runs on shutdown
+    logger.info("Deye Storage service is shutting down...")
 
-  # Storage save logic
-  storage_manager.save_to_file(STORAGE_FILE_PATH)
-  cache_manager.save_to_file(CACHE_FILE_PATH)
-  average_manager.save_to_file(AVERAGE_FILE_PATH)
+    try:
+      # Ensure directory exists before saving
+      os.makedirs(DATA_DIR, exist_ok = True)
+    except Exception:
+      pass
 
-  # This code runs on shutdown
-  logger.info("Deye Storage service is shutting down...")
+    # Storage save logic
+    storage_manager.save_to_file(STORAGE_SAVE_FILE_PATH)
+    cache_manager.save_to_file(CACHE_FILE_PATH)
+    average_manager.save_to_file(AVERAGE_FILE_PATH)
 
-  for handler in logging.getLogger().handlers:
-    handler.flush()
+    # Stop periodic save task and wait for its cleanup
+    save_task.cancel()
+    await asyncio.gather(save_task, return_exceptions = True)
 
-  sys.stdout.flush()
-  sys.stderr.flush()
+    for handler in logging.getLogger().handlers:
+      handler.flush()
+
+    sys.stdout.flush()
+    sys.stderr.flush()
 
 app = FastAPI(
   lifespan = lifespan_handler,
