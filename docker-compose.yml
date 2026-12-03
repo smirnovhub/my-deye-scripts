@@ -143,11 +143,6 @@ services:
         limits:
           pids: ${GLOBAL_PIDS_LIMIT}
           memory: ${GLOBAL_MEMORY_LIMIT}
-    healthcheck:
-      test: ["CMD", "/usr/local/bin/pids_guard.sh"]
-      interval: 5m
-      timeout: 15s
-      retries: 1
     volumes:
       # Mount shared folder with read-write permissions
       - deye_shared_volume:/home/backserver/${DEYE_REPOSITORY_NAME}/deyeweb/data
@@ -267,11 +262,6 @@ services:
         limits:
           pids: ${DEYE_TELEBOT_PIDS_LIMIT}
           memory: ${DEYE_TELEBOT_MEMORY_LIMIT}
-    healthcheck:
-      test: ["CMD", "/usr/local/bin/pids_guard.sh"]
-      interval: 5m
-      timeout: 15s
-      retries: 1
     volumes:
       # Mount shared folder with read-write permissions
       - deye_shared_volume:/home/telebot/${DEYE_REPOSITORY_NAME}/telebot/data
