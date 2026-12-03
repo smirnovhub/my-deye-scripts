@@ -585,5 +585,5 @@ class TelebotPageNavigator:
   async def _handle_message_error(self, e: Exception) -> None:
     """Logs message editing errors, ignoring harmless 'message is not modified' exceptions."""
     if "message is not modified" not in str(e).lower():
-      self._logger.error(f"Failed to edit message: {str(e)}")
+      self._logger.error(f"Failed to edit message: {str(e)}", exc_info = e)
       await self.send_message_with_remove_with_delay(f"Failed to edit message: {TelebotUtils.escape_html(str(e))}")
