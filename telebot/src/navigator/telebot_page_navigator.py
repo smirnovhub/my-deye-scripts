@@ -242,7 +242,7 @@ class TelebotPageNavigator:
             parse_mode = 'HTML',
           )
       except Exception as e:
-        self._handle_message_error(e)
+        await self._handle_message_error(e)
 
   async def add_delayed_action(
     self,
@@ -382,7 +382,7 @@ class TelebotPageNavigator:
           rich_message = page_text,
         )
       except Exception as e:
-        self._handle_message_error(e)
+        await self._handle_message_error(e)
 
       self._message = await self._bot.send_rich_message(
         chat_id = self._chat_id,
@@ -398,7 +398,7 @@ class TelebotPageNavigator:
           parse_mode = 'HTML',
         )
       except Exception as ee:
-        self._handle_message_error(ee)
+        await self._handle_message_error(ee)
 
       self._message = await self._bot.send_message(
         chat_id = self._chat_id,
@@ -473,7 +473,7 @@ class TelebotPageNavigator:
             reply_markup = None,
           )
       except Exception as e:
-        self._handle_message_error(e)
+        await self._handle_message_error(e)
 
     # Run in background task passing all parameters explicitly
     if self._message is not None and self._chat_id is not None:
@@ -582,7 +582,8 @@ class TelebotPageNavigator:
           self._logger.error(traceback.format_exc())
           await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
-  def _handle_message_error(self, e: Exception) -> None:
+  async def _handle_message_error(self, e: Exception) -> None:
     """Logs message editing errors, ignoring harmless 'message is not modified' exceptions."""
     if "message is not modified" not in str(e).lower():
-      self._logger.error(f"Failed to edit message: {TelebotUtils.escape_html(str(e))}")
+      self._logger.error(f"Failed to edit message: {str(e)}")
+      await self.send_message_with_remove_with_delay(f"Failed to edit message: {TelebotUtils.escape_html(str(e))}")
