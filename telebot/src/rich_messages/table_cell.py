@@ -8,6 +8,7 @@ from cell_align import CellAlign
 class TableCell:
   value: str
   colspan: int = 1
+  rowspan: int = 1
   align: CellAlign = CellAlign.center
   is_header: bool = False
   is_bold: bool = False
@@ -29,6 +30,7 @@ class TableCell:
       valign = "middle",
       is_header = True if cell.is_header else None,
       colspan = cell.colspan if cell.colspan > 1 else None,
+      rowspan = cell.rowspan if cell.rowspan > 1 else None,
     )
 
   @staticmethod

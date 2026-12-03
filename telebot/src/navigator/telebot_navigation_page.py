@@ -108,7 +108,7 @@ class TelebotNavigationPage(ABC):
     for button in self.buttons:
       if button.id == button_id:
         self._logger.info(f"Page {self.page_type}: button clicked, id '{button.id}', "
-                          f"text ='{button.text}', data = '{button.data}'")
+                          f"text = '{button.text}', data = '{button.data}'")
         await self.on_button_clicked(navigator, button)
         break
     else:

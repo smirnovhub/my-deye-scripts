@@ -9,6 +9,7 @@ import telebot
 import traceback
 import logging
 import zipfile
+import types
 
 from telebot.async_telebot import AsyncTeleBot
 
@@ -310,13 +311,14 @@ class TelebotUtils:
       )
 
   @staticmethod
-  async def monitor_hanging_tasks(interval: int):
-    """Periodically check and log pending asyncio tasks to detect hangs."""
+  async def monitor_hanging_tasks(interval: int) -> None:
+    """Periodically check and log pending asyncio tasks and coroutine chains."""
     while True:
       await asyncio.sleep(interval)
 
       # Collect all tasks except the current monitor task itself
-      other_tasks = [t for t in asyncio.all_tasks() if t is not asyncio.current_task()]
+      current_task = asyncio.current_task()
+      other_tasks = [t for t in asyncio.all_tasks() if t is not current_task]
 
       if other_tasks:
         header = f"=== ASYNCIO PENDING TASKS (TOTAL: {len(other_tasks)}) ==="
@@ -330,9 +332,36 @@ class TelebotUtils:
 
           buf = io.StringIO()
           task.print_stack(file = buf)
-          logging.warning(f"TASK #{index}: {task}\n{buf.getvalue().strip()}")
+          chain = TelebotUtils._format_coroutine_chain(task = task)
+          logging.warning(f"TASK #{index}: {task}\n{buf.getvalue().strip()}\nCoroutine chain:\n{chain}")
 
         logging.warning(footer)
+
+  @staticmethod
+  def _format_coroutine_chain(*, task: asyncio.Task[object]) -> str:
+    # Walk nested coroutine frames down to the active await point
+    lines: list[str] = []
+    coro: Optional[object] = task.get_coro()
+    depth = 0
+
+    while coro is not None:
+      if isinstance(coro, types.CoroutineType):
+        frame = coro.cr_frame
+        if frame is not None:
+          lines.append(f"  [{depth}] {frame.f_code.co_filename}:{frame.f_lineno} in {frame.f_code.co_name}")
+        coro = coro.cr_await
+        depth += 1
+      elif isinstance(coro, types.GeneratorType):
+        frame = coro.gi_frame
+        if frame is not None:
+          lines.append(f"  [{depth}] {frame.f_code.co_filename}:{frame.f_lineno} in {frame.f_code.co_name}")
+        coro = coro.gi_yieldfrom
+        depth += 1
+      else:
+        lines.append(f"  [{depth}] {type(coro).__name__}: {coro!r}")
+        break
+
+    return "\n".join(lines) if lines else "  <no active coroutine chain>"
 
   @staticmethod
   # Simple and safe way for HTML parse_mode

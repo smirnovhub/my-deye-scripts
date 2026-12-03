@@ -15,6 +15,7 @@ class CommonUtils:
   clock_face_two_oclock_emoji = unquote("%F0%9F%95%91") # 🕑
   white_heavy_check_mark_emoji = unquote("%e2%9c%85") # ✅
   check_box_with_check_emoji = unquote("%e2%98%91") # ☑️
+  alarm_clock_emoji = unquote("%E2%8F%B0") # ⏰
   nbsp = unquote("%C2%A0")
 
   @staticmethod

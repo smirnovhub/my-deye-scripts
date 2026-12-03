@@ -54,6 +54,8 @@ class EnvUtils:
   ECOFLOW_SECRET_KEY = "ECOFLOW_SECRET_KEY"
   ECOFLOW_DEVICE_JSON = "ECOFLOW_DEVICE{0}_JSON"
 
+  DOCKER_PROXY_URL = "DOCKER_PROXY_URL"
+
   @staticmethod
   def get_deye_repository_name() -> str:
     return EnvUtils._get_required_env(EnvUtils.DEYE_REPOSITORY_NAME)
@@ -97,6 +99,10 @@ class EnvUtils:
   @staticmethod
   def get_remote_graph_server_url() -> str:
     return EnvUtils._get_required_env(EnvUtils.REMOTE_GRAPH_SERVER_URL)
+
+  @staticmethod
+  def get_docker_proxy_url() -> str:
+    return EnvUtils._get_required_env(EnvUtils.DOCKER_PROXY_URL)
 
   @staticmethod
   def get_mikrotik_repository_name() -> str:
