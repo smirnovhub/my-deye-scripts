@@ -25,8 +25,13 @@ jobs:
       - name: Start proxy
         run: docker compose -f docker-compose.yml up -d --build --no-deps docker-socket-proxy
 
+      - name: Wait for proxy startup
+        run: sleep 3
+
       - name: Run proxy tests
         run: |
+          set -euo pipefail
+
           NETWORK=$(docker inspect docker-socket-proxy \
             --format '{{range $name, $_ := .NetworkSettings.Networks}}{{$name}}{{end}}')
 
