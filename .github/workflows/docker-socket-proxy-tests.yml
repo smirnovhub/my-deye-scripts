@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 5
     runs-on: ubuntu-latest
     env:
+      DOCKER_PROXY_URL: "http://docker-socket-proxy:2375"
       GLOBAL_PIDS_LIMIT: "128"
       GLOBAL_MEMORY_LIMIT: "128M"
       GRAPH_SERVER_MEMORY_LIMIT: "512M"
