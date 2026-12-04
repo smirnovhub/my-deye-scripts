@@ -6,6 +6,7 @@ from datetime import timedelta
 
 from telebot.async_telebot import AsyncTeleBot
 
+from docker_ui_state import DockerUiState
 from telebot_user_choices import UserChoices
 from telebot_menu_item import TelebotMenuItem
 from telebot_page_navigator import TelebotPageNavigator
@@ -32,12 +33,17 @@ class TelebotMenuDocker(TelebotMenuItemHandlerAsync):
       auto_update_period = timedelta(seconds = 15),
     )
 
-    main_page = TelebotMenuDockerHealthPage()
+    ui_state = DockerUiState(
+      items_per_page = 10,
+      current_page_index = 0,
+    )
+
+    main_page = TelebotMenuDockerHealthPage(ui_state)
 
     navigator.register_pages([
       main_page,
-      TelebotMenuDockerIPsPage(),
-      TelebotMenuDockerCreatedPage(),
+      TelebotMenuDockerIPsPage(ui_state),
+      TelebotMenuDockerCreatedPage(ui_state),
     ])
 
     retry_text = "Retry"

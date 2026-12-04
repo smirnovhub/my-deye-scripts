@@ -15,7 +15,7 @@ from env_utils import EnvUtils
 from http_session_singleton_async import HttpSessionSingletonAsync
 
 @dataclass
-class PrintableContainerRowDto:
+class PrintableContainerHealthRowDto:
   index: int
   indicator: str
   name: str
@@ -23,7 +23,7 @@ class PrintableContainerRowDto:
   status: str
 
 @dataclass
-class PrintableContainerNetRowDto:
+class PrintableContainerNetworkRowDto:
   index: int
   indicator: str
   name: str
@@ -174,9 +174,9 @@ class DockerContainersHelper:
 
     return [container for container in containers if container.name not in excluded_names]
 
-  def get_printable_health_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerRowDto]:
+  def get_printable_health_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerHealthRowDto]:
     sorted_containers = self._get_sorted_containers(containers)
-    rows: List[PrintableContainerRowDto] = []
+    rows: List[PrintableContainerHealthRowDto] = []
 
     for idx, container in enumerate(sorted_containers, start = 1):
       indicator = self.get_status_emoji(container)
@@ -186,7 +186,7 @@ class DockerContainersHelper:
         minutes = 1)) if duration is not None else "-"
 
       rows.append(
-        PrintableContainerRowDto(
+        PrintableContainerHealthRowDto(
           index = idx,
           indicator = indicator,
           name = container.name,
@@ -220,15 +220,15 @@ class DockerContainersHelper:
 
     return rows
 
-  def get_printable_network_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerNetRowDto]:
+  def get_printable_network_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerNetworkRowDto]:
     sorted_containers = self._get_sorted_containers(containers)
-    rows: List[PrintableContainerNetRowDto] = []
+    rows: List[PrintableContainerNetworkRowDto] = []
 
     for idx, c in enumerate(sorted_containers, start = 1):
       indicator = self.get_status_emoji(c)
       ips_list, macs_list = self._extract_paired_addresses(c)
       rows.append(
-        PrintableContainerNetRowDto(
+        PrintableContainerNetworkRowDto(
           index = idx,
           indicator = indicator,
           name = c.name,
