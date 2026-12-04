@@ -198,7 +198,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/datacollector/${DEYE_REPOSITORY_NAME}/data_collector/data
+      - deye_shared_volume:/home/datacollector/data_collector/data
 
   telebot:
     build:
