@@ -28,6 +28,8 @@ jobs:
           docker run -d --name socket-proxy \
             --network socket-proxy-net \
             -e CONTAINERS=1 \
+            -e GLOBAL_PIDS_LIMIT=128 \
+            -e GLOBAL_MEMORY_LIMIT=128M \
             -v /var/run/docker.sock:/var/run/docker.sock:ro \
             "$IMAGE_NAME"
 
