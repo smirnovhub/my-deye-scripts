@@ -10,6 +10,9 @@ jobs:
   docker-socket-proxy-tests:
     timeout-minutes: 5
     runs-on: ubuntu-latest
+    env:
+      GLOBAL_PIDS_LIMIT: "128"
+      GLOBAL_MEMORY_LIMIT: "128M"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -35,12 +38,20 @@ jobs:
 
           docker run --rm --network socket-proxy-net alpine:3.20 sh -c '
             apk add --no-cache curl >/dev/null
+
+            ready=0
             for i in $(seq 1 30); do
-              if curl -s -o /dev/null http://socket-proxy:2375/_ping; then
+              if curl -fsS http://socket-proxy:2375/_ping >/dev/null 2>&1; then
+                ready=1
                 break
               fi
               sleep 0.5
             done
+
+            if [ "$ready" -ne 1 ]; then
+              echo "FAIL: socket-proxy did not become ready in time"
+              exit 1
+            fi
 
             code=$(curl -s -o /tmp/containers.json -w "%{http_code}" "http://socket-proxy:2375/containers/json?all=1")
             echo "GET /containers/json?all=1 -> HTTP $code"
