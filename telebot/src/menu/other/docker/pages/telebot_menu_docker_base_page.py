@@ -89,14 +89,12 @@ class TelebotMenuDockerBasePage(TelebotNavigationPage, Generic[RowDtoT], ABC):
     await navigator.navigate(DockerPageType.created)
 
   async def _move_next(self, navigator: TelebotPageNavigator) -> None:
-    await self._reload_rows()
     self._ui_state.current_page_index = (self._ui_state.current_page_index + 1) % self.total_pages
     self._clamp_page_index()
     self._texts = self.build_telegram_table()
     await navigator.update()
 
   async def _move_prev(self, navigator: TelebotPageNavigator) -> None:
-    await self._reload_rows()
     self._ui_state.current_page_index = (self._ui_state.current_page_index - 1) % self.total_pages
     self._clamp_page_index()
     self._texts = self.build_telegram_table()
