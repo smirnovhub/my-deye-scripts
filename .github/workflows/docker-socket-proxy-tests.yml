@@ -22,6 +22,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install aiohttp
+
       - name: Build proxy image from docker-compose.yml
         run: docker compose -f docker-compose.yml build docker-socket-proxy
 
