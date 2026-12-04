@@ -20,6 +20,20 @@ For now pls check some screenshots in <a href="images" target="_blank">images</a
   <img src="images/deyeweb/deyeweb_1.png" alt="deyeweb_1.png" width="250"/>
 </a>
 
+## How to build and run
+
+`git clone https://github.com/smirnovhub/my-deye-scripts.git`
+
+`git submodule update --init --recursive`
+
+`cp .env.example .env`
+
+Edit your .env file here
+
+`docker compose build`
+
+`docker compose up -d`
+
 ## Disclaimer
 
 This software and associated scripts are provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall the authors or copyright holders be liable for any claim, damages, or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the software or the use or other dealings in the software.
