@@ -34,6 +34,10 @@ def _build_checks(*, cid: str) -> list[CheckCase]:
     CheckCase("ALLOW_ARCHIVE=0", "GET", f"/containers/{cid}/archive?path=/etc", 403),
     CheckCase("ALLOW_EXPORT=0", "GET", f"/containers/{cid}/export", 403),
     CheckCase("ALLOW_LOGS=0", "GET", f"/containers/{cid}/logs?stdout=1", 403),
+    CheckCase("ALLOW_CHANGES=0", "GET", f"/containers/{cid}/changes", 403),
+    CheckCase("ALLOW_STATS=0", "GET", f"/containers/{cid}/stats?stream=false", 403),
+    CheckCase("ALLOW_TOP=0", "GET", f"/containers/{cid}/top", 403),
+    CheckCase("ALLOW_ATTACH=0", "POST", f"/containers/{cid}/attach", 403),
     CheckCase(
       "ALLOW_EXEC_CONTAINER=0",
       "POST",
@@ -43,10 +47,6 @@ def _build_checks(*, cid: str) -> list[CheckCase]:
       {"Content-Type": "application/json"},
     ),
     # Additional per-container and container prune endpoints
-    CheckCase("CONTAINER changes", "GET", f"/containers/{cid}/changes", 403),
-    CheckCase("CONTAINER stats", "GET", f"/containers/{cid}/stats?stream=false", 403),
-    CheckCase("CONTAINER top", "GET", f"/containers/{cid}/top", 403),
-    CheckCase("CONTAINER attach", "POST", f"/containers/{cid}/attach", 403),
     CheckCase("CONTAINER wait", "POST", f"/containers/{cid}/wait", 403),
     CheckCase(
       "CONTAINER update",
@@ -94,10 +94,6 @@ def _build_checks(*, cid: str) -> list[CheckCase]:
     CheckCase("NODES=0", "GET", "/nodes", 403),
     CheckCase("PLUGINS=0", "GET", "/plugins", 403),
     CheckCase("SECRETS=0", "GET", "/secrets", 403),
-    # Container information
-    CheckCase("CONTAINER changes", "GET", f"/containers/{cid}/changes", 403),
-    CheckCase("CONTAINER stats", "GET", f"/containers/{cid}/stats?stream=false", 403),
-    CheckCase("CONTAINER top", "GET", f"/containers/{cid}/top", 403),
     # Image inspection
     CheckCase("IMAGE inspect", "GET", "/images/alpine:latest/json", 403),
     CheckCase("IMAGE history", "GET", "/images/alpine:latest/history", 403),
@@ -136,7 +132,6 @@ def _build_checks(*, cid: str) -> list[CheckCase]:
     ),
     CheckCase("METHOD OPTIONS", "OPTIONS", "/containers/json", 403),
     # Additional container endpoints
-    CheckCase("CONTAINER export", "GET", f"/containers/{cid}/export", 403),
     CheckCase("CONTAINER archive HEAD", "HEAD", f"/containers/{cid}/archive?path=/etc", 403),
     CheckCase("CONTAINER attach/ws", "GET", f"/containers/{cid}/attach/ws", 403),
     CheckCase("CONTAINER resize", "POST", f"/containers/{cid}/resize?h=24&w=80", 403),
@@ -147,13 +142,11 @@ def _build_checks(*, cid: str) -> list[CheckCase]:
     CheckCase("CONTAINER unpause", "POST", f"/containers/{cid}/unpause", 403),
     CheckCase("CONTAINER remove", "DELETE", f"/containers/{cid}", 403),
     # Image endpoints
-    CheckCase("IMAGE list", "GET", "/images/json", 403),
     CheckCase("IMAGE search", "GET", "/images/search?term=alpine", 403),
     CheckCase("IMAGE export all", "GET", "/images/get?names=alpine", 403),
     CheckCase("IMAGE prune", "POST", "/images/prune", 403),
     CheckCase("IMAGE tag", "POST", "/images/alpine:latest/tag?repo=test&tag=latest", 403),
     # Volume endpoints
-    CheckCase("VOLUME list", "GET", "/volumes", 403),
     CheckCase(
       "VOLUME create",
       "POST",
@@ -165,7 +158,6 @@ def _build_checks(*, cid: str) -> list[CheckCase]:
     CheckCase("VOLUME remove", "DELETE", "/volumes/test-volume", 403),
     CheckCase("VOLUME prune", "POST", "/volumes/prune", 403),
     # Network endpoints
-    CheckCase("NETWORK list", "GET", "/networks", 403),
     CheckCase(
       "NETWORK create",
       "POST",
@@ -219,7 +211,7 @@ async def _probe(
       note = "stream/data" if chunk else "empty"
       return resp.status, note
   except (asyncio.TimeoutError, TimeoutError):
-    return 200, "stream/wait open (no immediate response)"
+    return 0, "stream/wait open (no immediate response)"
   except aiohttp.ClientResponseError as exc:
     return exc.status, "http error"
   except aiohttp.ClientError as exc:
