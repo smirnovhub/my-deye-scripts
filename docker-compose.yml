@@ -505,7 +505,7 @@ services:
       - ALLOW_CHANGES=0
       - ALLOW_STATS=0
       - ALLOW_TOP=0
-      - ALLOW_ATTACH=0
+      - ALLOW_ATTACH=1
       - EVENTS=0
       - INFO=0
       - VERSION=0
