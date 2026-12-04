@@ -28,7 +28,6 @@ jobs:
       - name: Run proxy tests
         run: |
           docker run --name proxy-tests \
-            --network dmitry-network \
             -v "$PWD:/app" \
             -w /app \
             python:3.14-slim \
