@@ -27,7 +27,13 @@ jobs:
 
       - name: Run proxy tests
         run: |
+          NETWORK=$(docker inspect docker-socket-proxy \
+            --format '{{range $name, $_ := .NetworkSettings.Networks}}{{$name}}{{end}}')
+
+          echo "Using network: $NETWORK"
+
           docker run --name proxy-tests \
+            --network "$NETWORK" \
             -e DOCKER_PROXY_URL=http://docker-socket-proxy:2375 \
             -v "$PWD:/app" \
             -w /app \
