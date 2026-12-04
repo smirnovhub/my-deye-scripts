@@ -1,0 +1,58 @@
+name: docker socket proxy tests
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+
+jobs:
+  docker-socket-proxy-tests:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    env:
+      GLOBAL_PIDS_LIMIT: "128"
+      GLOBAL_MEMORY_LIMIT: "128M"
+      GRAPH_SERVER_MEMORY_LIMIT: "512M"
+      DEYE_TELEBOT_PIDS_LIMIT: "128"
+      DEYE_TELEBOT_MEMORY_LIMIT: "256M"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Start proxy
+        run: docker compose -f docker-compose.yml up -d --build --no-deps docker-socket-proxy
+
+      - name: Wait for proxy startup
+        run: sleep 3
+
+      - name: Run proxy tests
+        run: |
+          set -euo pipefail
+
+          NETWORK=$(docker inspect docker-socket-proxy \
+            --format '{{range $name, $_ := .NetworkSettings.Networks}}{{$name}}{{end}}')
+
+          echo "Using network: $NETWORK"
+
+          docker run --name proxy-tests \
+            --network "$NETWORK" \
+            -e DOCKER_PROXY_URL=http://docker-socket-proxy:2375 \
+            -v "$PWD:/app" \
+            -w /app \
+            python:3.14-slim \
+            sh -c "pip install aiohttp && python -u test/src/docker_socket_proxy_test.py"
+
+      - name: Show logs
+        if: always()
+        run: |
+          docker logs docker-socket-proxy 2>/dev/null || true
+          docker logs proxy-tests 2>/dev/null || true
+
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f proxy-tests 2>/dev/null || true
+          docker compose -f docker-compose.yml rm -sf docker-socket-proxy || true
