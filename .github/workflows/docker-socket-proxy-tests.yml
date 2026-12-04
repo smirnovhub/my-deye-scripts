@@ -47,8 +47,6 @@ jobs:
             --network socket-proxy-net \
             -p 127.0.0.1:2375:2375 \
             -e CONTAINERS=1 \
-            -e EVENTS=0 \
-            -e VERSION=0 \
             -v /var/run/docker.sock:/var/run/docker.sock:ro \
             "$IMAGE_NAME"
 
