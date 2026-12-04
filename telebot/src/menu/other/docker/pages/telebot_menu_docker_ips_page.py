@@ -8,43 +8,34 @@ from cell_align import CellAlign
 from table_cell import TableCell
 from docker_page_type import DockerPageType
 from docker_ui_state import DockerUiState
+from docker_container_dto import DockerContainerDto
 from telebot_menu_docker_base_page import TelebotMenuDockerBasePage
 from docker_containers_helper import PrintableContainerNetworkRowDto
 
-class TelebotMenuDockerIPsPage(TelebotMenuDockerBasePage):
+class TelebotMenuDockerIPsPage(TelebotMenuDockerBasePage[PrintableContainerNetworkRowDto]):
   def __init__(
     self,
     ui_state: DockerUiState,
   ):
     super().__init__(ui_state)
-    self._rows: List[PrintableContainerNetworkRowDto] = []
-
-  @property
-  def total_pages(self) -> int:
-    if not self._rows:
-      return 1
-    return (len(self._rows) + self._ui_state.items_per_page - 1) // self._ui_state.items_per_page
 
   @property
   def page_type(self) -> Enum:
     return DockerPageType.ips
 
-  async def reload_rows(self) -> None:
-    containers = await self._containers_helper.get_containers()
-    self._rows = self._containers_helper.get_printable_network_rows(containers)
-    self.clamp_page_index()
+  def get_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerNetworkRowDto]:
+    return self._containers_helper.get_printable_network_rows(containers)
 
   @staticmethod
   def _normalize_addr_list(addresses: List[str]) -> List[str]:
     if not addresses:
       return ["-"]
+
     # Keep index alignment even if a specific entry is blank
     items = [addr.strip() if addr.strip() else "-" for addr in addresses]
     return items or ["-"]
 
   def build_telegram_table(self) -> List[telebot.types.InputRichBlock]:
-    self.clamp_page_index()
-
     start = self._ui_state.current_page_index * self._ui_state.items_per_page
     end = start + self._ui_state.items_per_page
     page_rows = self._rows[start:end]
