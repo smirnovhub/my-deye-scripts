@@ -12,6 +12,7 @@ from env_utils import EnvUtils
 from teletest import TeleTest
 from testable_telebot import TestableTelebot
 from deye_loggers import DeyeLoggers
+from telebot_menu_docker import TelebotMenuDocker
 from telebot_menu_time_of_use import TelebotMenuTimeOfUse
 from telebot_users import TelebotUsers
 from telebot_base_handler import TelebotBaseHandler
@@ -207,6 +208,7 @@ class MyTelebot:
       TelebotMenuCache(bot),
       TelebotMenuUpdate(bot),
       TelebotMenuTest(bot),
+      TelebotMenuDocker(bot),
     ]
 
   def get_writable_registers_menu_items(
