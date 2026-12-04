@@ -1,0 +1,396 @@
+import telebot
+import traceback
+
+from telebot.async_telebot import AsyncTeleBot
+
+from typing import Any, List, Optional
+from datetime import datetime
+
+from telebot_buttons import *
+from button_style import ButtonStyle
+from deye_register import DeyeRegister
+from deye_exceptions import DeyeValueException
+from deye_base_enum import DeyeBaseEnum
+from telebot_advanced_choice import AdvancedChoice
+from telebot_async_step_manager import TelebotAsyncStepManager
+from telebot_deye_helper import TelebotDeyeHelper
+from telebot_utils import TelebotUtils
+from telebot_constants import TelebotConstants
+from deye_registers_holder_async import DeyeRegistersHolderAsync
+from telebot_fake_message import TelebotFakeMessage
+from telebot_menu_item import TelebotMenuItem
+from telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_registers import DeyeRegisters
+from telebot_user_choices import UserChoices
+from telebot_command_choice import CommandChoice
+from deye_custom_single_registers import DeyeCustomSingleRegisters
+
+class TelebotMenuWritableRegistersNew(TelebotMenuItemHandlerAsync):
+  def __init__(
+    self,
+    bot: AsyncTeleBot,
+  ):
+    super().__init__(bot = bot)
+
+  @property
+  def command(self) -> TelebotMenuItem:
+    return TelebotMenuItem.deye_writable_registers
+
+  def get_commands(self) -> List[telebot.types.BotCommand]:
+    commands = []
+    registers = DeyeRegisters()
+
+    registers_to_skip: List[str] = [
+      registers.time_of_use_power_register.name,
+      registers.time_of_use_soc_register.name,
+      registers.battery_shutdown_soc_register.name,
+      registers.battery_low_batt_soc_register.name,
+      registers.battery_restart_soc_register.name,
+    ]
+
+    for register in registers.read_write_registers:
+      # Don't need these registers because we
+      # already have separated features for it
+      if register.name in registers_to_skip:
+        continue
+
+      command_name = self.command.command.format(register.name)
+      command_description = self.command.description.format(register.description)
+      commands.append(telebot.types.BotCommand(command = command_name, description = command_description))
+
+    return commands
+
+  def register_handlers(self) -> None:
+    registers = DeyeRegisters()
+
+    for register in registers.read_write_registers:
+      self._register_writable_register_handler(registers, register)
+
+  def _register_writable_register_handler(
+    self,
+    registers: DeyeRegisters,
+    register: DeyeRegister,
+  ) -> None:
+    register_name = register.name
+
+    async def step2(message, message_id: int, registers: DeyeRegisters) -> None:
+      await self.process_read_write_register_step2(message, message_id, registers, register_name)
+
+    async def handler(message: telebot.types.Message) -> None:
+      try:
+        await self.process_read_write_register_step1(message, registers, register_name, step2)
+      except Exception as e:
+        self.logger.error(f"An error occurred: {e}", exc_info = e)
+        await self.bot.send_message(
+          message.chat.id,
+          str(e),
+        )
+
+    self.bot.message_handler(commands = [register_name])(handler)
+
+  def create_keyboard_for_register(
+    self,
+    registers: DeyeRegisters,
+    register: DeyeRegister,
+  ) -> List[ButtonNode]:
+    # if isinstance(register.value, datetime) and register.name == registers.inverter_system_time_register.name:
+    #   time_diff = register.value - datetime.now()
+    #   diff_seconds = int(abs(time_diff.total_seconds()))
+    #   if diff_seconds > TelebotConstants.inverter_system_time_need_sync_difference_sec:
+    #     return TelebotDeyeHelper.build_keyboard_for_register(register, [
+    #       {
+    #         TelebotConstants.sync_inverter_time_button_name: f'/{TelebotMenuItem.deye_sync_time.command}'
+    #       },
+    #     ])
+    #   else:
+    #     return None
+
+    return TelebotDeyeHelper.get_keyboard_for_register(registers, register)
+
+  async def process_read_write_register_step1(
+    self,
+    message: telebot.types.Message,
+    registers: DeyeRegisters,
+    register_name: str,
+    next_step_callback,
+  ):
+    if not await self.is_authorized(message):
+      return
+
+    register = registers.get_register_by_name(register_name)
+    if register is None:
+      await self.bot.send_message(message.chat.id, f'Register {register_name} not found')
+      TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
+      return
+
+    if not self.auth_helper.is_writable_register_allowed(message.from_user.id, register_name):
+      available_registers = TelebotDeyeHelper.get_available_registers(
+        registers,
+        self.auth_helper,
+        message.from_user.id,
+      )
+
+      await self.bot.send_message(
+        message.chat.id,
+        f"You can't change <b>{register.description}</b>. "
+        f"Available registers to change:\n{available_registers}",
+        parse_mode = 'HTML',
+      )
+      return
+
+    pos = message.text.find(' ')
+    if message.from_user and pos != -1:
+      param = message.text[pos + 1:].strip()
+      if param:
+        fake_message = TelebotFakeMessage(
+          message,
+          param,
+          message.from_user,
+        )
+
+        await self.process_read_write_register_step2(
+          fake_message,
+          message.id,
+          registers,
+          register_name,
+        )
+        return
+
+    text = await self.get_register_value(register)
+    keyboard = self.create_keyboard_for_register(registers, register)
+
+    button = await UserChoices.ask_choice(
+      bot = self.bot,
+      chat_id = message.chat.id,
+      text = text,
+      options = keyboard,
+      max_per_row = 99,
+      add_cancel_button = True,
+      accept_wrong_choice_from_user_input = True,
+    )
+
+    await self.bot.send_message(
+      message.chat.id,
+      button.text,
+    )
+
+    # try:
+    #   text = await self.get_register_value(register)
+    #   keyboard = self.create_keyboard_for_register(registers, register)
+    #   sent = await self.bot.send_message(
+    #     message.chat.id,
+    #     text,
+    #     reply_markup = keyboard,
+    #     parse_mode = 'HTML',
+    #   )
+    #   TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
+    #   TelebotAsyncStepManager.register_next_step_handler(message, next_step_callback, sent.message_id, registers)
+    # except Exception as e:
+    #   await self.bot.send_message(
+    #     message.chat.id,
+    #     str(e),
+    #   )
+    #   self.logger.error(traceback.format_exc())
+
+  async def process_read_write_register_step2(
+    self,
+    message: telebot.types.Message,
+    message_id: int,
+    registers: DeyeRegisters,
+    register_name: str,
+  ):
+    if not await self.is_authorized(message):
+      return
+
+    # remove buttons from previous message
+    await TelebotUtils.remove_inline_buttons_with_delay(
+      bot = self.bot,
+      chat_id = message.chat.id,
+      message_id = message_id,
+      delay = TelebotConstants.buttons_remove_delay_sec,
+    )
+
+    if not message.text:
+      await self.bot.send_message(message.chat.id, f'Register value is empty')
+      return
+
+    # if we received new command, process it
+    if await TelebotUtils.forward_next(self.bot, message):
+      return
+
+    register = registers.get_register_by_name(register_name)
+    if register is None:
+      await self.bot.send_message(message.chat.id, f'Register {register_name} not found')
+      TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
+      return
+
+    try:
+      await self.write_register(register, message)
+    except Exception as e:
+      await self.bot.send_message(
+        message.chat.id,
+        str(e),
+      )
+      self.logger.error(traceback.format_exc())
+
+  async def get_register_value(self, register: DeyeRegister) -> str:
+    # should be local to avoid issues with locks
+    holder = DeyeRegistersHolderAsync(
+      loggers = [self.loggers.master],
+      register_creator = lambda prefix: DeyeCustomSingleRegisters(register, prefix),
+      **TelebotDeyeHelper.holder_kwargs,
+    )
+
+    try:
+      await holder.read_registers()
+    finally:
+      holder.disconnect()
+
+    suffix = f' {register.suffix}'.rstrip()
+    result = f'Current <b>{register.description}</b> value: {register.pretty_value}{suffix}\n'
+
+    if register.min_value != register.max_value:
+      result += f'Enter new value (from {register.min_value} to {register.max_value}):'
+    else:
+      result += f'Enter new value:'
+
+    return result
+
+  async def write_register(
+    self,
+    register: DeyeRegister,
+    message: telebot.types.Message,
+  ):
+    if message.text is None:
+      raise DeyeValueException('Message text is empty')
+
+    # should be local to avoid issues with locks
+    holder = DeyeRegistersHolderAsync(
+      loggers = [self.loggers.master],
+      register_creator = lambda prefix: DeyeCustomSingleRegisters(register, prefix),
+      **TelebotDeyeHelper.holder_kwargs,
+    )
+
+    try:
+      await holder.read_registers()
+
+      value: Any = 0
+
+      if isinstance(register.value, int):
+        try:
+          value = int(message.text)
+        except Exception:
+          raise DeyeValueException(f'Value should be int from {register.min_value} to {register.max_value}')
+        if register.value == value:
+          raise self.get_nothing_changed_exception(register)
+      elif isinstance(register.value, float):
+        try:
+          value = float(message.text)
+        except Exception:
+          raise DeyeValueException(f'Value should be float from {register.min_value} to {register.max_value}')
+        if register.value == value:
+          raise self.get_nothing_changed_exception(register)
+      elif isinstance(register.value, DeyeBaseEnum):
+        value = register.value.parse(message.text)
+        if register.value == value:
+          raise self.get_nothing_changed_exception(register)
+      else:
+        value = str(message.text)
+
+      if isinstance(value, DeyeBaseEnum) and value.is_unknown:
+        raise DeyeValueException(f'Enum value for <b>{register.description}</b> is unknown')
+
+      if str(register.value) == message.text:
+        raise self.get_nothing_changed_exception(register)
+
+      old_value = register.value
+      old_pretty_value = register.pretty_value
+
+      is_undo_button_pressed = TelebotUtils.get_inline_button_by_text(
+        message,
+        TelebotConstants.undo_button_name,
+      ) is not None
+
+      if isinstance(value, DeyeBaseEnum) and not is_undo_button_pressed:
+        suffix = f' {register.suffix}'.rstrip()
+        result = await UserChoices.ask_confirmation(
+          self.bot,
+          message.chat.id,
+          f'Do you really want to change <b>{register.description}</b> '
+          f'to {value.pretty}{suffix}?',
+        )
+
+        if not result:
+          await self.bot.send_message(message.chat.id, 'Nothing changed')
+          return
+
+        try:
+          await holder.write_register(register, value)
+          await self.print_result_after_write_register(
+            register,
+            message,
+            old_value = old_value,
+            old_pretty_value = old_pretty_value,
+          )
+        except Exception as e:
+          await self.bot.send_message(
+            message.chat.id,
+            str(e),
+          )
+          self.logger.error(traceback.format_exc())
+        finally:
+          holder.disconnect()
+
+        return
+
+      await holder.write_register(register, value)
+      await self.print_result_after_write_register(
+        register,
+        message,
+        old_value = old_value,
+        old_pretty_value = old_pretty_value,
+      )
+
+    finally:
+      holder.disconnect()
+
+  async def print_result_after_write_register(
+    self,
+    register: DeyeRegister,
+    message: telebot.types.Message,
+    old_value: Any,
+    old_pretty_value: str,
+  ):
+    suffix = f' {register.suffix}'.rstrip()
+    text = (f'<b>{register.description}</b> changed from {old_pretty_value} '
+            f'to {register.pretty_value}{suffix}')
+
+    pretty = str(old_value) if isinstance(old_value, DeyeBaseEnum) else old_pretty_value
+
+    is_undo_button_pressed = TelebotUtils.get_inline_button_by_text(
+      message,
+      TelebotConstants.undo_button_name,
+    ) is not None
+
+    if old_value != register.value and not is_undo_button_pressed:
+      sent = await CommandChoice.ask_command_choice(
+        self.bot,
+        message.chat.id,
+        text,
+        {TelebotConstants.undo_button_name: f'/{register.name} {pretty}'},
+        max_per_row = 2,
+      )
+
+      await TelebotUtils.remove_inline_buttons_with_delay(
+        bot = self.bot,
+        chat_id = message.chat.id,
+        message_id = sent.message_id,
+        delay = TelebotConstants.undo_button_remove_delay_sec,
+      )
+    else:
+      await self.bot.send_message(message.chat.id, text, parse_mode = 'HTML')
+
+  def get_nothing_changed_exception(self, register: DeyeRegister) -> Exception:
+    suffix = f' {register.suffix}'.rstrip()
+    return DeyeValueException(f'New value ({register.pretty_value}{suffix}) is '
+                              'the same as old value. Nothing changed')

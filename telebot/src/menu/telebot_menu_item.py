@@ -35,6 +35,7 @@ class TelebotMenuItem(Enum):
   deye_time_of_use = ('time_of_use', 'Time of Use')
   deye_battery_settings = ('battery_settings', 'Battery settings')
   deye_graphs = ('graphs', 'Graphs')
+  docker = ('docker', 'Docker info')
 
   deye_writable_registers = ('{0}', '{0}')
 
