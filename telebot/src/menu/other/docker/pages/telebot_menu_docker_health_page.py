@@ -105,7 +105,7 @@ class TelebotMenuDockerHealthPage(TelebotNavigationPage):
 
   async def _reload_rows(self) -> None:
     containers = await self._containers_helper.get_containers()
-    self._rows = self._containers_helper.get_printable_rows(containers)
+    self._rows = self._containers_helper.get_printable_health_rows(containers)
 
   def _clamp_page_index(self) -> None:
     if self._current_page_index >= self._total_pages:

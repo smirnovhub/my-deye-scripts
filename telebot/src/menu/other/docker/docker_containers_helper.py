@@ -71,7 +71,8 @@ class DockerContainersHelper:
         raise ValueError(err_str)
 
       raw_items = json.loads(payload)
-      return [DockerContainerDto.from_dict(item) for item in raw_items]
+      containers = [DockerContainerDto.from_dict(item) for item in raw_items]
+      return self.get_filtered_containers(containers)
 
   @staticmethod
   def get_status_emoji(container: DockerContainerDto) -> str:
@@ -156,7 +157,7 @@ class DockerContainersHelper:
     return 3
 
   @classmethod
-  def _sorted_containers(cls, containers: List[DockerContainerDto]) -> List[DockerContainerDto]:
+  def _get_sorted_containers(cls, containers: List[DockerContainerDto]) -> List[DockerContainerDto]:
     return sorted(
       containers,
       key = lambda c: (
@@ -166,8 +167,15 @@ class DockerContainersHelper:
       ),
     )
 
-  def get_printable_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerRowDto]:
-    sorted_containers = self._sorted_containers(containers)
+  def get_filtered_containers(self, containers: List[DockerContainerDto]) -> List[DockerContainerDto]:
+    excluded_names = {
+      "init-permissions",
+    }
+
+    return [container for container in containers if container.name not in excluded_names]
+
+  def get_printable_health_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerRowDto]:
+    sorted_containers = self._get_sorted_containers(containers)
     rows: List[PrintableContainerRowDto] = []
 
     for idx, container in enumerate(sorted_containers, start = 1):
@@ -196,7 +204,7 @@ class DockerContainersHelper:
     return datetime.min
 
   def get_printable_created_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerCreatedRowDto]:
-    sorted_containers = self._sorted_containers(containers)
+    sorted_containers = self._get_sorted_containers(containers)
     rows: List[PrintableContainerCreatedRowDto] = []
 
     for idx, c in enumerate(sorted_containers, start = 1):
@@ -212,8 +220,8 @@ class DockerContainersHelper:
 
     return rows
 
-  def get_printable_net_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerNetRowDto]:
-    sorted_containers = self._sorted_containers(containers)
+  def get_printable_network_rows(self, containers: List[DockerContainerDto]) -> List[PrintableContainerNetRowDto]:
+    sorted_containers = self._get_sorted_containers(containers)
     rows: List[PrintableContainerNetRowDto] = []
 
     for idx, c in enumerate(sorted_containers, start = 1):
