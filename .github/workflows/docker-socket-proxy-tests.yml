@@ -1,0 +1,60 @@
+name: docker socket proxy tests
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+
+jobs:
+  docker-socket-proxy-tests:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build proxy image from docker-compose.yml
+        run: docker compose -f docker-compose.yml build docker-socket-proxy
+
+      - name: Run proxy and verify /containers/json?all=1 returns 200
+        run: |
+          set -euo pipefail
+
+          IMAGE_NAME=$(docker compose -f docker-compose.yml config --images docker-socket-proxy | head -n 1)
+
+          docker network create socket-proxy-net
+
+          docker run -d --name socket-proxy \
+            --network socket-proxy-net \
+            -e CONTAINERS=1 \
+            -v /var/run/docker.sock:/var/run/docker.sock:ro \
+            "$IMAGE_NAME"
+
+          docker run --rm --network socket-proxy-net alpine:3.20 sh -c '
+            apk add --no-cache curl >/dev/null
+            for i in $(seq 1 30); do
+              if curl -s -o /dev/null http://socket-proxy:2375/_ping; then
+                break
+              fi
+              sleep 0.5
+            done
+
+            code=$(curl -s -o /tmp/containers.json -w "%{http_code}" "http://socket-proxy:2375/containers/json?all=1")
+            echo "GET /containers/json?all=1 -> HTTP $code"
+            if [ "$code" != "200" ]; then
+              echo "FAIL: expected 200, got $code"
+              cat /tmp/containers.json || true
+              exit 1
+            fi
+          '
+
+      - name: Show proxy logs
+        if: always()
+        run: docker logs socket-proxy 2>/dev/null || true
+
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f socket-proxy 2>/dev/null || true
+          docker network rm socket-proxy-net 2>/dev/null || true
