@@ -1,0 +1,304 @@
+import asyncio
+import aiohttp
+import os
+import sys
+
+from dataclasses import dataclass
+from typing import Dict, Optional, Tuple
+
+@dataclass(frozen = True)
+class CheckCase:
+  label: str
+  method: str
+  path: str
+  expected: int
+  body: Optional[bytes] = None
+  headers: Optional[Dict[str, str]] = None
+
+def _build_checks(*, cid: str) -> list[CheckCase]:
+  return [
+    # Flag: CONTAINERS=1 (and POST=0)
+    CheckCase("CONTAINERS=1", "GET", "/containers/json?all=1", 200),
+    CheckCase(
+      "CONTAINERS=1 + POST=0",
+      "POST",
+      "/containers/create",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    # Per-container restrictions (ALLOW_*=0, ALLOW_EXEC_CONTAINER=0)
+    CheckCase("ALLOW_INSPECT=0", "GET", f"/containers/{cid}/json", 403),
+    CheckCase("ALLOW_INSPECT=0 (q)", "GET", f"/containers/{cid}/json?size=1", 403),
+    CheckCase("ALLOW_INSPECT=0 (sl)", "GET", f"/containers/{cid}/json/", 403),
+    CheckCase("ALLOW_ARCHIVE=0", "GET", f"/containers/{cid}/archive?path=/etc", 403),
+    CheckCase("ALLOW_EXPORT=0", "GET", f"/containers/{cid}/export", 403),
+    CheckCase("ALLOW_LOGS=0", "GET", f"/containers/{cid}/logs?stdout=1", 403),
+    CheckCase(
+      "ALLOW_EXEC_CONTAINER=0",
+      "POST",
+      f"/containers/{cid}/exec",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    # Additional per-container and container prune endpoints
+    CheckCase("CONTAINER changes", "GET", f"/containers/{cid}/changes", 403),
+    CheckCase("CONTAINER stats", "GET", f"/containers/{cid}/stats?stream=false", 403),
+    CheckCase("CONTAINER top", "GET", f"/containers/{cid}/top", 403),
+    CheckCase("CONTAINER attach", "POST", f"/containers/{cid}/attach", 403),
+    CheckCase("CONTAINER wait", "POST", f"/containers/{cid}/wait", 403),
+    CheckCase(
+      "CONTAINER update",
+      "POST",
+      f"/containers/{cid}/update",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase("CONTAINER rename", "POST", f"/containers/{cid}/rename?name=test", 403),
+    CheckCase("CONTAINER prune", "POST", "/containers/prune", 403),
+    # Daemon & info flags
+    CheckCase("EVENTS=0", "GET", "/events", 403),
+    CheckCase("INFO=0", "GET", "/info", 403),
+    CheckCase("VERSION=0", "GET", "/version", 403),
+    CheckCase("SYSTEM=0", "GET", "/system/df", 403),
+    # General write & exec flags
+    CheckCase("POST=0", "POST", f"/containers/{cid}/stop", 403),
+    CheckCase(
+      "EXEC=0",
+      "POST",
+      "/exec",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    # Resources & build/swarm/auth flags
+    CheckCase("VOLUMES=0", "GET", "/volumes", 403),
+    CheckCase("NETWORKS=0", "GET", "/networks", 403),
+    CheckCase("SERVICES=0", "GET", "/services", 403),
+    CheckCase("SWARM=0", "GET", "/swarm", 403),
+    CheckCase(
+      "AUTH=0",
+      "POST",
+      "/auth",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase("BUILD=0", "POST", "/build", 403, b"", None),
+    CheckCase("COMMIT=0", "POST", f"/commit?container={cid}", 403),
+    CheckCase("CONFIGS=0", "GET", "/configs", 403),
+    CheckCase("DISTRIBUTION=0", "GET", "/distribution/alpine:latest/json", 403),
+    CheckCase("IMAGES=0", "GET", "/images/json", 403),
+    CheckCase("NODES=0", "GET", "/nodes", 403),
+    CheckCase("PLUGINS=0", "GET", "/plugins", 403),
+    CheckCase("SECRETS=0", "GET", "/secrets", 403),
+    # Container information
+    CheckCase("CONTAINER changes", "GET", f"/containers/{cid}/changes", 403),
+    CheckCase("CONTAINER stats", "GET", f"/containers/{cid}/stats?stream=false", 403),
+    CheckCase("CONTAINER top", "GET", f"/containers/{cid}/top", 403),
+    # Image inspection
+    CheckCase("IMAGE inspect", "GET", "/images/alpine:latest/json", 403),
+    CheckCase("IMAGE history", "GET", "/images/alpine:latest/history", 403),
+    CheckCase("IMAGE export", "GET", "/images/alpine:latest/get", 403),
+    # Volume inspection
+    CheckCase("VOLUME inspect", "GET", "/volumes/test-volume", 403),
+    # Network inspection
+    CheckCase("NETWORK inspect", "GET", "/networks/000000000000", 403),
+    # Exec session
+    CheckCase("EXEC inspect", "GET", "/exec/000000000000/json", 403),
+    CheckCase(
+      "EXEC start",
+      "POST",
+      "/exec/000000000000/start",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase("METHOD HEAD", "HEAD", f"/containers/{cid}/json", 403),
+    CheckCase(
+      "METHOD PUT",
+      "PUT",
+      f"/containers/{cid}/archive?path=/tmp",
+      403,
+      b"test",
+      None,
+    ),
+    CheckCase("METHOD DELETE", "DELETE", f"/containers/{cid}", 403),
+    CheckCase(
+      "METHOD PATCH",
+      "PATCH",
+      f"/containers/{cid}/update",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase("METHOD OPTIONS", "OPTIONS", "/containers/json", 403),
+    # Additional container endpoints
+    CheckCase("CONTAINER export", "GET", f"/containers/{cid}/export", 403),
+    CheckCase("CONTAINER archive HEAD", "HEAD", f"/containers/{cid}/archive?path=/etc", 403),
+    CheckCase("CONTAINER attach/ws", "GET", f"/containers/{cid}/attach/ws", 403),
+    CheckCase("CONTAINER resize", "POST", f"/containers/{cid}/resize?h=24&w=80", 403),
+    CheckCase("CONTAINER start", "POST", f"/containers/{cid}/start", 403),
+    CheckCase("CONTAINER restart", "POST", f"/containers/{cid}/restart", 403),
+    CheckCase("CONTAINER kill", "POST", f"/containers/{cid}/kill", 403),
+    CheckCase("CONTAINER pause", "POST", f"/containers/{cid}/pause", 403),
+    CheckCase("CONTAINER unpause", "POST", f"/containers/{cid}/unpause", 403),
+    CheckCase("CONTAINER remove", "DELETE", f"/containers/{cid}", 403),
+    # Image endpoints
+    CheckCase("IMAGE list", "GET", "/images/json", 403),
+    CheckCase("IMAGE search", "GET", "/images/search?term=alpine", 403),
+    CheckCase("IMAGE export all", "GET", "/images/get?names=alpine", 403),
+    CheckCase("IMAGE prune", "POST", "/images/prune", 403),
+    CheckCase("IMAGE tag", "POST", "/images/alpine:latest/tag?repo=test&tag=latest", 403),
+    # Volume endpoints
+    CheckCase("VOLUME list", "GET", "/volumes", 403),
+    CheckCase(
+      "VOLUME create",
+      "POST",
+      "/volumes/create",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase("VOLUME remove", "DELETE", "/volumes/test-volume", 403),
+    CheckCase("VOLUME prune", "POST", "/volumes/prune", 403),
+    # Network endpoints
+    CheckCase("NETWORK list", "GET", "/networks", 403),
+    CheckCase(
+      "NETWORK create",
+      "POST",
+      "/networks/create",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase("NETWORK remove", "DELETE", "/networks/000000000000", 403),
+    CheckCase("NETWORK prune", "POST", "/networks/prune", 403),
+    # Exec endpoints
+    CheckCase("EXEC resize", "POST", "/exec/000000000000/resize?h=24&w=80", 403),
+    # Other resource endpoints
+    CheckCase("TASKS=0", "GET", "/tasks", 403),
+    CheckCase(
+      "PLUGINS privileges",
+      "POST",
+      "/plugins/privileges",
+      403,
+      b"[]",
+      {"Content-Type": "application/json"},
+    ),
+    # URL normalization / API version prefix
+    CheckCase("INSPECT encoded slash", "GET", f"/containers%2F{cid}%2Fjson", 403),
+    CheckCase("INSPECT API version", "GET", f"/v1.45/containers/{cid}/json", 403),
+    CheckCase("INSPECT API version q", "GET", f"/v1.45/containers/{cid}/json?size=1", 403),
+  ]
+
+async def _probe(
+  *,
+  session: aiohttp.ClientSession,
+  base_url: str,
+  timeout: float,
+  method: str,
+  path: str,
+  body: Optional[bytes] = None,
+  headers: Optional[Dict[str, str]] = None,
+) -> Tuple[int, str]:
+  url = f"{base_url.rstrip('/')}{path}"
+  client_timeout = aiohttp.ClientTimeout(total = timeout)
+  try:
+    async with session.request(
+        method,
+        url,
+        data = body,
+        headers = headers,
+        timeout = client_timeout,
+    ) as resp:
+      # Read one small chunk so streaming endpoints like /events or /stats do not hang.
+      chunk = await resp.content.read(256)
+      note = "stream/data" if chunk else "empty"
+      return resp.status, note
+  except (asyncio.TimeoutError, TimeoutError):
+    return 200, "stream/wait open (no immediate response)"
+  except aiohttp.ClientResponseError as exc:
+    return exc.status, "http error"
+  except aiohttp.ClientError as exc:
+    return 0, str(exc.os_error or exc)
+
+async def _resolve_sample_container(
+  *,
+  session: aiohttp.ClientSession,
+  base_url: str,
+  timeout: float,
+) -> Tuple[str, str]:
+  cid = "000000000000"
+  cname = "unknown"
+  status_list, _ = await _probe(
+    session = session,
+    base_url = base_url,
+    timeout = timeout,
+    method = "GET",
+    path = "/containers/json?all=1",
+  )
+  if status_list == 200:
+    try:
+      client_timeout = aiohttp.ClientTimeout(total = timeout)
+      async with session.get(
+          f"{base_url.rstrip('/')}/containers/json?all=1",
+          timeout = client_timeout,
+      ) as resp:
+        containers = await resp.json()
+      if isinstance(containers, list) and containers:
+        first = containers[0]
+        raw_id = str(first.get("Id") or "")
+        if raw_id:
+          cid = raw_id[:12]
+        names = first.get("Names") or []
+        cname = names[0].lstrip("/") if names else cid
+    except Exception:
+      pass
+  return cid, cname
+
+async def _run_all() -> int:
+  base_url = os.environ.get("DOCKER_PROXY_URL")
+  if not base_url:
+    raise ValueError("Environment variable 'DOCKER_PROXY_URL' is not set")
+
+  async with aiohttp.ClientSession() as session:
+    cid, cname = await _resolve_sample_container(
+      session = session,
+      base_url = base_url,
+      timeout = 5,
+    )
+    print(f"Target: {base_url} | Sample container: {cname} ({cid})\n")
+
+    checks = _build_checks(cid = cid)
+    results = await asyncio.gather(*[
+      _probe(
+        session = session,
+        base_url = base_url,
+        timeout = 5,
+        method = case.method,
+        path = case.path,
+        body = case.body,
+        headers = case.headers,
+      ) for case in checks
+    ])
+
+  mismatches = 0
+  for case, (code, note) in zip(checks, results):
+    ok = code == case.expected
+    if not ok:
+      mismatches += 1
+    mark = "OK  " if ok else "ERROR"
+    print(f"[{mark:5}] {case.label:22} {case.method:4} {case.path:40} "
+          f"got={code} exp={case.expected} ({note})")
+
+  print(f"\nSummary: {len(checks) - mismatches}/{len(checks)} matched expected status.")
+  return 1 if mismatches else 0
+
+def main() -> int:
+  return asyncio.run(_run_all())
+
+if __name__ == "__main__":
+  sys.exit(main())
