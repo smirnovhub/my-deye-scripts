@@ -23,7 +23,11 @@ jobs:
           submodules: recursive
 
       - name: Start proxy
-        run: docker compose -f docker-compose.yml up -d --build --no-deps docker-socket-proxy
+        run: |
+          set -euo pipefail
+          docker network create docker-proxy-network
+          docker compose -f docker-compose.yml up -d --build --no-deps docker-socket-proxy
+          docker network connect docker-proxy-network docker-socket-proxy
 
       - name: Wait for proxy startup
         run: sleep 3
@@ -31,14 +35,8 @@ jobs:
       - name: Run proxy tests
         run: |
           set -euo pipefail
-
-          NETWORK=$(docker inspect docker-socket-proxy \
-            --format '{{range $name, $_ := .NetworkSettings.Networks}}{{$name}}{{end}}')
-
-          echo "Using network: $NETWORK"
-
           docker run --name proxy-tests \
-            --network "$NETWORK" \
+            --network docker-proxy-network \
             -e DOCKER_PROXY_URL=http://docker-socket-proxy:2375 \
             -v "$PWD:/app" \
             -w /app \
@@ -56,3 +54,4 @@ jobs:
         run: |
           docker rm -f proxy-tests 2>/dev/null || true
           docker compose -f docker-compose.yml rm -sf docker-socket-proxy || true
+          docker network rm docker-proxy-network 2>/dev/null || true
