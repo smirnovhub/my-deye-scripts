@@ -221,6 +221,8 @@ services:
         condition: service_started
       deye-graph-server:
         condition: service_started
+      docker-socket-proxy:
+        condition: service_started
     environment:
       TIMEZONE: ${TIMEZONE}
 
@@ -482,6 +484,54 @@ services:
     volumes:
       # Mount shared folder with read-write permissions
       - deye_shared_volume:/home/deyeproxy/deyeproxy/data
+
+  docker-socket-proxy:
+    build:
+      context: ./docker_socket_proxy
+      dockerfile: Dockerfile
+    depends_on:
+      init-permissions:
+        condition: service_completed_successfully
+    environment:
+      - CONTAINERS=1
+      - ALLOW_ARCHIVE=0
+      - ALLOW_EXEC_CONTAINER=0
+      - ALLOW_EXPORT=0
+      - ALLOW_INSPECT=0
+      - ALLOW_LOGS=0
+      - ALLOW_CHANGES=0
+      - ALLOW_STATS=0
+      - ALLOW_TOP=0
+      - ALLOW_ATTACH=0
+      - EVENTS=0
+      - INFO=0
+      - VERSION=0
+      - POST=0
+      - EXEC=0
+      - VOLUMES=0
+      - NETWORKS=0
+      - SERVICES=0
+      - SWARM=0
+      - SYSTEM=0
+      - AUTH=0
+      - BUILD=0
+      - COMMIT=0
+      - CONFIGS=0
+      - DISTRIBUTION=0
+      - IMAGES=0
+      - NODES=0
+      - PLUGINS=0
+      - SECRETS=0
+    image: docker-socket-proxy
+    container_name: docker-socket-proxy
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          pids: ${GLOBAL_PIDS_LIMIT}
+          memory: ${GLOBAL_MEMORY_LIMIT}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
 
   log-observer:
     build:
