@@ -48,7 +48,6 @@ class TelebotMenuDockerCreatedPage(TelebotNavigationPage):
 
   async def on_auto_update(self, navigator: TelebotPageNavigator) -> None:
     await self._reload_rows()
-    self._clamp_page_index()
     self._texts = self._build_telegram_table()
     await navigator.update()
 
@@ -102,6 +101,7 @@ class TelebotMenuDockerCreatedPage(TelebotNavigationPage):
   async def _reload_rows(self) -> None:
     containers = await self._containers_helper.get_containers()
     self._rows = self._containers_helper.get_printable_created_rows(containers)
+    self._clamp_page_index()
 
   def _clamp_page_index(self) -> None:
     if self._ui_state.current_page_index >= self._total_pages:
@@ -113,6 +113,8 @@ class TelebotMenuDockerCreatedPage(TelebotNavigationPage):
     return f"Containers count: {len(self._rows)}"
 
   def _build_telegram_table(self) -> List[telebot.types.InputRichBlock]:
+    self._clamp_page_index()
+
     start = self._ui_state.current_page_index * self._ui_state.items_per_page
     end = start + self._ui_state.items_per_page
     page_rows = self._rows[start:end]

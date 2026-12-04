@@ -11,7 +11,7 @@ from docker_page_type import DockerPageType
 from docker_ui_state import DockerUiState
 from telebot_navigation_page import TelebotNavigationPage
 from telebot_page_navigator import TelebotPageNavigator
-from docker_containers_helper import DockerContainersHelper, PrintableContainerNetRowDto
+from docker_containers_helper import DockerContainersHelper, PrintableContainerNetworkRowDto
 
 class TelebotMenuDockerIPsPage(TelebotNavigationPage):
   def __init__(
@@ -22,7 +22,7 @@ class TelebotMenuDockerIPsPage(TelebotNavigationPage):
     self._ui_state = ui_state
     self._texts: List[telebot.types.InputRichBlock] = []
     self._containers_helper = DockerContainersHelper(self._logger)
-    self._rows: List[PrintableContainerNetRowDto] = []
+    self._rows: List[PrintableContainerNetworkRowDto] = []
 
   @property
   def _total_pages(self) -> int:
@@ -48,7 +48,6 @@ class TelebotMenuDockerIPsPage(TelebotNavigationPage):
 
   async def on_auto_update(self, navigator: TelebotPageNavigator) -> None:
     await self._reload_rows()
-    self._clamp_page_index()
     self._texts = self._build_telegram_table()
     await navigator.update()
 
@@ -102,6 +101,7 @@ class TelebotMenuDockerIPsPage(TelebotNavigationPage):
   async def _reload_rows(self) -> None:
     containers = await self._containers_helper.get_containers()
     self._rows = self._containers_helper.get_printable_network_rows(containers)
+    self._clamp_page_index()
 
   def _clamp_page_index(self) -> None:
     if self._ui_state.current_page_index >= self._total_pages:
@@ -121,6 +121,8 @@ class TelebotMenuDockerIPsPage(TelebotNavigationPage):
     return items or ["-"]
 
   def _build_telegram_table(self) -> List[telebot.types.InputRichBlock]:
+    self._clamp_page_index()
+
     start = self._ui_state.current_page_index * self._ui_state.items_per_page
     end = start + self._ui_state.items_per_page
     page_rows = self._rows[start:end]
