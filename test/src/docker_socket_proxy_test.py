@@ -215,7 +215,7 @@ async def _probe(
   except aiohttp.ClientResponseError as exc:
     return exc.status, "http error"
   except aiohttp.ClientError as exc:
-    return 0, str(exc.os_error or exc)
+    return 0, str(exc)
 
 async def _resolve_sample_container(
   *,
