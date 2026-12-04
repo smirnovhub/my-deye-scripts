@@ -13,9 +13,6 @@ jobs:
     env:
       GLOBAL_PIDS_LIMIT: "128"
       GLOBAL_MEMORY_LIMIT: "128M"
-      GRAPH_SERVER_MEMORY_LIMIT: "512M"
-      DEYE_TELEBOT_PIDS_LIMIT: "128"
-      DEYE_TELEBOT_MEMORY_LIMIT: "256M"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
