@@ -34,9 +34,6 @@ class TelebotMenuDockerHealthPage(TelebotMenuDockerBasePage):
     self._rows = self._containers_helper.get_printable_health_rows(containers)
     self.clamp_page_index()
 
-  def _get_footer(self) -> str:
-    return f"Containers count: {len(self._rows)}"
-
   def build_telegram_table(self) -> List[telebot.types.InputRichBlock]:
     self.clamp_page_index()
 
@@ -73,6 +70,6 @@ class TelebotMenuDockerHealthPage(TelebotMenuDockerBasePage):
       ),
       telebot.types.InputRichBlockFooter(cast(
         telebot.types.RichText,
-        self._get_footer(),
+        f"Containers count: {len(self._rows)}",
       )),
     ]

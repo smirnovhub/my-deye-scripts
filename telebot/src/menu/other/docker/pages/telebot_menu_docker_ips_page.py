@@ -34,9 +34,6 @@ class TelebotMenuDockerIPsPage(TelebotMenuDockerBasePage):
     self._rows = self._containers_helper.get_printable_network_rows(containers)
     self.clamp_page_index()
 
-  def _get_footer(self) -> str:
-    return f"Containers count: {len(self._rows)}"
-
   @staticmethod
   def _normalize_addr_list(addresses: List[str]) -> List[str]:
     if not addresses:
@@ -113,6 +110,6 @@ class TelebotMenuDockerIPsPage(TelebotMenuDockerBasePage):
       ),
       telebot.types.InputRichBlockFooter(cast(
         telebot.types.RichText,
-        self._get_footer(),
+        f"Containers count: {len(self._rows)}",
       )),
     ]
