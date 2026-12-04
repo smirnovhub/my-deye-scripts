@@ -14,3 +14,7 @@
 	path = modules/suntime
 	url = https://github.com/smirnovhub/suntime.git
 	branch = main
+[submodule "docker_socket_proxy"]
+	path = docker_socket_proxy
+	url = https://github.com/smirnovhub/docker-socket-proxy.git
+	branch = master
