@@ -340,18 +340,18 @@ async def _run_all() -> int:
     else:
       failed.append(f"[ERROR] {line}")
 
-  print(f"Passed ({len(passed)}):")
+  print(f"Passed tests ({len(passed)}):")
   for item in passed:
     print(item)
 
-  print(f"\nFailed ({len(failed)}):")
+  print(f"\nFailed tests ({len(failed)}):")
   if failed:
     for item in failed:
       print(item)
   else:
     print("  (none)")
 
-  print(f"\nSummary: {len(passed)}/{len(checks)} matched expected status.")
+  print(f"\nSummary: {len(passed)}/{len(checks)} tests matched expected status.")
   return 1 if failed else 0
 
 def main() -> int:
