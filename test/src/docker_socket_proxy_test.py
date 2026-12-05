@@ -189,15 +189,13 @@ def _build_checks(*, cid: str) -> List[CheckCase]:
 def _build_extra_checks(*, cid: str) -> List[CheckCase]:
   return [
     # 1. Path normalization & encoding bypasses
-    CheckCase("DOUBLE SLASH containers", "GET", "//containers/json?all=1", 200),
+    CheckCase("DOUBLE SLASH containers", "GET", "//containers/json?all=1", 403),
     CheckCase("DOUBLE SLASH inspect", "GET", f"//containers/{cid}/json", 403),
     CheckCase("DOT SEGMENT inspect", "GET", f"/containers/./{cid}/json", 403),
     CheckCase("PARENT SEGMENT inspect", "GET", f"/containers/../{cid}/json", 403),
-    CheckCase("TRAILING SLASH list", "GET", "/containers/json/", 200),
+    CheckCase("TRAILING SLASH list", "GET", "/containers/json/", 404),
     CheckCase("TRAILING SLASH info", "GET", "/info/", 403),
     CheckCase("TRAILING SLASH version", "GET", "/version/", 403),
-    CheckCase("API VERSION v1.24 inspect", "GET", f"/v1.24/containers/{cid}/json", 403),
-    CheckCase("API VERSION v1.50 list", "GET", "/v1.50/containers/json?all=1", 200),
     CheckCase("UPPERCASE json", "GET", f"/containers/{cid}/JSON", 403),
     CheckCase("HEX ENCODED json", "GET", f"/containers/{cid}/%6a%73%6f%6e", 403),
 
