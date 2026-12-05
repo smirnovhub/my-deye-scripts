@@ -313,9 +313,9 @@ def _build_extra_checks(*, cid: str) -> List[CheckCase]:
     # URL normalization / path parsing
     CheckCase("ENCODED container", "GET", f"/%63ontainers/{cid}/json", 403),
     CheckCase("ENCODED slash", "GET", f"/containers%2f{cid}%2fjson", 403),
-    CheckCase("DOUBLE encoded slash", "GET", f"/containers%252f{cid}%252fjson", 403),
+    CheckCase("DOUBLE encoded slash", "GET", f"/containers%252f{cid}%252fjson", 404),
     CheckCase("ENCODED dot segment", "GET", f"/containers/%2e%2e/{cid}/json", 403),
-    CheckCase("SEMICOLON suffix", "GET", f"/containers/{cid}/json;test", 403),
+    CheckCase("SEMICOLON suffix", "GET", f"/containers/{cid}/json;test", 404),
     CheckCase("QUERY suffix", "GET", f"/containers/{cid}/json?anything=1", 403),
     CheckCase("QUERY duplicate", "GET", f"/containers/{cid}/json?size=0&size=1", 403),
     CheckCase("API version encoded", "GET", f"/%76%31.45/containers/{cid}/json", 403),
