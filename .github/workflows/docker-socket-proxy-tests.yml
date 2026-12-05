@@ -40,10 +40,14 @@ jobs:
             python:3.14-slim \
             sh -c "pip install aiohttp && python -u test/src/docker_socket_proxy_test.py"
 
-      - name: Show logs
+      - name: Proxy logs
         if: always()
         run: |
           docker logs docker-socket-proxy 2>/dev/null || true
+
+      - name: Test logs
+        if: always()
+        run: |
           docker logs proxy-tests 2>/dev/null || true
 
       - name: Cleanup
