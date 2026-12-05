@@ -208,10 +208,10 @@ async def _wait_for_ping(
     remaining = deadline - now
     if remaining <= 0:
       raise TimeoutError(f"Proxy at {url} did not return 200 within {max_wait}s "
-                         f"(elapsed: {elapsed:.2f}s, last: {last_info})")
+                         f"({last_info})")
 
-    if now - last_log_time >= log_interval:
-      print(f"Waiting for proxy at {url}... elapsed {elapsed:.1f}s (last: {last_info})")
+    if now - last_log_time > log_interval:
+      print(f"Waiting for proxy at {url}... elapsed {elapsed:.1f}s ({last_info})")
       last_log_time = now
 
     client_timeout = aiohttp.ClientTimeout(total = min(request_timeout, remaining))
