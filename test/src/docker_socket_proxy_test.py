@@ -4,7 +4,7 @@ import os
 import sys
 
 from dataclasses import dataclass
-from typing import Dict, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 @dataclass(frozen = True)
 class CheckCase:
@@ -15,7 +15,7 @@ class CheckCase:
   body: Optional[bytes] = None
   headers: Optional[Dict[str, str]] = None
 
-def _build_checks(*, cid: str) -> list[CheckCase]:
+def _build_checks(*, cid: str) -> List[CheckCase]:
   return [
     # Flag: CONTAINERS=1 (and POST=0)
     CheckCase("CONTAINERS=1", "GET", "/containers/json?all=1", 200),
@@ -186,6 +186,52 @@ def _build_checks(*, cid: str) -> list[CheckCase]:
     CheckCase("INSPECT API version q", "GET", f"/v1.45/containers/{cid}/json?size=1", 403),
   ]
 
+async def _wait_for_ping(
+  *,
+  session: aiohttp.ClientSession,
+  base_url: str,
+  max_wait: float = 15.0,
+  interval: float = 0.5,
+  request_timeout: float = 2.0,
+  log_interval: float = 1.0,
+) -> None:
+  url = f"{base_url.rstrip('/')}/_ping"
+  loop = asyncio.get_running_loop()
+  start_time = loop.time()
+  deadline = start_time + max_wait
+  last_log_time = start_time - log_interval
+  last_info = "no response"
+
+  while True:
+    now = loop.time()
+    elapsed = now - start_time
+    remaining = deadline - now
+    if remaining <= 0:
+      raise TimeoutError(f"Proxy at {url} did not return 200 within {max_wait}s "
+                         f"(elapsed: {elapsed:.2f}s, last: {last_info})")
+
+    if now - last_log_time >= log_interval:
+      print(f"Waiting for proxy at {url}... elapsed {elapsed:.1f}s (last: {last_info})")
+      last_log_time = now
+
+    client_timeout = aiohttp.ClientTimeout(total = min(request_timeout, remaining))
+    try:
+      async with session.get(url, timeout = client_timeout) as resp:
+        await resp.read()
+        if resp.status == 200:
+          elapsed = loop.time() - start_time
+          print(f"Proxy ready at {url} (HTTP 200) after {elapsed:.2f}s")
+          return
+        last_info = f"HTTP {resp.status}"
+    except (asyncio.TimeoutError, TimeoutError):
+      last_info = "timeout"
+    except aiohttp.ClientError as exc:
+      last_info = str(exc)
+
+    sleep_for = min(interval, max(0.0, deadline - loop.time()))
+    if sleep_for > 0:
+      await asyncio.sleep(sleep_for)
+
 async def _probe(
   *,
   session: aiohttp.ClientSession,
@@ -257,6 +303,11 @@ async def _run_all() -> int:
     raise ValueError("Environment variable 'DOCKER_PROXY_URL' is not set")
 
   async with aiohttp.ClientSession() as session:
+    await _wait_for_ping(
+      session = session,
+      base_url = base_url,
+    )
+
     cid, cname = await _resolve_sample_container(
       session = session,
       base_url = base_url,
