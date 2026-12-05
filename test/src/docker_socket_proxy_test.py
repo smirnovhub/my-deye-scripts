@@ -336,7 +336,7 @@ async def _run_all() -> int:
     line = (f"{case.label:22} {case.method:4} {case.path:40} "
             f"got={code} exp={case.expected} ({note})")
     if ok:
-      passed.append(f"[OK   ] {line}")
+      passed.append(f"[OK] {line}")
     else:
       failed.append(f"[ERROR] {line}")
 
