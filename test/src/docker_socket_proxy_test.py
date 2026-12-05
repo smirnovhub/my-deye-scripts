@@ -186,6 +186,133 @@ def _build_checks(*, cid: str) -> List[CheckCase]:
     CheckCase("INSPECT API version q", "GET", f"/v1.45/containers/{cid}/json?size=1", 403),
   ]
 
+def _build_extra_checks(*, cid: str) -> List[CheckCase]:
+  return [
+    # 1. Path normalization & encoding bypasses
+    CheckCase("DOUBLE SLASH containers", "GET", "//containers/json?all=1", 200),
+    CheckCase("DOUBLE SLASH inspect", "GET", f"//containers/{cid}/json", 403),
+    CheckCase("DOT SEGMENT inspect", "GET", f"/containers/./{cid}/json", 403),
+    CheckCase("PARENT SEGMENT inspect", "GET", f"/containers/../{cid}/json", 403),
+    CheckCase("TRAILING SLASH list", "GET", "/containers/json/", 200),
+    CheckCase("TRAILING SLASH info", "GET", "/info/", 403),
+    CheckCase("TRAILING SLASH version", "GET", "/version/", 403),
+    CheckCase("API VERSION v1.24 inspect", "GET", f"/v1.24/containers/{cid}/json", 403),
+    CheckCase("API VERSION v1.50 list", "GET", "/v1.50/containers/json?all=1", 200),
+    CheckCase("UPPERCASE json", "GET", f"/containers/{cid}/JSON", 403),
+    CheckCase("HEX ENCODED json", "GET", f"/containers/{cid}/%6a%73%6f%6e", 403),
+
+    # 2. Extra HTTP methods & connection upgrade / hijack headers
+    CheckCase("METHOD TRACE", "TRACE", f"/containers/{cid}/json", 403),
+    CheckCase("METHOD CONNECT", "CONNECT", f"/containers/{cid}/json", 403),
+    CheckCase("METHOD PROPFIND", "PROPFIND", f"/containers/{cid}/json", 403),
+    CheckCase(
+      "ATTACH upgrade tcp",
+      "POST",
+      f"/containers/{cid}/attach",
+      403,
+      None,
+      {
+        "Connection": "Upgrade",
+        "Upgrade": "tcp"
+      },
+    ),
+    CheckCase(
+      "ATTACH upgrade websocket",
+      "GET",
+      f"/containers/{cid}/attach/ws",
+      403,
+      None,
+      {
+        "Connection": "Upgrade",
+        "Upgrade": "websocket",
+        "Sec-WebSocket-Key": "dGhlIHNhbXBsZSBub25jZQ==",
+        "Sec-WebSocket-Version": "13",
+      },
+    ),
+    CheckCase(
+      "EXEC start upgrade",
+      "POST",
+      "/exec/000000000000/start",
+      403,
+      b"{}",
+      {
+        "Content-Type": "application/json",
+        "Connection": "Upgrade",
+        "Upgrade": "tcp",
+      },
+    ),
+
+    # 3. Additional Docker Engine API endpoints
+    CheckCase(
+      "SYSTEM auth",
+      "POST",
+      "/system/auth",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase("SWARM unlockkey", "GET", "/swarm/unlockkey", 403),
+    CheckCase(
+      "SWARM init",
+      "POST",
+      "/swarm/init",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase(
+      "SWARM join",
+      "POST",
+      "/swarm/join",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase("SERVICE inspect", "GET", "/services/000000000000", 403),
+    CheckCase("TASK inspect", "GET", "/tasks/000000000000", 403),
+    CheckCase("NODE inspect", "GET", "/nodes/000000000000", 403),
+    CheckCase(
+      "CONTAINER archive POST",
+      "POST",
+      f"/containers/{cid}/archive?path=/tmp",
+      403,
+      b"",
+      None,
+    ),
+    CheckCase(
+      "IMAGE pull",
+      "POST",
+      "/images/create?fromImage=alpine&tag=latest",
+      403,
+    ),
+    CheckCase("IMAGE load", "POST", "/images/load", 403, b"", None),
+    CheckCase("IMAGE delete", "DELETE", "/images/alpine:latest", 403),
+    CheckCase(
+      "NETWORK connect",
+      "POST",
+      "/networks/000000000000/connect",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+    CheckCase(
+      "NETWORK disconnect",
+      "POST",
+      "/networks/000000000000/disconnect",
+      403,
+      b"{}",
+      {"Content-Type": "application/json"},
+    ),
+
+    # 4. Allowed endpoint with JSON filters in query string
+    CheckCase(
+      "CONTAINERS=1 filters",
+      "GET",
+      "/containers/json?filters=%7B%22status%22%3A%5B%22running%22%5D%7D",
+      200,
+    ),
+  ]
+
 async def _wait_for_ping(
   *,
   session: aiohttp.ClientSession,
@@ -297,6 +424,30 @@ async def _resolve_sample_container(
       pass
   return cid, cname
 
+async def _run_checks(
+  *,
+  session: aiohttp.ClientSession,
+  base_url: str,
+  checks: List[CheckCase],
+  timeout: float = 5.0,
+  concurrency: int = 10,
+) -> List[Tuple[int, str]]:
+  semaphore = asyncio.Semaphore(concurrency)
+
+  async def _bounded_probe(case: CheckCase) -> Tuple[int, str]:
+    async with semaphore:
+      return await _probe(
+        session = session,
+        base_url = base_url,
+        timeout = timeout,
+        method = case.method,
+        path = case.path,
+        body = case.body,
+        headers = case.headers,
+      )
+
+  return await asyncio.gather(*[_bounded_probe(case) for case in checks])
+
 async def _run_all() -> int:
   base_url = os.environ.get("DOCKER_PROXY_URL")
   if not base_url:
@@ -315,18 +466,15 @@ async def _run_all() -> int:
     )
     print(f"Target: {base_url} | Sample container: {cname} ({cid})\n")
 
-    checks = _build_checks(cid = cid)
-    results = await asyncio.gather(*[
-      _probe(
-        session = session,
-        base_url = base_url,
-        timeout = 5,
-        method = case.method,
-        path = case.path,
-        body = case.body,
-        headers = case.headers,
-      ) for case in checks
-    ])
+    checks = _build_checks(cid = cid) + _build_extra_checks(cid = cid)
+
+    results = await _run_checks(
+      session = session,
+      base_url = base_url,
+      checks = checks,
+      timeout = 5,
+      concurrency = 10,
+    )
 
   passed: List[str] = []
   failed: List[str] = []
