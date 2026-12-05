@@ -199,7 +199,7 @@ async def _wait_for_ping(
   loop = asyncio.get_running_loop()
   start_time = loop.time()
   deadline = start_time + max_wait
-  last_log_time = start_time - log_interval
+  last_log_time = start_time
   last_info = "no response"
 
   while True:
@@ -210,7 +210,7 @@ async def _wait_for_ping(
       raise TimeoutError(f"Proxy at {url} did not return 200 within {max_wait}s "
                          f"({last_info})")
 
-    if now - last_log_time > log_interval:
+    if now - last_log_time >= log_interval:
       print(f"Waiting for proxy at {url}... elapsed {elapsed:.1f}s ({last_info})")
       last_log_time = now
 
