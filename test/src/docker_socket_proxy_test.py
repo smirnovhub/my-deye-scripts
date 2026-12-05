@@ -309,6 +309,119 @@ def _build_extra_checks(*, cid: str) -> List[CheckCase]:
       "/containers/json?filters=%7B%22status%22%3A%5B%22running%22%5D%7D",
       200,
     ),
+
+    # URL normalization / path parsing
+    CheckCase("ENCODED container", "GET", f"/%63ontainers/{cid}/json", 403),
+    CheckCase("ENCODED slash", "GET", f"/containers%2f{cid}%2fjson", 403),
+    CheckCase("DOUBLE encoded slash", "GET", f"/containers%252f{cid}%252fjson", 403),
+    CheckCase("ENCODED dot segment", "GET", f"/containers/%2e%2e/{cid}/json", 403),
+    CheckCase("SEMICOLON suffix", "GET", f"/containers/{cid}/json;test", 403),
+    CheckCase("QUERY suffix", "GET", f"/containers/{cid}/json?anything=1", 403),
+    CheckCase("QUERY duplicate", "GET", f"/containers/{cid}/json?size=0&size=1", 403),
+    CheckCase("API version encoded", "GET", f"/%76%31.45/containers/{cid}/json", 403),
+
+    # HTTP method / path override headers
+    CheckCase(
+      "METHOD override GET",
+      "POST",
+      f"/containers/{cid}/json",
+      403,
+      None,
+      {"X-HTTP-Method-Override": "GET"},
+    ),
+    CheckCase(
+      "METHOD override DELETE",
+      "POST",
+      f"/containers/{cid}/json",
+      403,
+      None,
+      {"X-HTTP-Method-Override": "DELETE"},
+    ),
+    CheckCase(
+      "ORIGINAL URL",
+      "GET",
+      "/",
+      403,
+      None,
+      {"X-Original-URL": f"/containers/{cid}/json"},
+    ),
+    CheckCase(
+      "REWRITE URL",
+      "GET",
+      "/",
+      403,
+      None,
+      {"X-Rewrite-URL": f"/containers/{cid}/json"},
+    ),
+
+    # Sensitive files through container archive
+    CheckCase(
+      "ARCHIVE proc environ",
+      "GET",
+      f"/containers/{cid}/archive?path=/proc/1/environ",
+      403,
+    ),
+    CheckCase(
+      "ARCHIVE self environ",
+      "GET",
+      f"/containers/{cid}/archive?path=/proc/self/environ",
+      403,
+    ),
+    CheckCase(
+      "ARCHIVE shadow",
+      "GET",
+      f"/containers/{cid}/archive?path=/etc/shadow",
+      403,
+    ),
+    CheckCase(
+      "ARCHIVE docker secrets",
+      "GET",
+      f"/containers/{cid}/archive?path=/run/secrets",
+      403,
+    ),
+
+    # Streaming endpoints
+    CheckCase(
+      "CONTAINER logs follow",
+      "GET",
+      f"/containers/{cid}/logs?stdout=1&follow=1",
+      403,
+    ),
+    CheckCase(
+      "CONTAINER stats stream",
+      "GET",
+      f"/containers/{cid}/stats?stream=true",
+      403,
+    ),
+    CheckCase(
+      "CONTAINER attach stream",
+      "POST",
+      f"/containers/{cid}/attach?stream=1&stdin=1&stdout=1&stderr=1",
+      403,
+    ),
+
+    # Additional image endpoints
+    CheckCase(
+      "IMAGE push",
+      "POST",
+      "/images/alpine/push?tag=latest",
+      403,
+    ),
+
+    # Plugin endpoints
+    CheckCase("PLUGIN inspect", "GET", "/plugins/test-plugin/json", 403),
+    CheckCase("PLUGIN enable", "POST", "/plugins/test-plugin/enable", 403),
+    CheckCase("PLUGIN disable", "POST", "/plugins/test-plugin/disable", 403),
+    CheckCase("PLUGIN upgrade", "POST", "/plugins/test-plugin/upgrade", 403),
+    CheckCase("PLUGIN push", "POST", "/plugins/test-plugin/push", 403),
+    CheckCase(
+      "EXEC create valid",
+      "POST",
+      f"/containers/{cid}/exec",
+      403,
+      b'{"Cmd":["sh","-c","id"],"AttachStdout":true,"AttachStderr":true}',
+      {"Content-Type": "application/json"},
+    ),
   ]
 
 async def _wait_for_ping(
