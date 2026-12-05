@@ -328,17 +328,31 @@ async def _run_all() -> int:
       ) for case in checks
     ])
 
-  mismatches = 0
+  passed: List[str] = []
+  failed: List[str] = []
+
   for case, (code, note) in zip(checks, results):
     ok = code == case.expected
-    if not ok:
-      mismatches += 1
-    mark = "OK  " if ok else "ERROR"
-    print(f"[{mark:5}] {case.label:22} {case.method:4} {case.path:40} "
-          f"got={code} exp={case.expected} ({note})")
+    line = (f"{case.label:22} {case.method:4} {case.path:40} "
+            f"got={code} exp={case.expected} ({note})")
+    if ok:
+      passed.append(f"[OK   ] {line}")
+    else:
+      failed.append(f"[ERROR] {line}")
 
-  print(f"\nSummary: {len(checks) - mismatches}/{len(checks)} matched expected status.")
-  return 1 if mismatches else 0
+  print(f"Passed ({len(passed)}):")
+  for item in passed:
+    print(item)
+
+  print(f"\nFailed ({len(failed)}):")
+  if failed:
+    for item in failed:
+      print(item)
+  else:
+    print("  (none)")
+
+  print(f"\nSummary: {len(passed)}/{len(checks)} matched expected status.")
+  return 1 if failed else 0
 
 def main() -> int:
   return asyncio.run(_run_all())
