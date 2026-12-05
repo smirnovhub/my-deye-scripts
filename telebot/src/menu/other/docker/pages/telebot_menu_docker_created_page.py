@@ -32,7 +32,6 @@ class TelebotMenuDockerCreatedPage(TelebotMenuDockerBasePage[PrintableContainerC
     page_rows = self._rows[start:end]
 
     header = ("#", "Container", "Created")
-    # Match row tuple length to the 3-column header
     rows = [header] + [(row.indicator, row.name, row.created) for row in page_rows]
 
     rows_data = [[

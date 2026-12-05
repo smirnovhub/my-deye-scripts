@@ -1,4 +1,3 @@
-# In docker_container_dto.py
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Tuple
 from mashumaro.mixins.json import DataClassJSONMixin
@@ -10,7 +9,6 @@ class DockerContainerDto(DataClassJSONMixin):
   State: str
   Status: str
   Created: int = 0
-  Ports: List[Dict[str, Any]] = field(default_factory = list)
   NetworkSettings: Dict[str, Any] = field(default_factory = dict)
 
   @property
@@ -22,12 +20,12 @@ class DockerContainerDto(DataClassJSONMixin):
   @property
   def health(self) -> str:
     lower_status = self.Status.lower()
-    if "(healthy)" in lower_status:
-      return "healthy"
-    if "(unhealthy)" in lower_status:
-      return "unhealthy"
-    if "(health: starting)" in lower_status or "health: starting" in lower_status:
+    if "health: starting" in lower_status:
       return "starting"
+    if "unhealthy" in lower_status:
+      return "unhealthy"
+    if "healthy" in lower_status:
+      return "healthy"
     return ""
 
   @property
