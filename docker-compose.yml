@@ -132,7 +132,6 @@ services:
       DEYE_GPS_LONGITUDE: ${DEYE_GPS_LONGITUDE}
 
       SERVER_PORT: 80
-      BACK_EXECUTION_TIMEOUT: 15
     image: deye-back-server
     container_name: deye-back-server
     restart: unless-stopped
