@@ -40,7 +40,8 @@ settings_text = """{
     "reportMissingTypeStubs": "none",
     "reportPrivateUsage": "none", 
     "reportUnusedImport": "warning"
-  }
+  },
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }
 """
 

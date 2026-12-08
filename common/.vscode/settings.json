@@ -6,9 +6,11 @@
     "../modules/pysolarmanv5",
     "../modules/pyTelegramBotAPI",
     "../modules/suntime",
-    "../modules/dateutil/src",
     "blackout",
     "blackout/enum",
+    "blackout/outage",
+    "blackout/parser",
+    "blackout/schedule",
     "common",
     "current_limit",
     "exceptions",
@@ -36,5 +38,6 @@
     "reportMissingTypeStubs": "none",
     "reportPrivateUsage": "none", 
     "reportUnusedImport": "warning"
-  }
+  },
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }
