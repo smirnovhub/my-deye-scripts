@@ -40,7 +40,8 @@ class GenPortModeWritableDeyeRegister(IntDeyeRegister):
       self.error(f'write(): value should be of type {DeyeGenPortMode.__name__}')
 
     if value == DeyeGenPortMode.unknown:
-      self.error(f'write(): icorrect value of {DeyeGenPortMode.__name__}')
+      self.error(f"write(): incorrect value of {DeyeGenPortMode.__name__}, "
+                 f"should be one of: {value.allowed_names}")
 
     if value.value < 0:
       self.error(f'write(): value of {DeyeGenPortMode.__name__} should be >= 0')

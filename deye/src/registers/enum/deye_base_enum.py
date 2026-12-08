@@ -1,5 +1,5 @@
 import enum
-from typing import Optional
+from typing import List, Optional
 
 from deye_exceptions import DeyeValueException
 
@@ -22,6 +22,11 @@ class DeyeBaseEnum(enum.Enum):
   @property
   def is_unknown(self) -> bool:
     return self.value == -1
+
+  @property
+  def allowed_names(self) -> List[str]:
+    # Return list of member names excluding unknown members.
+    return [state.name for state in type(self) if not state.is_unknown]
 
   @classmethod
   def parse(cls, value: str) -> "DeyeBaseEnum":

@@ -16,6 +16,7 @@ from int_deye_register import IntDeyeRegister
 from int_writable_deye_register import IntWritableDeyeRegister
 from long_float_deye_register import LongFloatDeyeRegister
 from long_float_splitted_deye_register import LongFloatSplittedDeyeRegister
+from on_off_writable_deye_register import OnOffWritableDeyeRegister
 from serial_number_deye_register import SerialNumberDeyeRegister
 from signed_float_deye_register import SignedFloatDeyeRegister
 from signed_int_deye_register import SignedIntDeyeRegister
@@ -249,6 +250,16 @@ class DeyeSun6kSg03Lp1Registers(DeyeBaseRegisters):
     )
 
   @cached_property
+  def gen_charge_register(self) -> DeyeRegister:
+    return OnOffWritableDeyeRegister(
+      address = 231,
+      description = 'Gen Charge',
+      suffix = '',
+      group = DeyeRegisterGroup.battery,
+      avg = DeyeRegisterAverageType.only_master,
+    )
+
+  @cached_property
   def gen_peak_shaving_power_register(self) -> DeyeRegister:
     return IntWritableDeyeRegister(
       address = 292,
@@ -268,6 +279,16 @@ class DeyeSun6kSg03Lp1Registers(DeyeBaseRegisters):
       suffix = 'W',
       group = DeyeRegisterGroup.gen,
       avg = DeyeRegisterAverageType.accumulate,
+    )
+
+  @cached_property
+  def grid_charge_register(self) -> DeyeRegister:
+    return OnOffWritableDeyeRegister(
+      address = 232,
+      description = 'Grid Charge',
+      suffix = '',
+      group = DeyeRegisterGroup.battery,
+      avg = DeyeRegisterAverageType.only_master,
     )
 
   @cached_property

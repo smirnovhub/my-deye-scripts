@@ -30,9 +30,11 @@ class DeyeBaseRegisters(ABC):
       self.battery_temperature_register,
       self.battery_voltage_register,
       self.ct_ratio_register,
+      self.gen_charge_register,
       self.gen_peak_shaving_power_register,
       self.gen_port_mode_register,
       self.gen_power_register,
+      self.grid_charge_register,
       self.grid_charging_start_soc_register,
       self.grid_connect_voltage_high_register,
       self.grid_connect_voltage_low_register,
@@ -209,12 +211,22 @@ class DeyeBaseRegisters(ABC):
 
   @property
   @abstractmethod
+  def gen_charge_register(self) -> DeyeRegister:
+    pass
+
+  @property
+  @abstractmethod
   def gen_peak_shaving_power_register(self) -> DeyeRegister:
     pass
 
   @property
   @abstractmethod
   def gen_power_register(self) -> DeyeRegister:
+    pass
+
+  @property
+  @abstractmethod
+  def grid_charge_register(self) -> DeyeRegister:
     pass
 
   @property
