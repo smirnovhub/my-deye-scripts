@@ -10,6 +10,7 @@ from deye_register import DeyeRegister
 from deye_registers import DeyeRegisters
 from telebot_auth_helper import TelebotAuthHelper
 from deye_base_enum import DeyeBaseEnum
+from deye_on_off_state import DeyeOnOffState
 from telebot_menu_item import TelebotMenuItem
 
 class TelebotDeyeHelper:
@@ -171,7 +172,8 @@ class TelebotDeyeHelper:
       for enum_item in type(register.value):
         if enum_item.value >= 0:
           buttons_dict[enum_item.pretty] = f'/{register.name} {enum_item}'
-          buttons_dict[str(enum_item.value)] = BreakButtonNode.row_break_str
+          if not isinstance(register.value, DeyeOnOffState):
+            buttons_dict[str(enum_item.value)] = BreakButtonNode.row_break_str
       return TelebotDeyeHelper.build_keyboard_for_register(register, [buttons_dict])
     return None
 
