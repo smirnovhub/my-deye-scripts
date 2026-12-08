@@ -160,8 +160,7 @@ RUN apt-get update && \
   echo $TIMEZONE > /etc/timezone
 
 # Install required Python packages
-RUN pip install --no-cache-dir --break-system-packages \
-  six requests fastapi uvicorn uvloop aiohttp
+RUN pip install --no-cache-dir --break-system-packages fastapi uvicorn uvloop aiohttp
 
 # Create user without password, with home directory
 RUN useradd -m -u 7634 -s /usr/sbin/nologin $USER_NAME
