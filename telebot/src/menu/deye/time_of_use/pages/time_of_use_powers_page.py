@@ -75,7 +75,7 @@ class TimeOfUsePowersPage(TelebotNavigationPage):
       all_zero = len(values) > 0 and all(x == 0 for x in values)
       all_max = len(values) > 0 and all(x == self._max_val for x in values)
 
-      # Hide both bulk scaling buttons when every slot is already at zero
+      # Hide bulk scaling buttons when all values are already zero
       if not all_zero:
         self.register_button(BreakButtonNode())
         if not all_max:
@@ -105,13 +105,23 @@ class TimeOfUsePowersPage(TelebotNavigationPage):
   async def _handle_double_all(self, navigator: TelebotPageNavigator) -> None:
     # Multiply all power values by 2 without exceeding the maximum configured power
     values = self._tou_data_holder.tou_data.powers.values
+    old_values = list(values)
     values[:] = [min(x * 2, self._max_val) for x in values]
+
+    if any(old * 2 > self._max_val for old in old_values):
+      await navigator.send_message_with_remove_with_delay(f"Some power values clipped by {self._max_val} W")
+
     await navigator.navigate(TimeOfUsePageType.edit)
 
   async def _handle_half_all(self, navigator: TelebotPageNavigator) -> None:
     # Integer-divide all power values by 2
     values = self._tou_data_holder.tou_data.powers.values
+    old_values = list(values)
     values[:] = [x // 2 for x in values]
+
+    if any(old != 0 and new == 0 for old, new in zip(old_values, values)):
+      await navigator.send_message_with_remove_with_delay("Some power values became zero")
+
     await navigator.navigate(TimeOfUsePageType.edit)
 
   def _create_power_handler(self, power: int):
