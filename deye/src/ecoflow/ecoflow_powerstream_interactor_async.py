@@ -391,7 +391,7 @@ class EcoflowPowerStreamInteractorAsync:
     try:
       code = int(js["code"])
     except Exception:
-      raise EcoflowResponseErrorException(f"{self._name}: invalid 'code' value ({js["code"]}) for {device_name}")
+      raise EcoflowResponseErrorException(f"{self._name}: invalid 'code' value ({js['code']}) for {device_name}")
 
     if code != 0:
       message = f': {js["message"]}' if 'message' in js else ""
