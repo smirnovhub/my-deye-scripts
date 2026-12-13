@@ -15,6 +15,7 @@ class TimeOfUseScheduleButtons:
     tou_data_holder: TimeOfUseDataHolder,
   ):
     super().__init__()
+    self._tou_data_holder = tou_data_holder
     self._tou_data = tou_data_holder.tou_data
     self._is_data_correct = True
 
@@ -39,16 +40,18 @@ class TimeOfUseScheduleButtons:
       time = times[i]
       next_time = times[(i + 1) % count]
 
-      style = ButtonStyle.default
+      interval_style = ButtonStyle.default
       if not TimeOfUseTimes.is_interval_correct(start = time, end = next_time):
         self._is_data_correct = False
-        style = ButtonStyle.danger
+        interval_style = ButtonStyle.danger
+
+      power_style = ButtonStyle.danger if i in self._tou_data_holder.clipped_power_indices else ButtonStyle.default
 
       grid = TimeOfUseSwitchButtonNode(enabled = charge.grid_charge, key = f"grid{i}")
       gen = TimeOfUseSwitchButtonNode(enabled = charge.gen_charge, key = f"gen{i}")
-      start = ButtonNode(text = f"{time.hour:02d}:{time.minute:02d}", style = style, key = f"start{i}")
-      end = ButtonNode(text = f"{next_time.hour:02d}:{next_time.minute:02d}", style = style, key = f"end{i}")
-      power = ButtonNode(text = str(powers[i]), key = f"power{i}")
+      start = ButtonNode(text = f"{time.hour:02d}:{time.minute:02d}", style = interval_style, key = f"start{i}")
+      end = ButtonNode(text = f"{next_time.hour:02d}:{next_time.minute:02d}", style = interval_style, key = f"end{i}")
+      power = ButtonNode(text = str(powers[i]), style = power_style, key = f"power{i}")
       soc = ButtonNode(text = f"{socs[i]}%", key = f"soc{i}")
 
       page.register_button(grid, self._create_toggle_grid_handler(i))

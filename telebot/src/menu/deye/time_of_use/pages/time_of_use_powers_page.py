@@ -103,23 +103,26 @@ class TimeOfUsePowersPage(TelebotNavigationPage):
     await navigator.navigate(TimeOfUsePageType.edit)
 
   async def _handle_double_all(self, navigator: TelebotPageNavigator) -> None:
-    # Multiply all power values by 2 without exceeding the maximum configured power
+    # Multiply all power values by 2 and keep previously highlighted indices
     values = self._tou_data_holder.tou_data.powers.values
-    old_values = list(values)
+    clipped_indices = {i for i, x in enumerate(values) if x * 2 > self._max_val}
     values[:] = [min(x * 2, self._max_val) for x in values]
+    self._tou_data_holder.clipped_power_indices.update(clipped_indices)
 
-    if any(old * 2 > self._max_val for old in old_values):
+    if clipped_indices:
       await navigator.send_message_with_remove_with_delay(f"Some power values clipped by {self._max_val} W")
 
     await navigator.navigate(TimeOfUsePageType.edit)
 
   async def _handle_half_all(self, navigator: TelebotPageNavigator) -> None:
-    # Integer-divide all power values by 2
+    # Integer-divide all power values by 2 and keep previously highlighted indices
     values = self._tou_data_holder.tou_data.powers.values
     old_values = list(values)
     values[:] = [x // 2 for x in values]
+    zeroed_indices = {i for i, (old, new) in enumerate(zip(old_values, values)) if old != 0 and new == 0}
+    self._tou_data_holder.clipped_power_indices.update(zeroed_indices)
 
-    if any(old != 0 and new == 0 for old, new in zip(old_values, values)):
+    if zeroed_indices:
       await navigator.send_message_with_remove_with_delay("Some power values became zero")
 
     await navigator.navigate(TimeOfUsePageType.edit)
@@ -138,7 +141,9 @@ class TimeOfUsePowersPage(TelebotNavigationPage):
     if self._time_of_use_line_index < 0:
       # Replace all elements in the list with the new value
       self._tou_data_holder.tou_data.powers.values[:] = [power] * len(self._tou_data_holder.tou_data.powers.values)
+      self._tou_data_holder.clipped_power_indices.clear()
     else:
       self._tou_data_holder.tou_data.powers.values[self._time_of_use_line_index] = power
+      self._tou_data_holder.clipped_power_indices.discard(self._time_of_use_line_index)
 
     await navigator.navigate(TimeOfUsePageType.edit)
