@@ -538,7 +538,7 @@ services:
   log-observer:
     build:
       context: .
-      dockerfile: logobserver/Dockerfile
+      dockerfile: log_observer/Dockerfile
       args:
         PHP_VERSION: ${PHP_VERSION}
     depends_on:

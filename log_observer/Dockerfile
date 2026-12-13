@@ -41,7 +41,7 @@ RUN sed -i 's|SSLCertificateFile.*|SSLCertificateFile /etc/ssl/certs/apache-self
   sed -i 's|SSLCertificateKeyFile.*|SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key|' /etc/apache2/sites-available/default-ssl.conf
 
 # Copy and apply configuration
-COPY logobserver/apache-docs-settings.conf /etc/apache2/conf-available/apache-docs-settings.conf
+COPY log_observer/apache-docs-settings.conf /etc/apache2/conf-available/apache-docs-settings.conf
 RUN a2enconf apache-docs-settings
 
 # Apache runs on ports 80 and 443
