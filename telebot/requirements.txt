@@ -1,0 +1,10 @@
+aiohttp
+codespell
+fastapi
+flake8
+mashumaro
+mypy
+requests
+uvicorn
+uvloop
+websockets

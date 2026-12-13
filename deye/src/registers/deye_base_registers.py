@@ -18,7 +18,9 @@ class DeyeBaseRegisters(ABC):
       self.battery_capacity_register,
       self.battery_current_register,
       self.battery_gen_charge_current_register,
+      self.battery_gen_charge_register,
       self.battery_grid_charge_current_register,
+      self.battery_grid_charge_register,
       self.battery_low_batt_soc_register,
       self.battery_max_charge_current_register,
       self.battery_max_discharge_current_register,
@@ -149,7 +151,17 @@ class DeyeBaseRegisters(ABC):
 
   @property
   @abstractmethod
+  def battery_gen_charge_register(self) -> DeyeRegister:
+    pass
+
+  @property
+  @abstractmethod
   def battery_grid_charge_current_register(self) -> DeyeRegister:
+    pass
+
+  @property
+  @abstractmethod
+  def battery_grid_charge_register(self) -> DeyeRegister:
     pass
 
   @property

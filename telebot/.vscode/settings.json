@@ -6,10 +6,12 @@
     "../modules/pysolarmanv5",
     "../modules/pyTelegramBotAPI",
     "../modules/suntime",
-    "../modules/dateutil/src",
     "../common",
     "../common/blackout",
     "../common/blackout/enum",
+    "../common/blackout/outage",
+    "../common/blackout/parser",
+    "../common/blackout/schedule",
     "../common/current_limit",
     "../common/exceptions",
     "../common/graphs",
@@ -51,14 +53,17 @@
     "src/menu/deye/master/settings",
     "src/menu/deye/registers",
     "src/menu/deye/slave",
-    "src/menu/deye/statistics",
     "src/menu/deye/time_of_use",
     "src/menu/deye/time_of_use/buttons",
     "src/menu/deye/time_of_use/pages",
     "src/menu/deye/time_of_use/pages/buttons",
+    "src/menu/deye/writable",
     "src/menu/other",
+    "src/menu/other/docker",
+    "src/menu/other/docker/pages",
     "src/navigator",
     "src/navigator/buttons",
+    "src/rich_messages",
     "src/test",
     "src/users"
   ],
@@ -79,5 +84,6 @@
     "reportMissingTypeStubs": "none",
     "reportPrivateUsage": "none", 
     "reportUnusedImport": "warning"
-  }
+  },
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }

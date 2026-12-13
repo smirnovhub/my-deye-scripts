@@ -2,8 +2,8 @@ import aiohttp
 import logging
 
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional
 from datetime import timedelta
+from typing import Any, Dict, List, Optional
 
 from async_rate_limiter import AsyncRateLimiter
 from ecoflow_utils import EcoflowUtils
@@ -49,6 +49,9 @@ class EcoflowPowerStreamInteractorAsync:
     self._device_url = 'https://api.ecoflow.com/iot-open/sign/device/list'
     self._set_permanent_watts_cmd = 'WN511_SET_PERMANENT_WATTS_PACK'
     self._permanent_watts_field = '20_1.permanentWatts'
+    self._pv1_input_watts_field = '20_1.pv1InputWatts'
+    self._pv2_input_watts_field = '20_1.pv2InputWatts'
+    self._inverter_output_watts_field = '20_1.invOutputWatts'
     self._power_scale = 10
     delay = delay_between_requests if delay_between_requests else timedelta()
     self._rate_limiter = AsyncRateLimiter(delay = delay, verbose = self._verbose)
@@ -120,6 +123,165 @@ class EcoflowPowerStreamInteractorAsync:
         self._logger.info(f'{self._name}: device {device.name} status is {device_status.name}')
 
     return online_devices
+
+  async def get_all_quotas(self, device: EcoflowDevice) -> Dict[str, Any]:
+    """
+    Retrieve all available quota values for a device via GET /quota/all.
+
+    Parameters:
+      device (EcoflowDevice): Device to query.
+
+    Raises:
+      EcoflowHttpErrorException: If HTTP request fails.
+      EcoflowResponseErrorException: If API returns an error or invalid payload.
+
+    Returns:
+      Dict[str, Any]: Dictionary of all quota keys and values from the response.
+    """
+    all_quota_url = f'{self._quota_url}/all'
+    query_params = {'sn': device.serial}
+
+    if self._verbose:
+      self._logger.info(f'{self._name}: getting all quotas for {device.name}...')
+
+    async with await self._get_request(
+        all_quota_url,
+        self._access_key,
+        self._secret_key,
+        query_params,
+    ) as response:
+      if response.status != HTTPStatus.OK:
+        if self._verbose:
+          self._logger.info(
+            f'{self._name}: server returned http error {response.status} while getting all quotas for {device.name}')
+        raise EcoflowHttpErrorException(
+          f'{self._name}: server returned http error {response.status} while getting all quotas for {device.name}')
+
+      js = await response.json()
+
+    self._check_error(js, device.name)
+
+    if self._verbose:
+      self._logger.info(f'{self._name}: get_all_quotas() result {js}')
+
+    quota_data = js.get('data')
+
+    if not isinstance(quota_data, dict):
+      raise EcoflowResponseErrorException(
+        f"{self._name}: invalid 'data' field in all-quotas response for {device.name}")
+
+    return quota_data
+
+  async def get_solar_power(self, device: EcoflowDevice) -> int:
+    """
+    Retrieve current solar PV generation power in watts for a device.
+
+    Parameters:
+      device (EcoflowDevice): Device to query.
+
+    Raises:
+      EcoflowHttpErrorException: If HTTP request fails.
+      EcoflowResponseErrorException: If API returns an error or invalid payload.
+
+    Returns:
+      int: Total solar input power in watts across PV channels.
+    """
+    if self._verbose:
+      self._logger.info(f'{self._name}: getting solar power for {device.name}...')
+
+    async with await self._post_request(
+        self._quota_url,
+        self._access_key,
+        self._secret_key,
+      {
+        'sn': device.serial,
+        'params': {
+          'quotas': [
+            self._pv1_input_watts_field,
+            self._pv2_input_watts_field,
+          ]
+        },
+      },
+    ) as response:
+      if response.status != HTTPStatus.OK:
+        if self._verbose:
+          self._logger.info(
+            f'{self._name}: server returned http error {response.status} while getting solar power for {device.name}')
+        raise EcoflowHttpErrorException(
+          f'{self._name}: server returned http error {response.status} while getting solar power for {device.name}')
+
+      js = await response.json()
+
+    self._check_error(js, device.name)
+
+    if self._verbose:
+      self._logger.info(f'{self._name}: get_solar_power() result {js}')
+
+    quota_data = js.get('data') or {}
+    pv1_watts = float(quota_data.get(self._pv1_input_watts_field) or 0) / self._power_scale
+    pv2_watts = float(quota_data.get(self._pv2_input_watts_field) or 0) / self._power_scale
+    total_power = round(pv1_watts + pv2_watts)
+
+    if self._verbose:
+      self._logger.info(
+        f'{self._name}: solar power for {device.name} is {total_power} W (pv1={pv1_watts} W, pv2={pv2_watts} W)')
+
+    return total_power
+
+  async def get_inverter_output_power(self, device: EcoflowDevice) -> int:
+    """
+    Retrieve current inverter output power in watts for a device.
+
+    Parameters:
+      device (EcoflowDevice): Device to query.
+
+    Raises:
+      EcoflowHttpErrorException: If HTTP request fails.
+      EcoflowResponseErrorException: If API returns an error or invalid payload.
+
+    Returns:
+      int: Current inverter output power in watts.
+    """
+    if self._verbose:
+      self._logger.info(f'{self._name}: getting inverter output power for {device.name}...')
+
+    async with await self._post_request(
+        self._quota_url,
+        self._access_key,
+        self._secret_key,
+      {
+        'sn': device.serial,
+        'params': {
+          'quotas': [
+            self._inverter_output_watts_field,
+          ]
+        },
+      },
+    ) as response:
+      if response.status != HTTPStatus.OK:
+        if self._verbose:
+          self._logger.info(
+            f'{self._name}: server returned http error {response.status} while getting inverter output power for {device.name}'
+          )
+        raise EcoflowHttpErrorException(
+          f'{self._name}: server returned http error {response.status} while getting inverter output power for {device.name}'
+        )
+
+      js = await response.json()
+
+    self._check_error(js, device.name)
+
+    if self._verbose:
+      self._logger.info(f'{self._name}: get_inverter_output_power() result {js}')
+
+    quota_data = js.get('data') or {}
+    output_watts = float(quota_data.get(self._inverter_output_watts_field) or 0) / self._power_scale
+    result = round(output_watts)
+
+    if self._verbose:
+      self._logger.info(f'{self._name}: inverter output power for {device.name} is {result} W')
+
+    return result
 
   async def get_power(self, device: EcoflowDevice) -> int:
     """
@@ -224,16 +386,16 @@ class EcoflowPowerStreamInteractorAsync:
       EcoflowException: If API response contains error code or invalid format.
     """
     if 'code' not in js:
-      raise EcoflowResponseErrorException(f'{self._name}: response missing \'code\' field for {device_name}')
+      raise EcoflowResponseErrorException(f"{self._name}: response missing 'code' field for {device_name}")
 
     try:
-      code = int(js['code'])
+      code = int(js["code"])
     except Exception:
-      raise EcoflowResponseErrorException(f'{self._name}: invalid \'code\' value ({js["code"]}) for {device_name}')
+      raise EcoflowResponseErrorException(f"{self._name}: invalid 'code' value ({js['code']}) for {device_name}")
 
     if code != 0:
-      message = f': {js["message"]}' if 'message' in js else ''
-      raise EcoflowResponseErrorException(f'{self._name}: server returned error code {code} for {device_name}{message}')
+      message = f': {js["message"]}' if 'message' in js else ""
+      raise EcoflowResponseErrorException(f"{self._name}: server returned error code {code} for {device_name}{message}")
 
   async def _put_request(
     self,
@@ -269,23 +431,23 @@ class EcoflowPowerStreamInteractorAsync:
     params: Optional[Dict[str, Any]] = None,
   ) -> aiohttp.ClientResponse:
     """
-    Send an HTTP GET request with signed headers and optional JSON body.
+    Send an HTTP GET request with signed headers and optional query parameters.
 
     Args:
         url (str): URL to send the request to.
         key (str): API access key.
         secret (str): API secret for signing.
-        params (dict, optional): Optional JSON body to include. Defaults to None.
+        params (dict, optional): Optional query parameters to include. Defaults to None.
 
     Returns:
-        aiohttp.ClientResponse: Response object returned by the requests library.
+        aiohttp.ClientResponse: Response object returned by the aiohttp client session.
     """
     self._logger.info(f'{self._name}: SEND GET REQUEST')
     session = await HttpSessionSingletonAsync.get_session()
     headers = EcoflowUtils.get_headers(key, secret, params)
 
     async with self._rate_limiter:
-      return await session.get(url, json = params, headers = headers)
+      return await session.get(url, params = params, headers = headers)
 
   async def _post_request(
     self,

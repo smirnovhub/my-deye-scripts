@@ -31,12 +31,8 @@ RUN apt-get update && \
   echo $TIMEZONE > /etc/timezone
 
 # Install required Python packages
-RUN pip install --no-cache-dir --break-system-packages \
-  fastapi uvicorn uvloop aiohttp mashumaro websockets \
-  requests codespell mypy flake8 
-
-# Copy some useful health scripts like pids guard, etc.
-COPY --chmod=755 health/*.sh /usr/local/bin/
+COPY telebot/requirements.txt .
+RUN pip install --no-cache-dir --break-system-packages -r requirements.txt
 
 # Create user without password, with home directory
 RUN useradd -m -u 1111 -s /usr/sbin/nologin $USER_NAME

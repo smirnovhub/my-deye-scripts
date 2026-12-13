@@ -7,13 +7,11 @@ from env_vars import EnvVars
 class BackServerConfig:
   def __init__(self):
     self.__server_port = EnvVar("SERVER_PORT", "80", "Local port to listen on")
-    self.__back_execution_timeout = EnvVar("BACK_EXECUTION_TIMEOUT", "15", "Timeout for back requests execution, s")
     self.__server_host = '0.0.0.0'
 
     self.__all_vars: List[EnvVar] = [
       EnvVars.DEYE_LOG_NAME,
       self.__server_port,
-      self.__back_execution_timeout,
     ]
 
   @property
@@ -27,10 +25,6 @@ class BackServerConfig:
   @property
   def SERVER_PORT(self) -> int:
     return self.__server_port.as_int()
-
-  @property
-  def BACK_EXECUTION_TIMEOUT(self) -> float:
-    return self.__back_execution_timeout.as_float()
 
   def _get_max_var_length(self) -> int:
     return max((len(var.name) for var in self.__all_vars), default = 0)

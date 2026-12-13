@@ -10,6 +10,7 @@ from deye_register import DeyeRegister
 from deye_registers import DeyeRegisters
 from telebot_auth_helper import TelebotAuthHelper
 from deye_base_enum import DeyeBaseEnum
+from deye_on_off_state import DeyeOnOffState
 from telebot_menu_item import TelebotMenuItem
 
 class TelebotDeyeHelper:
@@ -165,6 +166,13 @@ class TelebotDeyeHelper:
         ['20', '25', '30', '35'],
         ['40', '45', '50', '60'],
         ['70', '80', '90', '100'],
+      ])
+    elif isinstance(register.value, DeyeOnOffState):
+      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+        {
+          DeyeOnOffState.on.pretty: f"/{register.name} {DeyeOnOffState.on.name}",
+          DeyeOnOffState.off.pretty: f"/{register.name} {DeyeOnOffState.off.name}",
+        },
       ])
     elif isinstance(register.value, DeyeBaseEnum):
       buttons_dict: Dict[str, str] = {}

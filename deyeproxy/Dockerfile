@@ -29,9 +29,6 @@ RUN apt-get update && \
   ln -snf /usr/share/zoneinfo/$TIMEZONE /etc/localtime && \
   echo $TIMEZONE > /etc/timezone
 
-# Install required Python packages
-RUN pip install --no-cache-dir --break-system-packages requests
-
 # Create user without password, with home directory
 RUN useradd -m -u 1673 -s /usr/sbin/nologin $USER_NAME
 

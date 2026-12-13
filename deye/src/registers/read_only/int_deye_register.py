@@ -1,5 +1,4 @@
 from typing import Any, Optional
-
 from datetime import timedelta
 
 from base_deye_register import BaseDeyeRegister
@@ -30,5 +29,4 @@ class IntDeyeRegister(BaseDeyeRegister):
     self._value = 0
 
   def read_internal(self, interactor: DeyeModbusInteractor) -> Any:
-    data = interactor.read_register(self.address, self.quantity)
-    return data[0]
+    return interactor.read_register(self.address, self.quantity)[0]
