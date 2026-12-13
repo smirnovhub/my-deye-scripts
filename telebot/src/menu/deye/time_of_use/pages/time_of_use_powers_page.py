@@ -20,10 +20,10 @@ class TimeOfUsePowersPage(TelebotNavigationPage):
     self._time_of_use_line_index = -1
     self._powers = [
       [0, 250, 500],
-      [1000, 1250, 1500],
-      [2000, 2500, 3000],
-      [3500, 4000, 4500],
-      [5000, 5500, 6000],
+      [750, 1000, 1250],
+      [1500, 2000, 2500],
+      [3000, 3500, 4000],
+      [4500, 5000, 6000],
     ]
     self._min_val = min(x for row in self._powers for x in row)
     self._max_val = max(x for row in self._powers for x in row)
