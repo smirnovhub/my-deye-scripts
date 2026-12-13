@@ -41,7 +41,11 @@ class TimeOfUsePowersPage(TelebotNavigationPage):
     return True
 
   async def on_navigate( # type: ignore[override]
-      self, navigator: TelebotPageNavigator, *, time_of_use_line_index: int) -> None:
+      self,
+      navigator: TelebotPageNavigator,
+      *,
+      time_of_use_line_index: int,
+  ) -> None:
     TimeOfUseHelper.check_upper_bounds(self._tou_data_holder.tou_data.powers.values, time_of_use_line_index)
     self._time_of_use_line_index = time_of_use_line_index
 
@@ -66,6 +70,18 @@ class TimeOfUsePowersPage(TelebotNavigationPage):
         btn = ButtonNode(text = str(power), style = style)
         self.register_button(btn, self._create_power_handler(power))
 
+    if self._time_of_use_line_index < 0:
+      values = self._tou_data_holder.tou_data.powers.values
+      all_zero = len(values) > 0 and all(x == 0 for x in values)
+      all_max = len(values) > 0 and all(x == self._max_val for x in values)
+
+      # Hide both bulk scaling buttons when every slot is already at zero
+      if not all_zero:
+        self.register_button(BreakButtonNode())
+        if not all_max:
+          self.register_button(ButtonNode(text = "Double All"), self._handle_double_all)
+        self.register_button(ButtonNode(text = "Half All"), self._handle_half_all)
+
     self.register_button(BreakButtonNode())
     self.register_button(BackButtonNode(), self._handle_back)
 
@@ -84,6 +100,18 @@ class TimeOfUsePowersPage(TelebotNavigationPage):
     )
 
   async def _handle_back(self, navigator: TelebotPageNavigator) -> None:
+    await navigator.navigate(TimeOfUsePageType.edit)
+
+  async def _handle_double_all(self, navigator: TelebotPageNavigator) -> None:
+    # Multiply all power values by 2 without exceeding the maximum configured power
+    values = self._tou_data_holder.tou_data.powers.values
+    values[:] = [min(x * 2, self._max_val) for x in values]
+    await navigator.navigate(TimeOfUsePageType.edit)
+
+  async def _handle_half_all(self, navigator: TelebotPageNavigator) -> None:
+    # Integer-divide all power values by 2
+    values = self._tou_data_holder.tou_data.powers.values
+    values[:] = [x // 2 for x in values]
     await navigator.navigate(TimeOfUsePageType.edit)
 
   def _create_power_handler(self, power: int):
