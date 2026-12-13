@@ -168,11 +168,12 @@ class TelebotDeyeHelper:
         ['70', '80', '90', '100'],
       ])
     elif isinstance(register.value, DeyeOnOffState):
-      buttons_dict: Dict[str, str] = {
-        DeyeOnOffState.on.pretty: f"/{register.name} {DeyeOnOffState.on.name}",
-        DeyeOnOffState.off.pretty: f"/{register.name} {DeyeOnOffState.off.name}",
-      }
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [buttons_dict])
+      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+        {
+          DeyeOnOffState.on.pretty: f"/{register.name} {DeyeOnOffState.on.name}",
+          DeyeOnOffState.off.pretty: f"/{register.name} {DeyeOnOffState.off.name}",
+        },
+      ])
     elif isinstance(register.value, DeyeBaseEnum):
       buttons_dict: Dict[str, str] = {}
       for enum_item in type(register.value):
