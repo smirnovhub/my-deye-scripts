@@ -63,7 +63,7 @@ async def save_storage_with_interval(interval: timedelta) -> None:
 async def delayed_sigterm(delay: timedelta) -> None:
   # Keep serving incoming requests while waiting before triggering standard shutdown
   await asyncio.sleep(delay.total_seconds())
-  logger.info(f"Grace delay of {delay.total_seconds():.0f}s elapsed, sending SIGTERM")
+  logger.info(f"Grace delay of {delay.total_seconds():.0f}s elapsed, sending SIGTERM...")
   os.kill(os.getpid(), signal.SIGTERM)
 
 # Define the lifespan context manager
@@ -104,7 +104,7 @@ async def lifespan_handler(app: FastAPI):
   # schedules a background sleep to keep serving requests during the grace window, and then sends SIGTERM
   # so Uvicorn performs its normal shutdown and final persistence pass.
   def on_sigusr1() -> None:
-    logger.info(f"SIGUSR1 received, delaying shutdown for {SHUTDOWN_DELAY.total_seconds():.0f}s")
+    logger.info(f"SIGUSR1 received, delaying shutdown for {SHUTDOWN_DELAY.total_seconds():.0f}s...")
     # Unregister handler so repeated SIGUSR1 signals do not schedule extra tasks
     loop.remove_signal_handler(signal.SIGUSR1)
     storage_manager.save_to_file(STORAGE_SAVE_FILE_PATH)
