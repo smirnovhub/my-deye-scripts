@@ -1,7 +1,7 @@
 ARG PYTHON_VERSION=unknown
 FROM python:${PYTHON_VERSION}
 
-ENV DEYE_LOG_NAME=deyegraphserver
+ENV DEYE_LOG_NAME=deye-graph-server
 ENV SERVER_PORT=80
 
 # Set username variable

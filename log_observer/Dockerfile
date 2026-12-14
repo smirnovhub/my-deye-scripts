@@ -1,6 +1,8 @@
 ARG PHP_VERSION=unknown
 FROM php:${PHP_VERSION}
 
+ENV DEYE_LOG_NAME=log-observer
+
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
 ENV TIMEZONE=Europe/Kyiv

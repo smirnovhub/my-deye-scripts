@@ -1,7 +1,7 @@
 ARG PYTHON_VERSION=unknown
 FROM python:${PYTHON_VERSION}
 
-ENV DEYE_LOG_NAME=demoserver
+ENV DEYE_LOG_NAME=demo-server
 
 # Set port number to listen on
 ARG PORTS="5000 5001"
