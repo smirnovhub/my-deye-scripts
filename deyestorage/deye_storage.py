@@ -5,7 +5,7 @@ import asyncio
 import logging
 import uvicorn
 
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 from datetime import timedelta
 
 from contextlib import asynccontextmanager
@@ -31,9 +31,7 @@ STORAGE_SAVE_FILE_PATH = os.path.join(DATA_DIR, "storage_save.json")
 STORAGE_FILE_PATH = os.path.join(DATA_DIR, "storage.json")
 CACHE_FILE_PATH = os.path.join(DATA_DIR, "cache.json")
 AVERAGE_FILE_PATH = os.path.join(DATA_DIR, "average.json")
-
-SHUTDOWN_DELAY = timedelta(seconds = 15)
-STORAGE_SAVE_INTERVAL = timedelta(minutes = 5)
+STOP_SIGNAL = config.STOP_SIGNAL
 
 logger = LogUtils.setup_hourly_overwrite_file_logger(
   log_dir = DATA_DIR,
@@ -59,6 +57,12 @@ async def save_storage_with_interval(interval: timedelta) -> None:
   while True:
     await asyncio.sleep(interval.total_seconds())
     storage_manager.save_to_file(STORAGE_FILE_PATH)
+
+def resolve_signal(signal_name: str) -> Optional[signal.Signals]:
+  raw_signal = getattr(signal, signal_name, None)
+  if isinstance(raw_signal, signal.Signals):
+    return raw_signal
+  return None
 
 async def delayed_sigterm(delay: timedelta) -> None:
   # Keep serving incoming requests while waiting before triggering standard shutdown
@@ -88,37 +92,38 @@ async def lifespan_handler(app: FastAPI):
   storage_manager.load_from_file(STORAGE_SAVE_FILE_PATH)
 
   # Launch the periodic storage saving
-  save_task = asyncio.create_task(save_storage_with_interval(STORAGE_SAVE_INTERVAL))
+  save_task = asyncio.create_task(save_storage_with_interval(config.STORAGE_SAVE_INTERVAL))
 
   loop = asyncio.get_running_loop()
-  has_sigusr1 = hasattr(signal, "SIGUSR1")
+  stop_signal = resolve_signal(STOP_SIGNAL)
 
-  if not has_sigusr1:
-    logger.warning("Platform doesn't support SIGUSR1, delayed stop via signal is disabled")
+  if stop_signal is None:
+    logger.warning(f"Platform doesn't support {STOP_SIGNAL}, delayed stop via signal is disabled")
 
-  # Intercept SIGUSR1 (configured via `stop_signal: SIGUSR1` in Docker Compose instead of SIGTERM) so shutdown is
-  # delayed rather than immediate, allowing dependent services to finish writing their final state to storage while
-  # this server stays up. In Compose, `stop_grace_period: 30s` sets the total window before Docker sends SIGKILL,
-  # which must comfortably cover this grace delay, final client requests, and state persistence on shutdown.
-  # Once triggered, the handler detaches itself to prevent duplicate tasks, snapshots current storage immediately,
-  # schedules a background sleep to keep serving requests during the grace window, and then sends SIGTERM
-  # so Uvicorn performs its normal shutdown and final persistence pass.
-  def on_sigusr1() -> None:
-    logger.info(f"SIGUSR1 received, delaying shutdown for {SHUTDOWN_DELAY.total_seconds():.0f}s...")
-    # Unregister handler so repeated SIGUSR1 signals do not schedule extra tasks
-    loop.remove_signal_handler(signal.SIGUSR1)
+  # Intercept the configured stop signal (such as SIGUSR1 via `stop_signal: SIGUSR1` in Docker Compose instead of
+  # SIGTERM) so shutdown is delayed rather than immediate, allowing dependent services to finish writing their final
+  # state to storage while this server stays up. In Compose, `stop_grace_period: 30s` sets the total window before
+  # Docker sends SIGKILL, which must comfortably cover this grace delay, final client requests, and state persistence
+  # on shutdown. Once triggered, the handler detaches itself to prevent duplicate tasks, snapshots current storage
+  # immediately, schedules a background sleep to keep serving requests during the grace window, and then sends
+  # SIGTERM so Uvicorn performs its normal shutdown and final persistence pass.
+  def on_stop_signal() -> None:
+    logger.info(f"{STOP_SIGNAL} received, delaying shutdown for {config.SHUTDOWN_DELAY.total_seconds():.0f}s...")
+    # Unregister handler so repeated STOP_SIGNAL signals do not schedule extra tasks
+    if stop_signal is not None:
+      loop.remove_signal_handler(stop_signal)
     storage_manager.save_to_file(STORAGE_SAVE_FILE_PATH)
-    asyncio.create_task(delayed_sigterm(SHUTDOWN_DELAY))
+    asyncio.create_task(delayed_sigterm(config.SHUTDOWN_DELAY))
 
-  if has_sigusr1:
-    loop.add_signal_handler(signal.SIGUSR1, on_sigusr1)
+  if stop_signal is not None:
+    loop.add_signal_handler(stop_signal, on_stop_signal)
 
   # The application runs here
   try:
     yield
   finally:
-    if has_sigusr1:
-      loop.remove_signal_handler(signal.SIGUSR1)
+    if stop_signal is not None:
+      loop.remove_signal_handler(stop_signal)
 
     # This code runs on shutdown
     logger.info("Deye Storage service is shutting down...")

@@ -341,6 +341,9 @@ services:
       MAX_KEYS_COUNT: 32
       MAX_JSON_SIZE: 32768
       MAX_JSON_STORAGE_SIZE: 262144
+      STOP_SIGNAL: SIGUSR1
+      SHUTDOWN_DELAY_SEC: 15
+      STORAGE_SAVE_INTERVAL_MIN: 5
     image: deye-storage
     container_name: deye-storage
     restart: unless-stopped
