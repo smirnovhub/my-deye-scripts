@@ -32,7 +32,7 @@ STORAGE_FILE_PATH = os.path.join(DATA_DIR, "storage.json")
 CACHE_FILE_PATH = os.path.join(DATA_DIR, "cache.json")
 AVERAGE_FILE_PATH = os.path.join(DATA_DIR, "average.json")
 
-SHUTDOWN_DELAY = timedelta(seconds = 10)
+SHUTDOWN_DELAY = timedelta(seconds = 15)
 STORAGE_SAVE_INTERVAL = timedelta(minutes = 5)
 
 logger = LogUtils.setup_hourly_overwrite_file_logger(
