@@ -26,6 +26,13 @@ config = DeyeStorageConfig()
 
 DATA_DIR = f"data/{config.LOG_NAME}"
 
+try:
+  # Ensure data dir exists
+  os.makedirs(DATA_DIR, exist_ok = True)
+except Exception as e:
+  logging.exception(f"Failed to create data directory '{DATA_DIR}': {e}")
+  raise
+
 # Path for the persistent storage file
 STORAGE_SAVE_FILE_PATH = os.path.join(DATA_DIR, "storage_save.json")
 STORAGE_FILE_PATH = os.path.join(DATA_DIR, "storage.json")
@@ -68,7 +75,7 @@ async def delayed_sigterm(delay: timedelta) -> None:
   # Keep serving incoming requests while waiting before triggering standard shutdown
   await asyncio.sleep(delay.total_seconds())
   logger.info(f"Grace delay of {delay.total_seconds():.0f}s elapsed, sending SIGTERM...")
-  os.kill(os.getpid(), signal.SIGTERM)
+  signal.raise_signal(signal.SIGTERM)
 
 # Define the lifespan context manager
 @asynccontextmanager
@@ -97,9 +104,6 @@ async def lifespan_handler(app: FastAPI):
   loop = asyncio.get_running_loop()
   stop_signal = resolve_signal(STOP_SIGNAL)
 
-  if stop_signal is None:
-    logger.warning(f"Platform doesn't support {STOP_SIGNAL}, delayed stop via signal is disabled")
-
   # Intercept the configured stop signal (such as SIGUSR1 via `stop_signal: SIGUSR1` in Docker Compose instead of
   # SIGTERM) so shutdown is delayed rather than immediate, allowing dependent services to finish writing their final
   # state to storage while this server stays up. In Compose, `stop_grace_period: 30s` sets the total window before
@@ -109,14 +113,22 @@ async def lifespan_handler(app: FastAPI):
   # SIGTERM so Uvicorn performs its normal shutdown and final persistence pass.
   def on_stop_signal() -> None:
     logger.info(f"{STOP_SIGNAL} received, delaying shutdown for {config.SHUTDOWN_DELAY.total_seconds():.0f}s...")
+
     # Unregister handler so repeated STOP_SIGNAL signals do not schedule extra tasks
     if stop_signal is not None:
       loop.remove_signal_handler(stop_signal)
+
     storage_manager.save_to_file(STORAGE_SAVE_FILE_PATH)
     asyncio.create_task(delayed_sigterm(config.SHUTDOWN_DELAY))
 
   if stop_signal is not None:
-    loop.add_signal_handler(stop_signal, on_stop_signal)
+    try:
+      loop.add_signal_handler(stop_signal, on_stop_signal)
+    except (NotImplementedError, RuntimeError):
+      logger.warning(f"Platform doesn't support {STOP_SIGNAL}, delayed stop via signal is disabled")
+      stop_signal = None
+  else:
+    logger.warning(f"Platform doesn't support {STOP_SIGNAL}, delayed stop via signal is disabled")
 
   # The application runs here
   try:
@@ -127,12 +139,6 @@ async def lifespan_handler(app: FastAPI):
 
     # This code runs on shutdown
     logger.info("Deye Storage service is shutting down...")
-
-    try:
-      # Ensure directory exists before saving
-      os.makedirs(DATA_DIR, exist_ok = True)
-    except Exception:
-      pass
 
     # Storage save logic
     storage_manager.save_to_file(STORAGE_SAVE_FILE_PATH)
