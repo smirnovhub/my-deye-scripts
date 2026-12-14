@@ -344,6 +344,13 @@ services:
     image: deye-storage
     container_name: deye-storage
     restart: unless-stopped
+    # During a full stack or host shutdown, other services may still need to
+    # flush their final state or data to storage before this service terminates.
+    # Sending SIGUSR1 instead of SIGTERM lets this server intercept the signal and
+    # pause before shutting down, giving other services time to finish those writes
+    # while this service stays up and before its own shutdown handler persists its state.
+    stop_grace_period: 30s
+    stop_signal: SIGUSR1
     deploy:
       resources:
         limits:
