@@ -56,6 +56,7 @@ jobs:
       - name: Run cache tests
         env:
           DEYE_LOG_NAME: deye_cache_tests
+          STOP_SIGNAL: SIGUSR1
         run: |
           python -u test/src/deye_cache_server_test.py
           python -u test/src/deye_registers_local_cache_manager_test.py
