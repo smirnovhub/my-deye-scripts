@@ -2,7 +2,7 @@ from typing import List
 
 from dataclasses import dataclass
 
-from time_of_use_week import TimeOfUseWeek
+from deye.src.registers.read_write.time_of_use.data.time_of_use_week import TimeOfUseWeek
 
 @dataclass
 class TimeOfUseWeeks:

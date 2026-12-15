@@ -1,7 +1,8 @@
 from typing import List
 
 from dataclasses import dataclass
-from time_of_use_time import TimeOfUseTime
+
+from deye.src.registers.read_write.time_of_use.data.time_of_use_time import TimeOfUseTime
 
 @dataclass
 class TimeOfUseTimes:

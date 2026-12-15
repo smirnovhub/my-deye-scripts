@@ -2,12 +2,12 @@ import json
 
 from dataclasses import dataclass, asdict
 
-from time_of_use_weeks import TimeOfUseWeeks
-from time_of_use_week import TimeOfUseWeek
-from time_of_use_charges import TimeOfUseCharges
-from time_of_use_powers import TimeOfUsePowers
-from time_of_use_socs import TimeOfUseSocs
-from time_of_use_times import TimeOfUseTimes
+from deye.src.registers.read_write.time_of_use.data.time_of_use_weeks import TimeOfUseWeeks
+from deye.src.registers.read_write.time_of_use.data.time_of_use_week import TimeOfUseWeek
+from deye.src.registers.read_write.time_of_use.data.time_of_use_charges import TimeOfUseCharges
+from deye.src.registers.read_write.time_of_use.data.time_of_use_powers import TimeOfUsePowers
+from deye.src.registers.read_write.time_of_use.data.time_of_use_socs import TimeOfUseSocs
+from deye.src.registers.read_write.time_of_use.data.time_of_use_times import TimeOfUseTimes
 
 @dataclass
 class TimeOfUseData:
