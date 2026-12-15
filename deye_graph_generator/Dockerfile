@@ -1,6 +1,8 @@
 ARG PYTHON_VERSION=unknown
 FROM python:${PYTHON_VERSION}
 
+ENV DEYE_LOG_NAME=deye-graph-generator
+
 # Set username variable
 ARG USER_NAME=graphgenerator
 

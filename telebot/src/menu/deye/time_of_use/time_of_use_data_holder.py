@@ -10,6 +10,7 @@ class TimeOfUseDataHolder:
   ):
     self._tou_data = tou_data
     self._tou_original_data = copy.deepcopy(tou_data)
+    self.clipped_power_indices: set[int] = set()
 
   @property
   def tou_data(self) -> TimeOfUseData:

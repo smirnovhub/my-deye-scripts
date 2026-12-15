@@ -1,7 +1,7 @@
 ARG PYTHON_VERSION=unknown
 FROM python:${PYTHON_VERSION}
 
-ENV DEYE_LOG_NAME=datacollector
+ENV DEYE_LOG_NAME=data-collector
 
 # Set username variable
 ARG USER_NAME=datacollector

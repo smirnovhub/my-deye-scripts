@@ -112,7 +112,7 @@ CMD ["apache2-foreground"]
 ###############
 
 FROM baseweb AS deyeweb
-ENV DEYE_LOG_NAME=deyeweb
+ENV DEYE_LOG_NAME=deye-web
 
 ###############
 ### demoweb ###
@@ -120,7 +120,7 @@ ENV DEYE_LOG_NAME=deyeweb
 
 FROM baseweb AS demoweb
 
-ENV DEYE_LOG_NAME=demoweb
+ENV DEYE_LOG_NAME=demo-web
 
 ######################
 ### deyebackserver ###
@@ -128,7 +128,7 @@ ENV DEYE_LOG_NAME=demoweb
 
 FROM python:${PYTHON_VERSION} AS deyebackserver
 
-ENV DEYE_LOG_NAME=backserver
+ENV DEYE_LOG_NAME=back-server
 
 # Repository settings
 ARG DEYE_REPOSITORY_NAME
