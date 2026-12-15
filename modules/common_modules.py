@@ -1,9 +1,9 @@
 import sys
-from typing import List
+
 from pathlib import Path
 
-# Determine the absolute path to the directory containing this file
-modules_dir = Path(__file__).parent
+# Resolve the directory containing this setup module
+modules_dir = Path(__file__).parent.resolve()
 
 # List of common modules
 modules = [
@@ -13,25 +13,14 @@ modules = [
   'suntime',
 ]
 
-# Add specific module directories to sys.path so they can be imported
-for module in modules:
-  sys.path.append(f'{str(modules_dir)}/{module}')
+def _append_path(path: Path) -> None:
+  """Append a resolved directory path to sys.path if it exists and is not present."""
+  if path.exists():
+    path_str = str(path.resolve())
+    if path_str not in sys.path:
+      sys.path.append(path_str)
 
-def import_dirs(base_path: Path, base_dirs: List[str]):
-  """
-  Recursively add directories to sys.path relative to a given base path
-
-  This function allows Python to import modules from specified directories and
-  all their subdirectories, while skipping hidden folders and __pycache__ directories
-
-  Args:
-      base_path (Path): The base directory from which the relative paths in `base_dirs` are resolved
-      base_dirs (List[str]): List of directory paths relative to `base_path` to be added to sys.path
-  """
-  for base in base_dirs:
-    dir_path = (base_path / base).resolve()
-    if not dir_path.exists():
-      continue
-    for subdir in dir_path.glob('**/'):
-      if subdir.is_dir() and not subdir.name.startswith('.') and subdir.name != '__pycache__':
-        sys.path.append(str(subdir))
+def setup_modules() -> None:
+  """Add all configured local module directories to sys.path."""
+  for parent_name in modules:
+    _append_path(modules_dir / parent_name)
