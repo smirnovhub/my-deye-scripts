@@ -13,10 +13,9 @@ from fastapi.middleware.gzip import GZipMiddleware
 from starlette.middleware import gzip
 
 current_path = Path(__file__).parent.resolve()
-parent_dir = (current_path / '..').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(parent_dir))
+sys.path.append(str(current_path.parent))
 
 from common.utils.common_utils import CommonUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync

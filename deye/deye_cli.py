@@ -11,10 +11,9 @@ from time import perf_counter
 from typing import List, Optional
 
 current_path = Path(__file__).parent.resolve()
-parent_dir = (current_path / '..').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(parent_dir))
+sys.path.append(str(current_path.parent))
 
 from modules.common_modules import setup_modules
 
