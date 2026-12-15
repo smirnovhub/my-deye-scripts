@@ -5,7 +5,7 @@ from src.back.configs.deye_web_formatters_config import DeyeWebFormattersConfig
 from src.front.deye_web_base_section import DeyeWebBaseSection
 from src.front.selections.deye_web_base_select_section import DeyeWebBaseSelectSection
 from src.front.info.deye_web_bms_section import DeyeWebBmsSection
-from custom.deye_web_forecast_section import DeyeWebForecastSection
+from src.front.custom.deye_web_forecast_section import DeyeWebForecastSection
 from src.front.custom.deye_web_service_section import DeyeWebServiceSection
 from src.deye_web_constants import DeyeWebConstants
 from src.front.deye_web_registers_section import DeyeWebRegistersSection
