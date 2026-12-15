@@ -1,7 +1,7 @@
 from typing import List
 from dataclasses import dataclass
 
-from deye_graph_data import DeyeGraphData
+from common.graphs.deye_graph_data import DeyeGraphData
 from mashumaro.mixins.json import DataClassJSONMixin
 
 @dataclass

@@ -1,15 +1,15 @@
 from typing import List, Optional
 
-from deye_register import DeyeRegister
-from deye_registers import DeyeRegisters
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_registers import DeyeRegisters
 from deye_web_color import DeyeWebColor
 from deye_web_utils import DeyeWebUtils
-from deye_loggers import DeyeLoggers
+from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye_web_constants import DeyeWebConstants
 from deye_web_style_manager import DeyeWebStyleManager
 from deye_web_graphs_config import DeyeWebGraphsConfig
 from deye_web_value_formatter import DeyeWebValueFormatter
-from deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 
 class DeyeWebBaseFormatter:
   def __init__(

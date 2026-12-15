@@ -2,11 +2,11 @@ from typing import Any, List, Optional
 
 from datetime import timedelta
 
-from deye_utils import DeyeUtils
-from deye_register_group import DeyeRegisterGroup
-from long_float_deye_register import LongFloatDeyeRegister
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_register_average_type import DeyeRegisterAverageType
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.registers.read_only.long_float_deye_register import LongFloatDeyeRegister
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 
 class LongFloatSplittedDeyeRegister(LongFloatDeyeRegister):
   def __init__(

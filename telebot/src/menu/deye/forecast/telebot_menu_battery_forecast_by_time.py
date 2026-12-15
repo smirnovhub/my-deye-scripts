@@ -1,7 +1,8 @@
 from telebot.async_telebot import AsyncTeleBot
-from telebot_menu_item import TelebotMenuItem
-from battery_forecast_utils import BatteryForecastOrderType
-from telebot_menu_battery_forecast_base import TelebotMenuBatteryForecastBase
+
+from src.menu.telebot_menu_item import TelebotMenuItem
+from deye.src.utils.battery_forecast_utils import BatteryForecastOrderType
+from src.menu.deye.forecast.telebot_menu_battery_forecast_base import TelebotMenuBatteryForecastBase
 
 class TelebotMenuBatteryForecastByTime(TelebotMenuBatteryForecastBase):
   def __init__(

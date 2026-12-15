@@ -4,9 +4,9 @@ from deye_web_color import DeyeWebColor
 from deye_web_constants import DeyeWebConstants
 from deye_web_section import DeyeWebSection
 from deye_web_utils import DeyeWebUtils
-from deye_register import DeyeRegister
+from deye.src.registers.deye_register import DeyeRegister
 from deye_web_section import DeyeWebSection
-from deye_registers import DeyeRegisters
+from deye.src.registers.deye_registers import DeyeRegisters
 from deye_web_remote_command import DeyeWebRemoteCommand
 from deye_web_base_info_section import DeyeWebBaseInfoSection
 

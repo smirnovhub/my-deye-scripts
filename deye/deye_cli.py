@@ -6,26 +6,26 @@ import logging
 import argparse
 import traceback
 
-from typing import List, Optional
 from pathlib import Path
+from time import perf_counter
+from typing import List, Optional
 
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / '../modules').resolve()
+parent_dir = (current_path / '..').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(parent_dir))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(current_path, ['src', '../common'])
+setup_modules()
 
-from time import perf_counter
-from deye_utils import DeyeUtils
-from deye_logger import DeyeLogger
-from deye_loggers import DeyeLoggers
-from deye_exceptions import DeyeKnownException
-from deye_register_processor import DeyeRegisterProcessor
-from http_session_singleton_async import HttpSessionSingletonAsync
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.commandline.deye_register_processor import DeyeRegisterProcessor
+from common.exceptions.deye_exceptions import DeyeKnownException
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
 class DeyeArgumentParser(argparse.ArgumentParser):
   def error(self, message):

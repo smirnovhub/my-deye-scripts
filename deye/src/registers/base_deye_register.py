@@ -3,14 +3,14 @@ import math
 from typing import Any, List, Optional, Union
 from datetime import datetime, timedelta
 
-from deye_utils import DeyeUtils
-from deye_base_enum import DeyeBaseEnum
-from deye_loggers import DeyeLoggers
-from deye_register import DeyeRegister
-from deye_register_group import DeyeRegisterGroup
-from deye_exceptions import DeyeValueException
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_register_average_type import DeyeRegisterAverageType
+from common.exceptions.deye_exceptions import DeyeValueException
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
+from deye.src.utils.deye_utils import DeyeUtils
 
 class BaseDeyeRegister(DeyeRegister):
   def __init__(
@@ -75,8 +75,8 @@ class BaseDeyeRegister(DeyeRegister):
       total = 0.0
       divider = len(interactors)
 
-      from int_deye_register import IntDeyeRegister
-      from float_deye_register import FloatDeyeRegister
+      from deye.src.registers.read_only.int_deye_register import IntDeyeRegister
+      from deye.src.registers.read_only.float_deye_register import FloatDeyeRegister
 
       digits = round(math.log10(self.scale)) if isinstance(self, FloatDeyeRegister) else 2
 

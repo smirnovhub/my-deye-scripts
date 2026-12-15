@@ -2,7 +2,7 @@ import logging
 
 from typing import List
 
-from deye_logger import DeyeLogger
+from deye.src.loggers.deye_logger import DeyeLogger
 from pysolarmanv5 import PySolarmanV5Async
 
 class DeyeModbusSolarmanAsync:

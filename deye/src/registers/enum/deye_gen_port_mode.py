@@ -1,4 +1,4 @@
-from deye_base_enum import DeyeBaseEnum
+from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
 
 class DeyeGenPortMode(DeyeBaseEnum):
   unknown = -1

@@ -4,7 +4,7 @@ from enum import Enum, auto
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from deye_exceptions import DeyeValueException
+from common.exceptions.deye_exceptions import DeyeValueException
 
 class BatteryForecastType(Enum):
   charge = auto()

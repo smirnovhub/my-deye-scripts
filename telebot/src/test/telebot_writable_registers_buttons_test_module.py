@@ -2,14 +2,14 @@ import re
 
 from typing import List
 
-from telebot_menu_item import TelebotMenuItem
-from telebot_test_users import TelebotTestUsers
-from deye_register import DeyeRegister
-from deye_registers import DeyeRegisters
-from solarman_test_server import SolarmanTestServer
-from deye_base_enum import DeyeBaseEnum
-from telebot_base_test_module import TelebotBaseTestModule
-from testable_telebot import TestableTelebot
+from src.menu.telebot_menu_item import TelebotMenuItem
+from src.users.telebot_test_users import TelebotTestUsers
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
+from src.test.telebot_base_test_module import TelebotBaseTestModule
+from src.test.testable_telebot import TestableTelebot
 
 class TelebotWritableRegistersButtonsTestModule(TelebotBaseTestModule):
   """

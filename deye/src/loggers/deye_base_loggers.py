@@ -1,8 +1,8 @@
 from typing import List, Optional
 
-from deye_logger import DeyeLogger
-from deye_system_type import DeyeSystemType
-from deye_exceptions import DeyeNotImplementedException
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.deye_system_type import DeyeSystemType
+from common.exceptions.deye_exceptions import DeyeNotImplementedException
 
 class DeyeBaseLoggers:
   @property

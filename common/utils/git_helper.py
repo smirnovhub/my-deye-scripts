@@ -4,8 +4,8 @@ import subprocess
 
 from typing import Dict, List, Optional, Tuple
 
-from deye_exceptions import DeyeValueException
-from git_exceptions import GitException
+from common.exceptions.git_exceptions import GitException
+from common.exceptions.deye_exceptions import DeyeValueException
 
 class GitHelper:
   def __init__(self):

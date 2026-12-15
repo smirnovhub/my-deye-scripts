@@ -2,8 +2,8 @@ import json
 
 from typing import Dict
 
-from env_utils import EnvUtils
-from simple_singleton import singleton
+from common.utils.env_utils import EnvUtils
+from common.utils.simple_singleton import singleton
 
 @singleton
 class DeyeEnergyCost:

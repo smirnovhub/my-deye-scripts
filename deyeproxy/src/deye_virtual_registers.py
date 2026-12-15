@@ -1,10 +1,11 @@
 import zlib
 
+from typing import List
 from abc import ABC, abstractmethod
 from datetime import datetime, timedelta
-from typing import List
-from deye_registers import DeyeRegisters
-from deye_utils import DeyeUtils
+
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.utils.deye_utils import DeyeUtils
 
 class BaseDeyeVirtualRegister(ABC):
   def __init__(

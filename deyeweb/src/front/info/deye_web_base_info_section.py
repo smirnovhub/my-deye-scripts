@@ -2,8 +2,8 @@ import json
 
 from typing import List
 
-from env_utils import EnvUtils
-from deye_register import DeyeRegister
+from common.utils.env_utils import EnvUtils
+from deye.src.registers.deye_register import DeyeRegister
 from deye_web_section import DeyeWebSection
 from deye_web_utils import DeyeWebUtils
 from deye_web_constants import DeyeWebConstants

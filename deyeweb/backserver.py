@@ -24,11 +24,11 @@ from common_modules import import_dirs
 
 import_dirs(current_path, ['src', '../deye/src', '../common'])
 
-from log_utils import LogUtils
-from common_utils import CommonUtils
+from common.utils.log_utils import LogUtils
+from common.utils.common_utils import CommonUtils
 from backserver_config import BackServerConfig
 from deye_web_dependency_provider import DeyeWebDependencyProvider
-from http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
 config = BackServerConfig()
 

@@ -8,7 +8,7 @@ if TYPE_CHECKING:
   from deye_web_params_processor import DeyeWebParamsProcessor
   from deye_web_constants import DeyeWebConstants
   from deye_web_utils import DeyeWebUtils
-  from deye_exceptions import DeyeKnownException
+  from common.exceptions.deye_exceptions import DeyeKnownException
 
 class DeyeWebDependencyProvider:
   """
@@ -111,7 +111,7 @@ class DeyeWebDependencyProvider:
       if self._known_exception_class: # double-checked locking
         return self._known_exception_class
       try:
-        from deye_exceptions import DeyeKnownException
+        from common.exceptions.deye_exceptions import DeyeKnownException
         self._known_exception_class = DeyeKnownException
         return self._known_exception_class
       except Exception as e:

@@ -1,10 +1,10 @@
 from typing import Any, Dict, List
 from abc import ABC, abstractmethod
 
-from deye_register import DeyeRegister
+from deye.src.registers.deye_register import DeyeRegister
 from deye_web_color import DeyeWebColor
-from deye_loggers import DeyeLoggers
-from deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_web_formatters_config import DeyeWebFormattersConfig
 from deye_web_remote_command import DeyeWebRemoteCommand
 from deye_web_sections_holder import DeyeWebSectionsHolder

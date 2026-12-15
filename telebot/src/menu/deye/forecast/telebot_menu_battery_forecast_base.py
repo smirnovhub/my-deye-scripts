@@ -4,17 +4,17 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import Dict
 
-from deye_utils import DeyeUtils
-from telebot_utils import TelebotUtils
-from forecast_registers import ForecastRegisters
-from telebot_command_choice import CommandChoice
-from telebot_deye_helper import TelebotDeyeHelper
-from telebot_menu_item import TelebotMenuItem
-from battery_forecast_utils import BatteryForecastUtils
-from battery_forecast_utils import BatteryForecastType
-from battery_forecast_utils import BatteryForecastOrderType
-from deye_registers_holder_async import DeyeRegistersHolderAsync
-from telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye.src.utils.deye_utils import DeyeUtils
+from src.telebot_utils import TelebotUtils
+from src.menu.deye.registers.forecast_registers import ForecastRegisters
+from src.choices.telebot_command_choice import CommandChoice
+from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from src.menu.telebot_menu_item import TelebotMenuItem
+from deye.src.utils.battery_forecast_utils import BatteryForecastUtils
+from deye.src.utils.battery_forecast_utils import BatteryForecastType
+from deye.src.utils.battery_forecast_utils import BatteryForecastOrderType
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 
 class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
   def __init__(

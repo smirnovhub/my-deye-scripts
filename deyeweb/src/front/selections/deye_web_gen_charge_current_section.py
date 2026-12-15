@@ -1,8 +1,8 @@
 from typing import List
 
-from deye_register import DeyeRegister
+from deye.src.registers.deye_register import DeyeRegister
 from deye_web_section import DeyeWebSection
-from deye_registers import DeyeRegisters
+from deye.src.registers.deye_registers import DeyeRegisters
 from deye_web_base_select_section import DeyeWebBaseSelectSection
 
 class DeyeWebGenChargeCurrentSection(DeyeWebBaseSelectSection):

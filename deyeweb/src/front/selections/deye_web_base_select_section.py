@@ -1,6 +1,6 @@
 from typing import List
 
-from deye_register import DeyeRegister
+from deye.src.registers.deye_register import DeyeRegister
 from deye_web_constants import DeyeWebConstants
 from deye_web_registers_section import DeyeWebRegistersSection
 from deye_web_section import DeyeWebSection

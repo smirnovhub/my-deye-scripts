@@ -2,15 +2,15 @@ import asyncio
 
 from typing import Any, Callable, Dict, List, Optional, cast
 
-from deye_utils import DeyeUtils
-from deye_logger import DeyeLogger
-from deye_register import DeyeRegister
-from deye_registers import DeyeRegisters
-from deye_exceptions import DeyeValueException
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_registers_holder import DeyeRegistersHolder
-from deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
-from deye_modbus_interactor_async import DeyeModbusInteractorAsync
+from common.exceptions.deye_exceptions import DeyeValueException
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.deye_registers_holder import DeyeRegistersHolder
+from deye.src.solarman.cache.deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
+from deye.src.solarman.deye_modbus_interactor_async import DeyeModbusInteractorAsync
+from deye.src.utils.deye_utils import DeyeUtils
 
 class DeyeRegistersHolderAsync(DeyeRegistersHolder):
   def __init__(

@@ -1,12 +1,12 @@
 from typing import List, Optional
 
-from telebot_test_users import TelebotTestUsers
-from deye_registers import DeyeRegisters
-from solarman_test_server import SolarmanTestServer
-from deye_base_enum import DeyeBaseEnum
-from telebot_base_test_module import TelebotBaseTestModule
-from testable_telebot import TestableTelebot
-from deye_test_helper import DeyeTestHelper
+from src.users.telebot_test_users import TelebotTestUsers
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
+from src.test.telebot_base_test_module import TelebotBaseTestModule
+from src.test.testable_telebot import TestableTelebot
+from deye.src.utils.deye_test_helper import DeyeTestHelper
 
 class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
   """

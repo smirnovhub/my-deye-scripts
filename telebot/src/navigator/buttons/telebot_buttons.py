@@ -1,6 +1,6 @@
 import hashlib
 
-from button_style import ButtonStyle
+from src.navigator.buttons.button_style import ButtonStyle
 
 class ButtonNode:
   def __init__(

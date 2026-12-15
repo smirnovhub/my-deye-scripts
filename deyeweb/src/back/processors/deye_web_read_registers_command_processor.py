@@ -4,7 +4,7 @@ from deye_web_utils import DeyeWebUtils
 from deye_web_color import DeyeWebColor
 from deye_web_custom_registers import DeyeWebCustomRegisters
 from deye_web_remote_command import DeyeWebRemoteCommand
-from deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_web_constants import DeyeWebConstants
 from deye_web_colors_calculator import DeyeWebColorsCalculator
 from deye_register_average_type import DeyeRegisterAverageType

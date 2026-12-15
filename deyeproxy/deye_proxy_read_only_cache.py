@@ -11,10 +11,10 @@ from umodbus.functions import (
   WriteMultipleRegisters,
 )
 
-from log_utils import LogUtils
-from common_utils import CommonUtils
-from async_ticker import AsyncTicker
-from solarman_base_server import SolarmanBaseServer
+from common.utils.log_utils import LogUtils
+from common.utils.common_utils import CommonUtils
+from common.utils.async_ticker import AsyncTicker
+from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
 from src.deye_proxy_config import DeyeProxyConfig
 from src.deye_registers_cache import DeyeRegistersCache
 from src.deye_register_type_enum import DeyeRegisterType

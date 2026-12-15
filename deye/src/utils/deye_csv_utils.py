@@ -1,9 +1,9 @@
 from typing import List
 from datetime import datetime
 
-from deye_loggers import DeyeLoggers
-from deye_registers_holder import DeyeRegistersHolder
-from deye_register_average_type import DeyeRegisterAverageType
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.registers.deye_registers_holder import DeyeRegistersHolder
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 
 class DeyeCsvUtils:
   @staticmethod

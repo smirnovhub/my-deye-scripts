@@ -5,7 +5,7 @@ from datetime import datetime
 from dataclasses import dataclass
 from mashumaro.mixins.json import DataClassJSONMixin
 
-from blackout_scheduled_event import BlackoutScheduledEvent
+from common.blackout.schedule.blackout_scheduled_event import BlackoutScheduledEvent
 
 @dataclass
 class BlackoutSchedule(DataClassJSONMixin):

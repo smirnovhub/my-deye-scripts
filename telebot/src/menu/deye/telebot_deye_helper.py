@@ -3,15 +3,15 @@ import telebot
 
 from typing import Dict, List, Optional, Set, Union
 
-from telebot_buttons import *
-from env_utils import EnvUtils
-from deye_loggers import DeyeLoggers
-from deye_register import DeyeRegister
-from deye_registers import DeyeRegisters
-from telebot_auth_helper import TelebotAuthHelper
-from deye_base_enum import DeyeBaseEnum
-from deye_on_off_state import DeyeOnOffState
-from telebot_menu_item import TelebotMenuItem
+from src.navigator.buttons.telebot_buttons import *
+from common.utils.env_utils import EnvUtils
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_registers import DeyeRegisters
+from src.telebot_auth_helper import TelebotAuthHelper
+from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
+from deye.src.registers.enum.deye_on_off_state import DeyeOnOffState
+from src.menu.telebot_menu_item import TelebotMenuItem
 
 class TelebotDeyeHelper:
   holder_kwargs = {

@@ -6,7 +6,7 @@ from typing import Any, Dict
 from deye_web_constants import DeyeWebConstants
 from deye_web_section import DeyeWebSection
 from deye_web_utils import DeyeWebUtils
-from deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_web_remote_command import DeyeWebRemoteCommand
 from deye_web_base_command_processor import DeyeWebBaseCommandProcessor
 

@@ -3,11 +3,11 @@ import os
 from typing import IO, Any, Optional
 from contextlib import asynccontextmanager
 
-from deye_utils import DeyeUtils
-from deye_file_lock import DeyeFileLock
-from lock_exceptions import DeyeLockNotHeldException
-from deye_registers_base_cache_manager_async import DeyeRegistersBaseCacheManagerAsync
-from deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
+from common.exceptions.lock_exceptions import DeyeLockNotHeldException
+from common.locker.deye_file_lock import DeyeFileLock
+from deye.src.solarman.cache.deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
+from deye.src.solarman.cache.deye_registers_base_cache_manager_async import DeyeRegistersBaseCacheManagerAsync
+from deye.src.utils.deye_utils import DeyeUtils
 
 # -----------------------------------------------------
 # Class for caching register data locally in JSON files

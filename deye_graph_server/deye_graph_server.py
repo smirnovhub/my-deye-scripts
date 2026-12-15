@@ -4,6 +4,7 @@ import asyncio
 import logging
 import uvicorn
 
+from pathlib import Path
 from datetime import datetime
 from contextlib import asynccontextmanager
 from fastapi.responses import JSONResponse
@@ -11,17 +12,17 @@ from fastapi import FastAPI, Request, Response, status
 from fastapi.middleware.gzip import GZipMiddleware
 from starlette.middleware import gzip
 
-common_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../common"))
+current_path = Path(__file__).parent.resolve()
+parent_dir = (current_path / '..').resolve()
 
-for dir, dirs, files in os.walk(common_path):
-  if dir not in sys.path:
-    sys.path.append(dir)
+os.chdir(current_path)
+sys.path.append(str(parent_dir))
 
-from log_utils import LogUtils
-from common_utils import CommonUtils
+from common.utils.common_utils import CommonUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.log_utils import LogUtils
 from src.deye_graph_manager import DeyeGraphManager
 from src.deye_graph_server_config import DeyeGraphServerConfig
-from http_session_singleton_async import HttpSessionSingletonAsync
 
 config = DeyeGraphServerConfig()
 

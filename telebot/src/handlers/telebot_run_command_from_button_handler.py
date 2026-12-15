@@ -5,11 +5,11 @@ import telebot
 from typing import cast
 from telebot.async_telebot import AsyncTeleBot
 
-from telebot_utils import TelebotUtils
-from telebot_constants import TelebotConstants
-from telebot_fake_message import TelebotFakeMessage
-from telebot_base_handler import TelebotBaseHandler
-from telebot_async_step_manager import TelebotAsyncStepManager
+from src.telebot_utils import TelebotUtils
+from src.telebot_constants import TelebotConstants
+from src.telebot_fake_message import TelebotFakeMessage
+from src.handlers.telebot_base_handler import TelebotBaseHandler
+from src.telebot_async_step_manager import TelebotAsyncStepManager
 
 class TelebotRunCommandFromButtonHandler(TelebotBaseHandler):
   def __init__(self, bot: AsyncTeleBot):

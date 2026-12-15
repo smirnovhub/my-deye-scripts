@@ -5,9 +5,9 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List, Union
 
-from telebot_buttons import *
-from telebot_page_navigator import TelebotPageNavigator
-from telebot_user_choices_page import UserChoicePage
+from src.navigator.buttons.telebot_buttons import *
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.choices.telebot_user_choices_page import UserChoicePage
 
 class UserChoices:
   @staticmethod

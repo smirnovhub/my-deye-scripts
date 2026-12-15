@@ -1,9 +1,10 @@
-from datetime import timedelta
 import logging
 
 from typing import List
-from env_var import EnvVar
-from env_vars import EnvVars
+from datetime import timedelta
+
+from common.utils.env_var import EnvVar
+from common.utils.env_vars import EnvVars
 
 class DeyeStorageConfig:
   def __init__(self):

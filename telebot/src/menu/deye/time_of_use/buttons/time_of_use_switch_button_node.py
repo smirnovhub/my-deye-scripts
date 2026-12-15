@@ -1,5 +1,5 @@
-from telebot_buttons import *
-from common_utils import CommonUtils
+from src.navigator.buttons.telebot_buttons import *
+from common.utils.common_utils import CommonUtils
 
 class TimeOfUseSwitchButtonNode(SwitchButtonNode):
   def __init__(

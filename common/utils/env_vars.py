@@ -1,5 +1,5 @@
-from env_var import EnvVar
-from env_utils import EnvUtils
+from common.utils.env_var import EnvVar
+from common.utils.env_utils import EnvUtils
 
 class EnvVars:
   DEYE_LOG_NAME = EnvVar(

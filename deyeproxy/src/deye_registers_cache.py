@@ -4,8 +4,9 @@ import time
 
 from typing import Dict, List, Optional
 from pysolarmanv5 import PySolarmanV5Async
-from deye_registers import DeyeRegisters
-from deye_register_cache_data import DeyeRegisterCacheData
+
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
 from src.deye_proxy_config import DeyeProxyConfig
 from src.deye_register_type_enum import DeyeRegisterType
 from src.deye_virtual_registers import DeyeVirtualRegisterProvider

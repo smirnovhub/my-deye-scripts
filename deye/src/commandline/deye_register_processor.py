@@ -5,14 +5,14 @@ from typing import Any, List, Optional, Type, cast
 
 from datetime import datetime
 
-from deye_utils import DeyeUtils
-from deye_logger import DeyeLogger
-from deye_register import DeyeRegister
-from deye_registers import DeyeRegisters
-from deye_base_enum import DeyeBaseEnum
-from deye_exceptions import DeyeKnownException
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_modbus_interactor_async import DeyeModbusInteractorAsync
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
+from common.exceptions.deye_exceptions import DeyeKnownException
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
+from deye.src.solarman.deye_modbus_interactor_async import DeyeModbusInteractorAsync
 
 class DeyeRegisterProcessor:
   def __init__(self):

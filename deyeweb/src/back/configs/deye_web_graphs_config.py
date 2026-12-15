@@ -1,6 +1,6 @@
 from urllib.parse import urljoin
 
-from env_utils import EnvUtils
+from common.utils.env_utils import EnvUtils
 from simple_singleton import singleton
 from deye_web_constants import DeyeWebConstants
 

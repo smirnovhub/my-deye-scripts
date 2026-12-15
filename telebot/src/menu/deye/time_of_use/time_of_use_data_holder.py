@@ -1,7 +1,8 @@
 import copy
 
 from dataclasses import asdict
-from time_of_use_data import TimeOfUseData
+
+from deye.src.registers.read_write.time_of_use.data.time_of_use_data import TimeOfUseData
 
 class TimeOfUseDataHolder:
   def __init__(

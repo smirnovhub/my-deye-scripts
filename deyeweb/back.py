@@ -17,13 +17,13 @@ from common_modules import import_dirs
 
 import_dirs(current_path, ['src', '../deye/src', '../common'])
 
-from env_utils import EnvUtils
-from log_utils import LogUtils
-from http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.env_utils import EnvUtils
+from common.utils.log_utils import LogUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from deye_web_dependency_provider import DeyeWebDependencyProvider
 
 #import logging
-#from deye_utils import DeyeUtils
+#from deye.src.utils.deye_utils import DeyeUtils
 
 #logging.basicConfig(
 #  filename = '/tmp/deyeweb.log',

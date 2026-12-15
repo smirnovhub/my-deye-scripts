@@ -5,9 +5,9 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List, Union
 
-from telebot_page_navigator import TelebotPageNavigator
-from telebot_sequential_choice_button import SequentialChoiceButton
-from telebot_sequential_choices_page import SequentialChoicePage
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.choices.telebot_sequential_choice_button import SequentialChoiceButton
+from src.choices.telebot_sequential_choices_page import SequentialChoicePage
 
 class SequentialChoices:
   @staticmethod

@@ -3,11 +3,11 @@ import telebot
 from enum import Enum
 from typing import List, Union
 
-from telebot_buttons import *
-from battery_settings_data import BatterySettingsData
-from telebot_page_navigator import TelebotPageNavigator
-from telebot_navigation_page import TelebotNavigationPage
-from battery_settings_page_type import BatterySettingsPageType
+from src.navigator.buttons.telebot_buttons import *
+from src.menu.deye.battery_settings.battery_settings_data import BatterySettingsData
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.telebot_navigation_page import TelebotNavigationPage
+from src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
 
 class BatterySettingsSocsPage(TelebotNavigationPage):
   def __init__(

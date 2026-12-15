@@ -2,8 +2,9 @@ import logging
 
 from http import HTTPStatus
 from typing import Optional
-from env_utils import EnvUtils
-from http_session_singleton_async import HttpSessionSingletonAsync
+
+from common.utils.env_utils import EnvUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
 class TelegramAsync:
   @staticmethod

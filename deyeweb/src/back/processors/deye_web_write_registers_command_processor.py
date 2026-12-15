@@ -5,7 +5,7 @@ from deye_web_color import DeyeWebColor
 from deye_web_constants import DeyeWebConstants
 from deye_web_colors_calculator import DeyeWebColorsCalculator
 from deye_web_remote_command import DeyeWebRemoteCommand
-from deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_web_base_command_processor import DeyeWebBaseCommandProcessor
 
 class DeyeWebWriteRegistersCommandProcessor(DeyeWebBaseCommandProcessor):

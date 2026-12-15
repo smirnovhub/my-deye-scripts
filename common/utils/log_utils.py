@@ -1,7 +1,7 @@
 import sys
 import logging
 
-from hourly_overwrite_file_handler import HourlyOverwriteFileHandler
+from common.utils.hourly_overwrite_file_handler import HourlyOverwriteFileHandler
 
 class LogUtils:
   @staticmethod

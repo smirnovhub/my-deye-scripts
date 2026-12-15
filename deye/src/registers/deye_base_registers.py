@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from functools import cached_property
 from typing import List, Dict, Optional
 
-from deye_register import DeyeRegister
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeBaseRegisters(ABC):
   def __init__(self, prefix: str = ''):

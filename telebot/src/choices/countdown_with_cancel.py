@@ -2,8 +2,9 @@ import asyncio
 
 from datetime import timedelta
 from telebot.async_telebot import AsyncTeleBot
-from telebot_page_navigator import TelebotPageNavigator
-from countdown_with_cancel_page import CountdownWithCancelPage
+
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.choices.countdown_with_cancel_page import CountdownWithCancelPage
 
 class CountdownWithCancel:
   @staticmethod

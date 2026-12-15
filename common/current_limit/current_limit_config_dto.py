@@ -4,7 +4,7 @@ from datetime import date, datetime, MINYEAR
 from dataclasses import dataclass, field
 from mashumaro.mixins.json import DataClassJSONMixin
 
-from current_limit_config_group import CurrentLimitConfigGroup
+from common.current_limit.current_limit_config_group import CurrentLimitConfigGroup
 
 @dataclass
 class CurrentLimitConfigDto(DataClassJSONMixin):

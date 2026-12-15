@@ -1,7 +1,7 @@
 import logging
 import threading
 
-from hourly_log_rotator import HourlyLogRotator
+from common.utils.hourly_log_rotator import HourlyLogRotator
 
 class HourlyOverwriteFileHandler(logging.Handler):
   def __init__(

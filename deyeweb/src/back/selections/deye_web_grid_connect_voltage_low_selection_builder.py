@@ -1,9 +1,9 @@
 from typing import List
 
-from deye_register import DeyeRegister
+from deye.src.registers.deye_register import DeyeRegister
 from deye_web_constants import DeyeWebConstants
 from deye_grid_state import DeyeGridState
-from deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_web_base_selection_builder import DeyeWebBaseSelectionBuilder
 
 class DeyeWebGridConnectVoltageLowSelectionBuilder(DeyeWebBaseSelectionBuilder):

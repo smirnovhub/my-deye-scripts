@@ -4,12 +4,12 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List, Type
 
-from deye_registers import DeyeRegisters
-from telebot_command_choice import CommandChoice
-from telebot_deye_helper import TelebotDeyeHelper
-from telebot_menu_item import TelebotMenuItem
-from deye_registers_holder_async import DeyeRegistersHolderAsync
-from telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye.src.registers.deye_registers import DeyeRegisters
+from src.choices.telebot_command_choice import CommandChoice
+from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from src.menu.telebot_menu_item import TelebotMenuItem
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 
 class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
   def __init__(

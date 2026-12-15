@@ -1,7 +1,7 @@
-from env_utils import EnvUtils
-from telebot_user import TelebotUser
-from telebot_users import TelebotUsers
-from telebot_menu_item import TelebotMenuItem
+from common.utils.env_utils import EnvUtils
+from src.users.telebot_user import TelebotUser
+from src.users.telebot_users import TelebotUsers
+from src.menu.telebot_menu_item import TelebotMenuItem
 
 class TelebotAuthHelper:
   """

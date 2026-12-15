@@ -1,11 +1,12 @@
 import random
+
 from typing import Any, Optional
 from datetime import timedelta
 
-from base_deye_register import BaseDeyeRegister
-from deye_register_group import DeyeRegisterGroup
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.base_deye_register import BaseDeyeRegister
+from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 
 class Test1DeyeRegister(BaseDeyeRegister):
   def __init__(

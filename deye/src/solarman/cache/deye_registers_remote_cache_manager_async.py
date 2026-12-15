@@ -1,11 +1,11 @@
 from http import HTTPStatus
 from urllib.parse import urljoin
 
-from deye_utils import DeyeUtils
-from deye_exceptions import DeyeCacheException
-from deye_registers_base_cache_manager_async import DeyeRegistersBaseCacheManagerAsync
-from http_session_singleton_async import HttpSessionSingletonAsync
-from deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
+from common.exceptions.deye_exceptions import DeyeCacheException
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from deye.src.solarman.cache.deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
+from deye.src.solarman.cache.deye_registers_base_cache_manager_async import DeyeRegistersBaseCacheManagerAsync
+from deye.src.utils.deye_utils import DeyeUtils
 
 # ---------------------------------------------------------------
 # Class for caching register data remotely on JSON caching server

@@ -4,15 +4,15 @@ import asyncio
 
 from typing import Dict
 
-from deye_utils import DeyeUtils
-from deye_logger import DeyeLogger
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_modbus_solarman_async import DeyeModbusSolarmanAsync
-from deye_register_cache_data import DeyeRegisterCacheData
-from deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
-from deye_registers_base_cache_manager_async import DeyeRegistersBaseCacheManagerAsync
-from deye_registers_local_cache_manager_async import DeyeRegistersLocalCacheManagerAsync
-from deye_registers_remote_cache_manager_async import DeyeRegistersRemoteCacheManagerAsync
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
+from deye.src.solarman.deye_modbus_solarman_async import DeyeModbusSolarmanAsync
+from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
+from deye.src.solarman.cache.deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
+from deye.src.solarman.cache.deye_registers_base_cache_manager_async import DeyeRegistersBaseCacheManagerAsync
+from deye.src.solarman.cache.deye_registers_local_cache_manager_async import DeyeRegistersLocalCacheManagerAsync
+from deye.src.solarman.cache.deye_registers_remote_cache_manager_async import DeyeRegistersRemoteCacheManagerAsync
 
 class DeyeModbusInteractorAsync(DeyeModbusInteractor):
   def __init__(

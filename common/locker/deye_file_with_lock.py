@@ -4,8 +4,8 @@ import logging
 
 from typing import IO, Any, Optional
 
-from deye_file_lock import DeyeFileLock
-from lock_exceptions import DeyeLockTimeoutException
+from common.locker.deye_file_lock import DeyeFileLock
+from common.exceptions.lock_exceptions import DeyeLockTimeoutException
 
 class DeyeFileWithLock:
   """

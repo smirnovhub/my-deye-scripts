@@ -16,8 +16,8 @@ from common_modules import import_dirs
 
 import_dirs(current_path, ['src', '../deye/src', '../common'])
 
-from env_utils import EnvUtils
-from log_utils import LogUtils
+from common.utils.env_utils import EnvUtils
+from common.utils.log_utils import LogUtils
 from deye_web_dependency_provider import DeyeWebDependencyProvider
 
 async def main():
