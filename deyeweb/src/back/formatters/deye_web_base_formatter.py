@@ -8,7 +8,7 @@ from deye.src.loggers.deye_loggers import DeyeLoggers
 from src.deye_web_constants import DeyeWebConstants
 from src.front.deye_web_style_manager import DeyeWebStyleManager
 from src.back.configs.deye_web_graphs_config import DeyeWebGraphsConfig
-from deye_web_value_formatter import DeyeWebValueFormatter
+from src.back.deye_web_value_formatter import DeyeWebValueFormatter
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 
 class DeyeWebBaseFormatter:
