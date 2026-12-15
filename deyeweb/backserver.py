@@ -15,19 +15,19 @@ from fastapi.middleware.gzip import GZipMiddleware
 from contextlib import asynccontextmanager
 
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / '../modules').resolve()
+parent_dir = (current_path / '..').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(parent_dir))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(current_path, ['src', '../deye/src', '../common'])
+setup_modules()
 
 from common.utils.log_utils import LogUtils
 from common.utils.common_utils import CommonUtils
-from backserver_config import BackServerConfig
-from deye_web_dependency_provider import DeyeWebDependencyProvider
+from src.backserver.backserver_config import BackServerConfig
+from src.deye_web_dependency_provider import DeyeWebDependencyProvider
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
 config = BackServerConfig()
