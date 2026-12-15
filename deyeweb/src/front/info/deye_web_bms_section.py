@@ -2,8 +2,8 @@ from typing import List
 
 from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.deye_registers import DeyeRegisters
-from deye_web_section import DeyeWebSection
-from deye_web_base_info_section import DeyeWebBaseInfoSection
+from src.deye_web_section import DeyeWebSection
+from src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
 
 class DeyeWebBmsSection(DeyeWebBaseInfoSection):
   def __init__(self, registers: DeyeRegisters):

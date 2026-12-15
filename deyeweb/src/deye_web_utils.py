@@ -15,9 +15,9 @@ from typing import Any, Dict, List
 from collections import Counter
 
 from common.locker.deye_file_lock import DeyeFileLock
-from deye_file_with_lock_async import DeyeFileWithLockAsync
-from deye_web_constants import DeyeWebConstants
-from deye_web_remote_command import DeyeWebRemoteCommand
+from common.locker.deye_file_with_lock_async import DeyeFileWithLockAsync
+from src.deye_web_constants import DeyeWebConstants
+from src.back.deye_web_remote_command import DeyeWebRemoteCommand
 
 class DeyeWebUtils:
   _id_stack: List[int] = []

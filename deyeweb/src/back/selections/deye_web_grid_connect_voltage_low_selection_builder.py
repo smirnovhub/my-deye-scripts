@@ -1,10 +1,10 @@
 from typing import List
 
 from deye.src.registers.deye_register import DeyeRegister
-from deye_web_constants import DeyeWebConstants
-from deye_grid_state import DeyeGridState
+from src.deye_web_constants import DeyeWebConstants
+from deye.src.registers.enum.deye_grid_state import DeyeGridState
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
-from deye_web_base_selection_builder import DeyeWebBaseSelectionBuilder
+from src.back.selections.deye_web_base_selection_builder import DeyeWebBaseSelectionBuilder
 
 class DeyeWebGridConnectVoltageLowSelectionBuilder(DeyeWebBaseSelectionBuilder):
   def __init__(self):

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from common.utils.env_utils import EnvUtils
 from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.registers.deye_register import DeyeRegister
-from deye_web_constants import DeyeWebConstants
+from src.deye_web_constants import DeyeWebConstants
 
 @dataclass
 class FormattedValue:

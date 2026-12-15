@@ -3,12 +3,12 @@ import tempfile
 
 from typing import Any, Dict
 
-from deye_web_constants import DeyeWebConstants
-from deye_web_section import DeyeWebSection
-from deye_web_utils import DeyeWebUtils
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_section import DeyeWebSection
+from src.deye_web_utils import DeyeWebUtils
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
-from deye_web_remote_command import DeyeWebRemoteCommand
-from deye_web_base_command_processor import DeyeWebBaseCommandProcessor
+from src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from src.back.processors.deye_web_base_command_processor import DeyeWebBaseCommandProcessor
 
 class DeyeWebResetCacheCommandProcessor(DeyeWebBaseCommandProcessor):
   def __init__(self):

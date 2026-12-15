@@ -3,10 +3,10 @@ import json
 from typing import Dict
 
 from common.utils.env_utils import EnvUtils
-from deye_web_utils import DeyeWebUtils
-from deye_web_constants import DeyeWebConstants
-from deye_web_section import DeyeWebSection
-from deye_web_style_manager import DeyeWebStyleManager
+from src.deye_web_utils import DeyeWebUtils
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_section import DeyeWebSection
+from src.front.deye_web_style_manager import DeyeWebStyleManager
 
 class DeyeWebBaseSection:
   def __init__(self, section: DeyeWebSection):

@@ -8,19 +8,19 @@ import logging
 from pathlib import Path
 
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / '../modules').resolve()
+parent_dir = (current_path / '..').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(parent_dir))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(current_path, ['src', '../deye/src', '../common'])
+setup_modules()
 
 from common.utils.env_utils import EnvUtils
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
-from deye_web_dependency_provider import DeyeWebDependencyProvider
+from src.deye_web_dependency_provider import DeyeWebDependencyProvider
 
 #import logging
 #from deye.src.utils.deye_utils import DeyeUtils
@@ -107,7 +107,7 @@ async def main():
   #with open("/tmp/back.json", "w", encoding = "utf-8") as f:
   #  f.write(json.dumps(result, indent = 2, ensure_ascii = False))
 
-  #from deye_web_utils import DeyeWebUtils
+  #from src.deye_web_utils import DeyeWebUtils
   #with open("/tmp/back_classes.txt", "w", encoding = "utf-8") as f:
   #  f.write(DeyeWebUtils.get_deye_class_objects_count())
 
