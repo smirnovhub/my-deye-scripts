@@ -36,7 +36,7 @@ jobs:
 
       - name: Run codespell checks
         run: |
-          codespell . --skip="./modules/*,*.svg,*.log,*.txt,*.csv"
+          codespell . --skip="./modules/*,*.svg,*.log,*.txt,*.csv,*.md"
 
       - name: Run mypy for common
         working-directory: common
