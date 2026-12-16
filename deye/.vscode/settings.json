@@ -6,7 +6,7 @@
     "../modules/uModbus",
     "../modules/pysolarmanv5",
     "../modules/pyTelegramBotAPI",
-    "../modules/suntime",
+    "../modules/suntime"
   ],
   "python.analysis.useImportHeuristic": true,
   "python.languageServer": "Pylance",

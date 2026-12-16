@@ -1,19 +1,26 @@
 #!/usr/bin/python3
 
 import os
+import sys
 
-from typing import List
 from pathlib import Path
+
+current_path = Path(__file__).parent.resolve()
+modules_path = (current_path / 'modules').resolve()
+
+os.chdir(current_path)
+sys.path.append(str(modules_path))
+
+from common_modules import (
+  modules,
+  modules_dir,
+)
 
 settings_text = """{
   "python.pythonPath": ".venv/bin/python",
   "python.analysis.extraPaths": [
     "..",
-    "../modules",
-    "../modules/uModbus",
-    "../modules/pysolarmanv5",
-    "../modules/pyTelegramBotAPI",
-    "../modules/suntime",
+    !MODULES!
   ],
   "python.analysis.useImportHeuristic": true,
   "python.languageServer": "Pylance",
@@ -53,10 +60,18 @@ spaces_before_comment = 1
 """
 
 def process(path: str):
+  modules_path = os.path.relpath(modules_dir, Path.cwd() / path)
+
+  modules_str = f'"{modules_path}",\n' + '    "' + modules_path + '/' + (
+    f'",\n    "{modules_path}/'.join(modules)) + '"'
+  
+  text = settings_text.replace('!MODULES!', modules_str)
+  text = text.replace('\\', '/')
+
   try:
     settings_path = os.path.join(path, '.vscode/settings.json')
     with open(settings_path, 'w', newline = '') as f:
-      f.write(settings_text)
+      f.write(text)
       f.flush()
   except Exception as e:
     print(f"Failed to write settings to: {os.path.abspath(settings_path)}")
