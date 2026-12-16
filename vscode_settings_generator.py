@@ -4,6 +4,7 @@ import os
 import sys
 
 from pathlib import Path
+from typing import List
 
 current_path = Path(__file__).parent.resolve()
 modules_path = (current_path / 'modules').resolve()
@@ -15,6 +16,13 @@ from common_modules import (
   modules,
   modules_dir,
 )
+
+# Substrings matched against normalized POSIX paths to exclude directories or projects
+EXCLUDE_LIST = [
+  '.git',
+  '__pycache__',
+  'docker_socket_proxy',
+]
 
 settings_text = """{
   "python.pythonPath": ".venv/bin/python",
@@ -38,7 +46,7 @@ settings_text = """{
     "reportOptionalSubscript": "none",
     "reportOptionalCall": "none",
     "reportMissingTypeStubs": "none",
-    "reportPrivateUsage": "none", 
+    "reportPrivateUsage": "none",
     "reportUnusedImport": "warning"
   },
   "python-envs.defaultEnvManager": "ms-python.python:system"
@@ -59,46 +67,58 @@ spaces_around_default_or_named_assign = true
 spaces_before_comment = 1
 """
 
-def process(path: str):
-  modules_path = os.path.relpath(modules_dir, Path.cwd() / path)
+def is_excluded(path: Path, exclude_list: List[str]) -> bool:
+  # Normalize separators and check substring match against the path
+  return any(sub in path.as_posix() for sub in exclude_list if sub)
 
-  modules_str = f'"{modules_path}",\n' + '    "' + modules_path + '/' + (
-    f'",\n    "{modules_path}/'.join(modules)) + '"'
-  
+def process(project_dir: Path):
+  # Calculate relative path from the project root to modules_dir
+  rel_modules = os.path.relpath(modules_dir, project_dir.resolve())
+
+  modules_str = f'"{rel_modules}",\n' + '    "' + rel_modules + '/' + (f'",\n    "{rel_modules}/'.join(modules)) + '"'
+
   text = settings_text.replace('!MODULES!', modules_str)
   text = text.replace('\\', '/')
 
+  settings_path = project_dir / '.vscode' / 'settings.json'
+
   try:
-    settings_path = os.path.join(path, '.vscode/settings.json')
     with open(settings_path, 'w', newline = '') as f:
       f.write(text)
       f.flush()
   except Exception as e:
-    print(f"Failed to write settings to: {os.path.abspath(settings_path)}")
+    print(f"Failed to write settings to: {settings_path.resolve()}")
     print(str(e))
 
+  style_path = project_dir / '.style.yapf'
+
   try:
-    style_path = os.path.join(path, '.style.yapf')
     with open(style_path, 'w', newline = '') as f:
       f.write(style_yapf_text)
       f.flush()
   except Exception as e:
-    print(f"Failed to write settings to: {os.path.abspath(style_path)}")
+    print(f"Failed to write style to: {style_path.resolve()}")
     print(str(e))
 
-paths = [
-  'common',
-  'data_collector',
-  'demoserver',
-  'deye',
-  'deye_graph_generator',
-  'deye_graph_server',
-  'deyeproxy',
-  'deyestorage',
-  'deyeweb',
-  'telebot',
-  'test',
-]
+def find_projects(root_dir: Path, exclude_list: List[str]) -> List[Path]:
+  projects: List[Path] = []
 
-for path in paths:
-  process(path)
+  for dirpath, dirnames, filenames in os.walk(root_dir):
+    current = Path(dirpath)
+
+    # Prune excluded subdirectories in place before descending
+    dirnames[:] = [d for d in dirnames if not is_excluded(current / d, exclude_list)]
+    if is_excluded(current, exclude_list):
+      continue
+
+    # A project directory is one that already has .vscode/settings.json
+    if current.name == '.vscode' and 'settings.json' in filenames:
+      project_dir = current.parent
+      if not is_excluded(project_dir, exclude_list):
+        projects.append(project_dir)
+
+  return sorted(projects)
+
+if __name__ == '__main__':
+  for project in find_projects(current_path, EXCLUDE_LIST):
+    process(project)

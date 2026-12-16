@@ -24,7 +24,7 @@
     "reportOptionalSubscript": "none",
     "reportOptionalCall": "none",
     "reportMissingTypeStubs": "none",
-    "reportPrivateUsage": "none", 
+    "reportPrivateUsage": "none",
     "reportUnusedImport": "warning"
   },
   "python-envs.defaultEnvManager": "ms-python.python:system"
