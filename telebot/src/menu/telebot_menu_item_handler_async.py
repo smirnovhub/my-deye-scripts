@@ -2,12 +2,12 @@ import telebot
 
 from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator
-
 from telebot.async_telebot import AsyncTeleBot
-from telebot_menu_item_handler import TelebotMenuItemHandler
-from telebot_local_update_checker_async import TelebotLocalUpdateCheckerAsync
-from telebot_remote_update_checker_async import TelebotRemoteUpdateCheckerAsync
-from telebot_utils import TelebotUtils
+
+from src.telebot_utils import TelebotUtils
+from src.menu.telebot_menu_item_handler import TelebotMenuItemHandler
+from src.git.telebot_remote_update_checker_async import TelebotRemoteUpdateCheckerAsync
+from src.git.telebot_local_update_checker_async import TelebotLocalUpdateCheckerAsync
 
 class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
   """

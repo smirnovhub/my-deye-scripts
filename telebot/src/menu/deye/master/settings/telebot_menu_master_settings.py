@@ -1,7 +1,8 @@
 from telebot.async_telebot import AsyncTeleBot
-from telebot_menu_item import TelebotMenuItem
-from master_settings_registers import MasterSettingsRegisters
-from telebot_menu_base_settings import TelebotMenuBaseSettings
+
+from src.menu.telebot_menu_item import TelebotMenuItem
+from src.menu.deye.registers.master_settings_registers import MasterSettingsRegisters
+from src.menu.deye.master.settings.telebot_menu_base_settings import TelebotMenuBaseSettings
 
 class TelebotMenuMasterSettings(TelebotMenuBaseSettings):
   def __init__(

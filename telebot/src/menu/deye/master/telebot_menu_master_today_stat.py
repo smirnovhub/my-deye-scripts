@@ -1,8 +1,9 @@
 from telebot.async_telebot import AsyncTeleBot
-from telebot_constants import TelebotConstants
-from telebot_menu_item import TelebotMenuItem
-from telebot_menu_master_base import TelebotMenuMasterBase
-from today_stat_registers import TodayStatRegisters
+
+from src.telebot_constants import TelebotConstants
+from src.menu.telebot_menu_item import TelebotMenuItem
+from src.menu.deye.registers.today_stat_registers import TodayStatRegisters
+from src.menu.deye.master.telebot_menu_master_base import TelebotMenuMasterBase
 
 class TelebotMenuMasterTodayStat(TelebotMenuMasterBase):
   def __init__(

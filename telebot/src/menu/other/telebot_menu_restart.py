@@ -2,13 +2,12 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
-from common_utils import CommonUtils
-from telebot_utils import TelebotUtils
-from telebot_menu_item import TelebotMenuItem
-from telebot_user_choices import UserChoices
-
-from countdown_with_cancel import CountdownWithCancel
-from telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from src.telebot_utils import TelebotUtils
+from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from src.menu.telebot_menu_item import TelebotMenuItem
+from src.choices.telebot_user_choices import UserChoices
+from src.choices.countdown_with_cancel import CountdownWithCancel
+from common.utils.common_utils import CommonUtils
 
 class TelebotMenuRestart(TelebotMenuItemHandlerAsync):
   def __init__(

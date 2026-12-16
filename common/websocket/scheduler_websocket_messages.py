@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from base_websocket_message import BaseWebsocketMessage
+
+from common.websocket.base_websocket_message import BaseWebsocketMessage
 
 # Specific message subclass for generic updates
 @dataclass

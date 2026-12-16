@@ -3,9 +3,9 @@ import logging
 from typing import Dict, List
 from datetime import datetime, timedelta
 
-from ecoflow_device import EcoflowDevice
-from ecoflow_devices import EcoflowDevices
-from ecoflow_powerstream_interactor_async import EcoflowPowerStreamInteractorAsync
+from deye.src.ecoflow.ecoflow_device import EcoflowDevice
+from deye.src.ecoflow.ecoflow_devices import EcoflowDevices
+from deye.src.ecoflow.ecoflow_powerstream_interactor_async import EcoflowPowerStreamInteractorAsync
 
 class EcoflowDeviceAggregatorAsync:
   """

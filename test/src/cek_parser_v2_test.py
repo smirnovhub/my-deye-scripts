@@ -5,24 +5,15 @@ import unittest
 from pathlib import Path
 from datetime import datetime, timedelta
 
-base_path = '../..'
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / base_path / 'modules').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(current_path.parent.parent))
 
-from common_modules import import_dirs
-
-import_dirs(
-  current_path,
-  [
-    os.path.join(base_path, 'common'),
-  ],
-)
-
-from cek_power_outage_parser_v2 import CekPowerOutageParserV2
-from power_outage_data import PowerOutageData, PowerOutageGroupData, PowerOutageEvent
+from common.blackout.parser.cek_power_outage_parser_v2 import CekPowerOutageParserV2
+from common.blackout.outage.power_outage_data import PowerOutageData
+from common.blackout.outage.power_outage_data import PowerOutageGroupData
+from common.blackout.outage.power_outage_data import PowerOutageEvent
 
 class TestCekPowerOutageParserV2(unittest.TestCase):
   def setUp(self):

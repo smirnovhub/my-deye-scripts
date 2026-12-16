@@ -1,10 +1,10 @@
 from typing import Any, List
 
-from int_deye_register import IntDeyeRegister
-from deye_register_group import DeyeRegisterGroup
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_register_average_type import DeyeRegisterAverageType
-from deye_grid_state import DeyeGridState
+from deye.src.registers.enum.deye_grid_state import DeyeGridState
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.registers.read_only.int_deye_register import IntDeyeRegister
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 
 class GridStateDeyeRegister(IntDeyeRegister):
   def __init__(

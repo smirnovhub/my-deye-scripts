@@ -1,10 +1,10 @@
 from typing import Any
 
-from deye_utils import DeyeUtils
-from deye_register_group import DeyeRegisterGroup
-from float_deye_register import FloatDeyeRegister
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.registers.read_only.float_deye_register import FloatDeyeRegister
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
+from deye.src.utils.deye_utils import DeyeUtils
 
 class SignedFloatDeyeRegister(FloatDeyeRegister):
   def __init__(

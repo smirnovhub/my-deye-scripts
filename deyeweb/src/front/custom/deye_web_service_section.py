@@ -1,9 +1,9 @@
-from deye_web_base_section import DeyeWebBaseSection
-from deye_web_color import DeyeWebColor
-from deye_web_constants import DeyeWebConstants
-from deye_web_remote_command import DeyeWebRemoteCommand
-from deye_web_section import DeyeWebSection
-from deye_web_utils import DeyeWebUtils
+from src.front.deye_web_base_section import DeyeWebBaseSection
+from src.deye_web_utils import DeyeWebUtils
+from src.deye_web_section import DeyeWebSection
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_color import DeyeWebColor
+from src.back.deye_web_remote_command import DeyeWebRemoteCommand
 
 class DeyeWebServiceSection(DeyeWebBaseSection):
   def __init__(self):
@@ -43,7 +43,7 @@ class DeyeWebServiceSection(DeyeWebBaseSection):
 
   def get_command_html(self, title: str, command: DeyeWebRemoteCommand) -> str:
     id = DeyeWebUtils.short(self.section.title)
-    command = DeyeWebUtils.get_remote_command(command, id)
+    cmd = DeyeWebUtils.get_remote_command(command, id)
 
     style_id1 = self.style_manager.register_style(DeyeWebConstants.item_td_style)
     style_id2 = self.style_manager.register_style(
@@ -53,7 +53,7 @@ class DeyeWebServiceSection(DeyeWebBaseSection):
     return f"""
       <table>
         <tr>
-          <td onclick="{command}" class="{style_id1} {style_id2} {cursor_style_id}">
+          <td onclick="{cmd}" class="{style_id1} {style_id2} {cursor_style_id}">
             {title}
           </td>
         </tr>

@@ -1,9 +1,9 @@
 from typing import List
 
-from solarman_test_server import SolarmanTestServer
-from telebot_base_test_module import TelebotBaseTestModule
-from telebot_users import TelebotUsers
-from testable_telebot import TestableTelebot
+from src.users.telebot_users import TelebotUsers
+from src.test.testable_telebot import TestableTelebot
+from src.test.telebot_base_test_module import TelebotBaseTestModule
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 
 class TelebotBlockedUserTestModule(TelebotBaseTestModule):
   """

@@ -1,10 +1,10 @@
-from deye_register import DeyeRegister
-from deye_registers import DeyeRegisters
-from deye_web_color import DeyeWebColor
-from deye_web_constants import DeyeWebConstants
-from deye_web_utils import DeyeWebUtils
-from deye_registers_holder_async import DeyeRegistersHolderAsync
-from deye_web_threshold_formatter import DeyeWebThresholdFormatter
+from src.deye_web_utils import DeyeWebUtils
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_color import DeyeWebColor
+from src.back.formatters.deye_web_threshold_formatter import DeyeWebThresholdFormatter
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebBatteryPowerFormatter(DeyeWebThresholdFormatter):
   def __init__(

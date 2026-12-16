@@ -1,7 +1,7 @@
 from enum import Enum
 from typing import List
 
-from deye_system_type import DeyeSystemType
+from deye.src.deye_system_type import DeyeSystemType
 
 class TelebotMenuItem(Enum):
   _command: str

@@ -1,7 +1,7 @@
 from typing import List, Optional
 from datetime import datetime
 
-from deye_exceptions import DeyeCacheException
+from common.exceptions.deye_exceptions import DeyeCacheException
 
 class DeyeRegisterCacheData:
   """Container for register data and its caching metadata."""

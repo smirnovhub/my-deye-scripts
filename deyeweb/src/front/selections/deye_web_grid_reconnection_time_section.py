@@ -1,9 +1,9 @@
 from typing import List
 
-from deye_register import DeyeRegister
-from deye_web_section import DeyeWebSection
-from deye_registers import DeyeRegisters
-from deye_web_base_select_section import DeyeWebBaseSelectSection
+from src.front.selections.deye_web_base_select_section import DeyeWebBaseSelectSection
+from src.deye_web_section import DeyeWebSection
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebGridReconnectionTimeSection(DeyeWebBaseSelectSection):
   def __init__(self, registers: DeyeRegisters):

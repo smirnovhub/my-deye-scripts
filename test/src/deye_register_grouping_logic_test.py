@@ -6,32 +6,23 @@ import logging
 from typing import List
 from pathlib import Path
 
-base_path = '../..'
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / base_path / 'modules').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(current_path.parent.parent))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(
-  current_path,
-  [
-    'src',
-    os.path.join(base_path, 'deye/src'),
-    os.path.join(base_path, 'common'),
-  ],
-)
+setup_modules()
 
-from deye_utils import DeyeUtils
-from deye_logger import DeyeLogger
-from deye_loggers import DeyeLoggers
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.deye_custom_single_registers import DeyeCustomSingleRegisters
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.loggers.deye_logger import DeyeLogger
 from deye_test_utils import DeyeTestUtils
-from deye_registers import DeyeRegisters
-from solarman_test_server import SolarmanTestServer
-from deye_registers_holder_async import DeyeRegistersHolderAsync
-from deye_custom_single_registers import DeyeCustomSingleRegisters
 
 async def main_test_logic(
   servers: List[SolarmanTestServer],

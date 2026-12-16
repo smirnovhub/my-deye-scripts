@@ -8,12 +8,13 @@ import logging
 
 from pathlib import Path
 from typing import Dict, Optional, Union, List
-
 from datetime import datetime, timedelta
-from pysolarmanv5 import NoSocketAvailableError
-from deye_register_cache_data import DeyeRegisterCacheData
 
-from deye_exceptions import (
+from pysolarmanv5 import NoSocketAvailableError
+
+from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
+
+from common.exceptions.deye_exceptions import (
   DeyeConnectionErrorException,
   DeyeKnownException,
   DeyeNoSocketAvailableException,
@@ -22,7 +23,7 @@ from deye_exceptions import (
   DeyeValueException,
 )
 
-from env_utils import EnvUtils
+from common.utils.env_utils import EnvUtils
 
 class DeyeUtils:
   time_format_str = '%Y-%m-%d %H:%M:%S'

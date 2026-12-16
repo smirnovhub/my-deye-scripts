@@ -5,6 +5,7 @@ import asyncio
 import logging
 import uvicorn
 
+from pathlib import Path
 from typing import Dict, Any, Optional
 from datetime import timedelta
 
@@ -13,14 +14,16 @@ from fastapi.responses import JSONResponse
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.gzip import GZipMiddleware
 
-utils_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../common/utils"))
-sys.path.append(utils_path)
+current_path = Path(__file__).parent.resolve()
 
-from log_utils import LogUtils
-from common_utils import CommonUtils
-from src.deye_storage_config import DeyeStorageConfig
+os.chdir(current_path)
+sys.path.append(str(current_path.parent))
+
 from src.deye_storage_manager import DeyeStorageManager
-from http_session_singleton_async import HttpSessionSingletonAsync
+from src.deye_storage_config import DeyeStorageConfig
+from common.utils.log_utils import LogUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.common_utils import CommonUtils
 
 config = DeyeStorageConfig()
 

@@ -4,7 +4,7 @@ import logging
 
 from typing import IO, Any, Optional
 
-from deye_file_lock import DeyeFileLock
+from common.locker.deye_file_lock import DeyeFileLock
 
 class DeyeFileWithLockAsync:
   """

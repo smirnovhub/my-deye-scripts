@@ -1,15 +1,15 @@
 from enum import Enum
 
-from telebot_buttons import *
-from button_style import ButtonStyle
-from time_of_use_data_holder import TimeOfUseDataHolder
-from time_of_use_page_type import TimeOfUsePageType
-from time_of_use_times import TimeOfUseTimes
-from telebot_navigation_page import TelebotNavigationPage
-from telebot_page_navigator import TelebotPageNavigator
-from time_of_use_switch_button_node import TimeOfUseSwitchButtonNode
-
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.telebot_navigation_page import TelebotNavigationPage
+from src.navigator.buttons.telebot_buttons import *
+from src.navigator.buttons.button_style import ButtonStyle
+from src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
+from src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
+from src.menu.deye.time_of_use.buttons.time_of_use_switch_button_node import TimeOfUseSwitchButtonNode
+from deye.src.registers.read_write.time_of_use.data.time_of_use_times import TimeOfUseTimes
 class TimeOfUseScheduleButtons:
+
   def __init__(
     self,
     tou_data_holder: TimeOfUseDataHolder,

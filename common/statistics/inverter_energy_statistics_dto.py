@@ -1,7 +1,8 @@
 from typing import Dict
 from dataclasses import dataclass
 from mashumaro.mixins.json import DataClassJSONMixin
-from energy_statistics_dto import EnergyStatisticsDto
+
+from common.statistics.energy_statistics_dto import EnergyStatisticsDto
 
 @dataclass
 class InverterEnergyStatisticsDto(DataClassJSONMixin):

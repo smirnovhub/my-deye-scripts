@@ -1,11 +1,11 @@
 import asyncio
 
 from typing import List
-
-from telebot_buttons import *
 from telebot.async_telebot import AsyncTeleBot
-from telebot_advanced_choice_page import AdvancedChoicePage
-from telebot_page_navigator import TelebotPageNavigator
+
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.buttons.telebot_buttons import *
+from src.choices.telebot_advanced_choice_page import AdvancedChoicePage
 
 class AdvancedChoice:
   @staticmethod

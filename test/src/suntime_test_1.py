@@ -5,16 +5,14 @@ import unittest
 from pathlib import Path
 from datetime import datetime, timedelta
 
-base_path = '../..'
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / base_path / 'modules').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(current_path.parent.parent))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(current_path, [])
+setup_modules()
 
 from suntime import Sun
 

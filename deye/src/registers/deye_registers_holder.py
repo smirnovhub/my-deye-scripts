@@ -3,10 +3,10 @@ import logging
 from typing import Dict, List
 from abc import ABC, abstractmethod
 
-from deye_logger import DeyeLogger
-from deye_loggers import DeyeLoggers
-from deye_registers import DeyeRegisters
-from deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.solarman.cache.deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
 
 class DeyeRegistersHolder(ABC):
   def __init__(

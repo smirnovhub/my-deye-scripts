@@ -1,8 +1,8 @@
 from typing import List
 
-from telebot_user import TelebotUser
-from telebot_menu_item import TelebotMenuItem
-from telebot_base_users import TelebotBaseUsers
+from src.users.telebot_user import TelebotUser
+from src.users.telebot_base_users import TelebotBaseUsers
+from src.menu.telebot_menu_item import TelebotMenuItem
 
 class TelebotTestUsers(TelebotBaseUsers):
   @property

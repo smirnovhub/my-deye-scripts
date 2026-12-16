@@ -5,12 +5,13 @@ from typing import List
 from abc import abstractmethod
 
 from telebot.async_telebot import AsyncTeleBot
-from telebot_user import TelebotUser
-from telebot_users import TelebotUsers
-from deye_loggers import DeyeLoggers
-from telebot_auth_helper import TelebotAuthHelper
-from telebot_menu_item import TelebotMenuItem
-from telebot_base_handler import TelebotBaseHandler
+
+from src.users.telebot_users import TelebotUsers
+from src.users.telebot_user import TelebotUser
+from src.telebot_auth_helper import TelebotAuthHelper
+from src.menu.telebot_menu_item import TelebotMenuItem
+from src.handlers.telebot_base_handler import TelebotBaseHandler
+from deye.src.loggers.deye_loggers import DeyeLoggers
 
 class TelebotMenuItemHandler(TelebotBaseHandler):
   """

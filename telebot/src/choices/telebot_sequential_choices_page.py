@@ -4,10 +4,10 @@ import telebot
 from enum import Enum, auto
 from typing import List, Union
 
-from telebot_buttons import *
-from telebot_navigation_page import TelebotNavigationPage
-from telebot_page_navigator import TelebotPageNavigator
-from telebot_sequential_choice_button import SequentialChoiceButton
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.telebot_navigation_page import TelebotNavigationPage
+from src.navigator.buttons.telebot_buttons import *
+from src.choices.telebot_sequential_choice_button import SequentialChoiceButton
 
 class SequentialChoicePageType(Enum):
   main = auto()

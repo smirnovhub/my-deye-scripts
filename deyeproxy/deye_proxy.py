@@ -5,18 +5,17 @@ import asyncio
 from pathlib import Path
 
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / '../modules').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(current_path.parent))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(current_path, ['src', '../deye/src', '../common'])
+setup_modules()
 
 from src.deye_proxy_config import DeyeProxyConfig
-from deye_proxy_read_only_cache import SolarmanReadOnlyProxy
 from deye_proxy_read_write import SolarmanReadWriteProxy
+from deye_proxy_read_only_cache import SolarmanReadOnlyProxy
 
 def run_read_write_proxy(config: DeyeProxyConfig) -> None:
   proxy = SolarmanReadWriteProxy(config)

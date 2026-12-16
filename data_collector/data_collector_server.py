@@ -9,23 +9,22 @@ from pathlib import Path
 from datetime import datetime, timedelta
 
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / '../modules').resolve()
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(current_path.parent))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(current_path, ['src', '../deye/src', '../common'])
+setup_modules()
 
-from log_utils import LogUtils
-from common_utils import CommonUtils
-from deye_utils import DeyeUtils
-from async_ticker import AsyncTicker
-from data_collector import DataCollector
-from data_collector_config import DataCollectorConfig
-from telegram_send_message_async import TelegramAsync
-from http_session_singleton_async import HttpSessionSingletonAsync
+from src.data_collector_config import DataCollectorConfig
+from src.data_collector import DataCollector
+from deye.src.utils.deye_utils import DeyeUtils
+from common.utils.telegram_send_message_async import TelegramAsync
+from common.utils.log_utils import LogUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.common_utils import CommonUtils
+from common.utils.async_ticker import AsyncTicker
 
 config = DataCollectorConfig()
 

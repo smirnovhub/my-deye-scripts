@@ -48,9 +48,6 @@ RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPOSITORY_N
   cd $DEYE_REPOSITORY_NAME && \
   git submodule update --init --recursive
 
-# Copy pre-configured configs to container
-COPY --chown=$USER_NAME:$USER_NAME common/telebot_users.py $DEYE_REPOSITORY_NAME/common/
-
 # Set working directory
 WORKDIR $APP_DIR/$DEYE_REPOSITORY_NAME/telebot
 

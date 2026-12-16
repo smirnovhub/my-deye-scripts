@@ -1,9 +1,9 @@
 from typing import List
 
-from env_utils import EnvUtils
-from deye_logger import DeyeLogger
-from deye_base_loggers import DeyeBaseLoggers
-from simple_singleton import singleton
+from common.utils.env_utils import EnvUtils
+from common.utils.simple_singleton import singleton
+from deye.src.loggers.deye_base_loggers import DeyeBaseLoggers
+from deye.src.loggers.deye_logger import DeyeLogger
 
 @singleton
 class DeyeLoggers(DeyeBaseLoggers):

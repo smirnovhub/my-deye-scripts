@@ -3,7 +3,7 @@ import threading
 
 from typing import Dict, List, Set
 
-from solarman_base_server import SolarmanBaseServer
+from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
 
 from umodbus.functions import (
   ReadHoldingRegisters,

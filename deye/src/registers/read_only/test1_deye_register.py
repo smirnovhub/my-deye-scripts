@@ -1,11 +1,12 @@
 import random
-from typing import Any, Optional
+
+from typing import Any, List, Optional
 from datetime import timedelta
 
-from base_deye_register import BaseDeyeRegister
-from deye_register_group import DeyeRegisterGroup
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.base_deye_register import BaseDeyeRegister
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 
 class Test1DeyeRegister(BaseDeyeRegister):
   def __init__(
@@ -25,7 +26,7 @@ class Test1DeyeRegister(BaseDeyeRegister):
       group = group,
       caching_time = caching_time,
     )
-    self._value = []
+    self._value: List[int] = []
 
   def enqueue(self, interactor: DeyeModbusInteractor) -> None:
     if not interactor.is_master and self._avg == DeyeRegisterAverageType.only_master:

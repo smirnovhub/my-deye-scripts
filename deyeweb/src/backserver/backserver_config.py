@@ -1,8 +1,9 @@
 import logging
 
 from typing import List
-from env_var import EnvVar
-from env_vars import EnvVars
+
+from common.utils.env_var import EnvVar
+from common.utils.env_vars import EnvVars
 
 class BackServerConfig:
   def __init__(self):

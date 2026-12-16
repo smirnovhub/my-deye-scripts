@@ -1,7 +1,7 @@
 from typing import Dict, List
 
-from simple_singleton import singleton
-from deye_web_constants import DeyeWebConstants
+from src.deye_web_constants import DeyeWebConstants
+from common.utils.simple_singleton import singleton
 
 @singleton
 class DeyeWebSelectionsConfig:

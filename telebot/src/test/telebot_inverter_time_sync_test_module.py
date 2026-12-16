@@ -2,15 +2,15 @@ from typing import List
 
 from datetime import datetime
 
-from deye_utils import DeyeUtils
-from telebot_menu_item import TelebotMenuItem
-from telebot_test_users import TelebotTestUsers
-from solarman_test_server import SolarmanTestServer
-from telebot_constants import TelebotConstants
-from telebot_base_test_module import TelebotBaseTestModule
-from testable_telebot import TestableTelebot
-from deye_registers import DeyeRegisters
-from deye_test_helper import DeyeTestHelper
+from src.users.telebot_test_users import TelebotTestUsers
+from src.test.testable_telebot import TestableTelebot
+from src.test.telebot_base_test_module import TelebotBaseTestModule
+from src.telebot_constants import TelebotConstants
+from src.menu.telebot_menu_item import TelebotMenuItem
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.registers.deye_registers import DeyeRegisters
 
 class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
   """

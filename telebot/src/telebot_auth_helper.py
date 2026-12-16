@@ -1,7 +1,7 @@
-from env_utils import EnvUtils
-from telebot_user import TelebotUser
-from telebot_users import TelebotUsers
-from telebot_menu_item import TelebotMenuItem
+from src.users.telebot_users import TelebotUsers
+from src.users.telebot_user import TelebotUser
+from src.menu.telebot_menu_item import TelebotMenuItem
+from common.utils.env_utils import EnvUtils
 
 class TelebotAuthHelper:
   """
@@ -81,6 +81,9 @@ class TelebotAuthHelper:
       return False
 
     user = self._users.get_allowed_user(user_id)
+    if user is None:
+      return False
+
     register_name = register_name.lstrip('/')
 
     for register in user.disabled_writable_registers:

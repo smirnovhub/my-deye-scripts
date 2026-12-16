@@ -6,14 +6,14 @@ import telebot
 from enum import Enum
 from typing import Optional, Union
 
-from telebot_buttons import *
-from deye_graphs_page_type import DeyeGraphsPageType
-from deye_file_lock import DeyeFileLock
-from deye_file_locker import DeyeFileLocker
-from telebot_page_navigator import TelebotPageNavigator
-from telebot_navigation_page import TelebotNavigationPage
-from deye_graphs_data_provider import DeyeGraphsDataProvider
-from telebot_progress_message import TelebotProgressMessage
+from src.telebot_progress_message import TelebotProgressMessage
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.telebot_navigation_page import TelebotNavigationPage
+from src.navigator.buttons.telebot_buttons import *
+from src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
+from src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
+from deye.src.locker.deye_file_locker import DeyeFileLocker
+from common.locker.deye_file_lock import DeyeFileLock
 
 class DeyeGraphsInverterPage(TelebotNavigationPage):
   def __init__(

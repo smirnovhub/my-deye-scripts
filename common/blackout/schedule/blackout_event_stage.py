@@ -5,7 +5,7 @@ from mashumaro.config import BaseConfig
 from mashumaro.mixins.json import DataClassJSONMixin
 from mashumaro.types import SerializationStrategy
 
-from blackout_stage import BlackoutStage
+from common.blackout.enum.blackout_stage import BlackoutStage
 
 class MyDateTimeStrategy(SerializationStrategy):
   # Serializing datetime to your specific string format

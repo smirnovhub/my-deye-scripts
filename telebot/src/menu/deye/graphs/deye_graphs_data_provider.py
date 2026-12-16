@@ -1,3 +1,5 @@
+import aiohttp
+
 from typing import List, Optional
 from datetime import date
 from email.message import Message
@@ -5,11 +7,11 @@ from urllib.parse import urljoin, unquote
 from http import HTTPStatus
 from io import BytesIO
 
-from env_utils import EnvUtils
-from telebot_utils import TelebotUtils
-from deye_graph_inverters import DeyeGraphInverters
-from deye_graph_inverter_data import DeyeGraphInverterData
-from http_session_singleton_async import HttpSessionSingletonAsync
+from src.telebot_utils import TelebotUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.env_utils import EnvUtils
+from common.graphs.deye_graph_inverters import DeyeGraphInverters
+from common.graphs.deye_graph_inverter_data import DeyeGraphInverterData
 
 class DeyeGraphsDataProvider:
   def __init__(self):
@@ -78,7 +80,7 @@ class DeyeGraphsDataProvider:
   async def check_graph_server_available(self) -> None:
     session = await HttpSessionSingletonAsync.get_session()
     ping_endpoint = urljoin(self._server_url, "/ping")
-    async with session.get(ping_endpoint, timeout = 3) as response:
+    async with session.get(ping_endpoint) as response:
       # Read the entire response body to allow aiohttp to reuse the connection (Keep-Alive)
       await response.read()
       response.raise_for_status()
@@ -86,7 +88,7 @@ class DeyeGraphsDataProvider:
   async def load_graph_dates(self) -> List[date]:
     url = urljoin(self._server_url, "/graphs")
     session = await HttpSessionSingletonAsync.get_session()
-    async with session.get(url, timeout = 5) as response:
+    async with session.get(url) as response:
       if response.status != HTTPStatus.OK:
         text = await response.text()
         raise RuntimeError(TelebotUtils.get_response_message(text))
@@ -106,7 +108,7 @@ class DeyeGraphsDataProvider:
   async def load_graph_inverters(self, graph_date: date) -> List[DeyeGraphInverterData]:
     url = urljoin(self._server_url, f"/graphs/{graph_date.isoformat()}")
     session = await HttpSessionSingletonAsync.get_session()
-    async with session.get(url, timeout = 5) as response:
+    async with session.get(url) as response:
       text = await response.text()
       if response.status != HTTPStatus.OK:
         raise RuntimeError(TelebotUtils.get_response_message(text))
@@ -141,7 +143,8 @@ class DeyeGraphsDataProvider:
   ) -> BytesIO:
     url = urljoin(self._server_url, f"/graphs/{format}/{graph_date.isoformat()}")
     session = await HttpSessionSingletonAsync.get_session()
-    async with session.get(url, timeout = 300) as response:
+    timeout = aiohttp.ClientTimeout(total = 300)
+    async with session.get(url, timeout = timeout) as response:
       if response.status != HTTPStatus.OK:
         text = await response.text()
         raise RuntimeError(TelebotUtils.get_response_message(text))

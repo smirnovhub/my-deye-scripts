@@ -1,4 +1,4 @@
-from deye_exceptions import DeyeKnownException
+from common.exceptions.deye_exceptions import DeyeKnownException
 
 class EcoflowException(DeyeKnownException):
   """

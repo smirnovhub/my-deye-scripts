@@ -5,19 +5,19 @@ import logging
 import traceback
 import signal
 
+from pathlib import Path
 from datetime import timedelta
 
-common_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../common"))
+current_path = Path(__file__).parent.resolve()
 
-for dir, dirs, files in os.walk(common_path):
-  if dir not in sys.path:
-    sys.path.append(dir)
+os.chdir(current_path)
+sys.path.append(str(current_path.parent))
 
-from log_utils import LogUtils
-from async_ticker import AsyncTicker
 from graph_generator import GraphGenerator
 from src.graph_generator_config import GraphGeneratorConfig
-from http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.log_utils import LogUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.async_ticker import AsyncTicker
 
 config = GraphGeneratorConfig()
 

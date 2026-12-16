@@ -9,28 +9,22 @@ import unittest
 from pathlib import Path
 from typing import Any, Union
 
-base_path = '../..'
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / base_path / 'modules').resolve()
+parent_path = current_path.parent.parent
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
 
-from common_modules import import_dirs
+sys.path.append(str(parent_path))
+sys.path.append(str(parent_path / "deyestorage"))
 
-import_dirs(
-  current_path,
-  [
-    os.path.join(base_path, 'common'),
-    os.path.join(base_path, 'deye/src'),
-    os.path.join(base_path, 'deyestorage'),
-  ],
-)
+from modules.common_modules import setup_modules
 
-from deye_utils import DeyeUtils
+setup_modules()
+
+from deyestorage.src.deye_storage_config import DeyeStorageConfig
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye_test_utils import DeyeTestUtils
-from deye_loggers import DeyeLoggers
-from deye_storage_config import DeyeStorageConfig
 
 # Configuration
 BASE_URL = f"http://{DeyeTestUtils.storage_server_host}:{DeyeTestUtils.storage_server_port}"

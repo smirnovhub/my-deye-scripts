@@ -3,12 +3,15 @@ import logging
 from typing import Dict, List, Optional
 from datetime import datetime, timedelta
 
-from deye_logger import DeyeLogger
-from deye_loggers import DeyeLoggers
-from deye_register_cache_data import DeyeRegisterCacheData
-from deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
+from deye.src.solarman.cache.deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
 
 class DeyeModbusInteractor:
+  # To make mypy happy
+  _registers: Dict[int, DeyeRegisterCacheData]
+
   def __init__(
     self,
     logger: DeyeLogger,

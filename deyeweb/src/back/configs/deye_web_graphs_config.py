@@ -1,8 +1,8 @@
 from urllib.parse import urljoin
 
-from env_utils import EnvUtils
-from simple_singleton import singleton
-from deye_web_constants import DeyeWebConstants
+from src.deye_web_constants import DeyeWebConstants
+from common.utils.simple_singleton import singleton
+from common.utils.env_utils import EnvUtils
 
 @singleton
 class DeyeWebGraphsConfig:

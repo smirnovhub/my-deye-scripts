@@ -3,14 +3,14 @@ import telebot
 from enum import Enum
 from typing import List, Union
 
-from telebot_buttons import *
-from deye_graph_data import DeyeGraphData
-from deye_graphs_page_type import DeyeGraphsPageType
-from deye_graph_group_data import DeyeGraphGroupData
-from telebot_page_navigator import TelebotPageNavigator
-from telebot_navigation_page import TelebotNavigationPage
-from deye_graphs_data_provider import DeyeGraphsDataProvider
-from telebot_progress_message import TelebotProgressMessage
+from src.telebot_progress_message import TelebotProgressMessage
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.telebot_navigation_page import TelebotNavigationPage
+from src.navigator.buttons.telebot_buttons import *
+from src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
+from src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
+from common.graphs.deye_graph_group_data import DeyeGraphGroupData
+from common.graphs.deye_graph_data import DeyeGraphData
 
 class DeyeGraphsGraphNamePage(TelebotNavigationPage):
   def __init__(

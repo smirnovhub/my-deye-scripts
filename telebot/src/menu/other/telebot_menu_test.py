@@ -10,20 +10,19 @@ import datetime
 
 from typing import List, TextIO
 
-from telebot_buttons import *
-from deye_utils import DeyeUtils
-from common_utils import CommonUtils
-from deye_file_lock import DeyeFileLock
-from deye_file_locker import DeyeFileLocker
-from telebot_advanced_choice import AdvancedChoice
-from telebot_menu_item import TelebotMenuItem
-from telebot_test_utils import TelebotTestUtils
-from telebot_utils import TelebotUtils
+from src.test.telebot_test_utils import TelebotTestUtils
+from src.telebot_utils import TelebotUtils
+from src.telebot_progress_message import TelebotProgressMessage
+from src.navigator.buttons.telebot_buttons import *
+from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from src.menu.telebot_menu_item import TelebotMenuItem
+from src.choices.telebot_advanced_choice import AdvancedChoice
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.locker.deye_file_locker import DeyeFileLocker
+from common.utils.common_utils import CommonUtils
+from common.locker.deye_file_lock import DeyeFileLock
 
-from telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from telebot_progress_message import TelebotProgressMessage
-
-from lock_exceptions import (
+from common.exceptions.lock_exceptions import (
   DeyeLockAlreadyAcquiredException,
   DeyeLockTimeoutException,
 )

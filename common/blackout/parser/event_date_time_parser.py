@@ -1,25 +1,20 @@
 import re
 
 from datetime import datetime, timedelta
-from deye_utils import DeyeUtils
 
 class EventDateTimeParser:
-  """Parser for extracting and validating date and time information from text.
+  """Parser for extracting and validating date and time values from text.
 
-  This class provides methods to parse text containing date and/or time strings
-  in various formats, validate the extracted components, and return a standardized
-  datetime string according to `DeyeUtils.time_format_str`.
+  Matches input text against supported date/time patterns, fills missing date
+  components from the current date and missing time components with zeros,
+  validates field ranges and calendar validity, and returns a `datetime`
+  instance.
 
-  It supports:
-      - Full date and time: YYYY-MM-DD HH[:MM[:SS]]
-      - Partial date and time: MM-DD HH[:MM[:SS]] or DD HH[:MM[:SS]]
-      - Time only: HH[:MM[:SS]]
-
-  The parser automatically fills missing date components with the current date,
-  and missing time components with zeros. It can optionally adjust the day if
-  the resulting datetime is earlier than the current time.
+  Supported formats:
+  - Full date and time: YYYY-MM-DD HH[:MM[:SS]]
+  - Partial date and time: MM-DD HH[:MM[:SS]] or DD HH[:MM[:SS]]
+  - Time only: HH[:MM[:SS]]
   """
-
   DAY_REGEXP = r'(?P<day>\d{1,2})'
   MONTH_REGEXP = r'(?P<month>\d{1,2})'
   YEAR_REGEXP = r'(?P<year>\d{4})'
@@ -86,7 +81,7 @@ class EventDateTimeParser:
         can_correct_day (bool, optional): Whether to automatically adjust the day if the parsed datetime is in the past. Defaults to False.
 
     Returns:
-        str: A formatted datetime string according to `DeyeUtils.time_format_str`.
+        str: A formatted datetime string according to %Y-%m-%d %H:%M:%S format.
 
     Raises:
         Exception: If any component is out of valid range or if the resulting datetime is before the current time
@@ -125,10 +120,10 @@ class EventDateTimeParser:
     # Ensure the date is in the future
     if dt < now:
       if not can_correct_day:
-        raise ValueError(f'Date/time ({dt.strftime(DeyeUtils.time_format_str)}) should be greater than current time')
+        raise ValueError(f'Date/time ({dt}) should be greater than current time')
 
       dt += timedelta(days = 1)
       if dt < now:
-        raise ValueError(f'Date/time ({dt.strftime(DeyeUtils.time_format_str)}) should be greater than current time')
+        raise ValueError(f'Date/time ({dt}) should be greater than current time')
 
     return dt

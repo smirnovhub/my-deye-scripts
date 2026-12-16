@@ -1,7 +1,7 @@
 from typing import List
 
-from deye_register import DeyeRegister
-from telebot_menu_item import TelebotMenuItem
+from src.menu.telebot_menu_item import TelebotMenuItem
+from deye.src.registers.deye_register import DeyeRegister
 
 class TelebotUser:
   """

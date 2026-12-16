@@ -1,10 +1,10 @@
 from typing import List
 
-from deye_register import DeyeRegister
-from deye_web_constants import DeyeWebConstants
-from deye_web_registers_section import DeyeWebRegistersSection
-from deye_web_section import DeyeWebSection
-from deye_web_utils import DeyeWebUtils
+from src.front.deye_web_registers_section import DeyeWebRegistersSection
+from src.deye_web_utils import DeyeWebUtils
+from src.deye_web_section import DeyeWebSection
+from src.deye_web_constants import DeyeWebConstants
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebBaseSelectSection(DeyeWebRegistersSection):
   def __init__(self, section: DeyeWebSection):

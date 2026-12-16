@@ -4,14 +4,14 @@ import telebot
 
 from typing import Any, Callable, List, Optional, Set
 
-from deye_test_helper import DeyeTestHelper
-from deye_loggers import DeyeLoggers
-from telebot_user import TelebotUser
-from deye_register import DeyeRegister
-from testable_telebot import TestableTelebot
-from solarman_test_server import SolarmanTestServer
-from deye_exceptions import DeyeKnownException
-from telebot_fake_test_message import TelebotFakeTestMessage
+from src.users.telebot_user import TelebotUser
+from src.test.testable_telebot import TestableTelebot
+from src.test.telebot_fake_test_message import TelebotFakeTestMessage
+from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from common.exceptions.deye_exceptions import DeyeKnownException
 
 class TelebotBaseTestModule:
   def __init__(self, bot: TestableTelebot):

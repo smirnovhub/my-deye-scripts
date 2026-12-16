@@ -1,8 +1,9 @@
 from typing import Dict
 from datetime import timedelta
 from dataclasses import dataclass
-from deye_registers import DeyeRegisters
+
 from src.deye_proxy_config import DeyeProxyConfig
+from deye.src.registers.deye_registers import DeyeRegisters
 
 # Define register caching metadata class
 @dataclass

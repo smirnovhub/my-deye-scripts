@@ -3,11 +3,11 @@ import string
 
 from typing import List
 
-from telebot_test_users import TelebotTestUsers
-from solarman_test_server import SolarmanTestServer
-from deye_registers import DeyeRegisters
-from telebot_base_test_module import TelebotBaseTestModule
-from testable_telebot import TestableTelebot
+from src.users.telebot_test_users import TelebotTestUsers
+from src.test.testable_telebot import TestableTelebot
+from src.test.telebot_base_test_module import TelebotBaseTestModule
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.registers.deye_registers import DeyeRegisters
 
 class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
   """

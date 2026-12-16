@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
-from blackout_event_stage import BlackoutEventStage
-from blackout_scheduled_event import BlackoutScheduledEvent
+from common.blackout.schedule.blackout_event_stage import BlackoutEventStage
+from common.blackout.schedule.blackout_scheduled_event import BlackoutScheduledEvent
 
 @dataclass
 class BlackoutCurrentEvent(BlackoutScheduledEvent):

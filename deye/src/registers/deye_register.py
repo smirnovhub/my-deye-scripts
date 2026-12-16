@@ -3,10 +3,10 @@ from typing import Any, List, Optional
 from datetime import timedelta
 from abc import ABC, abstractmethod
 
-from deye_exceptions import DeyeNotImplementedException
-from deye_modbus_interactor import DeyeModbusInteractor
-from deye_register_average_type import DeyeRegisterAverageType
-from deye_register_group import DeyeRegisterGroup
+from common.exceptions.deye_exceptions import DeyeNotImplementedException
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 
 class DeyeRegister(ABC):
   @abstractmethod

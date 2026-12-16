@@ -2,9 +2,9 @@ import json
 
 from typing import List
 
-from env_utils import EnvUtils
-from ecoflow_device import EcoflowDevice
-from simple_singleton import singleton
+from deye.src.ecoflow.ecoflow_device import EcoflowDevice
+from common.utils.simple_singleton import singleton
+from common.utils.env_utils import EnvUtils
 
 @singleton
 class EcoflowDevices:

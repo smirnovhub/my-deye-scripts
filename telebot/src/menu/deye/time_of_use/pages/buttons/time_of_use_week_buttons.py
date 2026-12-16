@@ -1,8 +1,8 @@
-from telebot_buttons import *
-from time_of_use_data_holder import TimeOfUseDataHolder
-from telebot_navigation_page import TelebotNavigationPage
-from telebot_page_navigator import TelebotPageNavigator
-from time_of_use_switch_button_node import TimeOfUseSwitchButtonNode
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.telebot_navigation_page import TelebotNavigationPage
+from src.navigator.buttons.telebot_buttons import *
+from src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
+from src.menu.deye.time_of_use.buttons.time_of_use_switch_button_node import TimeOfUseSwitchButtonNode
 
 class TimeOfUseWeekButtons:
   def __init__(

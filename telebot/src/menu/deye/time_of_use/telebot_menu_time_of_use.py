@@ -2,20 +2,20 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
-from time_of_use_data_holder import TimeOfUseDataHolder
-from time_of_use_helper import TimeOfUseHelper
-from time_of_use_page_type import TimeOfUsePageType
-from time_of_use_enable_page import TimeOfUseEnablePage
-from time_of_use_hours_page import TimeOfUseHoursPage
-from time_of_use_main_page import TimeOfUseMainPage
-from time_of_use_edit_page import TimeOfUseEditPage
-from time_of_use_minutes_page import TimeOfUseMinutesPage
-from time_of_use_powers_page import TimeOfUsePowersPage
-from time_of_use_socs_page import TimeOfUseSocsPage
-from telebot_page_navigator import TelebotPageNavigator
-from telebot_menu_item import TelebotMenuItem
-from telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from time_of_use_undo_page import TimeOfUseUndoPage
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from src.menu.telebot_menu_item import TelebotMenuItem
+from src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
+from src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
+from src.menu.deye.time_of_use.pages.time_of_use_undo_page import TimeOfUseUndoPage
+from src.menu.deye.time_of_use.pages.time_of_use_socs_page import TimeOfUseSocsPage
+from src.menu.deye.time_of_use.pages.time_of_use_powers_page import TimeOfUsePowersPage
+from src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
+from src.menu.deye.time_of_use.pages.time_of_use_minutes_page import TimeOfUseMinutesPage
+from src.menu.deye.time_of_use.pages.time_of_use_main_page import TimeOfUseMainPage
+from src.menu.deye.time_of_use.pages.time_of_use_hours_page import TimeOfUseHoursPage
+from src.menu.deye.time_of_use.pages.time_of_use_enable_page import TimeOfUseEnablePage
+from src.menu.deye.time_of_use.pages.time_of_use_edit_page import TimeOfUseEditPage
 
 class TelebotMenuTimeOfUse(TelebotMenuItemHandlerAsync):
   def __init__(

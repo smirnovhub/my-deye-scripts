@@ -3,7 +3,6 @@
 import os
 import sys
 
-from typing import List
 from pathlib import Path
 
 current_path = Path(__file__).parent.resolve()
@@ -20,8 +19,8 @@ from common_modules import (
 settings_text = """{
   "python.pythonPath": ".venv/bin/python",
   "python.analysis.extraPaths": [
-    MODULES,
-    INCLUDES
+    "..",
+    !MODULES!
   ],
   "python.analysis.useImportHeuristic": true,
   "python.languageServer": "Pylance",
@@ -29,6 +28,7 @@ settings_text = """{
   "python.linting.pylintEnabled": true,
   "python.linting.flake8Enabled": false,
   "python.formatting.provider": "yapf",
+  "python.analysis.autoSearchPaths": false,
   "python.envFile": "${workspaceFolder}/.env",
   "python.analysis.diagnosticSeverityOverrides": {
     "reportArgumentType": "error",
@@ -59,24 +59,13 @@ spaces_around_default_or_named_assign = true
 spaces_before_comment = 1
 """
 
-def get_dirs(path: str, base_dirs: List[str]):
-  paths = []
-  for base in base_dirs:
-    for subdir in Path(os.path.join(path, base)).glob('**/'):
-      if subdir.is_dir() and not subdir.name.startswith('.') and subdir.name != '__pycache__':
-        next_path = str(subdir).replace(f'{path}{os.sep}', '')
-        paths.append(f'"{next_path}"')
-  return sorted(paths)
-
-def process(path: str, base_dirs: List[str]):
-  paths = get_dirs(path, base_dirs)
-  text = settings_text.replace('INCLUDES', ',\n    '.join(paths))
-
+def process(path: str):
   modules_path = os.path.relpath(modules_dir, Path.cwd() / path)
 
   modules_str = f'"{modules_path}",\n' + '    "' + modules_path + '/' + (
     f'",\n    "{modules_path}/'.join(modules)) + '"'
-  text = text.replace('MODULES', modules_str)
+  
+  text = settings_text.replace('!MODULES!', modules_str)
   text = text.replace('\\', '/')
 
   try:
@@ -97,15 +86,19 @@ def process(path: str, base_dirs: List[str]):
     print(f"Failed to write settings to: {os.path.abspath(style_path)}")
     print(str(e))
 
-process('.', ['common'])
-process('common', ['.'])
-process('data_collector', ['src', '../common', '../deye/src'])
-process('demoserver', ['src', '../common', '../deye/src'])
-process('deye', ['src', '../common'])
-process('deye_graph_generator', ['src', '../common'])
-process('deye_graph_server', ['src', '../common'])
-process('deyeproxy', ['src', '../common', '../deye/src'])
-process('deyestorage', ['src', '../common'])
-process('deyeweb', ['src', '../common', '../deye/src'])
-process('telebot', ['src', '../common', '../deye/src'])
-process('test', ['src', '../common', '../deye', '../deyestorage', '../telebot/src/test'])
+paths = [
+  'common',
+  'data_collector',
+  'demoserver',
+  'deye',
+  'deye_graph_generator',
+  'deye_graph_server',
+  'deyeproxy',
+  'deyestorage',
+  'deyeweb',
+  'telebot',
+  'test',
+]
+
+for path in paths:
+  process(path)

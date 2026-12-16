@@ -6,12 +6,12 @@ import logging
 from datetime import datetime
 from typing import IO, Any, Optional
 
-from deye_utils import DeyeUtils
-from deye_file_lock import DeyeFileLock
-from deye_base_locker import DeyeBaseLocker
-from deye_file_with_lock import DeyeFileWithLock
+from common.locker.deye_file_lock import DeyeFileLock
+from common.locker.deye_file_with_lock import DeyeFileWithLock
+from deye.src.locker.deye_base_locker import DeyeBaseLocker
+from deye.src.utils.deye_utils import DeyeUtils
 
-from lock_exceptions import (
+from common.exceptions.lock_exceptions import (
   DeyeLockTimeoutException,
   DeyeLockAlreadyAcquiredException,
   DeyeLockNotHeldException,

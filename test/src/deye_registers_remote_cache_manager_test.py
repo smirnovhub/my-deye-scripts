@@ -8,30 +8,23 @@ import unittest
 
 from pathlib import Path
 
-base_path = '../..'
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / base_path / 'modules').resolve()
+parent_path = current_path.parent.parent
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(parent_path))
+sys.path.append(str(parent_path / "deyestorage"))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(
-  current_path,
-  [
-    os.path.join(base_path, 'common'),
-    os.path.join(base_path, 'deye/src'),
-    os.path.join(base_path, 'deyestorage'),
-  ],
-)
+setup_modules()
 
-from deye_utils import DeyeUtils
-from deye_loggers import DeyeLoggers
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.solarman.cache.deye_registers_remote_cache_manager_async import DeyeRegistersRemoteCacheManagerAsync
+from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
+from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye_test_utils import DeyeTestUtils
-from deye_register_cache_data import DeyeRegisterCacheData
-from deye_registers_remote_cache_manager_async import DeyeRegistersRemoteCacheManagerAsync
-from http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
 def get_safe_file_name(string: str) -> str:
   return re.sub(r'[^a-zA-Z0-9-]+', '-', string).strip('-')

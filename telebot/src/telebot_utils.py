@@ -17,11 +17,11 @@ from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator
 from typing import Any, Dict, List, Optional, Sequence
 
-from telebot_buttons import *
-from env_utils import EnvUtils
-from common_utils import CommonUtils
-from button_style import ButtonStyle
-from telebot_constants import TelebotConstants
+from src.telebot_constants import TelebotConstants
+from src.navigator.buttons.telebot_buttons import *
+from src.navigator.buttons.button_style import ButtonStyle
+from common.utils.env_utils import EnvUtils
+from common.utils.common_utils import CommonUtils
 
 class TelebotUtils:
   @staticmethod

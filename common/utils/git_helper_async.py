@@ -4,8 +4,8 @@ import asyncio
 
 from typing import Dict, List, Optional, Tuple
 
-from deye_exceptions import DeyeValueException
-from git_exceptions import GitException
+from common.exceptions.deye_exceptions import DeyeValueException
+from common.exceptions.git_exceptions import GitException
 
 class GitHelperAsync:
   def __init__(self):

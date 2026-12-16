@@ -1,9 +1,9 @@
 from telebot.async_telebot import AsyncTeleBot
 
-from telebot_constants import TelebotConstants
-from telebot_menu_item import TelebotMenuItem
-from total_stat_registers import TotalStatRegisters
-from telebot_menu_all_base import TelebotMenuAllBase
+from src.telebot_constants import TelebotConstants
+from src.menu.telebot_menu_item import TelebotMenuItem
+from src.menu.deye.registers.total_stat_registers import TotalStatRegisters
+from src.menu.deye.all.telebot_menu_all_base import TelebotMenuAllBase
 
 class TelebotMenuAllTotalStat(TelebotMenuAllBase):
   def __init__(

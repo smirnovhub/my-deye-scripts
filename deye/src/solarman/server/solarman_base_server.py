@@ -5,6 +5,7 @@ import socketserver
 import asyncio
 import logging
 import platform
+
 from typing import Optional
 
 from umodbus.client.serial.redundancy_check import add_crc
@@ -19,7 +20,7 @@ from umodbus.functions import (
 
 from pysolarmanv5.pysolarmanv5 import CONTROL_CODE, PySolarmanV5, V5FrameError
 
-from mock_data_logger import MockDatalogger
+from deye.src.solarman.server.mock_data_logger import MockDatalogger
 
 _WIN_PLATFORM = True if platform.system() == "Windows" else False
 

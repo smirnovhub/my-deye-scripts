@@ -6,28 +6,20 @@ import logging
 
 from pathlib import Path
 
-base_path = '../..'
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / base_path / 'modules').resolve()
+parent_path = current_path.parent.parent
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(parent_path))
+sys.path.append(str(parent_path / "deyestorage"))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(
-  current_path,
-  [
-    'src',
-    os.path.join(base_path, 'deye'),
-    os.path.join(base_path, 'deyestorage'),
-    os.path.join(base_path, 'common'),
-  ],
-)
+setup_modules()
 
-from deye_utils import DeyeUtils
-from deye_loggers import DeyeLoggers
 from deye_test_utils import DeyeTestUtils
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.loggers.deye_loggers import DeyeLoggers
 
 from deye_registers_cache_test_base import main_test_read_logic
 from deye_registers_cache_test_base import main_test_write_logic
