@@ -81,6 +81,9 @@ class TelebotAuthHelper:
       return False
 
     user = self._users.get_allowed_user(user_id)
+    if user is None:
+      return False
+
     register_name = register_name.lstrip('/')
 
     for register in user.disabled_writable_registers:
