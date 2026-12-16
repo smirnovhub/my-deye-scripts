@@ -10,29 +10,22 @@ from queue import Queue
 from pathlib import Path
 from typing import List
 
-base_path = '../..'
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / base_path / 'modules').resolve()
+parent_path = current_path.parent.parent
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(parent_path))
+sys.path.append(str(parent_path / "deyestorage"))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(
-  current_path,
-  [
-    'src',
-    os.path.join(base_path, 'deye/src'),
-    os.path.join(base_path, 'common'),
-  ],
-)
+setup_modules()
 
-from env_utils import EnvUtils
-from deye_utils import DeyeUtils
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye_test_utils import DeyeTestUtils
-from deye_loggers import DeyeLoggers
-from deye_test_helper import DeyeTestHelper
+from common.utils.env_utils import EnvUtils
 
 DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
 
@@ -58,7 +51,7 @@ if not loggers.is_test_loggers:
 commands = [
   sys.executable,
   '-u',
-  os.path.join(base_path, 'telebot/deyetelebot.py'),
+  os.path.join('../..', 'telebot/deyetelebot.py'),
 ]
 
 log.info(f'Command to execute: {commands}')
