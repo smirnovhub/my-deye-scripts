@@ -15,13 +15,13 @@ parent_path = current_path.parent.parent
 os.chdir(current_path)
 
 sys.path.append(str(parent_path))
-sys.path.append(str(parent_path / "deyestorage"))
+sys.path.append(str(parent_path / "deye_storage"))
 
 from modules.common_modules import setup_modules
 
 setup_modules()
 
-from deyestorage.src.deye_storage_config import DeyeStorageConfig
+from deye_storage.src.deye_storage_config import DeyeStorageConfig
 from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye_test_utils import DeyeTestUtils
