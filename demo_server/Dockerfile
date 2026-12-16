@@ -41,10 +41,10 @@ WORKDIR $APP_DIR
 COPY --chown=$USER_NAME:$USER_NAME common/ ./common/
 COPY --chown=$USER_NAME:$USER_NAME deye/ ./deye/
 COPY --chown=$USER_NAME:$USER_NAME modules/ ./modules/
-COPY --chown=$USER_NAME:$USER_NAME demoserver/ ./demoserver/
+COPY --chown=$USER_NAME:$USER_NAME demo_server/ ./demo_server/
 
 # Set working directory
-WORKDIR $APP_DIR/demoserver
+WORKDIR $APP_DIR/demo_server
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1
@@ -53,4 +53,4 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE ${PORTS}
 
 # Starting the bot
-CMD ["python3", "demoserver.py"]
+CMD ["python3", "demo_server.py"]
