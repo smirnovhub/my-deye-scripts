@@ -15,7 +15,7 @@ parent_path = current_path.parent.parent
 
 os.chdir(current_path)
 sys.path.append(str(parent_path))
-sys.path.append(str(parent_path / "deyestorage"))
+sys.path.append(str(parent_path / "deye_storage"))
 
 from modules.common_modules import setup_modules
 

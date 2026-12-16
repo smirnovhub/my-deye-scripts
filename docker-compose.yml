@@ -12,8 +12,8 @@ services:
   deye-web:
     build:
       context: .
-      dockerfile: deyeweb/Dockerfile
-      target: deyeweb
+      dockerfile: deye_web/Dockerfile
+      target: deye_web
       args:
         PHP_VERSION: ${PHP_VERSION}
         PYTHON_VERSION: ${PYTHON_VERSION}
@@ -83,8 +83,8 @@ services:
   deye-back-server:
     build:
       context: .
-      dockerfile: deyeweb/Dockerfile
-      target: deyebackserver
+      dockerfile: deye_web/Dockerfile
+      target: deye_back_server
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
         DEYE_REPOSITORY_NAME: ${DEYE_REPOSITORY_NAME}
@@ -142,7 +142,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/backserver/${DEYE_REPOSITORY_NAME}/deyeweb/data
+      - deye_shared_volume:/home/backserver/${DEYE_REPOSITORY_NAME}/deye_web/data
 
   deye-data-collector:
     build:
@@ -327,7 +327,7 @@ services:
   deye-storage:
     build:
       context: .
-      dockerfile: deyestorage/Dockerfile
+      dockerfile: deye_storage/Dockerfile
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
     depends_on:
@@ -361,12 +361,12 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deyestorage/deyestorage/data
+      - deye_shared_volume:/home/deyestorage/deye_storage/data
 
   deye-proxy-master:
     build:
       context: .
-      dockerfile: deyeproxy/Dockerfile
+      dockerfile: deye_proxy/Dockerfile
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
     depends_on:
@@ -393,14 +393,14 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deyeproxy/deyeproxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   deye-proxy-slave1:
     profiles:
       - slave1
     build:
       context: .
-      dockerfile: deyeproxy/Dockerfile
+      dockerfile: deye_proxy/Dockerfile
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
     depends_on:
@@ -427,14 +427,14 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deyeproxy/deyeproxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   deye-proxy-slave2:
     profiles:
       - slave2
     build:
       context: .
-      dockerfile: deyeproxy/Dockerfile
+      dockerfile: deye_proxy/Dockerfile
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
     depends_on:
@@ -461,14 +461,14 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deyeproxy/deyeproxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   deye-proxy-slave3:
     profiles:
       - slave3
     build:
       context: .
-      dockerfile: deyeproxy/Dockerfile
+      dockerfile: deye_proxy/Dockerfile
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
     depends_on:
@@ -495,7 +495,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deyeproxy/deyeproxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   docker-socket-proxy:
     build:

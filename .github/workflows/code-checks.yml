@@ -59,17 +59,17 @@ jobs:
           mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
 
       - name: Run mypy for deye proxy
-        working-directory: deyeproxy
+        working-directory: deye_proxy
         run: |
           mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
 
       - name: Run mypy for deye storage
-        working-directory: deyestorage
+        working-directory: deye_storage
         run: |
           mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
 
       - name: Run mypy for deye web
-        working-directory: deyeweb
+        working-directory: deye_web
         run: |
           mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
 

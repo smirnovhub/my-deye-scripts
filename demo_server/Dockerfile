@@ -1,17 +1,13 @@
 ARG PYTHON_VERSION=unknown
 FROM python:${PYTHON_VERSION}
 
-ENV DEYE_LOG_NAME=deye-proxy
-ENV LOG_LEVEL=INFO
-ENV LOGGER_HOST=192.168.1.101
-ENV LOGGER_PORT=8899
-ENV PROXY_PORT=8899
-ENV MAX_CONCURRENT_CONNECTIONS=10
-ENV CONNECT_TIMEOUT=5
-ENV DATA_TIMEOUT=10
+ENV DEYE_LOG_NAME=demo-server
+
+# Set port number to listen on
+ARG PORTS="5000 5001"
 
 # Set username variable
-ARG USER_NAME=deyeproxy
+ARG USER_NAME=demoserver
 
 # Set application directory variable
 ARG APP_DIR=/home/$USER_NAME
@@ -29,8 +25,11 @@ RUN apt-get update && \
   ln -snf /usr/share/zoneinfo/$TIMEZONE /etc/localtime && \
   echo $TIMEZONE > /etc/timezone
 
+# Install required Python packages
+RUN pip install --no-cache-dir --break-system-packages aiohttp
+
 # Create user without password, with home directory
-RUN useradd -m -u 1673 -s /usr/sbin/nologin $USER_NAME
+RUN useradd -m -u 5555 -s /usr/sbin/nologin $USER_NAME
 
 # Switch to non-root user
 USER $USER_NAME
@@ -38,18 +37,20 @@ USER $USER_NAME
 # Set working directory
 WORKDIR $APP_DIR
 
+# Copy pre-configured configs to container
 COPY --chown=$USER_NAME:$USER_NAME common/ ./common/
 COPY --chown=$USER_NAME:$USER_NAME deye/ ./deye/
 COPY --chown=$USER_NAME:$USER_NAME modules/ ./modules/
-COPY --chown=$USER_NAME:$USER_NAME deyeproxy/ ./deyeproxy/
+COPY --chown=$USER_NAME:$USER_NAME demo_server/ ./demo_server/
 
 # Set working directory
-WORKDIR $APP_DIR/deyeproxy
+WORKDIR $APP_DIR/demo_server
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1
 
-# Expose proxy port
-EXPOSE $PROXY_PORT
+# Expose server ports
+EXPOSE ${PORTS}
 
-CMD ["python3", "deye_proxy.py"]
+# Starting the bot
+CMD ["python3", "demo_server.py"]

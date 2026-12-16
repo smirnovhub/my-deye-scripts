@@ -39,7 +39,7 @@ USER $USER_NAME
 WORKDIR $APP_DIR
 
 COPY --chown=$USER_NAME:$USER_NAME common/utils/ ./common/utils
-COPY --chown=$USER_NAME:$USER_NAME deyestorage/ ./deyestorage/
+COPY --chown=$USER_NAME:$USER_NAME deye_storage/ ./deye_storage/
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1
@@ -48,6 +48,6 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE $SERVER_PORT
 
 # Set working directory
-WORKDIR $APP_DIR/deyestorage
+WORKDIR $APP_DIR/deye_storage
 
-CMD ["python3", "deye_storage.py"]
+CMD ["python3", "deye_storage_server.py"]
