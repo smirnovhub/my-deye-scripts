@@ -142,7 +142,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/back_server/${DEYE_REPOSITORY_NAME}/deye_web/data
+      - deye_shared_volume:/home/backserver/${DEYE_REPOSITORY_NAME}/deye_web/data
 
   deye-data-collector:
     build:
@@ -361,7 +361,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deye_storage/deye_storage/data
+      - deye_shared_volume:/home/deyestorage/deye_storage/data
 
   deye-proxy-master:
     build:
@@ -393,7 +393,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deye_proxy/deye_proxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   deye-proxy-slave1:
     profiles:
@@ -427,7 +427,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deye_proxy/deye_proxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   deye-proxy-slave2:
     profiles:
@@ -461,7 +461,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deye_proxy/deye_proxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   deye-proxy-slave3:
     profiles:
@@ -495,7 +495,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/deye_proxy/deye_proxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   docker-socket-proxy:
     build:
