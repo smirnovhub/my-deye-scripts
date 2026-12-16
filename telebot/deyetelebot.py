@@ -80,7 +80,7 @@ async def main():
 
   try:
     from mytelebot import MyTelebot
-    from env_utils import EnvUtils
+    from common.utils.env_utils import EnvUtils
 
     asyncio_helper.RETRY_ON_ERROR = True
 
