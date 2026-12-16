@@ -10,14 +10,14 @@ import uvicorn
 import logging.config
 import multiprocessing
 
-from typing import AsyncGenerator, AsyncIterator, List
-
 from pathlib import Path
-from env_utils import EnvUtils
-from deye_logger import DeyeLogger
-from deye_test_helper import DeyeTestHelper
-from solarman_test_server import SolarmanTestServer
+from typing import AsyncGenerator, AsyncIterator, List
 from contextlib import asynccontextmanager, contextmanager, redirect_stdout
+
+from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.loggers.deye_logger import DeyeLogger
+from common.utils.env_utils import EnvUtils
 
 class DeyeTestUtils:
   storage_server_host = '127.0.0.1'
@@ -43,6 +43,7 @@ class DeyeTestUtils:
       os.environ[EnvUtils.DEYE_SLAVE_LOGGER_PORT.format(i)] = str(port)
 
     os.environ[EnvUtils.REMOTE_CACHE_SERVER_URL] = ""
+    os.environ[EnvUtils.STOP_SIGNAL] = "SIGUSR1"
 
   @staticmethod
   def turn_on_remote_cache() -> None:
@@ -111,7 +112,7 @@ class DeyeTestUtils:
         l = logging.getLogger(logger_name)
         l.propagate = False
 
-      from deye_storage import app
+      from deyestorage.deye_storage import app
 
       uvicorn.run(
         app,
@@ -123,7 +124,7 @@ class DeyeTestUtils:
         use_colors = False,
       )
     except Exception as e:
-      logger.error(f"Failed to run storage server: {e}")
+      logger.error(f"Failed to run storage server: {e}", exc_info = e)
       sys.exit(1)
 
   @staticmethod

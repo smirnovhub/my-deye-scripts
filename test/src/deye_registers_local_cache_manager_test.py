@@ -9,26 +9,19 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-base_path = '../..'
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / base_path / 'modules').resolve()
+parent_path = current_path.parent.parent
 
 os.chdir(current_path)
-sys.path.append(str(modules_path))
+sys.path.append(str(parent_path))
 
-from common_modules import import_dirs
+from modules.common_modules import setup_modules
 
-import_dirs(
-  current_path,
-  [
-    os.path.join(base_path, 'common'),
-    os.path.join(base_path, 'deye/src'),
-  ],
-)
+setup_modules()
 
-from deye_exceptions import DeyeCacheException
-from deye_register_cache_data import DeyeRegisterCacheData
-from deye_registers_local_cache_manager_async import DeyeRegistersLocalCacheManagerAsync
+from common.exceptions.deye_exceptions import DeyeCacheException
+from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
+from deye.src.solarman.cache.deye_registers_local_cache_manager_async import DeyeRegistersLocalCacheManagerAsync
 
 class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
   # Annotations for mypy
@@ -44,7 +37,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
 
     # Patch the lock_path BEFORE initializing the manager
     # This redirects all DeyeUtils and path logic to our temp folder
-    self.patcher = patch('deye_file_lock.DeyeFileLock.lock_path', self.temp_dir.name)
+    self.patcher = patch('common.locker.deye_file_lock.DeyeFileLock.lock_path', self.temp_dir.name)
     self.patcher.start()
 
     self.name = 'test_inverter'
