@@ -6,14 +6,14 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import Optional
 
-from src.navigator.buttons.telebot_buttons import *
-from common.utils.env_utils import EnvUtils
-from common.utils.common_utils import CommonUtils
-from common.utils.git_helper_async import GitHelperAsync
 from src.telebot_utils import TelebotUtils
 from src.telebot_constants import TelebotConstants
+from src.navigator.buttons.telebot_buttons import *
 from src.choices.telebot_user_choices import UserChoices
 from src.choices.countdown_with_cancel import CountdownWithCancel
+from common.utils.git_helper_async import GitHelperAsync
+from common.utils.env_utils import EnvUtils
+from common.utils.common_utils import CommonUtils
 
 class TelebotLocalUpdateCheckerAsync:
   """

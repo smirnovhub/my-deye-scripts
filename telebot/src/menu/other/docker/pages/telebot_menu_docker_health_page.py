@@ -3,14 +3,14 @@ import telebot
 from enum import Enum
 from typing import List, cast
 
-from src.navigator.buttons.telebot_buttons import *
-from src.rich_messages.cell_align import CellAlign
 from src.rich_messages.table_cell import TableCell
-from src.menu.other.docker.docker_ui_state import DockerUiState
-from src.menu.other.docker.pages.docker_page_type import DockerPageType
-from src.menu.other.docker.docker_container_dto import DockerContainerDto
+from src.rich_messages.cell_align import CellAlign
+from src.navigator.buttons.telebot_buttons import *
 from src.menu.other.docker.pages.telebot_menu_docker_base_page import TelebotMenuDockerBasePage
+from src.menu.other.docker.pages.docker_page_type import DockerPageType
+from src.menu.other.docker.docker_ui_state import DockerUiState
 from src.menu.other.docker.docker_containers_helper import PrintableContainerHealthRowDto
+from src.menu.other.docker.docker_container_dto import DockerContainerDto
 
 class TelebotMenuDockerHealthPage(TelebotMenuDockerBasePage[PrintableContainerHealthRowDto]):
   def __init__(

@@ -3,10 +3,10 @@ import telebot
 from enum import Enum
 from typing import List, Union
 
-from src.navigator.buttons.telebot_buttons import *
-from src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
 from src.navigator.telebot_page_navigator import TelebotPageNavigator
 from src.navigator.telebot_navigation_page import TelebotNavigationPage
+from src.navigator.buttons.telebot_buttons import *
+from src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
 from src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from common.graphs.deye_graph_group_data import DeyeGraphGroupData
 

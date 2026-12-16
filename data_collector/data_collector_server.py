@@ -17,14 +17,14 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from common.utils.async_ticker import AsyncTicker
-from common.utils.common_utils import CommonUtils
-from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
-from common.utils.log_utils import LogUtils
-from common.utils.telegram_send_message_async import TelegramAsync
-from deye.src.utils.deye_utils import DeyeUtils
-from src.data_collector import DataCollector
 from src.data_collector_config import DataCollectorConfig
+from src.data_collector import DataCollector
+from deye.src.utils.deye_utils import DeyeUtils
+from common.utils.telegram_send_message_async import TelegramAsync
+from common.utils.log_utils import LogUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.common_utils import CommonUtils
+from common.utils.async_ticker import AsyncTicker
 
 config = DataCollectorConfig()
 

@@ -1,9 +1,9 @@
 from src.front.deye_web_base_section import DeyeWebBaseSection
-from src.deye_web_color import DeyeWebColor
-from src.deye_web_constants import DeyeWebConstants
-from src.back.deye_web_remote_command import DeyeWebRemoteCommand
-from src.deye_web_section import DeyeWebSection
 from src.deye_web_utils import DeyeWebUtils
+from src.deye_web_section import DeyeWebSection
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_color import DeyeWebColor
+from src.back.deye_web_remote_command import DeyeWebRemoteCommand
 
 class DeyeWebServiceSection(DeyeWebBaseSection):
   def __init__(self):

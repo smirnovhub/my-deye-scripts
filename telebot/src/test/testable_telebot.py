@@ -8,8 +8,8 @@ from telebot.async_telebot import AsyncTeleBot
 from dataclasses import dataclass
 from typing import List, Optional, Union
 
-from src.telebot_constants import TelebotConstants
 from src.test.telebot_fake_test_message import TelebotFakeTestMessage
+from src.telebot_constants import TelebotConstants
 from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 
 @dataclass

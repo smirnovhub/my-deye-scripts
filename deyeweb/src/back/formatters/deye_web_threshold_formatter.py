@@ -1,13 +1,13 @@
 from typing import Any, List, Optional
 
-from deye.src.registers.deye_register import DeyeRegister
-from deye.src.registers.deye_registers import DeyeRegisters
-from src.deye_web_color import DeyeWebColor
 from src.deye_web_utils import DeyeWebUtils
-from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from src.deye_web_constants import DeyeWebConstants
-from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from src.deye_web_color import DeyeWebColor
 from src.back.formatters.deye_web_base_formatter import DeyeWebBaseFormatter
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebThresholdFormatter(DeyeWebBaseFormatter):
   def __init__(

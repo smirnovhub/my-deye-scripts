@@ -26,7 +26,6 @@ Usage:
     Example:
         $ LOGGER_HOST=1.2.3.4 python3 deyeproxy.py
 """
-import os
 import sys
 import time
 import errno
@@ -37,12 +36,9 @@ import threading
 
 from typing import Tuple, Optional
 
-utils_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../common/utils"))
-sys.path.append(utils_path)
-
-from log_utils import LogUtils
-from common_utils import CommonUtils
 from src.deye_proxy_config import DeyeProxyConfig
+from common.utils.log_utils import LogUtils
+from common.utils.common_utils import CommonUtils
 
 class SolarmanReadWriteProxy:
   def __init__(

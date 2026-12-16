@@ -1,9 +1,9 @@
 from typing import List
 
-from deye.src.registers.deye_register import DeyeRegister
+from src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
 from src.deye_web_section import DeyeWebSection
 from deye.src.registers.deye_registers import DeyeRegisters
-from src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebInfoSection(DeyeWebBaseInfoSection):
   def __init__(self, registers: DeyeRegisters):

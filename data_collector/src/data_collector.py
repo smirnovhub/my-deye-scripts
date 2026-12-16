@@ -8,14 +8,14 @@ from typing import Any, Dict, List, Optional
 from pathlib import Path
 from datetime import datetime
 
-from common.locker.deye_file_with_lock_async import DeyeFileWithLockAsync
-from src.data_collector_config import DataCollectorConfig
 from src.data_collector_registers import DataCollectorRegisters
-from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye.src.registers.deye_registers import DeyeRegisters
-from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
-from deye.src.registers.enum.deye_grid_state import DeyeGridState
+from src.data_collector_config import DataCollectorConfig
 from deye.src.utils.deye_csv_utils import DeyeCsvUtils
+from deye.src.registers.enum.deye_grid_state import DeyeGridState
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from common.locker.deye_file_with_lock_async import DeyeFileWithLockAsync
 
 class DataCollector:
   def __init__(self, config: DataCollectorConfig):

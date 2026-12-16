@@ -3,13 +3,13 @@ import telebot
 from enum import Enum
 from typing import Any, Union
 
-from src.navigator.buttons.telebot_buttons import *
 from src.navigator.telebot_page_navigator import TelebotPageNavigator
-from src.menu.deye.time_of_use.pages.buttons.time_of_use_ask_data import TimeOfUseAskData
-from src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
-from src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
-from src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
 from src.navigator.telebot_navigation_page import TelebotNavigationPage
+from src.navigator.buttons.telebot_buttons import *
+from src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
+from src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
+from src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
+from src.menu.deye.time_of_use.pages.buttons.time_of_use_ask_data import TimeOfUseAskData
 
 class TimeOfUseUndoPage(TelebotNavigationPage):
   def __init__(

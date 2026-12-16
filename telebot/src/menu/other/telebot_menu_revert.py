@@ -5,15 +5,15 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List
 
-from src.navigator.buttons.telebot_buttons import *
-from common.utils.git_helper_async import GitHelperAsync
-from common.utils.common_utils import CommonUtils
 from src.telebot_utils import TelebotUtils
+from src.navigator.buttons.telebot_buttons import *
+from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from src.menu.telebot_menu_item import TelebotMenuItem
 from src.choices.telebot_user_choices import UserChoices
 from src.choices.telebot_advanced_choice import AdvancedChoice
 from src.choices.countdown_with_cancel import CountdownWithCancel
-from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from common.utils.git_helper_async import GitHelperAsync
+from common.utils.common_utils import CommonUtils
 
 class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
   def __init__(

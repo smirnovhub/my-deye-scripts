@@ -3,16 +3,16 @@ import telebot
 from telebot.async_telebot import AsyncTeleBot
 
 from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from src.menu.telebot_menu_item import TelebotMenuItem
 from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
-from src.menu.deye.battery_settings.battery_settings_registers import BatterySettingsRegisters
 from src.menu.deye.battery_settings.pages.battery_settings_socs_page import BatterySettingsSocsPage
+from src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
 from src.menu.deye.battery_settings.pages.battery_settings_main_page import BatterySettingsMainPage
 from src.menu.deye.battery_settings.pages.battery_settings_edit_page import BatterySettingsEditPage
+from src.menu.deye.battery_settings.battery_settings_registers import BatterySettingsRegisters
 from src.menu.deye.battery_settings.battery_settings_data import BatterySettingsData
-from src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
-from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 
 class TelebotMenuBatterySettings(TelebotMenuItemHandlerAsync):
   def __init__(

@@ -1,14 +1,14 @@
 from typing import List
 
-from src.deye_web_color import DeyeWebColor
-from src.deye_web_constants import DeyeWebConstants
-from src.deye_web_section import DeyeWebSection
-from src.deye_web_utils import DeyeWebUtils
-from deye.src.registers.deye_register import DeyeRegister
-from src.deye_web_section import DeyeWebSection
-from deye.src.registers.deye_registers import DeyeRegisters
-from src.back.deye_web_remote_command import DeyeWebRemoteCommand
 from src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
+from src.deye_web_utils import DeyeWebUtils
+from src.deye_web_section import DeyeWebSection
+from src.deye_web_section import DeyeWebSection
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_color import DeyeWebColor
+from src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebForecastSection(DeyeWebBaseInfoSection):
   def __init__(self, registers: DeyeRegisters):

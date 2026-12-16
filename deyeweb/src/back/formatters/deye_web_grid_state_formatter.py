@@ -1,10 +1,10 @@
-from deye.src.registers.enum.deye_grid_state import DeyeGridState
-from deye.src.registers.deye_register import DeyeRegister
-from src.deye_web_color import DeyeWebColor
-from src.deye_web_constants import DeyeWebConstants
 from src.deye_web_utils import DeyeWebUtils
-from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_color import DeyeWebColor
 from src.back.formatters.deye_web_base_formatter import DeyeWebBaseFormatter
+from deye.src.registers.enum.deye_grid_state import DeyeGridState
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebGridStateFormatter(DeyeWebBaseFormatter):
   def format_register(

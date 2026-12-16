@@ -2,8 +2,8 @@ import threading
 
 from typing import Dict
 
-from common.utils.simple_singleton import singleton
 from src.deye_web_utils import DeyeWebUtils
+from common.utils.simple_singleton import singleton
 
 @singleton
 class DeyeWebStyleManager:

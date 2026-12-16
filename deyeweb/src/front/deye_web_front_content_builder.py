@@ -2,11 +2,11 @@ import traceback
 
 from typing import List
 
+from src.front.deye_web_style_manager import DeyeWebStyleManager
+from src.front.deye_web_sections_holder import DeyeWebSectionsHolder
+from src.front.deye_web_base_section import DeyeWebBaseSection
 from src.deye_web_utils import DeyeWebUtils
 from src.deye_web_constants import DeyeWebConstants
-from src.front.deye_web_base_section import DeyeWebBaseSection
-from src.front.deye_web_sections_holder import DeyeWebSectionsHolder
-from src.front.deye_web_style_manager import DeyeWebStyleManager
 from src.back.deye_web_remote_command import DeyeWebRemoteCommand
 
 class DeyeWebFrontContentBuilder:

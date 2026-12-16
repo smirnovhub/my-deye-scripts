@@ -1,11 +1,11 @@
 from typing import Any
 
-from deye.src.registers.deye_register import DeyeRegister
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_color import DeyeWebColor
+from src.back.formatters.deye_web_threshold_formatter import DeyeWebThresholdFormatter
 from deye.src.registers.enum.deye_grid_state import DeyeGridState
 from deye.src.registers.deye_registers import DeyeRegisters
-from src.deye_web_color import DeyeWebColor
-from src.deye_web_constants import DeyeWebConstants
-from src.back.formatters.deye_web_threshold_formatter import DeyeWebThresholdFormatter
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebGridPowerFormatter(DeyeWebThresholdFormatter):
   def __init__(

@@ -15,9 +15,9 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from common.utils.env_utils import EnvUtils
-from common.utils.log_utils import LogUtils
 from src.deye_web_dependency_provider import DeyeWebDependencyProvider
+from common.utils.log_utils import LogUtils
+from common.utils.env_utils import EnvUtils
 
 async def main():
   log_name = EnvUtils.get_log_name()

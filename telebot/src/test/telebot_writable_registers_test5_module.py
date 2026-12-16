@@ -1,10 +1,10 @@
 from typing import List
 
 from src.users.telebot_test_users import TelebotTestUsers
-from deye.src.registers.deye_registers import DeyeRegisters
-from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
-from src.test.telebot_base_test_module import TelebotBaseTestModule
 from src.test.testable_telebot import TestableTelebot
+from src.test.telebot_base_test_module import TelebotBaseTestModule
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.registers.deye_registers import DeyeRegisters
 
 class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
   """

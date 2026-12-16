@@ -14,10 +14,10 @@ os.chdir(current_path)
 sys.path.append(str(current_path.parent))
 
 from graph_generator import GraphGenerator
-from common.utils.log_utils import LogUtils
-from common.utils.async_ticker import AsyncTicker
 from src.graph_generator_config import GraphGeneratorConfig
+from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.async_ticker import AsyncTicker
 
 config = GraphGeneratorConfig()
 

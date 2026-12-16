@@ -5,9 +5,9 @@ from typing import Dict, Optional, TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
   from src.front.deye_web_front_content_builder import DeyeWebFrontContentBuilder
-  from src.back.deye_web_params_processor import DeyeWebParamsProcessor
-  from src.deye_web_constants import DeyeWebConstants
   from src.deye_web_utils import DeyeWebUtils
+  from src.deye_web_constants import DeyeWebConstants
+  from src.back.deye_web_params_processor import DeyeWebParamsProcessor
   from common.exceptions.deye_exceptions import DeyeKnownException
 
 class DeyeWebDependencyProvider:

@@ -2,17 +2,17 @@ import json
 
 from typing import Dict, List
 
-from common.utils.env_utils import EnvUtils
-from deye.src.registers.deye_register import DeyeRegister
-from src.deye_web_utils import DeyeWebUtils
-from src.deye_web_color import DeyeWebColor
-from deye.src.loggers.deye_loggers import DeyeLoggers
-from src.deye_web_constants import DeyeWebConstants
 from src.front.deye_web_style_manager import DeyeWebStyleManager
-from src.back.configs.deye_web_formatters_config import DeyeWebFormattersConfig
+from src.deye_web_utils import DeyeWebUtils
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_color import DeyeWebColor
 from src.back.deye_web_remote_command import DeyeWebRemoteCommand
 from src.back.configs.deye_web_selections_config import DeyeWebSelectionsConfig
+from src.back.configs.deye_web_formatters_config import DeyeWebFormattersConfig
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from common.utils.env_utils import EnvUtils
 
 class DeyeWebBaseSelectionBuilder:
   def __init__(self, confirm = False):

@@ -4,9 +4,9 @@ import telebot
 from enum import Enum, auto
 from typing import List, Union
 
-from src.navigator.buttons.telebot_buttons import *
-from src.navigator.telebot_navigation_page import TelebotNavigationPage
 from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.telebot_navigation_page import TelebotNavigationPage
+from src.navigator.buttons.telebot_buttons import *
 
 class AdvancedChoicePageType(Enum):
   main = auto()

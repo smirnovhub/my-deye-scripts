@@ -5,15 +5,15 @@ import asyncio
 import websockets
 import json
 
-from telebot.async_telebot import AsyncTeleBot
-
 from datetime import timedelta
 from enum import Enum
 from typing import TYPE_CHECKING, Any, Dict, List, Optional, Type, Union, cast, Callable, Awaitable
 
+from telebot.async_telebot import AsyncTeleBot
 from telebot.asyncio_handler_backends import BaseMiddleware
-from src.telebot_async_step_manager import TelebotAsyncStepManager
+
 from src.telebot_utils import TelebotUtils
+from src.telebot_async_step_manager import TelebotAsyncStepManager
 from common.utils.async_rlock import AsyncRLock
 
 if TYPE_CHECKING:

@@ -2,13 +2,13 @@ import json
 
 from typing import List
 
-from common.utils.env_utils import EnvUtils
-from deye.src.registers.deye_register import DeyeRegister
-from src.deye_web_section import DeyeWebSection
-from src.deye_web_utils import DeyeWebUtils
-from src.deye_web_constants import DeyeWebConstants
 from src.front.deye_web_registers_section import DeyeWebRegistersSection
+from src.deye_web_utils import DeyeWebUtils
+from src.deye_web_section import DeyeWebSection
+from src.deye_web_constants import DeyeWebConstants
 from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.deye_register import DeyeRegister
+from common.utils.env_utils import EnvUtils
 
 class DeyeWebBaseInfoSection(DeyeWebRegistersSection):
   def __init__(self, section: DeyeWebSection, only_master: bool = False):

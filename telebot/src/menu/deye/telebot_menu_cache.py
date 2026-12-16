@@ -2,9 +2,9 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
+from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from src.menu.telebot_menu_item import TelebotMenuItem
 from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
-from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 
 class TelebotMenuCache(TelebotMenuItemHandlerAsync):

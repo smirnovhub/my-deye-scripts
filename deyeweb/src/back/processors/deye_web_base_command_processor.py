@@ -1,17 +1,17 @@
 from typing import Any, Dict, List
 from abc import ABC, abstractmethod
 
-from deye.src.registers.deye_register import DeyeRegister
-from src.deye_web_color import DeyeWebColor
-from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
-from src.back.configs.deye_web_formatters_config import DeyeWebFormattersConfig
-from src.back.deye_web_remote_command import DeyeWebRemoteCommand
-from src.front.deye_web_sections_holder import DeyeWebSectionsHolder
-from src.back.configs.deye_web_selections_config import DeyeWebSelectionsConfig
-from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
-from src.back.configs.deye_web_selections_builder_config import DeyeWebSelectionsBuilderConfig
 from src.front.deye_web_style_manager import DeyeWebStyleManager
+from src.front.deye_web_sections_holder import DeyeWebSectionsHolder
+from src.deye_web_color import DeyeWebColor
+from src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from src.back.configs.deye_web_selections_config import DeyeWebSelectionsConfig
+from src.back.configs.deye_web_selections_builder_config import DeyeWebSelectionsBuilderConfig
+from src.back.configs.deye_web_formatters_config import DeyeWebFormattersConfig
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.loggers.deye_loggers import DeyeLoggers
 
 class DeyeWebBaseCommandProcessor(ABC):
   def __init__(

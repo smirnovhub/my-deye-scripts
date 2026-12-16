@@ -1,6 +1,7 @@
 from telebot.async_telebot import AsyncTeleBot
-from src.menu.deye.registers.master_info_registers import MasterInfoRegisters
+
 from src.menu.telebot_menu_item import TelebotMenuItem
+from src.menu.deye.registers.master_info_registers import MasterInfoRegisters
 from src.menu.deye.master.telebot_menu_master_base import TelebotMenuMasterBase
 
 class TelebotMenuMasterInfo(TelebotMenuMasterBase):

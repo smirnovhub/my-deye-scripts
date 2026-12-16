@@ -3,13 +3,13 @@ import telebot
 from abc import ABC, abstractmethod
 from typing import Any, List, Union, Generic, TypeVar
 
+from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.telebot_navigation_page import TelebotNavigationPage
 from src.navigator.buttons.telebot_buttons import *
 from src.menu.other.docker.pages.docker_page_type import DockerPageType
 from src.menu.other.docker.docker_ui_state import DockerUiState
-from src.menu.other.docker.docker_container_dto import DockerContainerDto
-from src.navigator.telebot_navigation_page import TelebotNavigationPage
-from src.navigator.telebot_page_navigator import TelebotPageNavigator
 from src.menu.other.docker.docker_containers_helper import DockerContainersHelper
+from src.menu.other.docker.docker_container_dto import DockerContainerDto
 
 RowDtoT = TypeVar("RowDtoT")
 

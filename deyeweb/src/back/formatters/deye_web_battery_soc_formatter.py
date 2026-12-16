@@ -1,9 +1,9 @@
-from deye.src.registers.deye_register import DeyeRegister
-from src.deye_web_color import DeyeWebColor
-from src.deye_web_constants import DeyeWebConstants
 from src.deye_web_utils import DeyeWebUtils
-from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from src.deye_web_constants import DeyeWebConstants
+from src.deye_web_color import DeyeWebColor
 from src.back.formatters.deye_web_threshold_formatter import DeyeWebThresholdFormatter
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebBatterySocFormatter(DeyeWebThresholdFormatter):
   def __init__(

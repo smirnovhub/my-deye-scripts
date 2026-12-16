@@ -17,11 +17,11 @@ current_path = Path(__file__).parent.resolve()
 os.chdir(current_path)
 sys.path.append(str(current_path.parent))
 
-from common.utils.common_utils import CommonUtils
-from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
-from common.utils.log_utils import LogUtils
-from src.deye_graph_manager import DeyeGraphManager
 from src.deye_graph_server_config import DeyeGraphServerConfig
+from src.deye_graph_manager import DeyeGraphManager
+from common.utils.log_utils import LogUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.common_utils import CommonUtils
 
 config = DeyeGraphServerConfig()
 

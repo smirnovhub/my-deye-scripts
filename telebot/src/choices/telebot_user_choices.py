@@ -5,8 +5,8 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List, Union
 
-from src.navigator.buttons.telebot_buttons import *
 from src.navigator.telebot_page_navigator import TelebotPageNavigator
+from src.navigator.buttons.telebot_buttons import *
 from src.choices.telebot_user_choices_page import UserChoicePage
 
 class UserChoices:

@@ -3,10 +3,10 @@ import json
 from typing import Dict
 from dataclasses import dataclass
 
-from common.utils.env_utils import EnvUtils
+from src.deye_web_constants import DeyeWebConstants
 from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.registers.deye_register import DeyeRegister
-from src.deye_web_constants import DeyeWebConstants
+from common.utils.env_utils import EnvUtils
 
 @dataclass
 class FormattedValue:

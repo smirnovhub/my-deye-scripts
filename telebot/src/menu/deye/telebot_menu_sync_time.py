@@ -5,18 +5,18 @@ from telebot.async_telebot import AsyncTeleBot
 
 from datetime import datetime
 
-from deye.src.utils.deye_utils import DeyeUtils
-from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from src.telebot_utils import TelebotUtils
-from deye.src.registers.deye_register import DeyeRegister
-from deye.src.registers.deye_registers import DeyeRegisters
-from deye.src.registers.deye_custom_single_registers import DeyeCustomSingleRegisters
 from src.telebot_constants import TelebotConstants
-from src.menu.telebot_menu_item import TelebotMenuItem
-from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from src.menu.telebot_menu_item import TelebotMenuItem
+from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from src.choices.telebot_user_choices import UserChoices
 from src.choices.telebot_command_choice import CommandChoice
+from deye.src.utils.deye_utils import DeyeUtils
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_custom_single_registers import DeyeCustomSingleRegisters
 
 class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
   def __init__(
