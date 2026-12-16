@@ -41,10 +41,10 @@ WORKDIR $APP_DIR
 COPY --chown=$USER_NAME:$USER_NAME common/ ./common/
 COPY --chown=$USER_NAME:$USER_NAME deye/ ./deye/
 COPY --chown=$USER_NAME:$USER_NAME modules/ ./modules/
-COPY --chown=$USER_NAME:$USER_NAME deyeproxy/ ./deyeproxy/
+COPY --chown=$USER_NAME:$USER_NAME deye_proxy/ ./deye_proxy/
 
 # Set working directory
-WORKDIR $APP_DIR/deyeproxy
+WORKDIR $APP_DIR/deye_proxy
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1

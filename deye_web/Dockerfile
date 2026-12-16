@@ -1,7 +1,7 @@
 ARG PHP_VERSION=unknown
 ARG PYTHON_VERSION=unknown
 
-FROM php:${PHP_VERSION} AS baseweb
+FROM php:${PHP_VERSION} AS base_web
 
 # Repository settings
 ARG DEYE_REPOSITORY_NAME
@@ -10,7 +10,7 @@ ARG DEYE_REPOSITORY_BRANCH
 
 ARG DEYE_GRAPHS_DIR
 
-ENV GRAPHS_PATH="/var/www/${DEYE_REPOSITORY_NAME}/deyeweb/data/${DEYE_GRAPHS_DIR}"
+ENV GRAPHS_PATH="/var/www/${DEYE_REPOSITORY_NAME}/deye_web/data/${DEYE_GRAPHS_DIR}"
 
 # Set application directory variable
 ARG APP_DIR=/var/www
@@ -51,11 +51,11 @@ RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPOSITORY_N
 COPY --chmod=755 common/utils/hourly_log_rotator.py /usr/local/bin/
 
 # Find and copy only files from the icons directory to the parent directory
-RUN find $DEYE_REPOSITORY_NAME/deyeweb/images/icons/ -maxdepth 1 -type f -exec cp {} $DEYE_REPOSITORY_NAME/deyeweb/ \;
+RUN find $DEYE_REPOSITORY_NAME/deye_web/images/icons/ -maxdepth 1 -type f -exec cp {} $DEYE_REPOSITORY_NAME/deye_web/ \;
 
 # Create symlink
 RUN rm -rf /var/www/html && \
-  ln -s $DEYE_REPOSITORY_NAME/deyeweb html
+  ln -s $DEYE_REPOSITORY_NAME/deye_web html
 
 # Enable Apache rewrite module (common for PHP apps)
 RUN a2enmod rewrite && \
@@ -73,12 +73,12 @@ RUN openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
   -addext "basicConstraints=CA:FALSE"
 
 # Copy proxy configuration
-COPY deyeweb/apache/apache-proxy-settings.conf /etc/apache2/conf-available/apache-proxy-settings.conf
+COPY deye_web/apache/apache-proxy-settings.conf /etc/apache2/conf-available/apache-proxy-settings.conf
 
 # Copy custom logs configuration
 # It also includes our ssl configuration
-COPY deyeweb/apache/apache-custom-log.conf /etc/apache2/sites-available/apache-custom-log.conf
-COPY deyeweb/apache/apache-custom-log-ssl.conf /etc/apache2/sites-available/apache-custom-log-ssl.conf
+COPY deye_web/apache/apache-custom-log.conf /etc/apache2/sites-available/apache-custom-log.conf
+COPY deye_web/apache/apache-custom-log-ssl.conf /etc/apache2/sites-available/apache-custom-log-ssl.conf
 
 # Enable our custom logging and ssl certificates
 RUN a2dissite 000-default && \
@@ -87,7 +87,7 @@ RUN a2dissite 000-default && \
   a2ensite apache-custom-log-ssl
 
 # Copy and prepare the entrypoint script
-COPY --chmod=755 deyeweb/entrypoint.sh /usr/local/bin/
+COPY --chmod=755 deye_web/entrypoint.sh /usr/local/bin/
 
 # Set proper permissions for Apache
 RUN chown -R www-data:www-data $DEYE_REPOSITORY_NAME
@@ -107,26 +107,26 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # Redeclare the default command for php-apache images
 CMD ["apache2-foreground"]
 
-###############
-### deyeweb ###
-###############
+################
+### deye_web ###
+################
 
-FROM baseweb AS deyeweb
+FROM base_web AS deye_web
 ENV DEYE_LOG_NAME=deye-web
 
-###############
-### demoweb ###
-###############
+################
+### demo_web ###
+################
 
-FROM baseweb AS demoweb
+FROM base_web AS demo_web
 
 ENV DEYE_LOG_NAME=demo-web
 
-######################
-### deyebackserver ###
-######################
+########################
+### deye_back_server ###
+########################
 
-FROM python:${PYTHON_VERSION} AS deyebackserver
+FROM python:${PYTHON_VERSION} AS deye_back_server
 
 ENV DEYE_LOG_NAME=back-server
 
@@ -183,11 +183,11 @@ EXPOSE $SERVER_PORT
 ENV PYTHONUNBUFFERED=1
 
 # Set working directory
-WORKDIR $APP_DIR/$DEYE_REPOSITORY_NAME/deyeweb
+WORKDIR $APP_DIR/$DEYE_REPOSITORY_NAME/deye_web
 
 # Use tini as an init process to properly reap zombie processes (PID 1 problem).
 # This prevents processes from lingering in a <zombie> state when
 # the Python parent doesn't or can't collect their exit status.
 ENTRYPOINT ["/usr/bin/tini", "--"]
 
-CMD ["python3", "backserver.py"]
+CMD ["python3", "back_server.py"]
