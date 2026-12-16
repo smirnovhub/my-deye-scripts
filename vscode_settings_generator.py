@@ -89,13 +89,13 @@ def process(path: str):
 paths = [
   'common',
   'data_collector',
-  'demoserver',
+  'demo_server',
   'deye',
   'deye_graph_generator',
   'deye_graph_server',
-  'deyeproxy',
-  'deyestorage',
-  'deyeweb',
+  'deye_proxy',
+  'deye_storage',
+  'deye_web',
   'telebot',
   'test',
 ]
