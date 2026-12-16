@@ -1,7 +1,7 @@
 import threading
 import traceback
 
-from typing import Dict, Optional, TYPE_CHECKING, Any
+from typing import Dict, Optional, TYPE_CHECKING, Any, Type
 
 if TYPE_CHECKING:
   from src.front.deye_web_front_content_builder import DeyeWebFrontContentBuilder
@@ -71,7 +71,7 @@ class DeyeWebDependencyProvider:
         return None
 
   @property
-  def constants(self) -> Optional['DeyeWebConstants']:
+  def constants(self) -> Optional[Type['DeyeWebConstants']]:
     if self._constants_class:
       return self._constants_class
 
@@ -87,7 +87,7 @@ class DeyeWebDependencyProvider:
         return None
 
   @property
-  def utils(self) -> Optional['DeyeWebUtils']:
+  def utils(self) -> Optional[Type['DeyeWebUtils']]:
     if self._utils_class:
       return self._utils_class
 
@@ -103,7 +103,7 @@ class DeyeWebDependencyProvider:
         return None
 
   @property
-  def known_exception(self) -> Optional['DeyeKnownException']:
+  def known_exception(self) -> Optional[Type['DeyeKnownException']]:
     if self._known_exception_class:
       return self._known_exception_class
 

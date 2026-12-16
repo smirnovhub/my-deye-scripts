@@ -9,6 +9,9 @@ from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheDa
 from deye.src.solarman.cache.deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
 
 class DeyeModbusInteractor:
+  # To make mypy happy
+  _registers: Dict[int, DeyeRegisterCacheData]
+
   def __init__(
     self,
     logger: DeyeLogger,

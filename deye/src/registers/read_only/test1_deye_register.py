@@ -1,6 +1,6 @@
 import random
 
-from typing import Any, Optional
+from typing import Any, List, Optional
 from datetime import timedelta
 
 from deye.src.registers.base_deye_register import BaseDeyeRegister
@@ -26,7 +26,7 @@ class Test1DeyeRegister(BaseDeyeRegister):
       group = group,
       caching_time = caching_time,
     )
-    self._value = []
+    self._value: List[int] = []
 
   def enqueue(self, interactor: DeyeModbusInteractor) -> None:
     if not interactor.is_master and self._avg == DeyeRegisterAverageType.only_master:

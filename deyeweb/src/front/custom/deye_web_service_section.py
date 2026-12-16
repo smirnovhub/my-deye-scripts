@@ -43,7 +43,7 @@ class DeyeWebServiceSection(DeyeWebBaseSection):
 
   def get_command_html(self, title: str, command: DeyeWebRemoteCommand) -> str:
     id = DeyeWebUtils.short(self.section.title)
-    command = DeyeWebUtils.get_remote_command(command, id)
+    cmd = DeyeWebUtils.get_remote_command(command, id)
 
     style_id1 = self.style_manager.register_style(DeyeWebConstants.item_td_style)
     style_id2 = self.style_manager.register_style(
@@ -53,7 +53,7 @@ class DeyeWebServiceSection(DeyeWebBaseSection):
     return f"""
       <table>
         <tr>
-          <td onclick="{command}" class="{style_id1} {style_id2} {cursor_style_id}">
+          <td onclick="{cmd}" class="{style_id1} {style_id2} {cursor_style_id}">
             {title}
           </td>
         </tr>
