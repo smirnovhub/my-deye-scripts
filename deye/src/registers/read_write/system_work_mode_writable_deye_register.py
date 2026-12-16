@@ -1,10 +1,10 @@
 from typing import Any
 
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.registers.enum.deye_system_work_mode import DeyeSystemWorkMode
 from deye.src.registers.read_only.int_deye_register import IntDeyeRegister
 from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
-from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
-from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
-from deye.src.registers.enum.deye_system_work_mode import DeyeSystemWorkMode
 
 class SystemWorkModeWritableDeyeRegister(IntDeyeRegister):
   def __init__(

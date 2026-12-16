@@ -1,10 +1,10 @@
 from typing import Any, Dict
 
 from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
 from deye.src.registers.read_only.cost.base_energy_cost_register import BaseEnergyCostRegister
 from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
-from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 
 class TodayEnergyCostRegister(BaseEnergyCostRegister):
   def __init__(

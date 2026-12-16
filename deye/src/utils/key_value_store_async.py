@@ -1,7 +1,7 @@
 import json
 
-from deye.src.utils.deye_utils import DeyeUtils
 from common.locker.deye_file_with_lock_async import DeyeFileWithLockAsync
+from deye.src.utils.deye_utils import DeyeUtils
 
 class KeyValueStoreAsync:
   """

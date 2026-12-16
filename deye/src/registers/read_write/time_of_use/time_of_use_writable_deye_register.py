@@ -3,7 +3,7 @@ import copy
 from typing import Any, List
 
 from deye.src.registers.base_deye_register import BaseDeyeRegister
-from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
 from deye.src.registers.read_write.time_of_use.data.time_of_use_charge import TimeOfUseCharge
 from deye.src.registers.read_write.time_of_use.data.time_of_use_charges import TimeOfUseCharges
@@ -11,10 +11,10 @@ from deye.src.registers.read_write.time_of_use.data.time_of_use_data import Time
 from deye.src.registers.read_write.time_of_use.data.time_of_use_powers import TimeOfUsePowers
 from deye.src.registers.read_write.time_of_use.data.time_of_use_socs import TimeOfUseSocs
 from deye.src.registers.read_write.time_of_use.data.time_of_use_time import TimeOfUseTime
-from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from deye.src.registers.read_write.time_of_use.data.time_of_use_times import TimeOfUseTimes
 from deye.src.registers.read_write.time_of_use.data.time_of_use_week import TimeOfUseWeek
 from deye.src.registers.read_write.time_of_use.data.time_of_use_weeks import TimeOfUseWeeks
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 
 class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
   def __init__(

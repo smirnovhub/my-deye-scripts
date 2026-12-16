@@ -19,12 +19,12 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from deye.src.utils.deye_utils import DeyeUtils
-from deye.src.loggers.deye_logger import DeyeLogger
-from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye.src.commandline.deye_register_processor import DeyeRegisterProcessor
 from common.exceptions.deye_exceptions import DeyeKnownException
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from deye.src.commandline.deye_register_processor import DeyeRegisterProcessor
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.utils.deye_utils import DeyeUtils
 
 class DeyeArgumentParser(argparse.ArgumentParser):
   def error(self, message):

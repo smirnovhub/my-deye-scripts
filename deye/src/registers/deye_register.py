@@ -4,9 +4,9 @@ from datetime import timedelta
 from abc import ABC, abstractmethod
 
 from common.exceptions.deye_exceptions import DeyeNotImplementedException
-from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 
 class DeyeRegister(ABC):
   @abstractmethod
