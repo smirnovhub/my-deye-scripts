@@ -13,12 +13,13 @@ os.chdir(current_path)
 CODE_CHECK_DIRS = [
   'common',
   'data_collector',
-  'demoserver',
+  'demo_server',
   'deye',
-  'deyestorage',
+  'deye_graph_generator',
   'deye_graph_server',
-  'deyeproxy',
-  'deyeweb',
+  'deye_proxy',
+  'deye_storage',
+  'deye_web',
   'telebot',
   'test',
 ]
