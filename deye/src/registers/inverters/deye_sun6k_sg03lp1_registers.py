@@ -15,6 +15,7 @@ from deye.src.registers.read_only.grid_state_deye_register import GridStateDeyeR
 from deye.src.registers.read_only.int_deye_register import IntDeyeRegister
 from deye.src.registers.read_only.long_float_deye_register import LongFloatDeyeRegister
 from deye.src.registers.read_only.long_float_splitted_deye_register import LongFloatSplittedDeyeRegister
+from deye.src.registers.read_only.parallel_mode_deye_register import ParallelModeDeyeRegister
 from deye.src.registers.read_only.serial_number_deye_register import SerialNumberDeyeRegister
 from deye.src.registers.read_only.signed_float_deye_register import SignedFloatDeyeRegister
 from deye.src.registers.read_only.signed_int_deye_register import SignedIntDeyeRegister
@@ -532,6 +533,16 @@ class DeyeSun6kSg03Lp1Registers(DeyeBaseRegisters):
       suffix = 'V',
       group = DeyeRegisterGroup.load,
       avg = DeyeRegisterAverageType.average,
+    )
+
+  @cached_property
+  def parallel_mode_register(self) -> DeyeRegister:
+    return ParallelModeDeyeRegister(
+      address = 417,
+      description = 'Parallel Mode',
+      suffix = '',
+      group = DeyeRegisterGroup.inverter,
+      avg = DeyeRegisterAverageType.special,
     )
 
   @cached_property
