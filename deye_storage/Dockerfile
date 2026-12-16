@@ -50,4 +50,4 @@ EXPOSE $SERVER_PORT
 # Set working directory
 WORKDIR $APP_DIR/deye_storage
 
-CMD ["python3", "deye_storage.py"]
+CMD ["python3", "deye_storage_server.py"]

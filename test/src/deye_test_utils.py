@@ -112,7 +112,7 @@ class DeyeTestUtils:
         l = logging.getLogger(logger_name)
         l.propagate = False
 
-      from deye_storage.deye_storage import app
+      from deye_storage.deye_storage_server import app
 
       uvicorn.run(
         app,
