@@ -1,15 +1,15 @@
 from typing import Any
 from datetime import timedelta
 
+from deye.src.registers.base_deye_register import BaseDeyeRegister
 from deye.src.registers.enum.deye_parallel_mode import DeyeParallelMode
 from deye.src.registers.enum.deye_parallel_mode_phase import DeyeParallelModePhase
 from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
-from deye.src.registers.read_only.int_deye_register import IntDeyeRegister
 from deye.src.registers.read_only.parallel.data.deye_parralel_mode_data import DeyeParallelModeData
 from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 
-class ParallelModeDeyeRegister(IntDeyeRegister):
+class ParallelModeDeyeRegister(BaseDeyeRegister):
   def __init__(
     self,
     address: int,
@@ -20,6 +20,7 @@ class ParallelModeDeyeRegister(IntDeyeRegister):
   ):
     super().__init__(
       address = address,
+      quantity = 1,
       description = description,
       suffix = suffix,
       group = group,
@@ -28,13 +29,13 @@ class ParallelModeDeyeRegister(IntDeyeRegister):
     )
 
   def read_internal(self, interactor: DeyeModbusInteractor) -> Any:
-    raw_value = super().read_internal(interactor)
+    value = interactor.read_register(self.address, self.quantity)[0]
 
-    enabled = bool(raw_value & (1 << 0))
-    is_master = bool(raw_value & (1 << 1))
+    enabled = bool(value & (1 << 0))
+    is_master = bool(value & (1 << 1))
     mode = DeyeParallelMode.master if is_master else DeyeParallelMode.slave
-    phase_code = (raw_value >> 8) & 0b11
-    modbus_sn = (raw_value >> 10) & 0b111111
+    phase_code = (value >> 8) & 0b11
+    modbus_sn = (value >> 10) & 0b111111
 
     phase_map = {
       0b00: DeyeParallelModePhase.a,
