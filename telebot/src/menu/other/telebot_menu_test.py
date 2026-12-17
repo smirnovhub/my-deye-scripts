@@ -5,8 +5,8 @@ import asyncio
 import zipfile
 import telebot
 
+from datetime import datetime
 from telebot.async_telebot import AsyncTeleBot
-import datetime
 
 from typing import List, TextIO
 
@@ -21,11 +21,8 @@ from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.locker.deye_file_locker import DeyeFileLocker
 from common.utils.common_utils import CommonUtils
 from common.locker.deye_file_lock import DeyeFileLock
-
-from common.exceptions.lock_exceptions import (
-  DeyeLockAlreadyAcquiredException,
-  DeyeLockTimeoutException,
-)
+from common.exceptions.lock_exceptions import DeyeLockTimeoutException
+from common.exceptions.lock_exceptions import DeyeLockAlreadyAcquiredException
 
 class TelebotMenuTest(TelebotMenuItemHandlerAsync):
   def __init__(
@@ -134,11 +131,11 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         return
 
     try:
-      all_start_time = datetime.datetime.now()
+      all_start_time = datetime.now()
       tests = tests_scripts if test_name == self.all_tests else [test_name]
 
       failed_count = await self.run_tests(chat_id, tests)
-      t = DeyeUtils.format_timedelta(datetime.datetime.now() - all_start_time, add_seconds = True)
+      t = DeyeUtils.format_timedelta(datetime.now() - all_start_time, add_seconds = True)
 
       await asyncio.sleep(1)
 
@@ -167,7 +164,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
           f'All tests completed successfully in {t}.',
         )
     except Exception as e:
-      t = DeyeUtils.format_timedelta(datetime.datetime.now() - all_start_time, add_seconds = True)
+      t = DeyeUtils.format_timedelta(datetime.now() - all_start_time, add_seconds = True)
       await asyncio.sleep(1)
       await self.bot.send_message(
         chat_id,
@@ -210,7 +207,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       )
 
       await asyncio.sleep(1)
-      start_time = datetime.datetime.now()
+      start_time = datetime.now()
 
       try:
         # Redirect stdout and stderr directly via shell to avoid file object buffer deadlocks
@@ -224,7 +221,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         with open(log_file, 'a', encoding = 'utf-8') as f:
           self.write_and_flush(f, f"An exception while running {test_name}: {e}\n")
 
-        t = DeyeUtils.format_timedelta(datetime.datetime.now() - start_time, add_seconds = True)
+        t = DeyeUtils.format_timedelta(datetime.now() - start_time, add_seconds = True)
         await self.bot.send_message(
           chat_id,
           f'{CommonUtils.large_red_circle_emoji} '
@@ -242,7 +239,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         with open(log_file, 'a', encoding = 'utf-8') as f:
           self.write_and_flush(f, f"{msg}\n")
 
-        t = DeyeUtils.format_timedelta(datetime.datetime.now() - start_time, add_seconds = True)
+        t = DeyeUtils.format_timedelta(datetime.now() - start_time, add_seconds = True)
         await self.bot.send_message(
           chat_id,
           f'{CommonUtils.large_red_circle_emoji} '
@@ -253,7 +250,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         failed_count += 1
         continue
 
-      t = DeyeUtils.format_timedelta(datetime.datetime.now() - start_time, add_seconds = True)
+      t = DeyeUtils.format_timedelta(datetime.now() - start_time, add_seconds = True)
 
       # Ensure at least X seconds since the previous iteration
       elapsed = time.time() - last_iteration_time
@@ -349,7 +346,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     """
     zip_file_name = os.path.join(
       self.logs_path,
-      f"test-logs-{datetime.datetime.now().strftime('%Y-%m-%d-%H-%M-%S')}.zip",
+      f"test-logs-{datetime.now().strftime('%Y-%m-%d-%H-%M-%S')}.zip",
     )
 
     with zipfile.ZipFile(zip_file_name, 'w', zipfile.ZIP_DEFLATED) as zf:

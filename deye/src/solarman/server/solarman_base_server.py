@@ -8,17 +8,15 @@ import platform
 
 from typing import Optional
 
+from pysolarmanv5.pysolarmanv5 import CONTROL_CODE
+from pysolarmanv5.pysolarmanv5 import PySolarmanV5
+from pysolarmanv5.pysolarmanv5 import V5FrameError
 from umodbus.client.serial.redundancy_check import add_crc
-
-from umodbus.functions import (
-  ReadHoldingRegisters,
-  ReadInputRegisters,
-  WriteMultipleRegisters,
-  ReadCoils,
-  create_function_from_request_pdu,
-)
-
-from pysolarmanv5.pysolarmanv5 import CONTROL_CODE, PySolarmanV5, V5FrameError
+from umodbus.functions import create_function_from_request_pdu
+from umodbus.functions import ReadCoils
+from umodbus.functions import ReadHoldingRegisters
+from umodbus.functions import ReadInputRegisters
+from umodbus.functions import WriteMultipleRegisters
 
 from deye.src.solarman.server.mock_data_logger import MockDatalogger
 
