@@ -1,4 +1,5 @@
 from typing import Any
+from datetime import timedelta
 
 from deye.src.registers.enum.deye_parallel_mode import DeyeParallelMode
 from deye.src.registers.enum.deye_parallel_mode_phase import DeyeParallelModePhase
@@ -23,6 +24,7 @@ class ParallelModeDeyeRegister(IntDeyeRegister):
       suffix = suffix,
       group = group,
       avg = avg,
+      caching_time = timedelta(seconds = 1),
     )
 
   def read_internal(self, interactor: DeyeModbusInteractor) -> Any:
