@@ -171,7 +171,8 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
     finally:
       await self._solarman.disconnect()
 
-    self._log.info(f'{self.name} got {DeyeUtils.get_quantity(results)} registers from inverter {sorted(results.keys())}')
+    self._log.info(f"{self.name} got {DeyeUtils.get_quantity(results)} registers "
+                   f"from inverter {DeyeUtils.get_values_as_str(results)}")
 
     return results
 

@@ -330,3 +330,7 @@ class DeyeUtils:
   @staticmethod
   def get_quantity(registers: Dict[int, DeyeRegisterCacheData]) -> int:
     return sum(item.quantity for item in registers.values())
+
+  @staticmethod
+  def get_values_as_str(registers: Dict[int, DeyeRegisterCacheData]) -> str:
+    return str(sorted(registers.keys())) if registers else ""
