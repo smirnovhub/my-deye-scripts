@@ -2,7 +2,7 @@ ARG PYTHON_VERSION=unknown
 FROM python:${PYTHON_VERSION}
 
 ENV DEYE_LOG_NAME=deye-graph-server
-ENV SERVER_PORT=80
+ENV HTTP_SERVER_PORT=80
 
 # Set username variable
 ARG USER_NAME=deyegraphserver
@@ -45,7 +45,7 @@ COPY --chown=$USER_NAME:$USER_NAME deye_graph_server/ ./deye_graph_server/
 ENV PYTHONUNBUFFERED=1
 
 # Expose proxy port
-EXPOSE $SERVER_PORT
+EXPOSE $HTTP_SERVER_PORT
 
 # Set working directory
 WORKDIR $APP_DIR/deye_graph_server

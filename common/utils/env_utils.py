@@ -35,6 +35,7 @@ class EnvUtils:
   REMOTE_GRAPH_SERVER_URL = "REMOTE_GRAPH_SERVER_URL"
 
   STOP_SIGNAL = "STOP_SIGNAL"
+  HTTP_SERVER_PORT = "HTTP_SERVER_PORT"
 
   MIKROTIK_REPOSITORY_NAME = "MIKROTIK_REPOSITORY_NAME"
   MIKROTIK_REPOSITORY_URL = "MIKROTIK_REPOSITORY_URL"
@@ -252,6 +253,15 @@ class EnvUtils:
     return log_name
 
   @staticmethod
+  def get_http_server_port() -> int:
+    port = os.getenv(EnvUtils.HTTP_SERVER_PORT, '80').strip()
+
+    if not EnvUtils._is_port_correct(port):
+      raise RuntimeError(f"HTTP server port '{port}' is invalid")
+
+    return int(port)
+
+  @staticmethod
   def get_deye_web_register_value_corrections_json() -> str:
     val = os.getenv(EnvUtils.DEYE_WEB_REGISTER_VALUE_CORRECTIONS_JSON, '{}').strip()
     return val if val else '{}'
@@ -353,7 +363,7 @@ class EnvUtils:
 
   @staticmethod
   def _is_port_correct(port_num: str) -> bool:
-    if not re.fullmatch(r'\d{1,5}', port_num):
+    if not re.fullmatch(r'\d+', port_num):
       return False
     return 1 <= int(port_num) <= 65535
 

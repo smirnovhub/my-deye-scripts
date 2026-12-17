@@ -7,12 +7,11 @@ from common.utils.env_vars import EnvVars
 
 class BackServerConfig:
   def __init__(self):
-    self._server_port = EnvVar("SERVER_PORT", "80", "Local port to listen on")
     self._server_host = '0.0.0.0'
 
     self._all_vars: List[EnvVar] = [
       EnvVars.DEYE_LOG_NAME,
-      self._server_port,
+      EnvVars.HTTP_SERVER_PORT,
     ]
 
   @property
@@ -25,7 +24,7 @@ class BackServerConfig:
 
   @property
   def SERVER_PORT(self) -> int:
-    return self._server_port.as_int()
+    return EnvVars.HTTP_SERVER_PORT.as_int()
 
   def _get_max_var_length(self) -> int:
     return max((len(var.name) for var in self._all_vars), default = 0)

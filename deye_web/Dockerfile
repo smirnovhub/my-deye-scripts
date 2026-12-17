@@ -135,7 +135,7 @@ ARG DEYE_REPOSITORY_NAME
 ARG DEYE_REPOSITORY_URL
 ARG DEYE_REPOSITORY_BRANCH
 
-ENV SERVER_PORT=80
+ENV HTTP_SERVER_PORT=80
 
 # Set username variable
 ARG USER_NAME=backserver
@@ -177,7 +177,7 @@ RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPOSITORY_N
   git submodule update --init --recursive
 
 # Expose proxy port
-EXPOSE $SERVER_PORT
+EXPOSE $HTTP_SERVER_PORT
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1

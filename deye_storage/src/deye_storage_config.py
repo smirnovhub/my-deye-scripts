@@ -8,7 +8,6 @@ from common.utils.env_vars import EnvVars
 
 class DeyeStorageConfig:
   def __init__(self):
-    self._server_port = EnvVar("SERVER_PORT", "80", "Local port to listen on")
     self._max_keys_count = EnvVar("MAX_KEYS_COUNT", "32", "Maximum number of top-level keys in storage")
     self._max_json_size = EnvVar("MAX_JSON_SIZE", str(32 * 1024), "Maximum JSON size in bytes for incoming POST body")
     self._max_json_storage_size = EnvVar("MAX_JSON_STORAGE_SIZE", str(256 * 1024),
@@ -16,12 +15,11 @@ class DeyeStorageConfig:
     self._stop_signal = EnvVar("STOP_SIGNAL", "", "Signal name for grace shutdown")
     self._shutdown_delay = EnvVar("SHUTDOWN_DELAY_SEC", "15", "Grace shutdown delay, seconds")
     self._storage_save_interval = EnvVar("STORAGE_SAVE_INTERVAL_MIN", "5", "Auto save interval, minutes")
-
     self._server_host = '0.0.0.0'
 
     self._all_vars: List[EnvVar] = [
       EnvVars.DEYE_LOG_NAME,
-      self._server_port,
+      EnvVars.HTTP_SERVER_PORT,
       self._max_keys_count,
       self._max_json_size,
       self._max_json_storage_size,
@@ -40,7 +38,7 @@ class DeyeStorageConfig:
 
   @property
   def SERVER_PORT(self) -> int:
-    return self._server_port.as_int()
+    return EnvVars.HTTP_SERVER_PORT.as_int()
 
   @property
   def MAX_KEYS_COUNT(self) -> int:
