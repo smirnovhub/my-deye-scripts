@@ -36,8 +36,8 @@ async def main_test_logic(
   registers_to_skip = [
     registers.grid_state_register.name,
     registers.inverter_system_time_diff_register.name,
-    registers.time_of_use_register.name,
     registers.parallel_mode_register.name,
+    registers.time_of_use_register.name,
   ]
 
   def generate_random_register_values(server: SolarmanTestServer) -> Dict[str, Any]:
