@@ -162,6 +162,9 @@ class DeyeModbusInteractor:
     if_last_minutes = now.hour == 23 and now.minute >= 55
     return not if_first_minutes and not if_last_minutes
 
+  def clear_enqueued_registers(self) -> None:
+    self._registers.clear()
+
   def disconnect(self) -> None:
     self._registers.clear()
     self._registers_to_write.clear()

@@ -285,6 +285,8 @@ class DeyeRegisterProcessor:
 
     register.read([self.master_interactor])
 
+    self.master_interactor.clear_enqueued_registers()
+
     if not isinstance(register.value, DeyeParallelModeData):
       # Raise immediately when register value has an unexpected type
       raise DeyeValueException(
