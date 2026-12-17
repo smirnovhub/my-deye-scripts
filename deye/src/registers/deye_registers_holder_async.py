@@ -236,9 +236,14 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
       raise DeyeValueException(
         f"{type(self).__name__}: unexpected parallel mode register value type: {type(register.value).__name__}")
 
-    if register.value.enabled and register.value.mode != DeyeParallelMode.master:
-      raise DeyeValueException(f"{type(self).__name__}: parallel mode is enabled, "
-                               f"but master inverter is in mode '{register.value.mode.name}'")
+    if register.value.enabled:
+      self._log.info(f"{type(self).__name__}: inverter '{self._master_interactor.name}' is in parallel mode "
+                     f"(mode='{register.value.mode.name}', phase='{register.value.phase.name}', "
+                     f"modbus_sn={register.value.modbus_sn})")
+
+      if register.value.mode != DeyeParallelMode.master:
+        raise DeyeValueException(f"{type(self).__name__}: parallel mode is enabled, "
+                                 f"but master inverter is in mode '{register.value.mode.name}'")
 
   def disconnect(self) -> None:
     self._cache_available = False
