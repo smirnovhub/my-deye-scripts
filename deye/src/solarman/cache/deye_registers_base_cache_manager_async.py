@@ -90,7 +90,8 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
     duration_ms = round((end_time - start_time) * 1000)
     self._logger.info(f"{self._name} cache read took {duration_ms} ms")
 
-    self._logger.info(f'{self._name} got {DeyeUtils.get_quantity(results)} registers from cache')
+    self._logger.info(f"{self._name} got {DeyeUtils.get_quantity(results)} registers "
+                      f"from cache {sorted(results.keys())}")
 
     return results
 
@@ -139,7 +140,8 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
 
         await self._save_json(json_string)
 
-        self._logger.info(f'{self._name} saved {DeyeUtils.get_quantity(registers_to_save)} registers to cache')
+        self._logger.info(f"{self._name} saved {DeyeUtils.get_quantity(registers_to_save)} registers "
+                          f"to cache  {sorted(registers_to_save.keys())}")
     except DeyeKnownException as e:
       self._logger.error("%s: cache write error: %s", self._name, e, exc_info = True)
       raise
