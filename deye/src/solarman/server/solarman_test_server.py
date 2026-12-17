@@ -3,14 +3,12 @@ import threading
 
 from typing import Dict, List, Set
 
-from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
+from umodbus.functions import ReadCoils
+from umodbus.functions import ReadHoldingRegisters
+from umodbus.functions import ReadInputRegisters
+from umodbus.functions import WriteMultipleRegisters
 
-from umodbus.functions import (
-  ReadHoldingRegisters,
-  ReadInputRegisters,
-  WriteMultipleRegisters,
-  ReadCoils,
-)
+from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
 
 class SolarmanTestServer(SolarmanBaseServer):
   def __init__(

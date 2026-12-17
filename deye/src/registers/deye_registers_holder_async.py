@@ -7,6 +7,8 @@ from deye.src.loggers.deye_logger import DeyeLogger
 from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder import DeyeRegistersHolder
+from deye.src.registers.enum.deye_parallel_mode import DeyeParallelMode
+from deye.src.registers.read_only.parallel.data.deye_parralel_mode_data import DeyeParallelModeData
 from deye.src.solarman.cache.deye_register_cache_hit_rate import DeyeRegisterCacheHitRate
 from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 from deye.src.solarman.deye_modbus_interactor_async import DeyeModbusInteractorAsync
@@ -183,6 +185,8 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
     if value is None:
       raise DeyeValueException(f"{type(self).__name__}: you can't write None value to register '{register.name}'")
 
+    await self._ensure_master_when_parallel_enabled()
+
     if not self._cache_available:
       self._cache_available = await self._master_interactor.is_cache_available()
 
@@ -214,6 +218,34 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
   async def reset_cache(self) -> None:
     tasks = [interactor.reset_cache() for interactor in self._interactors]
     await asyncio.gather(*tasks)
+
+  async def _ensure_master_when_parallel_enabled(self) -> None:
+    if self._master_interactor is None:
+      raise DeyeValueException(f"{type(self).__name__}: need to set master inverter before write register")
+
+    # Read parallel mode from the master inverter before applying changes
+    register = self.master_registers.parallel_mode_register
+    register.enqueue(self._master_interactor)
+
+    await self._master_interactor.process_enqueued_registers()
+
+    register.read([self._master_interactor])
+
+    self._master_interactor.clear_enqueued_registers()
+
+    if not isinstance(register.value, DeyeParallelModeData):
+      # Raise immediately when register value has an unexpected type
+      raise DeyeValueException(
+        f"{type(self).__name__}: unexpected parallel mode register value type: {type(register.value).__name__}")
+
+    if register.value.enabled:
+      self._log.info(f"{type(self).__name__}: inverter '{self._master_interactor.name}' is in parallel mode "
+                     f"(mode='{register.value.mode.name}', phase='{register.value.phase.name}', "
+                     f"modbus_sn={register.value.modbus_sn})")
+
+      if register.value.mode != DeyeParallelMode.master:
+        raise DeyeValueException(f"{type(self).__name__}: parallel mode is enabled, "
+                                 f"but master inverter is in mode '{register.value.mode.name}'")
 
   def disconnect(self) -> None:
     self._cache_available = False

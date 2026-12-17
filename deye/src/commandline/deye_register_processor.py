@@ -6,10 +6,13 @@ from typing import Any, List, Optional, Type, cast
 from datetime import datetime
 
 from common.exceptions.deye_exceptions import DeyeKnownException
+from common.exceptions.deye_exceptions import DeyeValueException
 from deye.src.loggers.deye_logger import DeyeLogger
 from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
+from deye.src.registers.enum.deye_parallel_mode import DeyeParallelMode
+from deye.src.registers.read_only.parallel.data.deye_parralel_mode_data import DeyeParallelModeData
 from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 from deye.src.solarman.deye_modbus_interactor_async import DeyeModbusInteractorAsync
 from deye.src.utils.deye_utils import DeyeUtils
@@ -129,6 +132,8 @@ class DeyeRegisterProcessor:
           if value != None:
             if self.master_interactor == None:
               raise DeyeKnownException('You can write only to master inverter')
+
+            await self._ensure_master_when_parallel_enabled()
 
             if isinstance(register.value, DeyeBaseEnum):
               val = register.value.parse(value)
@@ -267,6 +272,29 @@ class DeyeRegisterProcessor:
       if pending:
         # Give the loop a chance to finish cancellation of tasks
         await asyncio.gather(*pending, return_exceptions = True)
+
+  async def _ensure_master_when_parallel_enabled(self) -> None:
+    if self.master_interactor is None:
+      raise DeyeKnownException(f"{type(self).__name__}: need to set master inverter before write register")
+
+    # Read parallel mode from the master inverter before applying changes
+    register = self.registers.parallel_mode_register
+    register.enqueue(self.master_interactor)
+
+    await self.master_interactor.process_enqueued_registers()
+
+    register.read([self.master_interactor])
+
+    self.master_interactor.clear_enqueued_registers()
+
+    if not isinstance(register.value, DeyeParallelModeData):
+      # Raise immediately when register value has an unexpected type
+      raise DeyeValueException(
+        f"{type(self).__name__}: unexpected parallel mode register value type: {type(register.value).__name__}")
+
+    if register.value.enabled and register.value.mode != DeyeParallelMode.master:
+      raise DeyeValueException(f"{type(self).__name__}: parallel mode is enabled, "
+                               f"but master inverter is in mode '{register.value.mode.name}'")
 
   def disconnect(self):
     for interactor in self.interactors:

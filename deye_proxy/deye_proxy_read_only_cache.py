@@ -5,19 +5,17 @@ import signal
 
 from datetime import timedelta
 
-from umodbus.functions import (
-  ReadHoldingRegisters,
-  ReadInputRegisters,
-  WriteMultipleRegisters,
-)
+from umodbus.functions import ReadHoldingRegisters
+from umodbus.functions import ReadInputRegisters
+from umodbus.functions import WriteMultipleRegisters
 
+from src.deye_registers_cache import DeyeRegistersCache
+from src.deye_register_type_enum import DeyeRegisterType
+from src.deye_proxy_config import DeyeProxyConfig
+from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
 from common.utils.log_utils import LogUtils
 from common.utils.common_utils import CommonUtils
 from common.utils.async_ticker import AsyncTicker
-from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
-from src.deye_proxy_config import DeyeProxyConfig
-from src.deye_registers_cache import DeyeRegistersCache
-from src.deye_register_type_enum import DeyeRegisterType
 
 class SolarmanReadOnlyProxy(SolarmanBaseServer):
   def __init__(

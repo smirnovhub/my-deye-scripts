@@ -57,6 +57,7 @@ class DeyeBaseRegisters(ABC):
       self.load_frequency_register,
       self.load_power_register,
       self.load_voltage_register,
+      self.parallel_mode_register,
       self.pv1_current_register,
       self.pv1_power_register,
       self.pv1_voltage_register,
@@ -342,6 +343,11 @@ class DeyeBaseRegisters(ABC):
   @property
   @abstractmethod
   def load_voltage_register(self) -> DeyeRegister:
+    pass
+
+  @property
+  @abstractmethod
+  def parallel_mode_register(self) -> DeyeRegister:
     pass
 
   @property
