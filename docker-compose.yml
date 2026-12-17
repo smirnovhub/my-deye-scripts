@@ -17,7 +17,7 @@ services:
       args:
         PHP_VERSION: ${PHP_VERSION}
         PYTHON_VERSION: ${PYTHON_VERSION}
-        DEYE_REPOSITORY_NAME: ${DEYE_REPOSITORY_NAME}
+        DEYE_REPO_CLONE_DIR: ${DEYE_REPO_CLONE_DIR}
         DEYE_REPOSITORY_URL: ${DEYE_REPOSITORY_URL}
         DEYE_REPOSITORY_BRANCH: ${DEYE_REPOSITORY_BRANCH}
         DEYE_GRAPHS_DIR: ${DEYE_GRAPHS_DIR}
@@ -87,7 +87,7 @@ services:
       target: deye_back_server
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
-        DEYE_REPOSITORY_NAME: ${DEYE_REPOSITORY_NAME}
+        DEYE_REPO_CLONE_DIR: ${DEYE_REPO_CLONE_DIR}
         DEYE_REPOSITORY_URL: ${DEYE_REPOSITORY_URL}
         DEYE_REPOSITORY_BRANCH: ${DEYE_REPOSITORY_BRANCH}
     depends_on:
@@ -142,7 +142,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/backserver/${DEYE_REPOSITORY_NAME}/deye_web/data
+      - deye_shared_volume:/home/backserver/${DEYE_REPO_CLONE_DIR}/deye_web/data
 
   deye-data-collector:
     build:
@@ -205,7 +205,7 @@ services:
       dockerfile: telebot/Dockerfile
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
-        DEYE_REPOSITORY_NAME: ${DEYE_REPOSITORY_NAME}
+        DEYE_REPO_CLONE_DIR: ${DEYE_REPO_CLONE_DIR}
         DEYE_REPOSITORY_URL: ${DEYE_REPOSITORY_URL}
         DEYE_REPOSITORY_BRANCH: ${DEYE_REPOSITORY_BRANCH}
     depends_on:
@@ -263,7 +263,7 @@ services:
           memory: ${DEYE_TELEBOT_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/telebot/${DEYE_REPOSITORY_NAME}/telebot/data
+      - deye_shared_volume:/home/telebot/${DEYE_REPO_CLONE_DIR}/telebot/data
 
   deye-graph-server:
     build:

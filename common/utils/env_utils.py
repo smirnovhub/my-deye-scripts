@@ -4,7 +4,6 @@ import re
 class EnvUtils:
   IS_TEST_RUN = "IS_TEST_RUN"
 
-  DEYE_REPOSITORY_NAME = "DEYE_REPOSITORY_NAME"
   DEYE_REPOSITORY_URL = "DEYE_REPOSITORY_URL"
   DEYE_REPOSITORY_BRANCH = "DEYE_REPOSITORY_BRANCH"
   DEYE_LOG_NAME = "DEYE_LOG_NAME"
@@ -58,10 +57,6 @@ class EnvUtils:
   ECOFLOW_DEVICE_JSON = "ECOFLOW_DEVICE{0}_JSON"
 
   DOCKER_PROXY_URL = "DOCKER_PROXY_URL"
-
-  @staticmethod
-  def get_deye_repository_name() -> str:
-    return EnvUtils._get_required_env(EnvUtils.DEYE_REPOSITORY_NAME)
 
   @staticmethod
   def get_deye_repository_url() -> str:
