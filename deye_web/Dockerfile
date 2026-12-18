@@ -4,13 +4,13 @@ ARG PYTHON_VERSION=unknown
 FROM php:${PHP_VERSION} AS base_web
 
 # Repository settings
-ARG DEYE_REPOSITORY_NAME
 ARG DEYE_REPOSITORY_URL
 ARG DEYE_REPOSITORY_BRANCH
+ARG DEYE_REPO_CLONE_DIR
 
 ARG DEYE_GRAPHS_DIR
 
-ENV GRAPHS_PATH="/var/www/${DEYE_REPOSITORY_NAME}/deye_web/data/${DEYE_GRAPHS_DIR}"
+ENV GRAPHS_PATH="/var/www/${DEYE_REPO_CLONE_DIR}/deye_web/data/${DEYE_GRAPHS_DIR}"
 
 # Set application directory variable
 ARG APP_DIR=/var/www
@@ -43,19 +43,19 @@ RUN pip install --no-cache-dir --break-system-packages aiohttp
 WORKDIR $APP_DIR
 
 # Clone the project and initialize submodules
-RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPOSITORY_NAME && \
-  cd $DEYE_REPOSITORY_NAME && \
+RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPO_CLONE_DIR && \
+  cd $DEYE_REPO_CLONE_DIR && \
   git submodule update --init --recursive
 
 # Copy custom log rotator to container
 COPY --chmod=755 common/utils/hourly_log_rotator.py /usr/local/bin/
 
 # Find and copy only files from the icons directory to the parent directory
-RUN find $DEYE_REPOSITORY_NAME/deye_web/images/icons/ -maxdepth 1 -type f -exec cp {} $DEYE_REPOSITORY_NAME/deye_web/ \;
+RUN find $DEYE_REPO_CLONE_DIR/deye_web/images/icons/ -maxdepth 1 -type f -exec cp {} $DEYE_REPO_CLONE_DIR/deye_web/ \;
 
 # Create symlink
 RUN rm -rf /var/www/html && \
-  ln -s $DEYE_REPOSITORY_NAME/deye_web html
+  ln -s $DEYE_REPO_CLONE_DIR/deye_web html
 
 # Enable Apache rewrite module (common for PHP apps)
 RUN a2enmod rewrite && \
@@ -90,7 +90,7 @@ RUN a2dissite 000-default && \
 COPY --chmod=755 deye_web/entrypoint.sh /usr/local/bin/
 
 # Set proper permissions for Apache
-RUN chown -R www-data:www-data $DEYE_REPOSITORY_NAME
+RUN chown -R www-data:www-data $DEYE_REPO_CLONE_DIR
 
 # Apache runs on ports 80 and 443
 EXPOSE 80 443
@@ -131,11 +131,11 @@ FROM python:${PYTHON_VERSION} AS deye_back_server
 ENV DEYE_LOG_NAME=back-server
 
 # Repository settings
-ARG DEYE_REPOSITORY_NAME
 ARG DEYE_REPOSITORY_URL
 ARG DEYE_REPOSITORY_BRANCH
+ARG DEYE_REPO_CLONE_DIR
 
-ENV SERVER_PORT=80
+ENV HTTP_SERVER_PORT=80
 
 # Set username variable
 ARG USER_NAME=backserver
@@ -172,18 +172,18 @@ USER $USER_NAME
 WORKDIR $APP_DIR
 
 # Clone the project and initialize submodules
-RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPOSITORY_NAME && \
-  cd $DEYE_REPOSITORY_NAME && \
+RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPO_CLONE_DIR && \
+  cd $DEYE_REPO_CLONE_DIR && \
   git submodule update --init --recursive
 
 # Expose proxy port
-EXPOSE $SERVER_PORT
+EXPOSE $HTTP_SERVER_PORT
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1
 
 # Set working directory
-WORKDIR $APP_DIR/$DEYE_REPOSITORY_NAME/deye_web
+WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web
 
 # Use tini as an init process to properly reap zombie processes (PID 1 problem).
 # This prevents processes from lingering in a <zombie> state when

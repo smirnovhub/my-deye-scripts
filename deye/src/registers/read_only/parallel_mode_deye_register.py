@@ -10,6 +10,13 @@ from deye.src.registers.read_only.parallel.data.deye_parralel_mode_data import D
 from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 
 class ParallelModeDeyeRegister(BaseDeyeRegister):
+  _phase_map = {
+    0: DeyeParallelModePhase.a,
+    1: DeyeParallelModePhase.b,
+    2: DeyeParallelModePhase.c,
+    3: DeyeParallelModePhase.unknown,
+  }
+
   def __init__(
     self,
     address: int,
@@ -32,21 +39,13 @@ class ParallelModeDeyeRegister(BaseDeyeRegister):
     value = interactor.read_register(self.address, self.quantity)[0]
 
     enabled = bool(value & (1 << 0))
-    is_master = bool(value & (1 << 1))
-    mode = DeyeParallelMode.master if is_master else DeyeParallelMode.slave
-    phase_code = (value >> 8) & 0b11
+    master = bool(value & (1 << 1))
+    phase = (value >> 8) & 0b11
     modbus_sn = (value >> 10) & 0b111111
-
-    phase_map = {
-      0b00: DeyeParallelModePhase.a,
-      0b01: DeyeParallelModePhase.b,
-      0b10: DeyeParallelModePhase.c,
-      0b11: DeyeParallelModePhase.unknown,
-    }
 
     return DeyeParallelModeData(
       enabled = enabled,
-      mode = mode,
-      phase = phase_map[phase_code],
+      mode = DeyeParallelMode.master if master else DeyeParallelMode.slave,
+      phase = self._phase_map[phase],
       modbus_sn = modbus_sn,
     )

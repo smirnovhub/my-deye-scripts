@@ -9,6 +9,13 @@ class EnvVars:
     value_getter = EnvUtils.get_log_name,
   )
 
+  HTTP_SERVER_PORT = EnvVar(
+    name = EnvUtils.HTTP_SERVER_PORT,
+    default = '80',
+    description = 'HTTP server port to listen on',
+    value_getter = EnvUtils.get_http_server_port,
+  )
+
   DEYE_DATA_COLLECTOR_DIR = EnvVar(
     name = EnvUtils.DEYE_DATA_COLLECTOR_DIR,
     default = '',

@@ -4,9 +4,9 @@ FROM python:${PYTHON_VERSION}
 ENV DEYE_LOG_NAME=telebot
 
 # Repository settings
-ARG DEYE_REPOSITORY_NAME
 ARG DEYE_REPOSITORY_URL
 ARG DEYE_REPOSITORY_BRANCH
+ARG DEYE_REPO_CLONE_DIR
 
 # Set username variable
 ARG USER_NAME=telebot
@@ -44,12 +44,12 @@ USER $USER_NAME
 WORKDIR $APP_DIR
 
 # Clone the project and initialize submodules
-RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPOSITORY_NAME && \
-  cd $DEYE_REPOSITORY_NAME && \
+RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPO_CLONE_DIR && \
+  cd $DEYE_REPO_CLONE_DIR && \
   git submodule update --init --recursive
 
 # Set working directory
-WORKDIR $APP_DIR/$DEYE_REPOSITORY_NAME/telebot
+WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/telebot
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1

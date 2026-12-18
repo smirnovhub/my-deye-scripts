@@ -4,9 +4,6 @@ import re
 class EnvUtils:
   IS_TEST_RUN = "IS_TEST_RUN"
 
-  DEYE_REPOSITORY_NAME = "DEYE_REPOSITORY_NAME"
-  DEYE_REPOSITORY_URL = "DEYE_REPOSITORY_URL"
-  DEYE_REPOSITORY_BRANCH = "DEYE_REPOSITORY_BRANCH"
   DEYE_LOG_NAME = "DEYE_LOG_NAME"
   DEYE_MASTER_LOGGER_HOST = "DEYE_MASTER_LOGGER_HOST"
   DEYE_MASTER_LOGGER_SERIAL = "DEYE_MASTER_LOGGER_SERIAL"
@@ -35,9 +32,9 @@ class EnvUtils:
   REMOTE_GRAPH_SERVER_URL = "REMOTE_GRAPH_SERVER_URL"
 
   STOP_SIGNAL = "STOP_SIGNAL"
+  HTTP_SERVER_PORT = "HTTP_SERVER_PORT"
 
-  MIKROTIK_REPOSITORY_NAME = "MIKROTIK_REPOSITORY_NAME"
-  MIKROTIK_REPOSITORY_URL = "MIKROTIK_REPOSITORY_URL"
+  MIKROTIK_REPO_CLONE_DIR = "MIKROTIK_REPO_CLONE_DIR"
   MIKROTIK_REPOSITORY_BRANCH = "MIKROTIK_REPOSITORY_BRANCH"
   MIKROTIK_SERVER_URL = "MIKROTIK_SERVER_URL"
 
@@ -57,18 +54,6 @@ class EnvUtils:
   ECOFLOW_DEVICE_JSON = "ECOFLOW_DEVICE{0}_JSON"
 
   DOCKER_PROXY_URL = "DOCKER_PROXY_URL"
-
-  @staticmethod
-  def get_deye_repository_name() -> str:
-    return EnvUtils._get_required_env(EnvUtils.DEYE_REPOSITORY_NAME)
-
-  @staticmethod
-  def get_deye_repository_url() -> str:
-    return EnvUtils._get_required_env(EnvUtils.DEYE_REPOSITORY_URL)
-
-  @staticmethod
-  def get_deye_repository_branch() -> str:
-    return EnvUtils._get_required_env(EnvUtils.DEYE_REPOSITORY_BRANCH)
 
   @staticmethod
   def get_master_logger_host() -> str:
@@ -107,12 +92,8 @@ class EnvUtils:
     return EnvUtils._get_required_env(EnvUtils.DOCKER_PROXY_URL)
 
   @staticmethod
-  def get_mikrotik_repository_name() -> str:
-    return EnvUtils._get_required_env(EnvUtils.MIKROTIK_REPOSITORY_NAME)
-
-  @staticmethod
-  def get_mikrotik_repository_url() -> str:
-    return EnvUtils._get_required_env(EnvUtils.MIKROTIK_REPOSITORY_URL)
+  def get_mikrotik_repo_clone_dir() -> str:
+    return EnvUtils._get_required_env(EnvUtils.MIKROTIK_REPO_CLONE_DIR)
 
   @staticmethod
   def get_mikrotik_repository_branch() -> str:
@@ -252,6 +233,15 @@ class EnvUtils:
     return log_name
 
   @staticmethod
+  def get_http_server_port() -> int:
+    port = os.getenv(EnvUtils.HTTP_SERVER_PORT, '80').strip()
+
+    if not EnvUtils._is_port_correct(port):
+      raise RuntimeError(f"HTTP server port '{port}' is invalid")
+
+    return int(port)
+
+  @staticmethod
   def get_deye_web_register_value_corrections_json() -> str:
     val = os.getenv(EnvUtils.DEYE_WEB_REGISTER_VALUE_CORRECTIONS_JSON, '{}').strip()
     return val if val else '{}'
@@ -353,7 +343,7 @@ class EnvUtils:
 
   @staticmethod
   def _is_port_correct(port_num: str) -> bool:
-    if not re.fullmatch(r'\d{1,5}', port_num):
+    if not re.fullmatch(r'\d+', port_num):
       return False
     return 1 <= int(port_num) <= 65535
 
