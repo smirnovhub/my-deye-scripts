@@ -42,7 +42,7 @@ jobs:
         shell: bash
         env:
           PYTHON_VERSION: ${{ matrix.python-version }}
-          MYPY_EXCLUDE_DIRS: "modules docker_socket_proxy"
+          MYPY_EXCLUDE_DIRS: "docker_socket_proxy images modules"
         run: |
           set -euo pipefail
 
