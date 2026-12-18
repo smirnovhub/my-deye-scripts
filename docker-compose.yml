@@ -202,7 +202,7 @@ services:
   telebot:
     build:
       context: .
-      dockerfile: telebot/Dockerfile
+      dockerfile: deye_telebot/Dockerfile
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
         DEYE_REPO_CLONE_DIR: ${DEYE_REPO_CLONE_DIR}
