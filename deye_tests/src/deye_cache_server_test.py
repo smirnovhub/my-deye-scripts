@@ -1,4 +1,3 @@
-import os
 import sys
 import logging
 import asyncio
@@ -9,10 +8,8 @@ import unittest
 from pathlib import Path
 from typing import Any, Union
 
-current_path = Path(__file__).parent.resolve()
+current_path = Path(__file__).resolve().parent
 parent_path = current_path.parent.parent
-
-os.chdir(current_path)
 
 sys.path.append(str(parent_path))
 sys.path.append(str(parent_path / "deye_storage"))

@@ -5,23 +5,23 @@ import subprocess
 
 from pathlib import Path
 
-base_path = '../..'
-current_path = Path(__file__).parent.resolve()
+current_path = Path(__file__).resolve().parent
+sys.path.append(str(current_path.parent.parent))
 
-os.chdir(current_path)
+os.chdir(current_path.parent.parent)
 
 CODE_CHECK_DIRS = [
   'common',
   'data_collector',
   'demo_server',
-  'deye',
   'deye_graph_generator',
   'deye_graph_server',
   'deye_proxy',
   'deye_storage',
+  #'deye_telebot',
+  'deye_tests',
   'deye_web',
-  'telebot',
-  'test',
+  'deye',
 ]
 
 def main():
@@ -36,7 +36,7 @@ def main():
   def run_test(path: str):
     commands = [
       "codespell",
-      os.path.join(base_path, path),
+      path,
       '--skip=*.svg,*.pdf,*.log,*.txt,*.csv,*.md',
     ]
 

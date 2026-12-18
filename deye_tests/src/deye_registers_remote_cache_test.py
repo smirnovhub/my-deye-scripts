@@ -1,4 +1,3 @@
-import os
 import sys
 import asyncio
 import random
@@ -6,10 +5,9 @@ import logging
 
 from pathlib import Path
 
-current_path = Path(__file__).parent.resolve()
+current_path = Path(__file__).resolve().parent
 parent_path = current_path.parent.parent
 
-os.chdir(current_path)
 sys.path.append(str(parent_path))
 sys.path.append(str(parent_path / "deye_storage"))
 

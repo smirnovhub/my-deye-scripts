@@ -1,4 +1,3 @@
-import os
 import re
 import sys
 import time
@@ -8,10 +7,9 @@ import unittest
 
 from pathlib import Path
 
-current_path = Path(__file__).parent.resolve()
+current_path = Path(__file__).resolve().parent
 parent_path = current_path.parent.parent
 
-os.chdir(current_path)
 sys.path.append(str(parent_path))
 sys.path.append(str(parent_path / "deye_storage"))
 

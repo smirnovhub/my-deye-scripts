@@ -1,13 +1,10 @@
-import os
 import sys
 import unittest
 
 from pathlib import Path
 from datetime import datetime, timedelta
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent.parent))
 
 from common.blackout.parser.cek_power_outage_parser_v2 import CekPowerOutageParserV2

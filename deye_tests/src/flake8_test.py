@@ -5,12 +5,12 @@ import subprocess
 
 from pathlib import Path
 
+current_path = Path(__file__).resolve().parent
+sys.path.append(str(current_path.parent.parent))
+
+os.chdir(current_path.parent.parent)
+
 from deye_tests.src.codespell_test import CODE_CHECK_DIRS
-
-base_path = '../..'
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
 
 def main():
   logging.basicConfig(
@@ -24,7 +24,7 @@ def main():
   def run_test(path: str):
     commands = [
       "flake8",
-      os.path.join(base_path, path),
+      path,
       "--count",
       "--select=E9,F63,F7,F82",
       "--show-source",

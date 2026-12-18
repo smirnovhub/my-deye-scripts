@@ -1,4 +1,3 @@
-import os
 import sys
 import asyncio
 import logging
@@ -6,9 +5,7 @@ import logging
 from typing import List
 from pathlib import Path
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent.parent))
 
 from modules.common_modules import setup_modules

@@ -9,10 +9,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-current_path = Path(__file__).parent.resolve()
+current_path = Path(__file__).resolve().parent
 parent_path = current_path.parent.parent
 
-os.chdir(current_path)
 sys.path.append(str(parent_path))
 
 from modules.common_modules import setup_modules
