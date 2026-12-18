@@ -30,55 +30,36 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install flake8 codespell mypy
 
-      - name: Run flake8 checks
-        run: |
-          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics --exclude modules
-
       - name: Run codespell checks
         run: |
           codespell . --skip="./modules/*,*.svg,*.log,*.txt,*.csv,*.md"
 
-      - name: Run mypy for common
-        working-directory: common
+      - name: Run flake8 checks
         run: |
-          mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} .
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics --exclude modules
 
-      - name: Run mypy for data collector
-        working-directory: data_collector
+      - name: Run mypy checks
+        shell: bash
+        env:
+          PYTHON_VERSION: ${{ matrix.python-version }}
+          MYPY_EXCLUDE_DIRS: "docker_socket_proxy images log_observer modules"
         run: |
-          mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
+          set -euo pipefail
 
-      - name: Run mypy for deye
-        working-directory: deye
-        run: |
-          mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
+          for dir in */; do
+            dir="${dir%/}"
+            case "$dir" in
+              (.*) continue ;;
+            esac
 
-      - name: Run mypy for deye graph server
-        working-directory: deye_graph_server
-        run: |
-          mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
+            if [[ " $MYPY_EXCLUDE_DIRS " == *" $dir "* ]]; then
+              continue
+            fi
 
-      - name: Run mypy for deye proxy
-        working-directory: deye_proxy
-        run: |
-          mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
-
-      - name: Run mypy for deye storage
-        working-directory: deye_storage
-        run: |
-          mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
-
-      - name: Run mypy for deye web
-        working-directory: deye_web
-        run: |
-          mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
-
-      - name: Run mypy for telebot
-        working-directory: telebot
-        run: |
-          mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
-
-      - name: Run mypy for test
-        working-directory: test
-        run: |
-          mypy --ignore-missing-imports --check-untyped-defs --python-version=${{ matrix.python-version }} src
+            echo "::group::mypy $dir"
+            (
+              cd "$dir"
+              mypy --ignore-missing-imports --check-untyped-defs --python-version="$PYTHON_VERSION" .
+            )
+            echo "::endgroup::"
+          done
