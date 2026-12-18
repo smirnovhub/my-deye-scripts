@@ -16,8 +16,8 @@ class MyDateTimeStrategy(SerializationStrategy):
 
 @dataclass
 class OutageGridState(DataClassJSONMixin):
-  date: datetime
-  state: str
+  date: datetime = datetime.min
+  state: str = "Unknown"
 
   class Config(BaseConfig):
     # Apply strategies to specific types in this class
