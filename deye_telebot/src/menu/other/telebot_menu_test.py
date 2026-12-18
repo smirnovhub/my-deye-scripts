@@ -37,7 +37,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     self.logs_path = f'{data_dir}/logs'
     self.running_test = 'none'
     self.intro_text = 'Select test to run:'
-    self.tests_base_dir = '../test/src'
+    self.tests_base_dir = '../deye_tests/src'
     self.all_tests = 'all_tests'
 
   @property
