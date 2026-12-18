@@ -28,7 +28,9 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install flake8 codespell mypy aiohttp mashumaro types-aiofiles
+          python -m pip install flake8 codespell mypy \
+            aiohttp fastapi uvicorn mashumaro websockets \
+            types-aiofiles matplotlib pandas pandas-stubs
 
       - name: Run codespell checks
         run: |
