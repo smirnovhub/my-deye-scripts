@@ -52,4 +52,4 @@ jobs:
           SCHEDULER_SERVER_URL: none
           SCHEDULER_SERVER_WEBSOCKET_URL: none
         run: |
-          python -u test/src/telebot_test.py
+          python -u deye_tests/src/telebot_test.py
