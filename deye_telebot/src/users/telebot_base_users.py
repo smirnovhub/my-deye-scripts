@@ -2,7 +2,7 @@ import logging
 
 from typing import List, Optional
 
-from src.users.telebot_user import TelebotUser
+from deye_telebot.src.users.telebot_user import TelebotUser
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers import DeyeRegisters
 from common.utils.env_utils import EnvUtils
@@ -15,7 +15,7 @@ class TelebotBaseUsers:
   def __new__(cls, *args, **kwargs):
     if cls._instance is None:
       if EnvUtils.is_tests_on():
-        from src.users.telebot_test_users import TelebotTestUsers
+        from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
         cls._instance = super().__new__(TelebotTestUsers) # type: ignore
         cls.__init__(cls._instance)
       else:

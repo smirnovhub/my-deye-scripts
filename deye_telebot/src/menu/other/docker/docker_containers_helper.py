@@ -8,7 +8,7 @@ from logging import Logger
 from typing import List, Optional
 from urllib.parse import urljoin
 
-from src.menu.other.docker.docker_container_dto import DockerContainerDto
+from deye_telebot.src.menu.other.docker.docker_container_dto import DockerContainerDto
 from deye.src.utils.deye_utils import DeyeUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.env_utils import EnvUtils

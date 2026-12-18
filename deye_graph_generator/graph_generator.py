@@ -10,7 +10,7 @@ from typing import List, Optional
 from urllib.parse import urljoin
 from datetime import datetime, timedelta, date
 
-from src.graph_generator_config import GraphGeneratorConfig
+from deye_graph_generator.src.graph_generator_config import GraphGeneratorConfig
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.env_utils import EnvUtils
 from common.graphs.deye_graph_inverters import DeyeGraphInverters

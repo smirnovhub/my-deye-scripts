@@ -14,13 +14,11 @@ from fastapi.responses import JSONResponse
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.gzip import GZipMiddleware
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
-from src.deye_storage_manager import DeyeStorageManager
-from src.deye_storage_config import DeyeStorageConfig
+from deye_storage.src.deye_storage_manager import DeyeStorageManager
+from deye_storage.src.deye_storage_config import DeyeStorageConfig
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.common_utils import CommonUtils

@@ -10,13 +10,13 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List, TextIO
 
-from src.test.telebot_test_utils import TelebotTestUtils
-from src.telebot_utils import TelebotUtils
-from src.telebot_progress_message import TelebotProgressMessage
-from src.navigator.buttons.telebot_buttons import *
-from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from src.menu.telebot_menu_item import TelebotMenuItem
-from src.choices.telebot_advanced_choice import AdvancedChoice
+from deye_telebot.src.test.telebot_test_utils import TelebotTestUtils
+from deye_telebot.src.telebot_utils import TelebotUtils
+from deye_telebot.src.telebot_progress_message import TelebotProgressMessage
+from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
 from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.locker.deye_file_locker import DeyeFileLocker
 from common.utils.common_utils import CommonUtils

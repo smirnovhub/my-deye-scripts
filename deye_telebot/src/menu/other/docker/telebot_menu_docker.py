@@ -6,15 +6,15 @@ from datetime import timedelta
 
 from telebot.async_telebot import AsyncTeleBot
 
-from src.navigator.telebot_page_navigator import TelebotPageNavigator
-from src.navigator.buttons.telebot_buttons import ButtonNode, CancelButtonNode
-from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from src.menu.telebot_menu_item import TelebotMenuItem
-from src.menu.other.docker.pages.telebot_menu_docker_ips_page import TelebotMenuDockerIPsPage
-from src.menu.other.docker.pages.telebot_menu_docker_health_page import TelebotMenuDockerHealthPage
-from src.menu.other.docker.pages.telebot_menu_docker_created_page import TelebotMenuDockerCreatedPage
-from src.menu.other.docker.docker_ui_state import DockerUiState
-from src.choices.telebot_user_choices import UserChoices
+from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode, CancelButtonNode
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.other.docker.pages.telebot_menu_docker_ips_page import TelebotMenuDockerIPsPage
+from deye_telebot.src.menu.other.docker.pages.telebot_menu_docker_health_page import TelebotMenuDockerHealthPage
+from deye_telebot.src.menu.other.docker.pages.telebot_menu_docker_created_page import TelebotMenuDockerCreatedPage
+from deye_telebot.src.menu.other.docker.docker_ui_state import DockerUiState
+from deye_telebot.src.choices.telebot_user_choices import UserChoices
 
 class TelebotMenuDocker(TelebotMenuItemHandlerAsync):
   def __init__(

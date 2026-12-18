@@ -3,9 +3,9 @@ import telebot
 
 from typing import Dict, List, Optional, Set, Union
 
-from src.telebot_auth_helper import TelebotAuthHelper
-from src.navigator.buttons.telebot_buttons import *
-from src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
+from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye.src.registers.enum.deye_on_off_state import DeyeOnOffState
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
 from deye.src.registers.deye_registers import DeyeRegisters

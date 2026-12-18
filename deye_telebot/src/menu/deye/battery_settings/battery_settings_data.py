@@ -2,7 +2,7 @@ from typing import Dict, Tuple
 
 from dataclasses import dataclass
 
-from src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
+from deye_telebot.src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
 from deye.src.registers.deye_register import DeyeRegister
 
 @dataclass

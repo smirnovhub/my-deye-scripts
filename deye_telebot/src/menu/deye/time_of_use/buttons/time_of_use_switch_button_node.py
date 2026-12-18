@@ -1,4 +1,4 @@
-from src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.telebot_buttons import *
 from common.utils.common_utils import CommonUtils
 
 class TimeOfUseSwitchButtonNode(SwitchButtonNode):

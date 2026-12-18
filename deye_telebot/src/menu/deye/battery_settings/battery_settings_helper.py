@@ -2,9 +2,9 @@ import telebot
 
 from typing import Dict, cast
 
-from src.rich_messages.table_cell import TableCell
-from src.rich_messages.cell_align import CellAlign
-from src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
+from deye_telebot.src.rich_messages.table_cell import TableCell
+from deye_telebot.src.rich_messages.cell_align import CellAlign
+from deye_telebot.src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
 
 class BatterySettingsHelper:
   @staticmethod

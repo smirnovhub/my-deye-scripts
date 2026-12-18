@@ -6,11 +6,11 @@ from abc import abstractmethod
 
 from telebot.async_telebot import AsyncTeleBot
 
-from src.users.telebot_users import TelebotUsers
-from src.users.telebot_user import TelebotUser
-from src.telebot_auth_helper import TelebotAuthHelper
-from src.menu.telebot_menu_item import TelebotMenuItem
-from src.handlers.telebot_base_handler import TelebotBaseHandler
+from deye_telebot.src.users.telebot_users import TelebotUsers
+from deye_telebot.src.users.telebot_user import TelebotUser
+from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
 from deye.src.loggers.deye_loggers import DeyeLoggers
 
 class TelebotMenuItemHandler(TelebotBaseHandler):

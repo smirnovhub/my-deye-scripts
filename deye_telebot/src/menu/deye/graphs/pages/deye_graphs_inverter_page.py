@@ -6,12 +6,12 @@ import telebot
 from enum import Enum
 from typing import Optional, Union
 
-from src.telebot_progress_message import TelebotProgressMessage
-from src.navigator.telebot_page_navigator import TelebotPageNavigator
-from src.navigator.telebot_navigation_page import TelebotNavigationPage
-from src.navigator.buttons.telebot_buttons import *
-from src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
-from src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
+from deye_telebot.src.telebot_progress_message import TelebotProgressMessage
+from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
+from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
+from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
+from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from deye.src.locker.deye_file_locker import DeyeFileLocker
 from common.locker.deye_file_lock import DeyeFileLock
 

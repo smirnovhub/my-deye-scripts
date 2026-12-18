@@ -1,4 +1,3 @@
-import os
 import sys
 import asyncio
 import logging
@@ -12,13 +11,11 @@ from fastapi import FastAPI, Request, Response, status
 from fastapi.middleware.gzip import GZipMiddleware
 from starlette.middleware import gzip
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
-from src.deye_graph_server_config import DeyeGraphServerConfig
-from src.deye_graph_manager import DeyeGraphManager
+from deye_graph_server.src.deye_graph_server_config import DeyeGraphServerConfig
+from deye_graph_server.src.deye_graph_manager import DeyeGraphManager
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.common_utils import CommonUtils

@@ -7,7 +7,7 @@ from urllib.parse import urljoin, unquote
 from http import HTTPStatus
 from io import BytesIO
 
-from src.telebot_utils import TelebotUtils
+from deye_telebot.src.telebot_utils import TelebotUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.env_utils import EnvUtils
 from common.graphs.deye_graph_inverters import DeyeGraphInverters

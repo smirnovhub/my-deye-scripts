@@ -9,10 +9,10 @@ from umodbus.functions import ReadHoldingRegisters
 from umodbus.functions import ReadInputRegisters
 from umodbus.functions import WriteMultipleRegisters
 
-from src.deye_registers_cache import DeyeRegistersCache
-from src.deye_register_type_enum import DeyeRegisterType
-from src.deye_proxy_config import DeyeProxyConfig
 from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
+from deye_proxy.src.deye_registers_cache import DeyeRegistersCache
+from deye_proxy.src.deye_register_type_enum import DeyeRegisterType
+from deye_proxy.src.deye_proxy_config import DeyeProxyConfig
 from common.utils.log_utils import LogUtils
 from common.utils.common_utils import CommonUtils
 from common.utils.async_ticker import AsyncTicker

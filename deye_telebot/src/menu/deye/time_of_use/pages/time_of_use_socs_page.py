@@ -3,13 +3,13 @@ import telebot
 from enum import Enum
 from typing import List, Union
 
-from src.navigator.telebot_page_navigator import TelebotPageNavigator
-from src.navigator.telebot_navigation_page import TelebotNavigationPage
-from src.navigator.buttons.telebot_buttons import *
-from src.navigator.buttons.button_style import ButtonStyle
-from src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
-from src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
-from src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
+from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
+from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
+from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
+from deye_telebot.src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
+from deye_telebot.src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
+from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
 
 class TimeOfUseSocsPage(TelebotNavigationPage):
   def __init__(

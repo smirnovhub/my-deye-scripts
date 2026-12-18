@@ -36,7 +36,7 @@ import threading
 
 from typing import Tuple, Optional
 
-from src.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.deye_proxy_config import DeyeProxyConfig
 from common.utils.log_utils import LogUtils
 from common.utils.common_utils import CommonUtils
 

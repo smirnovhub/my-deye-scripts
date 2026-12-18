@@ -4,10 +4,10 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import Dict, Union
 
-from src.telebot_utils import TelebotUtils
-from src.telebot_constants import TelebotConstants
-from src.telebot_async_step_manager import TelebotAsyncStepManager
-from src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.telebot_utils import TelebotUtils
+from deye_telebot.src.telebot_constants import TelebotConstants
+from deye_telebot.src.telebot_async_step_manager import TelebotAsyncStepManager
+from deye_telebot.src.navigator.buttons.telebot_buttons import *
 
 class CommandChoice:
   @staticmethod

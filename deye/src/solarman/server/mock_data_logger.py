@@ -29,6 +29,6 @@ class MockDatalogger(PySolarmanV5):
     v5_payload = bytearray(self.v5_frametype + bytes.fromhex("01") + self.v5_deliverytime + self.v5_powerontime +
                            self.v5_offsettime + modbus_frame)
 
-    v5_frame = v5_header + v5_payload
+    v5_frame = bytes(v5_header + v5_payload)
 
     return v5_frame + self._v5_trailer(v5_frame)

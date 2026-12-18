@@ -1,4 +1,3 @@
-import os
 import sys
 import asyncio
 import logging
@@ -8,13 +7,11 @@ import signal
 from pathlib import Path
 from datetime import timedelta
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
-from graph_generator import GraphGenerator
-from src.graph_generator_config import GraphGeneratorConfig
+from deye_graph_generator.src.graph_generator_config import GraphGeneratorConfig
+from deye_graph_generator.graph_generator import GraphGenerator
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.async_ticker import AsyncTicker

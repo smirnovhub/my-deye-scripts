@@ -4,9 +4,9 @@ import telebot
 from dataclasses import asdict
 from typing import Any, Optional, Sequence, cast
 
-from src.rich_messages.table_cell import TableCell
-from src.menu.deye.time_of_use.time_of_use_registers import TimeOfUseRegisters
-from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from deye_telebot.src.rich_messages.table_cell import TableCell
+from deye_telebot.src.menu.deye.time_of_use.time_of_use_registers import TimeOfUseRegisters
+from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye.src.registers.read_write.time_of_use.data.time_of_use_data import TimeOfUseData
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers

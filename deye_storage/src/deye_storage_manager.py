@@ -8,7 +8,7 @@ from datetime import datetime
 from fastapi import HTTPException
 from starlette.datastructures import Address, Headers
 
-from src.deye_storage_config import DeyeStorageConfig
+from deye_storage.src.deye_storage_config import DeyeStorageConfig
 
 class DeyeStorageManager:
   def __init__(

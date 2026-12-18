@@ -23,7 +23,7 @@ from typing import Dict, List, Optional, Set
 from datetime import date, datetime
 from collections import Counter
 
-from src.deye_graph_server_config import DeyeGraphServerConfig
+from deye_graph_server.src.deye_graph_server_config import DeyeGraphServerConfig
 from common.utils.debug_timer import DebugTimerWithLog
 from common.locker.deye_file_with_lock import DeyeFileWithLock
 from common.graphs.deye_graph_inverters import DeyeGraphInverters
@@ -71,7 +71,7 @@ class DeyeGraphManager:
     # Return sorted list of dates
     return sorted(available_dates)
 
-  def _read_data_frame(self, graph_date: date) -> pd.core.frame.DataFrame:
+  def _read_data_frame(self, graph_date: date) -> pd.DataFrame:
     # Construct a pattern to match all files starting with YYYY-MM-DD and ending with .csv
     # This will match YYYY-MM-DD.csv, YYYY-MM-DD-test.csv, etc.
     file_pattern = f"{graph_date.year}/{graph_date.month:02d}/{graph_date.isoformat()}*.csv"
@@ -636,8 +636,8 @@ class DeyeGraphManager:
     file_max_t = df['timestamp'].max()
 
     # Actual activity bounds
-    t_start = df.loc[condition.idxmax(), 'timestamp']
-    t_end = df.loc[condition[::-1].idxmax(), 'timestamp']
+    t_start = pd.Timestamp(df.loc[condition.idxmax(), 'timestamp']) # type: ignore
+    t_end = pd.Timestamp(df.loc[condition[::-1].idxmax(), 'timestamp']) # type: ignore
 
     # Define available rounding intervals in minutes
     trim_intervals = [15, 30, 60]
@@ -681,7 +681,7 @@ class DeyeGraphManager:
         break
 
     # Slice the cleaned data using clean timestamps
-    result_df = df[(df['timestamp'] >= t_start) & (df['timestamp'] <= t_end)] # type: ignore
+    result_df = df[(df['timestamp'] >= t_start) & (df['timestamp'] <= t_end)]
     return pd.DataFrame(result_df)
 
   def get_zipped_csv(self, graph_date: date) -> bytes:

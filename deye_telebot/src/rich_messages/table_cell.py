@@ -3,7 +3,7 @@ import telebot
 from typing import List, cast
 from dataclasses import dataclass
 
-from src.rich_messages.cell_align import CellAlign
+from deye_telebot.src.rich_messages.cell_align import CellAlign
 
 @dataclass
 class TableCell:

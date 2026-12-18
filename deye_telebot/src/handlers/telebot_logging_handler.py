@@ -9,9 +9,9 @@ from telebot.asyncio_handler_backends import BaseMiddleware
 from typing import Optional, cast
 from datetime import datetime
 
-from src.users.telebot_users import TelebotUsers
-from src.telebot_utils import TelebotUtils
-from src.handlers.telebot_base_handler import TelebotBaseHandler
+from deye_telebot.src.users.telebot_users import TelebotUsers
+from deye_telebot.src.telebot_utils import TelebotUtils
+from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
 from deye.src.utils.deye_utils import DeyeUtils
 from common.locker.deye_file_lock import DeyeFileLock
 

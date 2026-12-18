@@ -1,11 +1,11 @@
 from typing import Callable, List
 
-from src.users.telebot_test_users import TelebotTestUsers
-from src.test.testable_telebot import TestableTelebot
-from src.test.telebot_base_test_module import TelebotBaseTestModule
-from src.telebot_constants import TelebotConstants
-from src.menu.telebot_menu_item import TelebotMenuItem
-from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
+from deye_telebot.src.test.testable_telebot import TestableTelebot
+from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
+from deye_telebot.src.telebot_constants import TelebotConstants
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye.src.utils.deye_test_helper import DeyeTestHelper
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync

@@ -4,8 +4,8 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List
 
-from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 
 class TelebotMenuUnknownCommandHandler(TelebotMenuItemHandlerAsync):
   def __init__(

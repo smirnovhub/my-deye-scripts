@@ -12,12 +12,12 @@ from typing import TYPE_CHECKING, Any, Dict, List, Optional, Type, Union, cast, 
 from telebot.async_telebot import AsyncTeleBot
 from telebot.asyncio_handler_backends import BaseMiddleware
 
-from src.telebot_utils import TelebotUtils
-from src.telebot_async_step_manager import TelebotAsyncStepManager
+from deye_telebot.src.telebot_utils import TelebotUtils
+from deye_telebot.src.telebot_async_step_manager import TelebotAsyncStepManager
 from common.utils.async_rlock import AsyncRLock
 
 if TYPE_CHECKING:
-  from src.navigator.telebot_navigation_page import TelebotNavigationPage
+  from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 
 class CallbackCommandMiddleware(BaseMiddleware):
   """Middleware to intercept command-like callback queries and route them to the active navigator instance."""

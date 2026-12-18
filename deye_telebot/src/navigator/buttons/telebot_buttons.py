@@ -1,6 +1,6 @@
 import hashlib
 
-from src.navigator.buttons.button_style import ButtonStyle
+from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
 
 class ButtonNode:
   def __init__(

@@ -55,4 +55,4 @@ WORKDIR $APP_DIR/deye_graph_server
 # the Python parent doesn't or can't collect their exit status.
 ENTRYPOINT ["/usr/bin/tini", "--"]
 
-CMD ["python3", "deye_graph_server.py"]
+CMD ["python3", "graph_server.py"]

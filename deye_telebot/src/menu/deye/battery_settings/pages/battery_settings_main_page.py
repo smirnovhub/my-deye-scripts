@@ -4,12 +4,12 @@ import telebot
 from enum import Enum
 from typing import Union
 
-from src.navigator.telebot_page_navigator import TelebotPageNavigator
-from src.navigator.telebot_navigation_page import TelebotNavigationPage
-from src.navigator.buttons.telebot_buttons import *
-from src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
-from src.menu.deye.battery_settings.battery_settings_helper import BatterySettingsHelper
-from src.menu.deye.battery_settings.battery_settings_data import BatterySettingsData
+from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
+from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
+from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
+from deye_telebot.src.menu.deye.battery_settings.battery_settings_helper import BatterySettingsHelper
+from deye_telebot.src.menu.deye.battery_settings.battery_settings_data import BatterySettingsData
 
 class BatterySettingsMainPage(TelebotNavigationPage):
   def __init__(

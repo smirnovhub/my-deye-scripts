@@ -4,12 +4,12 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import Dict
 
-from src.telebot_utils import TelebotUtils
-from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from src.menu.telebot_menu_item import TelebotMenuItem
-from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
-from src.menu.deye.registers.forecast_registers import ForecastRegisters
-from src.choices.telebot_command_choice import CommandChoice
+from deye_telebot.src.telebot_utils import TelebotUtils
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from deye_telebot.src.menu.deye.registers.forecast_registers import ForecastRegisters
+from deye_telebot.src.choices.telebot_command_choice import CommandChoice
 from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.utils.battery_forecast_utils import BatteryForecastUtils
 from deye.src.utils.battery_forecast_utils import BatteryForecastType

@@ -2,8 +2,8 @@ from typing import Dict
 from datetime import timedelta
 from dataclasses import dataclass
 
-from src.deye_proxy_config import DeyeProxyConfig
 from deye.src.registers.deye_registers import DeyeRegisters
+from deye_proxy.src.deye_proxy_config import DeyeProxyConfig
 
 # Define register caching metadata class
 @dataclass
@@ -161,8 +161,8 @@ class DeyeRegistersCachingTimeHolder:
           self._caching_times_by_address[address] = seconds
 
     # Override or enrich with explicitly specified register caching rules
-    for address, register in EXPLICIT_DEYE_REGISTERS_CACHE.items():
-      self._caching_times_by_address[address] = round(register.caching_time.total_seconds())
+    for address, reg in EXPLICIT_DEYE_REGISTERS_CACHE.items():
+      self._caching_times_by_address[address] = round(reg.caching_time.total_seconds())
 
   def get_caching_time(self, address: int) -> int:
     """

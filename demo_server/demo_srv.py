@@ -1,4 +1,3 @@
-import os
 import sys
 import logging
 import signal
@@ -6,19 +5,16 @@ import threading
 
 from pathlib import Path
 
-current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / '../modules').resolve()
+current_path = Path(__file__).resolve().parent
+sys.path.append(str(current_path.parent))
 
-os.chdir(current_path)
-sys.path.append(str(modules_path))
+from modules.common_modules import setup_modules
 
-from common_modules import import_dirs
+setup_modules()
 
-import_dirs(current_path, ['src', '../deye/src', '../common'])
-
-from deye_utils import DeyeUtils
-from deye_loggers import DeyeLoggers
-from solarman_demo_server import SolarmanDemoServer
+from demo_server.src.solarman_demo_server import SolarmanDemoServer
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.utils.deye_utils import DeyeUtils
 
 logging.basicConfig(
   level = logging.INFO,
@@ -29,9 +25,9 @@ logging.basicConfig(
 log = logging.getLogger()
 loggers = DeyeLoggers()
 
-if not loggers.is_demo_loggers:
-  log.info('ERROR: your loggers are not demo loggers.')
-  sys.exit(1)
+# if not loggers.is_demo_loggers:
+#   log.info('ERROR: your loggers are not demo loggers.')
+#   sys.exit(1)
 
 for logger in loggers.loggers:
   server = SolarmanDemoServer(

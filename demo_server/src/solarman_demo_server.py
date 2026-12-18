@@ -1,13 +1,10 @@
 from typing import Dict, List
 
-from deye_registers import DeyeRegisters
-from solarman_base_server import SolarmanBaseServer
-from deye_test_helper import DeyeTestHelper
-
-from umodbus.functions import (
-  ReadHoldingRegisters,
-  WriteMultipleRegisters,
-)
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
+from deye.src.utils.deye_test_helper import DeyeTestHelper
+from umodbus.functions import ReadHoldingRegisters
+from umodbus.functions import WriteMultipleRegisters
 
 class SolarmanDemoServer(SolarmanBaseServer):
   def __init__(

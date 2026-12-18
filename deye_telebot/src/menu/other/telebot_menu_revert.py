@@ -5,13 +5,13 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List
 
-from src.telebot_utils import TelebotUtils
-from src.navigator.buttons.telebot_buttons import *
-from src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from src.menu.telebot_menu_item import TelebotMenuItem
-from src.choices.telebot_user_choices import UserChoices
-from src.choices.telebot_advanced_choice import AdvancedChoice
-from src.choices.countdown_with_cancel import CountdownWithCancel
+from deye_telebot.src.telebot_utils import TelebotUtils
+from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.choices.telebot_user_choices import UserChoices
+from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
+from deye_telebot.src.choices.countdown_with_cancel import CountdownWithCancel
 from common.utils.git_helper_async import GitHelperAsync
 from common.utils.common_utils import CommonUtils
 

@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.telebot_buttons import *
 
 class SequentialChoiceButton(ButtonNode):
   def __init__(

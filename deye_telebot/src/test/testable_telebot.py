@@ -8,9 +8,9 @@ from telebot.async_telebot import AsyncTeleBot
 from dataclasses import dataclass
 from typing import List, Optional, Union
 
-from src.test.telebot_fake_test_message import TelebotFakeTestMessage
-from src.telebot_constants import TelebotConstants
-from src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from deye_telebot.src.test.telebot_fake_test_message import TelebotFakeTestMessage
+from deye_telebot.src.telebot_constants import TelebotConstants
+from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 
 @dataclass
 class MessageTestData:
