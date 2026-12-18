@@ -7,9 +7,7 @@ import traceback
 
 from pathlib import Path
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
 from modules.common_modules import setup_modules
@@ -21,8 +19,8 @@ from telebot.async_telebot import AsyncTeleBot
 
 # Should be first in imports list to make possible
 # to send error messages if some import fails
-from src.test.testable_telebot import TestableTelebot
-from src.telebot_utils import TelebotUtils
+from deye_telebot.src.test.testable_telebot import TestableTelebot
+from deye_telebot.src.telebot_utils import TelebotUtils
 from common.utils.telegram_send_message_async import TelegramAsync
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
