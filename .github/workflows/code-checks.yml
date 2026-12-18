@@ -58,7 +58,7 @@ jobs:
 
             echo "::group::mypy $dir"
             (
-              mypy --ignore-missing-imports --check-untyped-defs --python-version="$PYTHON_VERSION" "$dir"
+              mypy --check-untyped-defs --python-version="$PYTHON_VERSION" "$dir"
             )
             echo "::endgroup::"
           done
