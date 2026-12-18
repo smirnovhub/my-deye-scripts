@@ -51,7 +51,7 @@ if not loggers.is_test_loggers:
 commands = [
   sys.executable,
   '-u',
-  os.path.join('../..', 'telebot/deyetelebot.py'),
+  '../../deye_telebot/deyetelebot.py',
 ]
 
 log.info(f'Command to execute: {commands}')
