@@ -31,7 +31,7 @@ RUN apt-get update && \
   echo $TIMEZONE > /etc/timezone
 
 # Install required Python packages
-COPY telebot/requirements.txt .
+COPY deye_telebot/requirements.txt .
 RUN pip install --no-cache-dir --break-system-packages -r requirements.txt
 
 # Create user without password, with home directory
@@ -49,7 +49,7 @@ RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPO_CLONE_D
   git submodule update --init --recursive
 
 # Set working directory
-WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/telebot
+WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_telebot
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1
