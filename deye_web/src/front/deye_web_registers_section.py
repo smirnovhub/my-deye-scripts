@@ -1,7 +1,7 @@
 from typing import List
 
-from src.front.deye_web_base_section import DeyeWebBaseSection
-from src.deye_web_section import DeyeWebSection
+from deye_web.src.front.deye_web_base_section import DeyeWebBaseSection
+from deye_web.src.deye_web_section import DeyeWebSection
 from deye.src.registers.deye_register import DeyeRegister
 from deye.src.loggers.deye_loggers import DeyeLoggers
 

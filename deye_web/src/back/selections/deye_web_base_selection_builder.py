@@ -2,13 +2,13 @@ import json
 
 from typing import Dict, List
 
-from src.front.deye_web_style_manager import DeyeWebStyleManager
-from src.deye_web_utils import DeyeWebUtils
-from src.deye_web_constants import DeyeWebConstants
-from src.deye_web_color import DeyeWebColor
-from src.back.deye_web_remote_command import DeyeWebRemoteCommand
-from src.back.configs.deye_web_selections_config import DeyeWebSelectionsConfig
-from src.back.configs.deye_web_formatters_config import DeyeWebFormattersConfig
+from deye_web.src.front.deye_web_style_manager import DeyeWebStyleManager
+from deye_web.src.deye_web_utils import DeyeWebUtils
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.deye_web_color import DeyeWebColor
+from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from deye_web.src.back.configs.deye_web_selections_config import DeyeWebSelectionsConfig
+from deye_web.src.back.configs.deye_web_formatters_config import DeyeWebFormattersConfig
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.registers.deye_register import DeyeRegister
 from deye.src.loggers.deye_loggers import DeyeLoggers

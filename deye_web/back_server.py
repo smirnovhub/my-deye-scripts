@@ -23,8 +23,8 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from src.deye_web_dependency_provider import DeyeWebDependencyProvider
-from src.backserver.backserver_config import BackServerConfig
+from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
+from deye_web.src.backserver.backserver_config import BackServerConfig
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.common_utils import CommonUtils

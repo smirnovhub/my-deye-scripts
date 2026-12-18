@@ -14,8 +14,8 @@ import secrets
 from typing import Any, Dict, List
 from collections import Counter
 
-from src.deye_web_constants import DeyeWebConstants
-from src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
 from common.locker.deye_file_with_lock_async import DeyeFileWithLockAsync
 from common.locker.deye_file_lock import DeyeFileLock
 

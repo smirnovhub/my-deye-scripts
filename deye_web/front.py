@@ -15,7 +15,7 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from src.deye_web_dependency_provider import DeyeWebDependencyProvider
+from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
 from common.utils.log_utils import LogUtils
 from common.utils.env_utils import EnvUtils
 
@@ -52,7 +52,7 @@ async def main():
   sys.stdout.flush()
   sys.stderr.flush()
 
-  #from src.deye_web_utils import DeyeWebUtils
+  #from deye_web.src.deye_web_utils import DeyeWebUtils
   #with open("/tmp/front_classes_count.txt", "w", encoding = "utf-8") as f:
   #  f.write(DeyeWebUtils.get_deye_class_objects_count())
 

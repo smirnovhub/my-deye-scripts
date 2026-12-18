@@ -1,10 +1,10 @@
 from typing import List
 
-from src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
-from src.front.deye_web_registers_section import DeyeWebRegistersSection
-from src.deye_web_utils import DeyeWebUtils
-from src.deye_web_section import DeyeWebSection
-from src.deye_web_constants import DeyeWebConstants
+from deye_web.src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
+from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
+from deye_web.src.deye_web_utils import DeyeWebUtils
+from deye_web.src.deye_web_section import DeyeWebSection
+from deye_web.src.deye_web_constants import DeyeWebConstants
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_register import DeyeRegister
 
@@ -28,7 +28,7 @@ class DeyeWebSettingsSection(DeyeWebBaseInfoSection):
     ]
 
   def build_registers_str(self, registers: List[DeyeRegister]) -> str:
-    from src.front.deye_web_sections_holder import DeyeWebSectionsHolder
+    from deye_web.src.front.deye_web_sections_holder import DeyeWebSectionsHolder
     sections_holder = DeyeWebSectionsHolder()
 
     result = ''

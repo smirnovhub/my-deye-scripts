@@ -1,11 +1,11 @@
 from typing import Any, Dict
 
-from src.deye_web_utils import DeyeWebUtils
-from src.deye_web_constants import DeyeWebConstants
-from src.deye_web_color import DeyeWebColor
-from src.back.processors.deye_web_base_command_processor import DeyeWebBaseCommandProcessor
-from src.back.deye_web_remote_command import DeyeWebRemoteCommand
-from src.back.deye_web_colors_calculator import DeyeWebColorsCalculator
+from deye_web.src.deye_web_utils import DeyeWebUtils
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.deye_web_color import DeyeWebColor
+from deye_web.src.back.processors.deye_web_base_command_processor import DeyeWebBaseCommandProcessor
+from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from deye_web.src.back.deye_web_colors_calculator import DeyeWebColorsCalculator
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 
 class DeyeWebWriteRegistersCommandProcessor(DeyeWebBaseCommandProcessor):

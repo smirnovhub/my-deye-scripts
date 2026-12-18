@@ -1,9 +1,9 @@
 from typing import Any, List, Optional
 
-from src.deye_web_utils import DeyeWebUtils
-from src.deye_web_constants import DeyeWebConstants
-from src.deye_web_color import DeyeWebColor
-from src.back.formatters.deye_web_base_formatter import DeyeWebBaseFormatter
+from deye_web.src.deye_web_utils import DeyeWebUtils
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.deye_web_color import DeyeWebColor
+from deye_web.src.back.formatters.deye_web_base_formatter import DeyeWebBaseFormatter
 from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.registers.deye_registers import DeyeRegisters

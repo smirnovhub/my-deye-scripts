@@ -16,7 +16,7 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from src.deye_web_dependency_provider import DeyeWebDependencyProvider
+from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.env_utils import EnvUtils
@@ -106,7 +106,7 @@ async def main():
   #with open("/tmp/back.json", "w", encoding = "utf-8") as f:
   #  f.write(json.dumps(result, indent = 2, ensure_ascii = False))
 
-  #from src.deye_web_utils import DeyeWebUtils
+  #from deye_web.src.deye_web_utils import DeyeWebUtils
   #with open("/tmp/back_classes.txt", "w", encoding = "utf-8") as f:
   #  f.write(DeyeWebUtils.get_deye_class_objects_count())
 

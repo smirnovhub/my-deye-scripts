@@ -1,8 +1,8 @@
 from typing import Any
 
-from src.deye_web_constants import DeyeWebConstants
-from src.deye_web_color import DeyeWebColor
-from src.back.formatters.deye_web_threshold_formatter import DeyeWebThresholdFormatter
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.deye_web_color import DeyeWebColor
+from deye_web.src.back.formatters.deye_web_threshold_formatter import DeyeWebThresholdFormatter
 from deye.src.registers.enum.deye_grid_state import DeyeGridState
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_register import DeyeRegister
