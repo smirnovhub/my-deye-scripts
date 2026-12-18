@@ -4,7 +4,7 @@ import logging
 
 from typing import List
 
-from deye_test_utils import DeyeTestUtils
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 from deye.src.utils.deye_test_helper import DeyeTestHelper
 from deye.src.utils.deye_test_helper import DeyeRegisterRandomValue
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer

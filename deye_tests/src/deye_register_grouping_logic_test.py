@@ -22,7 +22,7 @@ from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_custom_single_registers import DeyeCustomSingleRegisters
 from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.loggers.deye_logger import DeyeLogger
-from deye_test_utils import DeyeTestUtils
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 
 async def main_test_logic(
   servers: List[SolarmanTestServer],

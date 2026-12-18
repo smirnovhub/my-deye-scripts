@@ -7,28 +7,17 @@ import subprocess
 from typing import List
 from pathlib import Path
 
-base_path = '../..'
 current_path = Path(__file__).parent.resolve()
-modules_path = (current_path / base_path / 'modules').resolve()
 
 os.chdir(current_path)
+sys.path.append(str(current_path.parent.parent))
 
-sys.path.append(str(modules_path))
+from modules.common_modules import setup_modules
 
-from common_modules import import_dirs
+setup_modules()
 
-import_dirs(
-  current_path,
-  [
-    'src',
-    os.path.join(base_path, 'common'),
-    os.path.join(base_path, 'deye/src'),
-    os.path.join(base_path, 'telebot/src/test'),
-  ],
-)
-
-from deye_utils import DeyeUtils
-from telebot_test_utils import TelebotTestUtils
+from deye.src.utils.deye_utils import DeyeUtils
+from deye_telebot.src.test.telebot_test_utils import TelebotTestUtils
 
 start_time = datetime.datetime.now()
 scripts = TelebotTestUtils.find_tests()

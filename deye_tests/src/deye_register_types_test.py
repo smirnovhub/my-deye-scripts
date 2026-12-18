@@ -19,7 +19,7 @@ from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye_test_utils import DeyeTestUtils
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 
 async def main_test_logic(
   servers: List[SolarmanTestServer],
@@ -40,6 +40,7 @@ async def main_test_logic(
   # should be local to avoid issues with locks
   holder = DeyeRegistersHolderAsync(
     loggers = loggers.loggers,
+    register_creator = None,
     **holder_kwargs,
   )
 

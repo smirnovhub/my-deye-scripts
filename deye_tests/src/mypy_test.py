@@ -7,7 +7,7 @@ import subprocess
 from typing import List
 from pathlib import Path
 
-from codespell_test import CODE_CHECK_DIRS
+from deye_tests.src.codespell_test import CODE_CHECK_DIRS
 
 base_path = '../..'
 current_path = Path(__file__).parent.resolve()

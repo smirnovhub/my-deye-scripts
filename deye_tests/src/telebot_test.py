@@ -24,7 +24,7 @@ setup_modules()
 from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.utils.deye_test_helper import DeyeTestHelper
 from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye_test_utils import DeyeTestUtils
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 from common.utils.env_utils import EnvUtils
 
 DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)

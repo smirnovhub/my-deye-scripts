@@ -24,7 +24,7 @@ setup_modules()
 from deye_storage.src.deye_storage_config import DeyeStorageConfig
 from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye_test_utils import DeyeTestUtils
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 
 # Configuration
 BASE_URL = f"http://{DeyeTestUtils.storage_server_host}:{DeyeTestUtils.storage_server_port}"

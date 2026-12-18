@@ -23,7 +23,7 @@ from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.solarman.cache.deye_registers_remote_cache_manager_async import DeyeRegistersRemoteCacheManagerAsync
 from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
 from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye_test_utils import DeyeTestUtils
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
 def get_safe_file_name(string: str) -> str:

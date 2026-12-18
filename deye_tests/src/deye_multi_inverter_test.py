@@ -24,7 +24,7 @@ from deye.src.registers.read_only.float_deye_register import FloatDeyeRegister
 from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye_test_utils import DeyeTestUtils
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 
 from deye.deye_cli import main as deye_main
 
