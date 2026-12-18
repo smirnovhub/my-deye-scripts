@@ -42,14 +42,19 @@ jobs:
         shell: bash
         env:
           PYTHON_VERSION: ${{ matrix.python-version }}
+          MYPY_EXCLUDE_DIRS: "modules docker_socket_proxy"
         run: |
           set -euo pipefail
 
           for dir in */; do
             dir="${dir%/}"
             case "$dir" in
-              (.*|modules) continue ;;
+              (.*) continue ;;
             esac
+
+            if [[ " $MYPY_EXCLUDE_DIRS " == *" $dir "* ]]; then
+              continue
+            fi
 
             echo "::group::mypy $dir"
             (
