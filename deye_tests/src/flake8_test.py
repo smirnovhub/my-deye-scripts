@@ -41,10 +41,11 @@ def main():
       "flake8",
       path,
       "--count",
-      "--select=E9,F63,F7,F82",
+      "--select=E9,F63,F7,F82,F401,F811,F821,F823,F841",
       "--show-source",
       "--statistics",
       "--jobs=1",
+      "--extend-exclude=*.tmp.py"
     ]
 
     log.info(f'Running flake8 for {path}...')

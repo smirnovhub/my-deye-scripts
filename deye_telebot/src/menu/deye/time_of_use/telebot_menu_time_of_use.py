@@ -30,7 +30,6 @@ class TelebotMenuTimeOfUse(TelebotMenuItemHandlerAsync):
 
   async def process_message(self, message: telebot.types.Message) -> None:
     tou_registers = await TimeOfUseHelper.read_time_of_use()
-    tou_register = tou_registers.time_of_use_register
     tou_data = TimeOfUseHelper.get_time_of_use_data(tou_registers)
 
     battery_low_batt_soc_register = tou_registers.battery_low_batt_soc_register

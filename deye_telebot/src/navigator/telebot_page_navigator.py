@@ -130,7 +130,7 @@ class TelebotPageNavigator:
         await page.update()
         page.clear_buttons()
         page.create_buttons()
-      except Exception as e:
+      except Exception:
         self._logger.error(traceback.format_exc())
         raise
 

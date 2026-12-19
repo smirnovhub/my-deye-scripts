@@ -5,7 +5,6 @@ from typing import List, cast
 
 from deye_telebot.src.rich_messages.table_cell import TableCell
 from deye_telebot.src.rich_messages.cell_align import CellAlign
-from deye_telebot.src.navigator.buttons.telebot_buttons import *
 from deye_telebot.src.menu.other.docker.pages.telebot_menu_docker_base_page import TelebotMenuDockerBasePage
 from deye_telebot.src.menu.other.docker.pages.docker_page_type import DockerPageType
 from deye_telebot.src.menu.other.docker.docker_ui_state import DockerUiState

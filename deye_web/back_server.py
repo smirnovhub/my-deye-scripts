@@ -1,11 +1,9 @@
-import os
 import sys
 import logging
 import traceback
 import uvicorn
 
 from typing import Dict, Any
-
 from pathlib import Path
 
 from fastapi import FastAPI, status
