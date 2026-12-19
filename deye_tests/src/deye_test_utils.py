@@ -284,30 +284,31 @@ class DeyeTestUtils:
     exclude_dirs: List[str],
     test_name: str,
     base_cmd: List[str],
-    path_at_end: bool = False,
-    fail_with_error: bool = False,
   ) -> None:
     if not base_cmd:
       raise ValueError("base_cmd must not be empty")
 
-    log = DeyeTestUtils.setup_logging()
-    dirs = DeyeTestUtils.get_code_check_dirs(repo_root, exclude_dirs, log, test_name)
+    logger = DeyeTestUtils.setup_logging()
+
+    dirs = DeyeTestUtils.get_code_check_dirs(
+      repo_root,
+      exclude_dirs,
+      logger,
+      test_name,
+    )
 
     for dir_name in dirs:
       target = repo_root / dir_name
       if not target.is_dir():
-        log.error(f"Directory does not exist: {target}")
+        logger.error(f"Directory does not exist: {target}")
         raise FileNotFoundError(f"Directory does not exist: '{target}'")
 
       DeyeTestUtils.log_github_group_start(f"{test_name} {dir_name}")
       try:
-        if path_at_end:
-          commands = [*base_cmd, dir_name]
-        else:
-          commands = [base_cmd[0], dir_name, *base_cmd[1:]]
+        commands = [*base_cmd, dir_name]
 
-        log.info(f"Running {test_name} for {dir_name}...")
-        log.info(f"Command to execute: {commands}")
+        logger.info(f"Running {test_name} for {dir_name}...")
+        logger.info(f"Command to execute: {commands}")
 
         result = subprocess.run(
           commands,
@@ -321,16 +322,12 @@ class DeyeTestUtils:
         stderr = (result.stderr or "").strip()
         output = f"{stdout}\n{stderr}".strip()
 
-        log.info("Command output:")
+        logger.info("Command output:")
         for line in output.splitlines():
-          log.info(line)
+          logger.info(line)
 
         if result.returncode != 0:
-          msg = f"Command returned non-zero exit code: {result.returncode}. Test failed."
-          if fail_with_error:
-            log.error(msg)
-          else:
-            log.info(msg)
+          logger.error(f"Command returned non-zero exit code: {result.returncode}. Test failed.")
           sys.exit(1)
       finally:
-        DeyeTestUtils.log_github_group_end(log)
+        DeyeTestUtils.log_github_group_end(logger)
