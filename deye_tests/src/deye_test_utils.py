@@ -3,6 +3,7 @@ import io
 import json
 import logging
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -289,6 +290,12 @@ class DeyeTestUtils:
       raise ValueError("base_cmd must not be empty")
 
     logger = DeyeTestUtils.setup_logging()
+
+    cache_dir = Path(".mypy_cache")
+    if cache_dir.is_dir():
+      # Remove stale mypy cache before or after checks
+      logger.info("Removing mypy cache...")
+      shutil.rmtree(cache_dir)
 
     dirs = DeyeTestUtils.get_code_check_dirs(
       repo_root,
