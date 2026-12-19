@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 
 from pathlib import Path
@@ -22,14 +23,23 @@ EXCLUDE_DIRS = [
 ]
 
 def main() -> None:
+  base_cmd = [
+    "mypy",
+    "--check-untyped-defs",
+  ]
+
+  raw_version = os.environ.get("MYPY_PYTHON_VERSION", "").strip()
+  if raw_version:
+    # Fail fast on malformed version strings instead of silently ignoring them
+    if not re.fullmatch(r"\d+\.\d+", raw_version):
+      raise ValueError(f"Invalid MYPY_PYTHON_VERSION: {raw_version}. Expected X.Y format.")
+    base_cmd.extend(["--python-version", raw_version])
+
   DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
     test_name = "mypy",
-    base_cmd = [
-      "mypy",
-      "--check-untyped-defs",
-    ],
+    base_cmd = base_cmd,
   )
 
 if __name__ == "__main__":

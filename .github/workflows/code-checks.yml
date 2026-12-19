@@ -42,6 +42,6 @@ jobs:
 
       - name: Run mypy checks
         env:
-          PYTHON_VERSION: ${{ matrix.python-version }}
+          MYPY_PYTHON_VERSION: ${{ matrix.python-version }}
         run: |
           python -u deye_tests/src/mypy_test.py
