@@ -55,17 +55,21 @@ jobs:
             esac
 
             if [[ " $MYPY_EXCLUDE_DIRS " == *" $dir "* ]]; then
-              continue
-            fi
-
-            if [ -z "$(find "$dir" -name '*.py' -print -quit)" ]; then
-              echo "Skipping $dir: no python files found"
+              echo "::group::mypy $dir"
+              echo "Skipping $dir: folder excluded"
+              echo "::endgroup::"
               continue
             fi
 
             echo "::group::mypy $dir"
-            (
-              mypy --check-untyped-defs --python-version="$PYTHON_VERSION" "$dir"
-            )
+
+            if [ -z "$(find "$dir" -name '*.py' -print -quit)" ]; then
+              echo "Skipping $dir: no python files found"
+            else
+              (
+                mypy --check-untyped-defs --python-version="$PYTHON_VERSION" "$dir"
+              )
+            fi
+
             echo "::endgroup::"
           done
