@@ -56,7 +56,7 @@ jobs:
             skip_list="${skip_list:+${skip_list},}${dir}"
           done
 
-          flake8 . --count --select=E9,F63,F7,F82,F401,F811,F821,F823,F841 --show-source --statistics --extend-exclude "$skip_list"
+          flake8 . --extend-ignore=E402,E111,E114,E125,E127,E129,E131,E251,E261,E266,E302,E305,E501 --show-source --statistics --extend-exclude "$skip_list"
 
       - name: Run mypy checks
         shell: bash
