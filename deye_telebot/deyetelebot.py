@@ -128,7 +128,7 @@ async def main():
     if not EnvUtils.is_tests_on():
       stack_trace = TelebotUtils.escape_html(traceback.format_exc()[-2048:])
       await TelegramAsync.send_private_telegram_message(f"{CommonUtils.large_red_circle_emoji} "
-                                                        f"Telebot unexpectedly stopped working:\n"
+                                                        f"Telebot unexpectedly stopped working: {e}\n"
                                                         f"<code>{stack_trace}</code>")
       await asyncio.sleep(60)
     raise
