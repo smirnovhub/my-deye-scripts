@@ -1,6 +1,7 @@
 {
   "python.pythonPath": ".venv/bin/python",
   "python.analysis.extraPaths": [
+    ".",
     "modules",
     "modules/uModbus",
     "modules/pysolarmanv5",
