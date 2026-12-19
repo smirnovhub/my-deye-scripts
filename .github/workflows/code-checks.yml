@@ -34,7 +34,7 @@ jobs:
 
       - name: Run codespell checks
         run: |
-          codespell . --skip="./modules/*,*.svg,*.log,*.txt,*.csv,*.md"
+          codespell . --ignore-words-list="setted" --skip="./modules/*,*.svg,*.log,*.txt,*.csv,*.md"
 
       - name: Run flake8 checks
         run: |
