@@ -10,8 +10,6 @@ jobs:
   code-checks:
     timeout-minutes: 5
     runs-on: ubuntu-latest
-    env:
-      EXCLUDE_DIRS: "docker_socket_proxy modules"
     strategy:
       matrix:
         python-version: ["3.10", "3.14"]
@@ -35,58 +33,15 @@ jobs:
             types-aiofiles matplotlib pandas pandas-stubs
 
       - name: Run codespell checks
-        shell: bash
         run: |
-          set -euo pipefail
-
-          skip_list="*.svg,*.log,*.txt,*.csv,*.md"
-          for dir in $EXCLUDE_DIRS; do
-            skip_list="./${dir}/*,${skip_list}"
-          done
-
-          codespell . --ignore-words-list="setted" --skip="$skip_list"
+          python -u deye_tests/src/codespell_test.py
 
       - name: Run flake8 checks
-        shell: bash
         run: |
-          set -euo pipefail
-
-          skip_list=""
-          for dir in $EXCLUDE_DIRS; do
-            skip_list="${skip_list:+${skip_list},}${dir}"
-          done
-
-          flake8 . --extend-ignore=E402,E111,E114,E125,E127,E129,E131,E251,E261,E266,E302,E305,E501 --show-source --statistics --extend-exclude "$skip_list"
+          python -u deye_tests/src/flake8_test.py
 
       - name: Run mypy checks
-        shell: bash
         env:
           PYTHON_VERSION: ${{ matrix.python-version }}
         run: |
-          set -euo pipefail
-
-          for dir in */; do
-            dir="${dir%/}"
-            case "$dir" in
-              (.*) continue ;;
-            esac
-
-            if [[ " $EXCLUDE_DIRS " == *" $dir "* ]]; then
-              echo "::group::mypy $dir"
-              echo "Skipping $dir: folder excluded"
-              echo "::endgroup::"
-              continue
-            fi
-
-            echo "::group::mypy $dir"
-
-            if [ -z "$(find "$dir" -name '*.py' -print -quit)" ]; then
-              echo "Skipping $dir: no python files found"
-            else
-              (
-                mypy --check-untyped-defs --python-version="$PYTHON_VERSION" "$dir"
-              )
-            fi
-
-            echo "::endgroup::"
-          done
+          python -u deye_tests/src/mypy_test.py
