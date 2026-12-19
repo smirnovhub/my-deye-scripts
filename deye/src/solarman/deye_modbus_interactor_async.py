@@ -15,9 +15,6 @@ from deye.src.solarman.deye_modbus_solarman_async import DeyeModbusSolarmanAsync
 from deye.src.utils.deye_utils import DeyeUtils
 
 class DeyeModbusInteractorAsync(DeyeModbusInteractor):
-  # To make mypy happy
-  _registers: Dict[int, DeyeRegisterCacheData]
-
   def __init__(
     self,
     logger: DeyeLogger,
