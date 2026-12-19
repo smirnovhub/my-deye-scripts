@@ -6,11 +6,21 @@ import subprocess
 from pathlib import Path
 
 current_path = Path(__file__).resolve().parent
-sys.path.append(str(current_path.parent.parent))
+repo_root = current_path.parent.parent
+sys.path.append(str(repo_root))
 
-os.chdir(current_path.parent.parent)
+os.chdir(repo_root)
 
-from deye_tests.src.codespell_test import CODE_CHECK_DIRS
+from modules.common_modules import setup_modules
+
+setup_modules()
+
+from deye_tests.src.deye_test_utils import DeyeTestUtils
+
+EXCLUDE_DIRS = [
+  "docker_socket_proxy",
+  "modules",
+]
 
 def main():
   logging.basicConfig(
@@ -22,6 +32,11 @@ def main():
   log = logging.getLogger()
 
   def run_test(path: str):
+    target = Path(path)
+    if not target.is_dir():
+      log.error(f"Directory does not exist: {target}")
+      raise FileNotFoundError(f"Directory does not exist: '{target}'")
+
     commands = [
       "flake8",
       path,
@@ -51,7 +66,9 @@ def main():
       log.error(f'Command returned non-zero exit code: {result.returncode}. Test failed.')
       sys.exit(1)
 
-  for dir in CODE_CHECK_DIRS:
+  dirs = DeyeTestUtils.get_code_check_dirs(repo_root, EXCLUDE_DIRS, log)
+
+  for dir in dirs:
     run_test(dir)
 
 if __name__ == "__main__":

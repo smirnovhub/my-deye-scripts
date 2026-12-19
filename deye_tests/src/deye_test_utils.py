@@ -215,3 +215,30 @@ class DeyeTestUtils:
       raise RuntimeError("Can't start solarman test servers")
 
     return servers
+
+  @staticmethod
+  def get_code_check_dirs(
+    root: Path,
+    exclude_dirs: List[str],
+    log: logging.Logger,
+  ) -> List[str]:
+    dirs: List[str] = []
+
+    for entry in sorted(root.iterdir(), key = lambda p: p.name):
+      if not entry.is_dir():
+        continue
+
+      if entry.name.startswith("."):
+        continue
+
+      if entry.name in exclude_dirs:
+        log.info(f"Skipping {entry.name}: folder excluded")
+        continue
+
+      if not any(entry.rglob("*.py")):
+        log.info(f"Skipping {entry.name}: no python files found")
+        continue
+
+      dirs.append(entry.name)
+
+    return dirs

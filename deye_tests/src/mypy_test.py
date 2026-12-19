@@ -3,15 +3,26 @@ import sys
 import logging
 import subprocess
 
-from typing import List
 from pathlib import Path
 
 current_path = Path(__file__).resolve().parent
-sys.path.append(str(current_path.parent.parent))
+repo_root = current_path.parent.parent
+sys.path.append(str(repo_root))
 
-os.chdir(current_path.parent.parent)
+os.chdir(repo_root)
 
-from deye_tests.src.codespell_test import CODE_CHECK_DIRS
+from modules.common_modules import setup_modules
+
+setup_modules()
+
+from deye_tests.src.deye_test_utils import DeyeTestUtils
+
+EXCLUDE_DIRS = [
+  "deye_telebot",
+  "docker_socket_proxy",
+  "docs",
+  "modules",
+]
 
 def main():
   logging.basicConfig(
@@ -22,35 +33,37 @@ def main():
 
   log = logging.getLogger()
 
-  def run_tests(dirs: List[str]):
-    for path in dirs:
-      log.info(f'Running mypy for {path}...')
+  def run_test(path: str):
+    log.info(f'Running mypy for {path}...')
 
-      commands = [
-        "mypy",
-        "--check-untyped-defs",
-        path,
-      ]
+    commands = [
+      "mypy",
+      "--check-untyped-defs",
+      path,
+    ]
 
-      log.info(f'Command to execute: {commands}')
+    log.info(f'Command to execute: {commands}')
 
-      result = subprocess.run(
-        commands,
-        capture_output = True,
-        text = True,
-      )
+    result = subprocess.run(
+      commands,
+      capture_output = True,
+      text = True,
+    )
 
-      output = result.stdout.strip() + '\n' + result.stderr.strip()
-      log.info(f'Command output:')
+    output = result.stdout.strip() + '\n' + result.stderr.strip()
+    log.info(f'Command output:')
 
-      for line in output.splitlines():
-        log.info(line)
+    for line in output.splitlines():
+      log.info(line)
 
-      if result.returncode != 0:
-        log.error(f'Command returned non-zero exit code: {result.returncode}. Test failed.')
-        sys.exit(1)
+    if result.returncode != 0:
+      log.error(f'Command returned non-zero exit code: {result.returncode}. Test failed.')
+      sys.exit(1)
 
-  run_tests(CODE_CHECK_DIRS)
+  dirs = DeyeTestUtils.get_code_check_dirs(repo_root, EXCLUDE_DIRS, log)
+
+  for dir in dirs:
+    run_test(dir)
 
 if __name__ == "__main__":
   main()
