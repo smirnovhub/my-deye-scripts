@@ -4,7 +4,6 @@ import io
 import json
 import os
 import signal
-import requests
 import telebot
 import traceback
 import logging
@@ -230,8 +229,7 @@ class TelebotUtils:
         return str(data['detail'])
 
       return str(data)
-
-    except (requests.exceptions.JSONDecodeError, ValueError):
+    except ValueError:
       # Fallback if the body is not valid JSON (e.g., empty or HTML)
       return "Wrong json response"
 

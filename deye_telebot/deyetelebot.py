@@ -77,7 +77,7 @@ async def main():
   logger.info('Telebot is starting...')
 
   try:
-    from mytelebot import MyTelebot
+    from deye_telebot.mytelebot import MyTelebot
     from common.utils.env_utils import EnvUtils
 
     asyncio_helper.RETRY_ON_ERROR = True
