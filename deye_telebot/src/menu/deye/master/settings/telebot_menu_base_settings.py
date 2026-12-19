@@ -40,6 +40,9 @@ class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
     ]
 
   async def process_message(self, message: telebot.types.Message) -> None:
+    if message.from_user is None:
+      raise ValueError("message.from_user is None")
+
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
       loggers = [self.loggers.master] if self.main_command == self.master_command else self.loggers.loggers,

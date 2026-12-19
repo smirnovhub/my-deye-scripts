@@ -70,6 +70,9 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
     Returns:
         bool: True if authorized, False otherwise
     """
+    if message.from_user is None:
+      return False
+
     if self.users.is_user_blocked(message.from_user.id):
       await self.bot.send_message(message.chat.id, 'Command is not allowed for this user')
       return False

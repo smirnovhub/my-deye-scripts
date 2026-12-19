@@ -25,6 +25,12 @@ class TelebotRunCommandFromButtonHandler(TelebotBaseHandler):
     """
     @self.bot.callback_query_handler(func = TelebotUtils.make_callback_query_filter('/'))
     async def handle(call: telebot.types.CallbackQuery):
+      # Run callback answering in the background to avoid blocking execution
+      asyncio.create_task(self.bot.answer_callback_query(call.id))
+
+      if call.message is None:
+        return
+
       if call.data:
         # If callback_data looks like a command (starts with '/'),
         # we create a fake Message object that contains this command.
@@ -33,9 +39,6 @@ class TelebotRunCommandFromButtonHandler(TelebotBaseHandler):
           call.data, # command text (e.g. "/status")
           call.from_user, # user who clicked the button
         )
-
-        # Run callback answering in the background to avoid blocking execution
-        asyncio.create_task(self.bot.answer_callback_query(call.id))
 
         await TelebotUtils.remove_inline_buttons_with_delay(
           bot = self.bot,

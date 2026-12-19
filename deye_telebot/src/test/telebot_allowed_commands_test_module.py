@@ -84,11 +84,13 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
       ]
 
       if command in disabled_registers:
-        register = registers.get_register_by_name(command)
-        await self.wait_for_text_regex(f"You can't change.+{register.description}")
+        reg = registers.get_register_by_name(command)
+        if reg:
+          await self.wait_for_text_regex(f"You can't change.+{reg.description}")
       elif command in allowed_registers:
-        register = registers.get_register_by_name(command)
-        await self.wait_for_text_regex(f"Current.+{register.description}.+value:.*Enter new value")
+        reg = registers.get_register_by_name(command)
+        if reg:
+          await self.wait_for_text_regex(f"Current.+{reg.description}.+value:.*Enter new value")
       elif command in allowed_commands:
         await self.wait_for_text_regex(':|'.join(titles))
       else:
@@ -105,8 +107,9 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
       await self.send_text(user, cmd)
 
       if command in disabled_registers:
-        register = registers.get_register_by_name(command)
-        await self.wait_for_text_regex(f"You can't change.+{register.description}")
+        reg = registers.get_register_by_name(command)
+        if reg:
+          await self.wait_for_text_regex(f"You can't change.+{reg.description}")
       else:
         await self.wait_for_text('Command is not allowed')
 

@@ -262,7 +262,7 @@ class TelebotUtils:
   async def forward_next(bot: AsyncTeleBot, message: telebot.types.Message) -> bool:
     is_forward = message.forward_from_chat is not None and message.forward_from_chat.username is not None
     # Forward new commands or forwarded message to the bot
-    if is_forward or message.text.startswith('/'):
+    if is_forward or (message.text and message.text.startswith('/')):
       asyncio.create_task(bot.process_new_messages([message]))
       return True
     return False

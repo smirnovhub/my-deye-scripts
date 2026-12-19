@@ -28,6 +28,9 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
     return TelebotMenuItem.revert
 
   async def process_message(self, message: telebot.types.Message) -> None:
+    if message.text is None:
+      raise ValueError("message.text is None")
+
     if not await self._remote_update_checker.is_on_branch():
       await self.bot.send_message(
         message.chat.id,

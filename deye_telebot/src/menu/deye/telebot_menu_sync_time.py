@@ -30,6 +30,9 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
     return TelebotMenuItem.deye_sync_time
 
   async def process_message(self, message: telebot.types.Message) -> None:
+    if message.from_user is None:
+      raise ValueError("message.from_user is None")
+
     registers = DeyeRegisters()
     register = registers.inverter_system_time_register
 
@@ -113,6 +116,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
       # should be local to avoid issues with locks
       holder = DeyeRegistersHolderAsync(
         loggers = [self.loggers.master],
+        register_creator = None,
         **TelebotDeyeHelper.holder_kwargs,
       )
 

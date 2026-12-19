@@ -119,12 +119,19 @@ class BatterySettingsEditPage(TelebotNavigationPage):
 
       for register in self._batt_data.registers.values():
         reg = registers.get_register_by_name(register.name)
+        if reg is None:
+          raise ValueError(f"{register.description} not found")
+
         if reg.value != register.value:
           raise ValueError(f"{reg.description} was changed unexpectedly since last read")
 
       for page, value in self._batt_data.values.items():
         register = self._batt_data.registers[page]
         reg = registers.get_register_by_name(register.name)
+
+        if reg is None:
+          raise ValueError(f"{register.description} not found")
+
         if reg.value != value:
           await holder.write_register(
             register,

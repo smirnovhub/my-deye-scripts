@@ -45,6 +45,9 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     return TelebotMenuItem.test
 
   async def process_message(self, message: telebot.types.Message) -> None:
+    if message.text is None:
+      raise ValueError("message.text is None")
+
     # Acquire lock at the very beginning to prevent opening menu if tests are running
     if not await self.acquire_lock(message.chat.id):
       return

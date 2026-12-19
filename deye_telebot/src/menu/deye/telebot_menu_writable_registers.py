@@ -107,6 +107,12 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     if not await self.is_authorized(message):
       return
 
+    if message.from_user is None:
+      raise ValueError("message.from_user is None")
+
+    if message.text is None:
+      raise ValueError("message.text is None")
+
     register = registers.get_register_by_name(register_name)
     if register is None:
       await self.bot.send_message(message.chat.id, f'Register {register_name} not found')

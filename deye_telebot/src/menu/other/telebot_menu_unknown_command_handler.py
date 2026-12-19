@@ -27,4 +27,5 @@ class TelebotMenuUnknownCommandHandler(TelebotMenuItemHandlerAsync):
       if not await self.is_authorized(message):
         return
 
-      await self.bot.send_message(message.chat.id, f"Unknown command: /\u200B{message.text.strip('/')}")
+      if message.text:
+        await self.bot.send_message(message.chat.id, f"Unknown command: /\u200B{message.text.strip('/')}")

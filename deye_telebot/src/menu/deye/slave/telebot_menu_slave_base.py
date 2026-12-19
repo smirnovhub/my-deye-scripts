@@ -47,6 +47,12 @@ class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
     return commands
 
   async def process_message(self, message: telebot.types.Message) -> None:
+    if message.from_user is None:
+      raise ValueError("message.from_user is None")
+
+    if message.text is None:
+      raise ValueError("message.text is None")
+
     command_name = message.text.lstrip('/')
 
     pattern = re.compile(self.slave_command.command.replace("{0}", r"(.+)"))

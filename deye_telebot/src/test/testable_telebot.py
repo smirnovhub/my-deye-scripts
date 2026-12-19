@@ -122,11 +122,14 @@ class TestableTelebot(AsyncTeleBot):
 
   async def send_message(
     self,
-    chat_id: Union[int, str],
+    chat_id: Union[int, str, None],
     text: str,
     *args,
     **kwargs,
   ) -> telebot.types.Message:
+    if chat_id is None:
+      raise ValueError("chat_id is None")
+
     self.log.info(f'[send_message] {self.get_args(chat_id = chat_id, text = text, *args, **kwargs)}')
 
     reply_markup = kwargs.get("reply_markup")

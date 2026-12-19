@@ -22,6 +22,7 @@ class TelebotMenuCache(TelebotMenuItemHandlerAsync):
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
       loggers = self.loggers.loggers,
+      register_creator = None,
       **TelebotDeyeHelper.holder_kwargs,
     )
 
