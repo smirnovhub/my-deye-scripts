@@ -45,20 +45,23 @@ class TelebotLoggingMiddleware(BaseMiddleware):
     pass
 
 class TelebotLoggingHandler(TelebotBaseHandler):
-  def __init__(self, bot: AsyncTeleBot):
-    self.bot = bot
-    data_dir = TelebotUtils.get_data_dir()
-    self.known_users_messages_path = f'{data_dir}/logs/known_users'
-    self.unknown_users_messages_path = f'{data_dir}/logs/unknown_users'
-    self.max_file_size = 1024 * 1024 * 1
-    self.users = TelebotUsers()
+  KNOWN_USERS_MESSAGES_PATH = 'logs/known_users'
+  UNKNOWN_USERS_MESSAGES_PATH = 'logs/unknown_users'
 
-    DeyeUtils.ensure_dir_exists(self.known_users_messages_path)
-    DeyeUtils.ensure_dir_exists(self.unknown_users_messages_path)
+  def __init__(self, bot: AsyncTeleBot):
+    self._bot = bot
+    data_dir = TelebotUtils.get_data_dir()
+    self._known_users_messages_path = os.path.join(data_dir, self.KNOWN_USERS_MESSAGES_PATH)
+    self._unknown_users_messages_path = os.path.join(data_dir, self.UNKNOWN_USERS_MESSAGES_PATH)
+    self._max_file_size = 1024 * 1024 * 1
+    self._users = TelebotUsers()
+
+    DeyeUtils.ensure_dir_exists(self._known_users_messages_path)
+    DeyeUtils.ensure_dir_exists(self._unknown_users_messages_path)
 
   def register_handlers(self) -> None:
     # Register logging middleware on AsyncTeleBot instance
-    self.bot.setup_middleware(TelebotLoggingMiddleware(self))
+    self._bot.setup_middleware(TelebotLoggingMiddleware(self))
 
   def log_message_event(self, message: telebot.types.Message) -> None:
     self._log_event(
@@ -98,9 +101,9 @@ class TelebotLoggingHandler(TelebotBaseHandler):
 
     name = f'{first_name} {last_name}'.strip() if (first_name or last_name) else 'None'
 
-    if self.users.is_user_allowed(user.id):
+    if self._users.is_user_allowed(user.id):
       self._log_to_file(
-        file_path = self.known_users_messages_path,
+        file_path = self._known_users_messages_path,
         user_id = user.id,
         user_name = name,
         type = event_type,
@@ -108,13 +111,13 @@ class TelebotLoggingHandler(TelebotBaseHandler):
       )
 
       self._trim_file(
-        file_path = self.known_users_messages_path,
-        trim_size = self.max_file_size,
+        file_path = self._known_users_messages_path,
+        trim_size = self._max_file_size,
         user_id = user.id,
       )
     else:
       self._log_to_file(
-        file_path = self.unknown_users_messages_path,
+        file_path = self._unknown_users_messages_path,
         user_id = user.id,
         user_name = name,
         type = event_type,
@@ -122,8 +125,8 @@ class TelebotLoggingHandler(TelebotBaseHandler):
       )
 
       self._trim_file(
-        file_path = self.unknown_users_messages_path,
-        trim_size = self.max_file_size,
+        file_path = self._unknown_users_messages_path,
+        trim_size = self._max_file_size,
         user_id = user.id,
       )
 

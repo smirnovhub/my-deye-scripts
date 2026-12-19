@@ -3,6 +3,7 @@ import io
 import json
 import logging
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -251,6 +252,7 @@ class DeyeTestUtils:
     test_name: str,
   ) -> List[str]:
     dirs: List[str] = []
+    resolved_root = root.resolve()
 
     def log_skip(entry_name: str, reason: str) -> None:
       DeyeTestUtils.log_github_group_start(f"{test_name} {entry_name}")
@@ -259,7 +261,7 @@ class DeyeTestUtils:
       finally:
         DeyeTestUtils.log_github_group_end(log)
 
-    for entry in sorted(root.iterdir(), key = lambda p: p.name):
+    for entry in sorted(resolved_root.iterdir(), key = lambda p: p.name):
       if not entry.is_dir():
         continue
 
@@ -274,7 +276,8 @@ class DeyeTestUtils:
         log_skip(entry.name, "no python files found")
         continue
 
-      dirs.append(entry.name)
+      # Keep paths relative to repository root so subprocess cwd stays deterministic
+      dirs.append(entry.relative_to(resolved_root).as_posix())
 
     return dirs
 
@@ -289,16 +292,23 @@ class DeyeTestUtils:
       raise ValueError("base_cmd must not be empty")
 
     logger = DeyeTestUtils.setup_logging()
+    resolved_root = repo_root.resolve()
+
+    cache_dir = resolved_root / ".mypy_cache"
+    if cache_dir.is_dir():
+      # Remove stale mypy cache in the repository root
+      logger.info("Removing mypy cache...")
+      shutil.rmtree(cache_dir)
 
     dirs = DeyeTestUtils.get_code_check_dirs(
-      repo_root,
+      resolved_root,
       exclude_dirs,
       logger,
       test_name,
     )
 
     for dir_name in dirs:
-      target = repo_root / dir_name
+      target = resolved_root / dir_name
       if not target.is_dir():
         logger.error(f"Directory does not exist: {target}")
         raise FileNotFoundError(f"Directory does not exist: '{target}'")
@@ -312,6 +322,7 @@ class DeyeTestUtils:
 
         result = subprocess.run(
           commands,
+          cwd = resolved_root,
           capture_output = True,
           text = True,
           encoding = "utf-8",

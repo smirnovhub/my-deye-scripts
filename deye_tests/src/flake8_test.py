@@ -1,4 +1,3 @@
-import os
 import sys
 
 from pathlib import Path
@@ -6,8 +5,6 @@ from pathlib import Path
 current_path = Path(__file__).resolve().parent
 repo_root = current_path.parent.parent
 sys.path.append(str(repo_root))
-
-os.chdir(repo_root)
 
 from modules.common_modules import setup_modules
 
