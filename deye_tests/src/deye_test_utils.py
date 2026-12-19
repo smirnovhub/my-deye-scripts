@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import socket
+import subprocess
 import sys
 import time
 import uvicorn
@@ -217,12 +218,46 @@ class DeyeTestUtils:
     return servers
 
   @staticmethod
+  def setup_logging() -> logging.Logger:
+    logging.basicConfig(
+      level = logging.INFO,
+      format = "[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s",
+      datefmt = "%Y-%m-%d %H:%M:%S",
+      stream = sys.stdout,
+    )
+
+    return logging.getLogger()
+
+  @staticmethod
+  def log_github_group_start(title: str) -> None:
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+      print(f"::group::{title}", flush = True)
+
+  @staticmethod
+  def log_github_group_end(log: logging.Logger) -> None:
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+      # Flush handlers before closing the group so log lines stay inside it
+      for handler in log.handlers:
+        if hasattr(handler, "flush"):
+          handler.flush()
+
+      print("::endgroup::", flush = True)
+
+  @staticmethod
   def get_code_check_dirs(
     root: Path,
     exclude_dirs: List[str],
     log: logging.Logger,
+    test_name: str,
   ) -> List[str]:
     dirs: List[str] = []
+
+    def log_skip(entry_name: str, reason: str) -> None:
+      DeyeTestUtils.log_github_group_start(f"{test_name} {entry_name}")
+      try:
+        log.info(f"Skipping {entry_name}: {reason}")
+      finally:
+        DeyeTestUtils.log_github_group_end(log)
 
     for entry in sorted(root.iterdir(), key = lambda p: p.name):
       if not entry.is_dir():
@@ -232,13 +267,70 @@ class DeyeTestUtils:
         continue
 
       if entry.name in exclude_dirs:
-        log.info(f"Skipping {entry.name}: folder excluded")
+        log_skip(entry.name, "folder excluded")
         continue
 
       if not any(entry.rglob("*.py")):
-        log.info(f"Skipping {entry.name}: no python files found")
+        log_skip(entry.name, "no python files found")
         continue
 
       dirs.append(entry.name)
 
     return dirs
+
+  @staticmethod
+  def run_dir_checks(
+    repo_root: Path,
+    exclude_dirs: List[str],
+    test_name: str,
+    base_cmd: List[str],
+    path_at_end: bool = False,
+    fail_with_error: bool = False,
+  ) -> None:
+    if not base_cmd:
+      raise ValueError("base_cmd must not be empty")
+
+    log = DeyeTestUtils.setup_logging()
+    dirs = DeyeTestUtils.get_code_check_dirs(repo_root, exclude_dirs, log, test_name)
+
+    for dir_name in dirs:
+      target = repo_root / dir_name
+      if not target.is_dir():
+        log.error(f"Directory does not exist: {target}")
+        raise FileNotFoundError(f"Directory does not exist: '{target}'")
+
+      DeyeTestUtils.log_github_group_start(f"{test_name} {dir_name}")
+      try:
+        if path_at_end:
+          commands = [*base_cmd, dir_name]
+        else:
+          commands = [base_cmd[0], dir_name, *base_cmd[1:]]
+
+        log.info(f"Running {test_name} for {dir_name}...")
+        log.info(f"Command to execute: {commands}")
+
+        result = subprocess.run(
+          commands,
+          capture_output = True,
+          text = True,
+          encoding = "utf-8",
+          errors = "replace",
+        )
+
+        stdout = (result.stdout or "").strip()
+        stderr = (result.stderr or "").strip()
+        output = f"{stdout}\n{stderr}".strip()
+
+        log.info("Command output:")
+        for line in output.splitlines():
+          log.info(line)
+
+        if result.returncode != 0:
+          msg = f"Command returned non-zero exit code: {result.returncode}. Test failed."
+          if fail_with_error:
+            log.error(msg)
+          else:
+            log.info(msg)
+          sys.exit(1)
+      finally:
+        DeyeTestUtils.log_github_group_end(log)

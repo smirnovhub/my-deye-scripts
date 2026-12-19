@@ -1,7 +1,5 @@
 import os
 import sys
-import logging
-import subprocess
 
 from pathlib import Path
 
@@ -23,52 +21,16 @@ EXCLUDE_DIRS = [
 ]
 
 def main():
-  logging.basicConfig(
-    level = logging.INFO,
-    format = "[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s",
-    datefmt = "%Y-%m-%d %H:%M:%S",
-  )
-
-  log = logging.getLogger()
-
-  def run_test(path: str):
-    target = Path(path)
-    if not target.is_dir():
-      log.error(f"Directory does not exist: {target}")
-      raise FileNotFoundError(f"Directory does not exist: '{target}'")
-
-    commands = [
+  DeyeTestUtils.run_dir_checks(
+    repo_root = repo_root,
+    exclude_dirs = EXCLUDE_DIRS,
+    test_name = "codespell",
+    base_cmd = [
       "codespell",
-      path,
       "--ignore-words-list=setted",
-      "--skip=*.svg,*.pdf,*.log,*.txt,*.csv,*.md, *.rsc",
-    ]
-
-    log.info(f"Running codespell for {path}...")
-    log.info(f"Command to execute: {commands}")
-
-    result = subprocess.run(
-      commands,
-      capture_output = True,
-      text = True,
-      encoding = "utf-8",
-      errors = "replace",
-    )
-
-    output = (result.stdout.strip() + "\n" + result.stderr.strip()).strip()
-    log.info("Command output:")
-
-    for line in output.splitlines():
-      log.info(line)
-
-    if result.returncode != 0:
-      log.info(f"Command returned non-zero exit code: {result.returncode}. Test failed.")
-      sys.exit(1)
-
-  dirs = DeyeTestUtils.get_code_check_dirs(repo_root, EXCLUDE_DIRS, log)
-
-  for dir in dirs:
-    run_test(dir)
+      "--skip=*.svg,*.pdf,*.log,*.txt,*.csv,*.md,*.rsc",
+    ],
+  )
 
 if __name__ == "__main__":
   main()

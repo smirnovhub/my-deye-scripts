@@ -18,7 +18,6 @@ setup_modules()
 from deye_tests.src.deye_test_utils import DeyeTestUtils
 
 EXCLUDE_DIRS = [
-  "deye_telebot",
   "docker_socket_proxy",
   "docs",
   "modules",
