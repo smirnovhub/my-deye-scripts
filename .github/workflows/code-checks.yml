@@ -44,7 +44,7 @@ jobs:
         shell: bash
         env:
           PYTHON_VERSION: ${{ matrix.python-version }}
-          MYPY_EXCLUDE_DIRS: "deye_telebot docker_socket_proxy modules"
+          MYPY_EXCLUDE_DIRS: "docker_socket_proxy modules"
         run: |
           set -euo pipefail
 
