@@ -8,13 +8,13 @@ from typing import Any, Dict, List, Optional
 from pathlib import Path
 from datetime import datetime
 
-from src.data_collector_registers import DataCollectorRegisters
-from src.data_collector_config import DataCollectorConfig
 from deye.src.utils.deye_csv_utils import DeyeCsvUtils
 from deye.src.registers.enum.deye_grid_state import DeyeGridState
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.loggers.deye_loggers import DeyeLoggers
+from data_collector.src.data_collector_registers import DataCollectorRegisters
+from data_collector.src.data_collector_config import DataCollectorConfig
 from common.locker.deye_file_with_lock_async import DeyeFileWithLockAsync
 
 class DataCollector:
@@ -142,7 +142,7 @@ class DataCollector:
       load_power_ratio = self._get_ratio(load_powers)
 
       if holder.accumulated_registers.grid_state_register.value == DeyeGridState.off_grid:
-        logger.warning(f'Grid state is off-grid. Skip load power ratio checking')
+        logger.warning('Grid state is off-grid. Skip load power ratio checking')
         logger.info(f'Load power ratio: {load_power_ratio:.5f}')
         return holder
 

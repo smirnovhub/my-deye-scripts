@@ -55,7 +55,7 @@ class SystemTimeWritableDeyeRegister(BaseDeyeRegister):
     year, month, day, hour, minute, second = [int(x) for x in re.split(r'[\-\:\s]', val)]
 
     if year < 2000:
-      self.error(f'write(): year should be >= 2000')
+      self.error('write(): year should be >= 2000')
 
     try:
       date = datetime(year, month, day, hour, minute, second)

@@ -2,12 +2,12 @@ import traceback
 
 from typing import List
 
-from src.front.deye_web_style_manager import DeyeWebStyleManager
-from src.front.deye_web_sections_holder import DeyeWebSectionsHolder
-from src.front.deye_web_base_section import DeyeWebBaseSection
-from src.deye_web_utils import DeyeWebUtils
-from src.deye_web_constants import DeyeWebConstants
-from src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from deye_web.src.front.deye_web_style_manager import DeyeWebStyleManager
+from deye_web.src.front.deye_web_sections_holder import DeyeWebSectionsHolder
+from deye_web.src.front.deye_web_base_section import DeyeWebBaseSection
+from deye_web.src.deye_web_utils import DeyeWebUtils
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
 
 class DeyeWebFrontContentBuilder:
   def __init__(self):
@@ -76,7 +76,7 @@ class DeyeWebFrontContentBuilder:
 
     arrow_size = 50
 
-    style_id = self._style_manager.register_style(f"padding-bottom: 5px;")
+    style_id = self._style_manager.register_style("padding-bottom: 5px;")
 
     return f"""
       <div class="scroll-wrapper">

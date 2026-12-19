@@ -4,10 +4,10 @@ import traceback
 from typing import Dict, Optional, TYPE_CHECKING, Any, Type
 
 if TYPE_CHECKING:
-  from src.front.deye_web_front_content_builder import DeyeWebFrontContentBuilder
-  from src.deye_web_utils import DeyeWebUtils
-  from src.deye_web_constants import DeyeWebConstants
-  from src.back.deye_web_params_processor import DeyeWebParamsProcessor
+  from deye_web.src.front.deye_web_front_content_builder import DeyeWebFrontContentBuilder
+  from deye_web.src.deye_web_utils import DeyeWebUtils
+  from deye_web.src.deye_web_constants import DeyeWebConstants
+  from deye_web.src.back.deye_web_params_processor import DeyeWebParamsProcessor
   from common.exceptions.deye_exceptions import DeyeKnownException
 
 class DeyeWebDependencyProvider:
@@ -47,7 +47,7 @@ class DeyeWebDependencyProvider:
       if self._front_builder_instance: # double-checked locking
         return self._front_builder_instance
       try:
-        from src.front.deye_web_front_content_builder import DeyeWebFrontContentBuilder
+        from deye_web.src.front.deye_web_front_content_builder import DeyeWebFrontContentBuilder
         self._front_builder_instance = DeyeWebFrontContentBuilder()
         return self._front_builder_instance
       except Exception as e:
@@ -63,7 +63,7 @@ class DeyeWebDependencyProvider:
       if self._back_params_processor_instance: # double-checked locking
         return self._back_params_processor_instance
       try:
-        from src.back.deye_web_params_processor import DeyeWebParamsProcessor
+        from deye_web.src.back.deye_web_params_processor import DeyeWebParamsProcessor
         self._back_params_processor_instance = DeyeWebParamsProcessor()
         return self._back_params_processor_instance
       except Exception as e:
@@ -79,7 +79,7 @@ class DeyeWebDependencyProvider:
       if self._constants_class: # double-checked locking
         return self._constants_class
       try:
-        from src.deye_web_constants import DeyeWebConstants
+        from deye_web.src.deye_web_constants import DeyeWebConstants
         self._constants_class = DeyeWebConstants
         return self._constants_class
       except Exception as e:
@@ -95,7 +95,7 @@ class DeyeWebDependencyProvider:
       if self._utils_class: # double-checked locking
         return self._utils_class
       try:
-        from src.deye_web_utils import DeyeWebUtils
+        from deye_web.src.deye_web_utils import DeyeWebUtils
         self._utils_class = DeyeWebUtils
         return self._utils_class
       except Exception as e:

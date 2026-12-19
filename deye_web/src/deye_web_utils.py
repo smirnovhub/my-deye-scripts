@@ -14,8 +14,8 @@ import secrets
 from typing import Any, Dict, List
 from collections import Counter
 
-from src.deye_web_constants import DeyeWebConstants
-from src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
 from common.locker.deye_file_with_lock_async import DeyeFileWithLockAsync
 from common.locker.deye_file_lock import DeyeFileLock
 
@@ -179,8 +179,8 @@ class DeyeWebUtils:
     """
     Safely clears the contents of a file using an exclusive system lock.
 
-    This method opens the file in 'a+' mode to ensure it exists, acquires 
-    an exclusive lock to prevent race conditions during concurrent access, 
+    This method opens the file in 'a+' mode to ensure it exists, acquires
+    an exclusive lock to prevent race conditions during concurrent access,
     and then truncates the file size to zero.
 
     Args:
@@ -205,11 +205,11 @@ class DeyeWebUtils:
   def get_remote_command(command: DeyeWebRemoteCommand, id: str) -> str:
     """
     Generate a JavaScript function call string to send a remote command.
-    
+
     Args:
       command (DeyeWebRemoteCommand): The remote command to send.
       id (str): The identifier of the target html field.
-    
+
     Returns:
       str: A formatted JavaScript string that calls sendCommand with the command name and id.
          Format: "sendCommand('<command_name>', '<id>');"
@@ -238,10 +238,10 @@ class DeyeWebUtils:
   async def shutdown_with_delay(delay: int = 1) -> None:
     """
     Schedules a process termination after a specified delay.
-    
-    This method creates a background task that waits for 'delay' 
-    seconds and then sends a SIGTERM signal to the current process. 
-    It is typically used to allow a server to send a final confirmation 
+
+    This method creates a background task that waits for 'delay'
+    seconds and then sends a SIGTERM signal to the current process.
+    It is typically used to allow a server to send a final confirmation
     response to a client before shutting down.
 
     Args:

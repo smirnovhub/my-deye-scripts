@@ -52,4 +52,4 @@ ENV PYTHONUNBUFFERED=1
 # Expose proxy port
 EXPOSE $PROXY_PORT
 
-CMD ["python3", "deye_proxy.py"]
+CMD ["python3", "proxy_server.py"]

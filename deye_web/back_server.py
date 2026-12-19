@@ -1,11 +1,9 @@
-import os
 import sys
 import logging
 import traceback
 import uvicorn
 
 from typing import Dict, Any
-
 from pathlib import Path
 
 from fastapi import FastAPI, status
@@ -14,17 +12,15 @@ from fastapi.middleware.gzip import GZipMiddleware
 
 from contextlib import asynccontextmanager
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
 from modules.common_modules import setup_modules
 
 setup_modules()
 
-from src.deye_web_dependency_provider import DeyeWebDependencyProvider
-from src.backserver.backserver_config import BackServerConfig
+from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
+from deye_web.src.backserver.backserver_config import BackServerConfig
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.common_utils import CommonUtils
@@ -45,9 +41,9 @@ async def lifespan_handler(app: FastAPI):
   This function handles startup and shutdown events for the Deye Cache service.
   """
   # This code runs on startup
-  logger.info(f"--- Deye BackServer started ---")
+  logger.info("--- Deye BackServer started ---")
   config.print_config(logger)
-  logger.info(f"-------------------------------")
+  logger.info("-------------------------------")
 
   external_ip = CommonUtils.get_external_ip()
   actual_ip = external_ip if external_ip else config.SERVER_HOST

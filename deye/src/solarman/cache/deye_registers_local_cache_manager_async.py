@@ -76,7 +76,7 @@ class DeyeRegistersLocalCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
   async def _read_json(self) -> str:
     """
     Used specifically for the read-before-write cycle.
-    Fetches existing data to merge with new updates. Can be overridden to return 
+    Fetches existing data to merge with new updates. Can be overridden to return
     an empty string if the storage backend (e.g., a smart server) handles merging automatically.
     In this case _get_json() and _read_json() have the same implementation because local file storage requires read-modify-write cycle.
     """

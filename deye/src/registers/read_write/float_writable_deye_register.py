@@ -33,7 +33,7 @@ class FloatWritableDeyeRegister(FloatDeyeRegister):
   def write(self, interactor: DeyeModbusInteractor, value: Any) -> None:
     try:
       value = float(value)
-    except Exception as e:
+    except Exception:
       self.error("write(): can't convert value to float")
 
     if value < self.min_value or value > self.max_value:

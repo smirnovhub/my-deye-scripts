@@ -32,7 +32,7 @@ class EventDateTimeParser:
     """Parses a date and time string in various supported formats.
 
     The method tries to match the input text against several regular expressions
-    to extract date and time components.  
+    to extract date and time components.
     It supports the following formats:
       - YYYY-MM-DD HH[:MM[:SS]]
       - MM-DD HH[:MM[:SS]]
@@ -52,7 +52,7 @@ class EventDateTimeParser:
       if match := pattern.match(text):
         return EventDateTimeParser._handle_time_parsing_result(match, can_correct_day)
 
-    raise ValueError(f'Wrong date/time format')
+    raise ValueError('Wrong date/time format')
 
   @staticmethod
   def _handle_time_parsing_result(

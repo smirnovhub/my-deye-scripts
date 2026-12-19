@@ -31,7 +31,7 @@ class DeyeArgumentParser(argparse.ArgumentParser):
     sys.stderr.write(f'{os.path.basename(__file__)}: error: {message}\n')
     sys.exit(2)
 
-async def main(args_list: Optional[List[str]] = None):
+async def main(args_list: Optional[List[str]] = None) -> None:
   parser = DeyeArgumentParser(
     description = 'read/write deye parameters',
     formatter_class = lambda prog: argparse.HelpFormatter(prog, max_help_position = 50, width = 100))
@@ -109,7 +109,7 @@ async def main(args_list: Optional[List[str]] = None):
 
     argv = args_list if args_list is not None else sys.argv[1:]
     if not argv or not any(
-      (lambda: type(e) is str or type(e) is int or (type(e) is bool and e == True))() for e in vars(args).values()):
+      (lambda: type(e) is str or type(e) is int or (type(e) is bool and e))() for e in vars(args).values()):
       parser.print_help()
       exit()
 
@@ -143,7 +143,7 @@ async def main(args_list: Optional[List[str]] = None):
 
   disconnect = perf_counter() - current
 
-  total = create_processor + parse_inverters + check_parameters +\
+  total = create_processor + parse_inverters + check_parameters + \
     enqueue_registers + process_registers + process_parameters + disconnect
 
   if False:

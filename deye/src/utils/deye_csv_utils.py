@@ -22,7 +22,7 @@ class DeyeCsvUtils:
       for register in registers.all_registers:
         is_accumulated = registers.prefix == loggers.accumulated_registers_prefix
 
-        if is_accumulated and register.can_accumulate == False:
+        if is_accumulated and not register.can_accumulate:
           continue
 
         if is_accumulated and loggers.count == 1:

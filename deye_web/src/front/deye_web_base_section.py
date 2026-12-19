@@ -2,10 +2,10 @@ import json
 
 from typing import Dict
 
-from src.front.deye_web_style_manager import DeyeWebStyleManager
-from src.deye_web_utils import DeyeWebUtils
-from src.deye_web_section import DeyeWebSection
-from src.deye_web_constants import DeyeWebConstants
+from deye_web.src.front.deye_web_style_manager import DeyeWebStyleManager
+from deye_web.src.deye_web_utils import DeyeWebUtils
+from deye_web.src.deye_web_section import DeyeWebSection
+from deye_web.src.deye_web_constants import DeyeWebConstants
 from common.utils.env_utils import EnvUtils
 
 class DeyeWebBaseSection:

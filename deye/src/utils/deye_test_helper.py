@@ -61,7 +61,7 @@ class DeyeTestHelper:
       - Registers that cannot be written (SystemTimeDiffDeyeRegister returns None)
 
     The function generates random values within valid ranges for each register type,
-    applying scaling factors, register offsets, and value rounding as needed. 
+    applying scaling factors, register offsets, and value rounding as needed.
 
     For example:
       - Float and signed float registers are scaled and rounded according to the register's `scale`.
@@ -375,7 +375,7 @@ class DeyeTestHelper:
       return False
 
     # Run all checks concurrently
-    results = await asyncio.gather(*(check_single_logger(l) for l in loggers))
+    results = await asyncio.gather(*(check_single_logger(logger) for logger in loggers))
 
     # Return True only if ALL loggers are ready
     if all(results):

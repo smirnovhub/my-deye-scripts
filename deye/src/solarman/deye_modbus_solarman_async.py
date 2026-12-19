@@ -1,6 +1,6 @@
 import logging
 
-from typing import List
+from typing import List, Optional
 
 from pysolarmanv5 import PySolarmanV5Async
 
@@ -15,7 +15,7 @@ class DeyeModbusSolarmanAsync:
     self._logger = logger
     self._kwargs = kwargs
     self._log = logging.getLogger()
-    self._modbus: PySolarmanV5Async = None
+    self._modbus: Optional[PySolarmanV5Async] = None
     self._verbose = kwargs.get('verbose', False)
 
   async def read_holding_registers(self, address: int, quantity: int) -> List[int]:

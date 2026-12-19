@@ -202,7 +202,7 @@ services:
   telebot:
     build:
       context: .
-      dockerfile: telebot/Dockerfile
+      dockerfile: deye_telebot/Dockerfile
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
         DEYE_REPO_CLONE_DIR: ${DEYE_REPO_CLONE_DIR}
@@ -263,7 +263,7 @@ services:
           memory: ${DEYE_TELEBOT_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/home/telebot/${DEYE_REPO_CLONE_DIR}/telebot/data
+      - deye_shared_volume:/home/telebot/${DEYE_REPO_CLONE_DIR}/deye_telebot/data
 
   deye-graph-server:
     build:

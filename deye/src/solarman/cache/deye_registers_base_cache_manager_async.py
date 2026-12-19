@@ -160,22 +160,22 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
     """
     Invalidates specified registers in the cache by overwriting them with empty data.
 
-    This method implements a 'poison pill' strategy to handle remote storage backends 
-    that use deep merge logic. Instead of just deleting the keys locally, it saves 
+    This method implements a 'poison pill' strategy to handle remote storage backends
+    that use deep merge logic. Instead of just deleting the keys locally, it saves
     entries with an empty 'data' list and an updated timestamp.
-    
+
     Mechanism:
     - Overwrites the register's 'data' field with an empty list [].
-    - During the next cache retrieval cycle, the data container constructor will 
+    - During the next cache retrieval cycle, the data container constructor will
       detect a quantity mismatch (expected N values, got 0).
-    - This triggers an exception, which is caught and logged as a validation error, 
+    - This triggers an exception, which is caught and logged as a validation error,
       causing the register to be skipped.
-    - Since the register is missing from the results, the system will fetch 
+    - Since the register is missing from the results, the system will fetch
       fresh data directly from the inverter.
 
     Args:
-      registers_to_remove (Dict[int, DeyeRegisterCacheData]): A dictionary of registers 
-        to be invalidated, where the key is the address and the value contains 
+      registers_to_remove (Dict[int, DeyeRegisterCacheData]): A dictionary of registers
+        to be invalidated, where the key is the address and the value contains
         metadata including the current timestamp.
     """
     if not registers_to_remove:
@@ -285,7 +285,7 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
   async def _read_json(self) -> str:
     """
     Used specifically for the read-before-write cycle.
-    Fetches existing data to merge with new updates. Can be overridden to return 
+    Fetches existing data to merge with new updates. Can be overridden to return
     an empty string if the storage backend (e.g., a smart server) handles merging automatically.
     """
     pass

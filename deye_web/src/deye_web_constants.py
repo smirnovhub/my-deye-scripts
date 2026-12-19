@@ -1,7 +1,7 @@
 from typing import Dict, List
 
-from src.deye_web_section import DeyeWebSection
-from src.deye_web_color import DeyeWebColor
+from deye_web.src.deye_web_section import DeyeWebSection
+from deye_web.src.deye_web_color import DeyeWebColor
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_register import DeyeRegister
 
@@ -38,7 +38,7 @@ class DeyeWebConstants:
                    f'text-align: center; padding: {item_padding}px; '
                    f'font-size: {item_font_size}px;')
 
-  item_td_style_with_color = f'background-color: {{0}};'
+  item_td_style_with_color = 'background-color: {{0}};'
 
   spacing_between_elements = 12
 

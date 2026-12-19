@@ -53,8 +53,8 @@ class DeyeRegistersRemoteCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
 
   async def _read_json(self) -> str:
     """
-    Returns an empty string because remote server performs data merging 
-    on its side via dict.update(). Local read-modify-write cycle is 
+    Returns an empty string because remote server performs data merging
+    on its side via dict.update(). Local read-modify-write cycle is
     not required for the remote cache manager.
     """
     return ''

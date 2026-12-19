@@ -1,4 +1,3 @@
-import os
 import sys
 import asyncio
 import logging
@@ -8,18 +7,16 @@ import signal
 from pathlib import Path
 from datetime import datetime, timedelta
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
 from modules.common_modules import setup_modules
 
 setup_modules()
 
-from src.data_collector_config import DataCollectorConfig
-from src.data_collector import DataCollector
 from deye.src.utils.deye_utils import DeyeUtils
+from data_collector.src.data_collector_config import DataCollectorConfig
+from data_collector.src.data_collector import DataCollector
 from common.utils.telegram_send_message_async import TelegramAsync
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync

@@ -153,8 +153,8 @@ class CekPowerOutageParserV2:
     """Extracts the date of the outage event from the provided text.
 
     The method searches the text for a day number and a month name.
-    If a date is found, the corresponding day and month values are 
-    used to build a datetime object for the current year.  
+    If a date is found, the corresponding day and month values are
+    used to build a datetime object for the current year.
     If no date is found, the current system date is returned.
 
     Args:

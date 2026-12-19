@@ -1,0 +1,14 @@
+aiohttp
+codespell
+fastapi
+flake8
+mashumaro
+matplotlib
+mypy
+pandas
+pandas-stubs
+requests
+types-aiofiles
+uvicorn
+uvloop
+websockets

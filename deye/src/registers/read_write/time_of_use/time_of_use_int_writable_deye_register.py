@@ -37,7 +37,7 @@ class TimeOfUseIntWritableDeyeRegister(IntWritableDeyeRegister):
   def write(self, interactor: DeyeModbusInteractor, value: Any) -> None:
     try:
       value = int(value)
-    except Exception as e:
+    except Exception:
       self.error("write(): can't convert value to int")
 
     if value < self.min_value or value > self.max_value:

@@ -41,7 +41,7 @@ jobs:
             -v "$PWD:/app" \
             -w /app \
             "python:${PYTHON_VERSION}" \
-            sh -c "pip install aiohttp && python -u test/src/docker_socket_proxy_test.py"
+            sh -c "pip install aiohttp && python -u deye_tests/src/docker_socket_proxy_test.py"
 
       - name: Proxy logs
         if: always()

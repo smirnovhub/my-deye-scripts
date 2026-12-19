@@ -8,7 +8,7 @@ from datetime import datetime
 from fastapi import HTTPException
 from starlette.datastructures import Address, Headers
 
-from src.deye_storage_config import DeyeStorageConfig
+from deye_storage.src.deye_storage_config import DeyeStorageConfig
 
 class DeyeStorageManager:
   def __init__(
@@ -98,7 +98,7 @@ class DeyeStorageManager:
 
     current_data_json_str = json.dumps(current_entry).encode("utf-8")
     if len(current_data_json_str) > self._config.MAX_JSON_STORAGE_SIZE:
-      raise HTTPException(status_code = 413, detail = f"JSON storage size exceeded")
+      raise HTTPException(status_code = 413, detail = "JSON storage size exceeded")
 
     # Perform the recursive merge inside the 'data' field
     self._deep_merge(current_entry["data"], json_data)
@@ -236,7 +236,7 @@ class DeyeStorageManager:
     """
     Recursively merge dictionary 'update' into 'source' with race condition protection.
 
-    The merge is performed in-place. If a dictionary contains a 'time' key, 
+    The merge is performed in-place. If a dictionary contains a 'time' key,
     the update is only applied if the incoming timestamp is strictly newer.
     """
     for key, value in update.items():
@@ -277,16 +277,16 @@ class DeyeStorageManager:
   def _clean_num(self, v: Union[float, int]) -> Union[float, int]:
     """
     Normalizes a float value by rounding and type conversion.
-    
-    Rounds the input to 10 decimal places to eliminate floating-point 
-    arithmetic artifacts (IEEE 754). If the resulting value is a 
-    whole number, it returns an integer to ensure a clean JSON 
-    representation without trailing zeros. Otherwise, returns the 
+
+    Rounds the input to 10 decimal places to eliminate floating-point
+    arithmetic artifacts (IEEE 754). If the resulting value is a
+    whole number, it returns an integer to ensure a clean JSON
+    representation without trailing zeros. Otherwise, returns the
     rounded float.
-    
+
     Args:
         v: The float value to be cleaned.
-        
+
     Returns:
         int | float: An integer if v has no fractional part, else a rounded float.
     """

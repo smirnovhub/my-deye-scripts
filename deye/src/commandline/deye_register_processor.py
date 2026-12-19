@@ -78,7 +78,8 @@ class DeyeRegisterProcessor:
         arg_name = f'set_{register.name}'
         if hasattr(args, arg_name):
           value = getattr(args, arg_name)
-          if value != None and type(value) is not str and (value < register.min_value or value > register.max_value):
+          if value is not None and type(value) is not str and (value < register.min_value
+                                                               or value > register.max_value):
             parser.error(f'argument --{arg_name.replace("_", "-")}: should be {self.get_write_limit_desc(register)}')
             return False
 
@@ -87,7 +88,7 @@ class DeyeRegisterProcessor:
       raise DeyeUtils.get_reraised_exception(e, 'Error while checking parameters') from e
 
   async def process_parameters(self, args: argparse.Namespace):
-    if len(self.interactors) < 2 or args.only_accumulated == False:
+    if len(self.interactors) < 2 or not args.only_accumulated:
       for interactor in self.interactors:
         for register in self.get_registers_to_process(args):
           try:
@@ -129,8 +130,8 @@ class DeyeRegisterProcessor:
         arg_name = f'set_{register.name}'
         if hasattr(args, arg_name):
           value = getattr(args, arg_name)
-          if value != None:
-            if self.master_interactor == None:
+          if value is not None:
+            if self.master_interactor is None:
               raise DeyeKnownException('You can write only to master inverter')
 
             await self._ensure_master_when_parallel_enabled()
@@ -162,7 +163,7 @@ class DeyeRegisterProcessor:
           logger = logger,
           socket_timeout = args.connection_timeout,
           caching_time = args.caching_time,
-          verbose = args.verbose_output == True,
+          verbose = args.verbose_output,
           wait_bg_tasks = True,
         )
         self.interactors.append(interactor)
@@ -182,13 +183,13 @@ class DeyeRegisterProcessor:
   def get_registers_to_process(self, args: argparse.Namespace) -> List[DeyeRegister]:
     result = []
 
-    if args.get_all == True:
+    if args.get_all:
       result.extend(self.registers.all_registers)
 
-    if args.get_all_read_only == True:
+    if args.get_all_read_only:
       result.extend(self.registers.read_only_registers)
 
-    if args.get_all_read_write == True:
+    if args.get_all_read_write:
       result.extend(self.registers.read_write_registers)
 
     all_registers = self.registers.all_registers
@@ -196,10 +197,10 @@ class DeyeRegisterProcessor:
     for register in all_registers:
       arg_name = f'get_{register.name}'
       value = getattr(args, arg_name)
-      if value == True:
+      if value:
         result.append(register)
 
-    if args.test == True:
+    if args.test:
       result.extend(self.registers.test_registers)
 
     return result

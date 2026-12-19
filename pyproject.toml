@@ -1,0 +1,19 @@
+[tool.mypy]
+check_untyped_defs = true
+explicit_package_bases = true
+mypy_path = [
+  ".",
+  "modules/pysolarmanv5",
+  "modules/uModbus",
+  "modules/pyTelegramBotAPI",
+  "modules/suntime"
+]
+
+[[tool.mypy.overrides]]
+module = [
+  "pysolarmanv5.*",
+  "umodbus.*",
+  "telebot.*",
+  "suntime.*"
+]
+follow_imports = "silent"

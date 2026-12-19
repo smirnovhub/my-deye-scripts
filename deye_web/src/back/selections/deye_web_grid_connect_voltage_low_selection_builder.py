@@ -1,7 +1,7 @@
 from typing import List
 
-from src.deye_web_constants import DeyeWebConstants
-from src.back.selections.deye_web_base_selection_builder import DeyeWebBaseSelectionBuilder
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.back.selections.deye_web_base_selection_builder import DeyeWebBaseSelectionBuilder
 from deye.src.registers.enum.deye_grid_state import DeyeGridState
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.registers.deye_register import DeyeRegister
@@ -38,7 +38,7 @@ class DeyeWebGridConnectVoltageLowSelectionBuilder(DeyeWebBaseSelectionBuilder):
             Can't change!<br>
             Grid power is too high!
           </div>
-        </div>    
+        </div>
         <br>
       """
 

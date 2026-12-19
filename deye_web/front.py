@@ -1,4 +1,3 @@
-import os
 import sys
 import logging
 import traceback
@@ -6,16 +5,14 @@ import asyncio
 
 from pathlib import Path
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
 from modules.common_modules import setup_modules
 
 setup_modules()
 
-from src.deye_web_dependency_provider import DeyeWebDependencyProvider
+from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
 from common.utils.log_utils import LogUtils
 from common.utils.env_utils import EnvUtils
 
@@ -52,9 +49,9 @@ async def main():
   sys.stdout.flush()
   sys.stderr.flush()
 
-  #from src.deye_web_utils import DeyeWebUtils
-  #with open("/tmp/front_classes_count.txt", "w", encoding = "utf-8") as f:
-  #  f.write(DeyeWebUtils.get_deye_class_objects_count())
+  # from deye_web.src.deye_web_utils import DeyeWebUtils
+  # with open("/tmp/front_classes_count.txt", "w", encoding = "utf-8") as f:
+  #   f.write(DeyeWebUtils.get_deye_class_objects_count())
 
 if __name__ == "__main__":
   asyncio.run(main())

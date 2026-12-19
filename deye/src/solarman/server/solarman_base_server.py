@@ -176,7 +176,7 @@ class SolarmanBaseServer():
         buffer[4] = PySolarmanV5._get_response_code(CONTROL_CODE.REQUEST)
         try:
           checksum = sol._calculate_v5_frame_checksum(bytes(buffer))
-        except:
+        except Exception:
           writer.write(b"")
           await writer.drain()
           break
@@ -204,7 +204,7 @@ class SolarmanBaseServer():
       writer.write(b"")
       await writer.drain()
       writer.close()
-    except:
+    except Exception:
       pass
 
   async def function_response_from_request(

@@ -20,7 +20,7 @@ class DeyeFileLocker(DeyeBaseLocker):
 
   This class allows safe access to a file by acquiring an exclusive lock,
   waiting for it if necessary, and releasing it after use. It can log actions
-  to a separate log file and optionally print messages to the console. 
+  to a separate log file and optionally print messages to the console.
 
   Features:
       - Acquire an exclusive lock on a file with timeout support.

@@ -1,4 +1,3 @@
-import os
 import sys
 import json
 import traceback
@@ -7,30 +6,28 @@ import logging
 
 from pathlib import Path
 
-current_path = Path(__file__).parent.resolve()
-
-os.chdir(current_path)
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
 from modules.common_modules import setup_modules
 
 setup_modules()
 
-from src.deye_web_dependency_provider import DeyeWebDependencyProvider
+from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.env_utils import EnvUtils
 
-#import logging
-#from deye.src.utils.deye_utils import DeyeUtils
+# import logging
+# from deye.src.utils.deye_utils import DeyeUtils
 
-#logging.basicConfig(
-#  filename = '/tmp/deyeweb.log',
-#  filemode = 'w',
-#  level = logging.INFO,
-#  format = '[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s',
-#  datefmt = DeyeUtils.time_format_str,
-#)
+# logging.basicConfig(
+#   filename = '/tmp/deyeweb.log',
+#   filemode = 'w',
+#   level = logging.INFO,
+#   format = '[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s',
+#   datefmt = DeyeUtils.time_format_str,
+# )
 async def main():
   log_name = EnvUtils.get_log_name()
   data_dir = f"data/{log_name}"
@@ -103,12 +100,12 @@ async def main():
   # Convert result to JSON string
   json_str = json.dumps(result)
 
-  #with open("/tmp/back.json", "w", encoding = "utf-8") as f:
-  #  f.write(json.dumps(result, indent = 2, ensure_ascii = False))
+  # with open("/tmp/back.json", "w", encoding = "utf-8") as f:
+  #   f.write(json.dumps(result, indent = 2, ensure_ascii = False))
 
-  #from src.deye_web_utils import DeyeWebUtils
-  #with open("/tmp/back_classes.txt", "w", encoding = "utf-8") as f:
-  #  f.write(DeyeWebUtils.get_deye_class_objects_count())
+  # from deye_web.src.deye_web_utils import DeyeWebUtils
+  # with open("/tmp/back_classes.txt", "w", encoding = "utf-8") as f:
+  #   f.write(DeyeWebUtils.get_deye_class_objects_count())
 
   # Return json to php
   print(json_str)
