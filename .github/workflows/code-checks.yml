@@ -34,11 +34,11 @@ jobs:
 
       - name: Run codespell checks
         run: |
-          codespell . --ignore-words-list="setted" --skip="./modules/*,*.svg,*.log,*.txt,*.csv,*.md"
+          codespell . --ignore-words-list="setted" --skip="./modules/*,./docker_socket_proxy/*,*.svg,*.log,*.txt,*.csv,*.md"
 
       - name: Run flake8 checks
         run: |
-          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics --exclude modules
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics --exclude modules,docker_socket_proxy
 
       - name: Run mypy checks
         shell: bash
