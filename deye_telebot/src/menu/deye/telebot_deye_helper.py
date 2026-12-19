@@ -3,14 +3,14 @@ import telebot
 
 from typing import Dict, List, Optional, Set, Union
 
-from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
-from deye_telebot.src.navigator.buttons.telebot_buttons import *
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye.src.registers.enum.deye_on_off_state import DeyeOnOffState
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_register import DeyeRegister
 from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
+from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from common.utils.env_utils import EnvUtils
 
 class TelebotDeyeHelper:
@@ -34,7 +34,7 @@ class TelebotDeyeHelper:
     """
     Generate a formatted string with the values of the given Deye registers.
 
-    For each register, formats the value (using `.pretty` if applicable) 
+    For each register, formats the value (using `.pretty` if applicable)
     and appends its description and suffix.
 
     Parameters:
@@ -61,8 +61,8 @@ class TelebotDeyeHelper:
     """
     Return a pre-defined inline keyboard for the given register.
 
-    Selects the appropriate set of buttons based on the register's name 
-    and builds a Telegram inline keyboard. Returns None if no keyboard 
+    Selects the appropriate set of buttons based on the register's name
+    and builds a Telegram inline keyboard. Returns None if no keyboard
     is defined for the register.
 
     Parameters:

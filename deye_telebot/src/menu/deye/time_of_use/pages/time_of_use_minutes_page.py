@@ -5,7 +5,10 @@ from typing import Union
 
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
-from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
+from deye_telebot.src.navigator.buttons.telebot_buttons import BackButtonNode
+from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
 from deye_telebot.src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
 from deye_telebot.src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
@@ -74,10 +77,10 @@ class TimeOfUseMinutesPage(TelebotNavigationPage):
     try:
       minute = int(text)
     except Exception:
-      raise ValueError(f"Minute value should be from 0 to 55")
+      raise ValueError("Minute value should be from 0 to 55")
 
     if not (0 <= minute <= 55):
-      raise ValueError(f"Minute value should be from 0 to 55")
+      raise ValueError("Minute value should be from 0 to 55")
 
     if minute % 5 != 0:
       raise ValueError('Minute should be a multiple of 5')

@@ -49,9 +49,9 @@ async def main():
   sys.stdout.flush()
   sys.stderr.flush()
 
-  #from deye_web.src.deye_web_utils import DeyeWebUtils
-  #with open("/tmp/front_classes_count.txt", "w", encoding = "utf-8") as f:
-  #  f.write(DeyeWebUtils.get_deye_class_objects_count())
+  # from deye_web.src.deye_web_utils import DeyeWebUtils
+  # with open("/tmp/front_classes_count.txt", "w", encoding = "utf-8") as f:
+  #   f.write(DeyeWebUtils.get_deye_class_objects_count())
 
 if __name__ == "__main__":
   asyncio.run(main())

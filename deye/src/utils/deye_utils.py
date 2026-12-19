@@ -89,7 +89,7 @@ class DeyeUtils:
   @staticmethod
   def format_end_date(date: datetime) -> str:
     """
-    Format a datetime object as a human-readable string with 'today', 'tomorrow', 
+    Format a datetime object as a human-readable string with 'today', 'tomorrow',
     or a full date.
 
     The function compares the given date to the current date and the next day:
@@ -276,7 +276,7 @@ class DeyeUtils:
         ts2 (float): The second Unix timestamp in seconds.
 
     Returns:
-        bool: True if both timestamps represent the same year, month, and day; 
+        bool: True if both timestamps represent the same year, month, and day;
               False otherwise.
     """
     # Detect if timestamps are in milliseconds (usually > 10 digits)

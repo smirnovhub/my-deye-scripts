@@ -17,10 +17,10 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
   generates a valid Undo command that restores the previous value.
 
   **Test flow:**
-  - Iterates through all writable registers.  
-  - Sets a random initial value on the server.  
-  - Changes it to a new random value via the bot.  
-  - Waits for confirmation and retrieves the Undo button data.  
+  - Iterates through all writable registers.
+  - Sets a random initial value on the server.
+  - Changes it to a new random value via the bot.
+  - Waits for confirmation and retrieves the Undo button data.
   - Checks that the Undo command matches the expected format
     `/<register_name> <old_value>`.
 

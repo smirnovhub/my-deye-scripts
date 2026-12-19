@@ -17,7 +17,8 @@ from collections.abc import AsyncGenerator
 from typing import Any, Dict, List, Optional, Sequence
 
 from deye_telebot.src.telebot_constants import TelebotConstants
-from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
 from common.utils.env_utils import EnvUtils
 from common.utils.common_utils import CommonUtils
@@ -82,7 +83,7 @@ class TelebotUtils:
   async def remove_message(bot: AsyncTeleBot, chat_id: int, message_id: int) -> None:
     """
     Safely remove a message.
-    
+
     :param bot: TeleBot instance
     :param chat_id: Chat ID where the message was sent
     :param message_id: ID of the message to update
@@ -96,7 +97,7 @@ class TelebotUtils:
   async def remove_inline_buttons(bot: AsyncTeleBot, chat_id: int, message_id: int) -> None:
     """
     Safely remove inline buttons from a message.
-    
+
     :param bot: TeleBot instance
     :param chat_id: Chat ID where the message was sent
     :param message_id: ID of the message to update

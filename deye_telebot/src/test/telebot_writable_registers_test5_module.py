@@ -18,10 +18,10 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
 
   **Test flow:**
 
-  1. **Preparation:**  
+  1. **Preparation:**
      - Clears all registers and their statuses on the master server to start fresh.
 
-  2. **Out-of-range value tests:**  
+  2. **Out-of-range value tests:**
      - Iterates through all writable numeric registers.
      - For each register, generates test values that are:
        - Slightly above the maximum allowed value.
@@ -30,7 +30,7 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
        - Large negative numbers outside the valid range.
      - Sends these values to the bot both interactively and directly via command.
 
-  3. **Validation:**  
+  3. **Validation:**
      - Confirms that the bot responds with messages indicating the value is out
        of the allowed range.
      - Ensures that no out-of-range value is actually written to the server.

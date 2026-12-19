@@ -16,16 +16,16 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
 
   For each writable register, the following steps are performed:
 
-  1. **Generate and set random value on server**:  
+  1. **Generate and set random value on server**:
     - Generates a random value for the register using `get_random_by_register_type`.
     - Pre-sets this value on the master server so that the register already has it.
 
-  2. **Send command with same value via Telegram bot**:  
+  2. **Send command with same value via Telegram bot**:
     - Sends a command in the form `/register_name value` where `value` equals
       the current server value.
     - The bot processes the message.
 
-  3. **Verify bot response**:  
+  3. **Verify bot response**:
     - Checks that the bot responds with a message indicating that the new value
       is the same as the old value and nothing changed.
     - Raises an error if no such confirmation message is found.

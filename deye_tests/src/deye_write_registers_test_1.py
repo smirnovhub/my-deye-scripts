@@ -59,7 +59,7 @@ async def main_test_logic(
         pass
       write_output = buffer.getvalue().strip()
 
-    log.info(f'Write command output:')
+    log.info('Write command output:')
 
     for line in write_output.splitlines():
       log.info(line)
@@ -84,7 +84,7 @@ async def main_test_logic(
         pass
       read_output = buffer.getvalue().strip()
 
-    log.info(f'Read command output:')
+    log.info('Read command output:')
 
     for line in read_output.splitlines():
       log.info(line)

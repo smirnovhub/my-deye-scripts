@@ -8,7 +8,7 @@ from typing import Any, Awaitable, Callable, Dict, List, Optional, Union
 from abc import ABC, abstractmethod
 
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
-from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 
 ButtonHandler = Union[
   Callable[[TelebotPageNavigator], Awaitable[Any]],
@@ -83,13 +83,13 @@ class TelebotNavigationPage(ABC):
   @abstractmethod
   def create_buttons(self) -> None:
     """
-    Creates buttons for the page. 
+    Creates buttons for the page.
     """
     pass
 
   async def update(self) -> None:
     """
-    Updates state of the page. 
+    Updates state of the page.
     """
     pass
 

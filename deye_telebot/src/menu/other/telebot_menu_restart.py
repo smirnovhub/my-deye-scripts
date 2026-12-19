@@ -24,7 +24,7 @@ class TelebotMenuRestart(TelebotMenuItemHandlerAsync):
     result = await UserChoices.ask_confirmation(
       self.bot,
       message.chat.id,
-      f'<b>Warning!</b> Bot process will be killed '
+      '<b>Warning!</b> Bot process will be killed '
       'and will <b>not</b> restart automatically if you didn\'t configure it '
       'for automatic restart. <b>Do you really want to kill bot process?</b>',
     )

@@ -41,8 +41,10 @@ def verify_suntime_calculations(file_path):
       if "Exception:" in line:
         expected_exception = line.split("Exception:")[1].strip()
       else:
-        time_match = re.search(r"Sunrise:\s*([\d-]+\s\d{2}:\d{2}:\d{2})\s*\|\s*" \
-                               r"Sunset:\s*([\d-]+\s\d{2}:\d{2}:\d{2})", line)
+        time_match = re.search(
+          r"Sunrise:\s*([\d-]+\s\d{2}:\d{2}:\d{2})\s*\|\s*"
+          r"Sunset:\s*([\d-]+\s\d{2}:\d{2}:\d{2})", line)
+
         if time_match:
           expected_sunrise = time_match.group(1)
           expected_sunset = time_match.group(2)

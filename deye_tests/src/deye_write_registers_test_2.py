@@ -67,7 +67,7 @@ async def main_test_logic(
         await holder.write_register(register, write_value)
         write_values[register.name] = write_value
 
-    log.info(f'Reading of all registers...')
+    log.info('Reading of all registers...')
 
     await holder.read_registers()
   finally:

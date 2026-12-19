@@ -23,23 +23,23 @@ class TelebotWritableRegistersTest4Module(TelebotBaseTestModule):
 
   **Test flow:**
 
-  1. **Testing invalid enum values:**  
+  1. **Testing invalid enum values:**
      - Iterates through all writable registers and selects only those that use enum types.
      - For each such register:
        - Sets a valid random enum value on the server to prepare the test environment.
        - Generates a random invalid string to simulate an incorrect enum input.
 
-     **Interactive command check:**  
+     **Interactive command check:**
        - Sends a command to view the current value of the register.
        - Waits for the bot to display the current enum value and prompt for a new one.
        - Sends the invalid string as input.
        - Verifies that the bot responds with an error about an unknown enum value.
 
-     **Direct command check:**  
+     **Direct command check:**
        - Sends a command that directly includes the invalid value.
        - Confirms that the bot produces the same error response.
 
-  2. **Validation:**  
+  2. **Validation:**
      - Ensures that all writable enum registers reject unrecognized values.
      - Logs progress and completion once all checks have passed.
 

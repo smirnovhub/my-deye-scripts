@@ -8,7 +8,7 @@ from typing import Optional
 
 from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.telebot_constants import TelebotConstants
-from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.choices.telebot_user_choices import UserChoices
 from deye_telebot.src.choices.countdown_with_cancel import CountdownWithCancel
 from common.utils.git_helper_async import GitHelperAsync

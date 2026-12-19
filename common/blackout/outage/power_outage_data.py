@@ -42,10 +42,10 @@ class PowerOutageEvent:
 
   Attributes:
       date (datetime): Planned date of the power outage event.
-      groups (List[PowerOutageGroupData]): A list of group-specific outage data 
-          entries associated with this date, where each group contains detailed 
+      groups (List[PowerOutageGroupData]): A list of group-specific outage data
+          entries associated with this date, where each group contains detailed
           schedule information (e.g., time intervals of power loss).
-      total_outage (timedelta): Total cumulative duration of power outages 
+      total_outage (timedelta): Total cumulative duration of power outages
           for this event.
   """
   date: datetime

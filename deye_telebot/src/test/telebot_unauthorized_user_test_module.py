@@ -17,12 +17,12 @@ class TelebotUnauthorizedUserTestModule(TelebotBaseTestModule):
   produce a clear "not authorized" message.
 
   **Test flow:**
-  - Iterates through all registered bot commands.  
-  - Simulates a random fake user without access rights.  
-  - Sends each command to the bot.  
+  - Iterates through all registered bot commands.
+  - Simulates a random fake user without access rights.
+  - Sends each command to the bot.
   - Checks responses:
-    - Access request command → bot confirms the access request.  
-    - Any other command → bot responds that the user is not authorized.  
+    - Access request command → bot confirms the access request.
+    - Any other command → bot responds that the user is not authorized.
 
   This module ensures unauthorized users cannot execute commands and that
   access requests are handled correctly.

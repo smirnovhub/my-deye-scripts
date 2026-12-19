@@ -4,7 +4,7 @@ from typing import List
 from telebot.async_telebot import AsyncTeleBot
 
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
-from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.choices.telebot_advanced_choice_page import AdvancedChoicePage
 
 class AdvancedChoice:

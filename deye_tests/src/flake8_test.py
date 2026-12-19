@@ -40,12 +40,11 @@ def main():
     commands = [
       "flake8",
       path,
-      "--count",
-      "--select=E9,F63,F7,F82,F401,F811,F821,F823,F841",
+      "--extend-ignore=E402,E111,E114,E125,E127,E129,E131,E251,E261,E266,E302,E305,E501",
       "--show-source",
       "--statistics",
       "--jobs=1",
-      "--extend-exclude=*.tmp.py"
+      "--extend-exclude=*.tmp.py",
     ]
 
     log.info(f'Running flake8 for {path}...')
@@ -55,10 +54,12 @@ def main():
       commands,
       capture_output = True,
       text = True,
+      encoding = "utf-8",
+      errors = "replace",
     )
 
     output = result.stdout.strip() + '\n' + result.stderr.strip()
-    log.info(f'Command output:')
+    log.info('Command output:')
 
     for line in output.splitlines():
       log.info(line)

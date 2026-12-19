@@ -16,15 +16,15 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
 
   For each writable register, the following steps are performed:
 
-  1. **Generate test value**:  
+  1. **Generate test value**:
     A random valid value is generated according to the register's type,
     skipping zero if required.
 
-  2. **Send command with value via Telegram bot**:  
+  2. **Send command with value via Telegram bot**:
     - Sends a command in the form `/register_name value`.
     - The bot processes the message without asking for the current value.
 
-  3. **Verify server changes**:  
+  3. **Verify server changes**:
     - Checks that the server registers are updated according to the sent values.
     - Raises an error if any writable register did not change as expected.
   """

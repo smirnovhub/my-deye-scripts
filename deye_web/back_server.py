@@ -41,9 +41,9 @@ async def lifespan_handler(app: FastAPI):
   This function handles startup and shutdown events for the Deye Cache service.
   """
   # This code runs on startup
-  logger.info(f"--- Deye BackServer started ---")
+  logger.info("--- Deye BackServer started ---")
   config.print_config(logger)
-  logger.info(f"-------------------------------")
+  logger.info("-------------------------------")
 
   external_ip = CommonUtils.get_external_ip()
   actual_ip = external_ip if external_ip else config.SERVER_HOST

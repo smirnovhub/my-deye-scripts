@@ -55,13 +55,13 @@ class CommonUtils:
     """
     Retrieves the local IP address of the primary network interface.
 
-    This function attempts to 'connect' a UDP socket to Google's Public DNS 
-    (8.8.8.8) on port 53. No actual data is sent over the network; the OS 
-    simply identifies the local IP address required to route traffic to 
+    This function attempts to 'connect' a UDP socket to Google's Public DNS
+    (8.8.8.8) on port 53. No actual data is sent over the network; the OS
+    simply identifies the local IP address required to route traffic to
     the internet.
 
     Returns:
-        The local IP address as a string (e.g., '192.168.1.15'). 
+        The local IP address as a string (e.g., '192.168.1.15').
         Returns None if the network is unreachable or an error occurs.
     """
     try:
@@ -77,7 +77,7 @@ class CommonUtils:
     Recursively unwraps an exception to find the root cause of the error.
 
     Traverses the exception chain by checking for '__cause__' (explicit chaining)
-    or '__context__' (implicit chaining). This is useful for identifying the 
+    or '__context__' (implicit chaining). This is useful for identifying the
     original failure in deeply nested try-except blocks.
 
     Args:

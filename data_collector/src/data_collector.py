@@ -142,7 +142,7 @@ class DataCollector:
       load_power_ratio = self._get_ratio(load_powers)
 
       if holder.accumulated_registers.grid_state_register.value == DeyeGridState.off_grid:
-        logger.warning(f'Grid state is off-grid. Skip load power ratio checking')
+        logger.warning('Grid state is off-grid. Skip load power ratio checking')
         logger.info(f'Load power ratio: {load_power_ratio:.5f}')
         return holder
 

@@ -45,7 +45,7 @@ async def main_test_logic(
 
       fake_args = [
         '-v',
-        f'-i',
+        '-i',
         slave.name,
         f"--set-{register.name.replace('_', '-')}",
         f'{value}',
@@ -60,7 +60,7 @@ async def main_test_logic(
           pass
         output = buffer.getvalue().strip()
 
-      log.info(f'Write command output:')
+      log.info('Write command output:')
 
       for line in output.splitlines():
         log.info(line)

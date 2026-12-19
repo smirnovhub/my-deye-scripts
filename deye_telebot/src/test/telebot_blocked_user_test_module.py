@@ -14,11 +14,11 @@ class TelebotBlockedUserTestModule(TelebotBaseTestModule):
   and receive appropriate notifications.
 
   **Test flow:**
-  - Iterates through all blocked users.  
-  - Sends every registered bot command from each blocked user.  
+  - Iterates through all blocked users.
+  - Sends every registered bot command from each blocked user.
   - Checks responses:
-    - Access request command → bot responds that the command is not allowed.  
-    - Any other command → bot responds that the user is not authorized.  
+    - Access request command → bot responds that the command is not allowed.
+    - Any other command → bot responds that the user is not authorized.
 
   This module confirms that blocked users are prevented from performing
   actions and that the bot handles them consistently.

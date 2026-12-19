@@ -20,13 +20,13 @@ class TelebotWritableRegistersButtonsTestModule(TelebotBaseTestModule):
   consistent with the register type and range.
 
   **Test flow:**
-  - Iterates through all writable registers.  
-  - Sends a command to the bot to display available buttons.  
+  - Iterates through all writable registers.
+  - Sends a command to the bot to display available buttons.
   - Validates each button to ensure:
-    - It starts with `/` and contains a space.  
-    - The command name matches the register name.  
-    - The value matches the register's type and is within valid limits.  
-    - Enum values are known and valid.  
+    - It starts with `/` and contains a space.
+    - The command name matches the register name.
+    - The value matches the register's type and is within valid limits.
+    - Enum values are known and valid.
   - Special system commands are ignored during checks.
 
   This module ensures that all generated command buttons are properly formatted

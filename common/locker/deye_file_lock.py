@@ -21,7 +21,7 @@ class DeyeFileLock:
   ) -> None:
     """
     Asynchronous version of flock using non-blocking mode and asyncio.sleep.
-    
+
     Parameters:
         file: Open file object.
         flags: Combination of LOCK_EX, LOCK_SH, LOCK_NB, LOCK_UN.

@@ -20,20 +20,20 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
 
   **Test flow:**
 
-  1. **Random unknown commands:**  
+  1. **Random unknown commands:**
      - Repeatedly generates random strings composed of letters, digits, and underscores.
      - Sends each as a command (e.g., `/randomcommand`).
      - Confirms that the bot responds with a message indicating the command is unknown.
      - Repeats the test with an additional random parameter (e.g., `/randomcommand param`)
        to ensure the same behavior when extra text is included.
 
-  2. **Non-writable register commands:**  
+  2. **Non-writable register commands:**
      - Iterates through all available registers.
      - Selects those that are not writable.
      - Sends commands using their names both with and without additional parameters.
      - Checks that the bot treats such cases as unknown commands and responds accordingly.
 
-  3. **Validation:**  
+  3. **Validation:**
      - Verifies that all responses correctly identify unsupported commands.
      - Logs detailed progress and completion messages for traceability.
 

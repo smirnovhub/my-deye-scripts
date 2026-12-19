@@ -6,7 +6,10 @@ from typing import List, Union
 from deye_telebot.src.telebot_progress_message import TelebotProgressMessage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
-from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.telebot_buttons import CancelButtonNode
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
+from deye_telebot.src.navigator.buttons.telebot_buttons import BackButtonNode
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
 from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from common.graphs.deye_graph_group_data import DeyeGraphGroupData

@@ -1,14 +1,14 @@
 """
 Deye TCP Proxy Server
 
-Author: Dmitry Smirnov 
+Author: Dmitry Smirnov
 https://github.com/smirnovhub
 
-This module provides a thread-safe, exclusive-access proxy for communicating with 
-Solarman V5 data loggers (found in Deye, Sunsynk, and other inverters). 
+This module provides a thread-safe, exclusive-access proxy for communicating with
+Solarman V5 data loggers (found in Deye, Sunsynk, and other inverters).
 
-The proxy solves the "single-connection" limitation of the hardware by queuing 
-multiple client requests and ensuring only one session is active at a time 
+The proxy solves the "single-connection" limitation of the hardware by queuing
+multiple client requests and ensuring only one session is active at a time
 using a global threading lock.
 
 Architecture:
@@ -16,7 +16,7 @@ Architecture:
     - Each client is handled in a separate 'ProxyMainThread'.
     - A global 'logger_lock' ensures serialized access to the physical logger.
     - Bi-directional data transfer is managed by two dedicated full-duplex threads.
-    - Strict timeouts and 'half-close' (TCP shutdown) patterns are used to 
+    - Strict timeouts and 'half-close' (TCP shutdown) patterns are used to
       ensure the logger is released promptly.
 
 Usage:
@@ -296,7 +296,7 @@ class SolarmanReadWriteProxy:
 
     log_level_name = logging._levelToName[self._log_level]
 
-    self._logger.info(f"------- Deye Read-Write Proxy started -------")
+    self._logger.info("------- Deye Read-Write Proxy started -------")
     self._logger.info(f"Target logger       : {self._config.LOGGER_HOST}:{self._config.LOGGER_PORT}")
     self._logger.info(f"Listening on        : {actual_ip}:{self._config.PROXY_PORT}")
     self._logger.info(f"Max connections     : {self._config.MAX_CONCURRENT_CONNECTIONS}")
@@ -307,7 +307,7 @@ class SolarmanReadWriteProxy:
     self._logger.info(f"Session timeout     : {self._config.SESSION_TIMEOUT:g}s")
     self._logger.info(f"Read only           : {self._config.READ_ONLY}")
     self._logger.info(f"Log level           : {log_level_name}")
-    self._logger.info(f"----------------------------------")
+    self._logger.info("----------------------------------")
 
     server.settimeout(1.0)
 

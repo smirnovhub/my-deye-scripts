@@ -22,11 +22,11 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
   user confirmation when needed.
 
   **Test flow:**
-  - Selects the inverter system time register and sets a random time on the server.  
-  - Sends the time sync command via the bot (regular command and button click).  
-  - If the time difference exceeds a threshold, confirms the synchronization prompt.  
-  - Verifies that the inverter's time is updated correctly on the server.  
-  - Checks that the bot reports the change from the old to the new time.  
+  - Selects the inverter system time register and sets a random time on the server.
+  - Sends the time sync command via the bot (regular command and button click).
+  - If the time difference exceeds a threshold, confirms the synchronization prompt.
+  - Verifies that the inverter's time is updated correctly on the server.
+  - Checks that the bot reports the change from the old to the new time.
 
   This module ensures reliable time synchronization, proper handling of large
   time differences, and correct reporting by the bot.
@@ -74,7 +74,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
       await self.wait_for_text_regex(f'The difference is about {diff_seconds} seconds'
                                      '.+Are you sure to sync inverter time')
 
-      self.log.info(f"Replying 'yes' for time sync confirmation...")
+      self.log.info("Replying 'yes' for time sync confirmation...")
       await self.send_text(user, 'yes')
 
     changed_to = DeyeUtils.get_current_time().strftime(DeyeUtils.time_format_str)
@@ -110,7 +110,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
       await self.wait_for_text_regex(f'The difference is about {diff_seconds} seconds'
                                      '.+Are you sure to sync inverter time')
 
-      self.log.info(f"Replying 'yes' for time sync confirmation...")
+      self.log.info("Replying 'yes' for time sync confirmation...")
       await self.send_text(user, 'yes')
 
     changed_pattern = (rf'{register.description}.+changed '

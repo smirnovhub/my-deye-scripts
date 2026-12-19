@@ -96,7 +96,7 @@ class BaseDeyeRegister(DeyeRegister):
       if interactor.name == self._loggers.master.name:
         master_interactor = interactor
 
-    if master_interactor == None:
+    if master_interactor is None:
       raise RuntimeError(f"Master interactor not found for register {self.address} {self.name}")
 
     return self.read_internal(master_interactor)

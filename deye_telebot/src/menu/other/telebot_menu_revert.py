@@ -6,7 +6,7 @@ from telebot.async_telebot import AsyncTeleBot
 from typing import List
 
 from deye_telebot.src.telebot_utils import TelebotUtils
-from deye_telebot.src.navigator.buttons.telebot_buttons import *
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.choices.telebot_user_choices import UserChoices

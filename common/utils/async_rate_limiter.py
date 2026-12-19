@@ -6,7 +6,7 @@ from datetime import timedelta
 
 class AsyncRateLimiter:
   """
-  A reusable asynchronous rate limiter that enforces a minimum time delay 
+  A reusable asynchronous rate limiter that enforces a minimum time delay
   between operations using native __aenter__ and __aexit__ lifecycle methods.
   """
   def __init__(

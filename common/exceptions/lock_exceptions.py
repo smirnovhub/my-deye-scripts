@@ -14,7 +14,7 @@ class DeyeLockTimeoutException(DeyeFileLockingException):
   """
   Raised when acquiring a file lock times out in DeyeFileLocker.
 
-  This exception indicates that the lock could not be obtained within the 
+  This exception indicates that the lock could not be obtained within the
   specified `timeout` period in `DeyeFileLocker.acquire()`.
   """
   pass

@@ -19,15 +19,15 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
   and register modifications, while all other commands are blocked.
 
   **Test flow:**
-  - Defines allowed commands and registers for the user.  
-  - Identifies writable registers that are not allowed for modification.  
+  - Defines allowed commands and registers for the user.
+  - Identifies writable registers that are not allowed for modification.
   - Sends all registered commands without arguments:
-    - Allowed registers → bot prompts for current value input.  
-    - Allowed commands → bot responds with relevant info.  
-    - Disabled registers → bot informs the user they cannot change it.  
-    - Any other command → bot responds that it is not allowed.  
+    - Allowed registers → bot prompts for current value input.
+    - Allowed commands → bot responds with relevant info.
+    - Disabled registers → bot informs the user they cannot change it.
+    - Any other command → bot responds that it is not allowed.
   - Sends commands with arguments for disallowed registers and commands:
-    - Confirms that the bot rejects unauthorized changes.  
+    - Confirms that the bot rejects unauthorized changes.
 
   This module ensures that command permissions and access controls are
   enforced correctly for the user.

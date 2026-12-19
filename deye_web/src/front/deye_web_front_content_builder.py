@@ -76,7 +76,7 @@ class DeyeWebFrontContentBuilder:
 
     arrow_size = 50
 
-    style_id = self._style_manager.register_style(f"padding-bottom: 5px;")
+    style_id = self._style_manager.register_style("padding-bottom: 5px;")
 
     return f"""
       <div class="scroll-wrapper">

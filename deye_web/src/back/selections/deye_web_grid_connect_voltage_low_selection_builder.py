@@ -38,7 +38,7 @@ class DeyeWebGridConnectVoltageLowSelectionBuilder(DeyeWebBaseSelectionBuilder):
             Can't change!<br>
             Grid power is too high!
           </div>
-        </div>    
+        </div>
         <br>
       """
 

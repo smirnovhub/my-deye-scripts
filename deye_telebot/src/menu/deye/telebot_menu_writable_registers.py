@@ -189,7 +189,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     )
 
     if not message.text:
-      await self.bot.send_message(message.chat.id, f'Register value is empty')
+      await self.bot.send_message(message.chat.id, 'Register value is empty')
       return
 
     # if we received new command, process it
@@ -230,7 +230,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     if register.min_value != register.max_value:
       result += f'Enter new value (from {register.min_value} to {register.max_value}):'
     else:
-      result += f'Enter new value:'
+      result += 'Enter new value:'
 
     return result
 

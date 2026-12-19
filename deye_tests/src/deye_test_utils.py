@@ -109,8 +109,8 @@ class DeyeTestUtils:
 
     try:
       for logger_name in ["uvicorn", "uvicorn.default", "uvicorn.error", "uvicorn.access"]:
-        l = logging.getLogger(logger_name)
-        l.propagate = False
+        log = logging.getLogger(logger_name)
+        log.propagate = False
 
       from deye_storage.deye_storage_server import app
 

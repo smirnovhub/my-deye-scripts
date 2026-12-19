@@ -48,10 +48,12 @@ def main():
       commands,
       capture_output = True,
       text = True,
+      encoding = "utf-8",
+      errors = "replace",
     )
 
     output = result.stdout.strip() + '\n' + result.stderr.strip()
-    log.info(f'Command output:')
+    log.info('Command output:')
 
     for line in output.splitlines():
       log.info(line)
