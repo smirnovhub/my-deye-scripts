@@ -1,4 +1,3 @@
-import os
 import queue
 import sys
 import time
@@ -13,7 +12,6 @@ from typing import List
 current_path = Path(__file__).parent.resolve()
 parent_path = current_path.parent.parent
 
-os.chdir(current_path)
 sys.path.append(str(parent_path))
 sys.path.append(str(parent_path / "deye_storage"))
 
