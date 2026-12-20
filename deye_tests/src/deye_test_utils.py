@@ -54,14 +54,23 @@ class DeyeTestUtils:
 
   @staticmethod
   @contextmanager
-  def storage_server():
+  def storage_server(log: logging.Logger):
     # Start the server process
-    server_process = DeyeTestUtils._run_storage_server()
+    DeyeTestUtils.log_github_group_start("Initialize")
+    try:
+      server_process = DeyeTestUtils._run_storage_server()
+    finally:
+      DeyeTestUtils.log_github_group_end(log)
+
     try:
       yield
     finally:
       # Stop the server process automatically when exiting the 'with' block
-      DeyeTestUtils._stop_storage_server(server_process)
+      DeyeTestUtils.log_github_group_start("Shutdown")
+      try:
+        DeyeTestUtils._stop_storage_server(server_process)
+      finally:
+        DeyeTestUtils.log_github_group_end(log)
 
   @staticmethod
   def _run_storage_server() -> multiprocessing.Process:

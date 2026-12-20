@@ -1016,7 +1016,7 @@ if __name__ == '__main__':
 
   suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeCacheExtended)
 
-  with DeyeTestUtils.storage_server():
+  with DeyeTestUtils.storage_server(log):
     # Keep unittest and logging on stdout so GitHub groups stay aligned
     runner = unittest.TextTestRunner(
       stream = sys.stdout,

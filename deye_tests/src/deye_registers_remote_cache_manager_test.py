@@ -360,5 +360,5 @@ if __name__ == '__main__':
     logger.error('ERROR: your loggers are not test loggers')
     sys.exit(1)
 
-  with DeyeTestUtils.storage_server():
+  with DeyeTestUtils.storage_server(log):
     unittest.main(verbosity = 2)
