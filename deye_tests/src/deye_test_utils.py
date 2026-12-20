@@ -13,7 +13,7 @@ import logging.config
 import multiprocessing
 
 from pathlib import Path
-from typing import AsyncGenerator, AsyncIterator, List
+from typing import AsyncGenerator, AsyncIterator, List, Tuple
 from contextlib import asynccontextmanager, contextmanager, redirect_stdout
 
 from deye.src.utils.deye_test_helper import DeyeTestHelper
@@ -287,7 +287,7 @@ class DeyeTestUtils:
     exclude_dirs: List[str],
     test_name: str,
     base_cmd: List[str],
-  ) -> None:
+  ) -> int:
     if not base_cmd:
       raise ValueError("base_cmd must not be empty")
 
@@ -306,6 +306,8 @@ class DeyeTestUtils:
       logger,
       test_name,
     )
+
+    failed_dirs: List[Tuple[str, int]] = []
 
     for dir_name in dirs:
       target = resolved_root / dir_name
@@ -338,7 +340,20 @@ class DeyeTestUtils:
           logger.info(line)
 
         if result.returncode != 0:
-          logger.error(f"Command returned non-zero exit code: {result.returncode}. Test failed.")
-          sys.exit(1)
+          logger.error(f"Command returned non-zero exit code: {result.returncode} for {dir_name}.")
+          failed_dirs.append((dir_name, result.returncode))
       finally:
         DeyeTestUtils.log_github_group_end(logger)
+
+    DeyeTestUtils.log_github_group_start(f"{test_name} summary")
+
+    try:
+      if failed_dirs:
+        summary = ", ".join(f"{name} (code {code})" for name, code in failed_dirs)
+        logger.error(f"{test_name} failed for directories: {summary}")
+      else:
+        logger.info(f"{test_name} passed for all {len(dirs)} directories.")
+    finally:
+      DeyeTestUtils.log_github_group_end(logger)
+
+    return 1 if failed_dirs else 0

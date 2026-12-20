@@ -18,7 +18,7 @@ EXCLUDE_DIRS = [
 ]
 
 def main():
-  DeyeTestUtils.run_dir_checks(
+  result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
     test_name = "codespell",
@@ -28,6 +28,8 @@ def main():
       "--skip=*.svg,*.pdf,*.log,*.txt,*.csv,*.md,*.rsc",
     ],
   )
+
+  sys.exit(result)
 
 if __name__ == "__main__":
   main()

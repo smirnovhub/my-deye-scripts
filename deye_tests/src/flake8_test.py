@@ -18,7 +18,7 @@ EXCLUDE_DIRS = [
 ]
 
 def main() -> None:
-  DeyeTestUtils.run_dir_checks(
+  result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
     test_name = "flake8",
@@ -31,6 +31,8 @@ def main() -> None:
       "--extend-exclude=*.tmp.py",
     ],
   )
+
+  sys.exit(result)
 
 if __name__ == "__main__":
   main()
