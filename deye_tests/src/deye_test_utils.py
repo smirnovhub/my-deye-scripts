@@ -3,6 +3,7 @@ import io
 import json
 import logging
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -10,15 +11,46 @@ import time
 import uvicorn
 import logging.config
 import multiprocessing
+import unittest
 
 from pathlib import Path
-from typing import AsyncGenerator, AsyncIterator, List
+from typing import AsyncGenerator, AsyncIterator, List, Tuple, Any
 from contextlib import asynccontextmanager, contextmanager, redirect_stdout
 
 from deye.src.utils.deye_test_helper import DeyeTestHelper
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye.src.loggers.deye_logger import DeyeLogger
 from common.utils.env_utils import EnvUtils
+
+class GitHubGroupTestResult(unittest.TextTestResult):
+  def __init__(
+    self,
+    stream: Any,
+    descriptions: bool,
+    verbosity: int,
+  ) -> None:
+    # Accept any stream wrapper to satisfy typeshed _WritelnDecorator compatibility
+    super().__init__(stream, descriptions, verbosity)
+
+  def _get_test_name(self, test: unittest.TestCase) -> str:
+    method_name = getattr(test, "_testMethodName", None)
+    if isinstance(method_name, str) and method_name:
+      return method_name
+
+    # Fallback for custom test wrappers where _testMethodName is absent
+    return str(test).split(" ", 1)[0]
+
+  def startTest(self, test: unittest.TestCase) -> None:
+    DeyeTestUtils.log_github_group_start(self._get_test_name(test))
+    super().startTest(test)
+
+  def stopTest(self, test: unittest.TestCase) -> None:
+    # Flush stream before closing the group so unittest output stays inside
+    self.stream.flush()
+    super().stopTest(test)
+
+    log = logging.getLogger()
+    DeyeTestUtils.log_github_group_end(log)
 
 class DeyeTestUtils:
   storage_server_host = '127.0.0.1'
@@ -53,14 +85,23 @@ class DeyeTestUtils:
 
   @staticmethod
   @contextmanager
-  def storage_server():
+  def storage_server(log: logging.Logger):
     # Start the server process
-    server_process = DeyeTestUtils._run_storage_server()
+    DeyeTestUtils.log_github_group_start("Initialize")
+    try:
+      server_process = DeyeTestUtils._run_storage_server()
+    finally:
+      DeyeTestUtils.log_github_group_end(log)
+
     try:
       yield
     finally:
       # Stop the server process automatically when exiting the 'with' block
-      DeyeTestUtils._stop_storage_server(server_process)
+      DeyeTestUtils.log_github_group_start("Shutdown")
+      try:
+        DeyeTestUtils._stop_storage_server(server_process)
+      finally:
+        DeyeTestUtils.log_github_group_end(log)
 
   @staticmethod
   def _run_storage_server() -> multiprocessing.Process:
@@ -251,6 +292,7 @@ class DeyeTestUtils:
     test_name: str,
   ) -> List[str]:
     dirs: List[str] = []
+    resolved_root = root.resolve()
 
     def log_skip(entry_name: str, reason: str) -> None:
       DeyeTestUtils.log_github_group_start(f"{test_name} {entry_name}")
@@ -259,7 +301,7 @@ class DeyeTestUtils:
       finally:
         DeyeTestUtils.log_github_group_end(log)
 
-    for entry in sorted(root.iterdir(), key = lambda p: p.name):
+    for entry in sorted(resolved_root.iterdir(), key = lambda p: p.name):
       if not entry.is_dir():
         continue
 
@@ -274,7 +316,8 @@ class DeyeTestUtils:
         log_skip(entry.name, "no python files found")
         continue
 
-      dirs.append(entry.name)
+      # Keep paths relative to repository root so subprocess cwd stays deterministic
+      dirs.append(entry.relative_to(resolved_root).as_posix())
 
     return dirs
 
@@ -284,21 +327,30 @@ class DeyeTestUtils:
     exclude_dirs: List[str],
     test_name: str,
     base_cmd: List[str],
-  ) -> None:
+  ) -> int:
     if not base_cmd:
       raise ValueError("base_cmd must not be empty")
 
     logger = DeyeTestUtils.setup_logging()
+    resolved_root = repo_root.resolve()
+
+    cache_dir = resolved_root / ".mypy_cache"
+    if cache_dir.is_dir():
+      # Remove stale mypy cache in the repository root
+      logger.info("Removing mypy cache...")
+      shutil.rmtree(cache_dir)
 
     dirs = DeyeTestUtils.get_code_check_dirs(
-      repo_root,
+      resolved_root,
       exclude_dirs,
       logger,
       test_name,
     )
 
+    failed_dirs: List[Tuple[str, int]] = []
+
     for dir_name in dirs:
-      target = repo_root / dir_name
+      target = resolved_root / dir_name
       if not target.is_dir():
         logger.error(f"Directory does not exist: {target}")
         raise FileNotFoundError(f"Directory does not exist: '{target}'")
@@ -312,6 +364,7 @@ class DeyeTestUtils:
 
         result = subprocess.run(
           commands,
+          cwd = resolved_root,
           capture_output = True,
           text = True,
           encoding = "utf-8",
@@ -327,7 +380,20 @@ class DeyeTestUtils:
           logger.info(line)
 
         if result.returncode != 0:
-          logger.error(f"Command returned non-zero exit code: {result.returncode}. Test failed.")
-          sys.exit(1)
+          logger.error(f"Command returned non-zero exit code: {result.returncode} for {dir_name}.")
+          failed_dirs.append((dir_name, result.returncode))
       finally:
         DeyeTestUtils.log_github_group_end(logger)
+
+    DeyeTestUtils.log_github_group_start(f"{test_name} summary")
+
+    try:
+      if failed_dirs:
+        summary = ", ".join(f"{name} (code {code})" for name, code in failed_dirs)
+        logger.error(f"{test_name} failed for directories: {summary}")
+      else:
+        logger.info(f"{test_name} passed for all {len(dirs)} directories.")
+    finally:
+      DeyeTestUtils.log_github_group_end(logger)
+
+    return 1 if failed_dirs else 0

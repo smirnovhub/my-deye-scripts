@@ -40,7 +40,7 @@ async def main():
 
   logger = random.choice(loggers.loggers)
 
-  with DeyeTestUtils.storage_server():
+  with DeyeTestUtils.storage_server(log):
     async with DeyeTestUtils.solarman_server(logger) as server:
       await main_test_read_logic(
         server = server,
@@ -48,7 +48,7 @@ async def main():
         log = log,
       )
 
-  with DeyeTestUtils.storage_server():
+  with DeyeTestUtils.storage_server(log):
     async with DeyeTestUtils.solarman_server(loggers.master) as server:
       await main_test_write_logic(
         server = server,

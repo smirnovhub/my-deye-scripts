@@ -1,4 +1,3 @@
-import os
 import sys
 
 from pathlib import Path
@@ -6,8 +5,6 @@ from pathlib import Path
 current_path = Path(__file__).resolve().parent
 repo_root = current_path.parent.parent
 sys.path.append(str(repo_root))
-
-os.chdir(repo_root)
 
 from modules.common_modules import setup_modules
 
@@ -21,7 +18,7 @@ EXCLUDE_DIRS = [
 ]
 
 def main():
-  DeyeTestUtils.run_dir_checks(
+  result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
     test_name = "codespell",
@@ -31,6 +28,8 @@ def main():
       "--skip=*.svg,*.pdf,*.log,*.txt,*.csv,*.md,*.rsc",
     ],
   )
+
+  sys.exit(result)
 
 if __name__ == "__main__":
   main()

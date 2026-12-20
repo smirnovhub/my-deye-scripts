@@ -21,6 +21,7 @@ from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.solarman.cache.deye_registers_remote_cache_manager_async import DeyeRegistersRemoteCacheManagerAsync
 from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
 from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye_tests.src.deye_test_utils import GitHubGroupTestResult
 from deye_tests.src.deye_test_utils import DeyeTestUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
@@ -32,6 +33,12 @@ CACHE_URL = f'{BASE_URL}/cache'
 
 test_inverter_name = get_safe_file_name('test_inverter')
 test_inverter_serial = 1234567
+
+logging.basicConfig(
+  level = logging.INFO,
+  format = '[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s',
+  datefmt = DeyeUtils.time_format_str,
+)
 
 log = logging.getLogger()
 
@@ -345,20 +352,20 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     self.assertEqual(results[402].values, [2])
 
 if __name__ == '__main__':
-  logging.basicConfig(
-    level = logging.INFO,
-    format = '[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s',
-    datefmt = DeyeUtils.time_format_str,
-  )
-
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
   DeyeTestUtils.turn_on_remote_cache()
 
-  logger = logging.getLogger()
-
   if not DeyeLoggers().is_test_loggers:
-    logger.error('ERROR: your loggers are not test loggers')
+    log.error('ERROR: your loggers are not test loggers')
     sys.exit(1)
 
-  with DeyeTestUtils.storage_server():
-    unittest.main(verbosity = 2)
+  suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeRegistersRemoteCacheManagerAsync)
+
+  with DeyeTestUtils.storage_server(log):
+    result = unittest.TextTestRunner(
+      stream = sys.stdout,
+      verbosity = 2,
+      resultclass = GitHubGroupTestResult,
+    ).run(suite)
+
+  sys.exit(0 if result.wasSuccessful() else 1)

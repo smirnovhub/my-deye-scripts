@@ -18,19 +18,25 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from deye_storage.src.deye_storage_config import DeyeStorageConfig
 from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye_tests.src.deye_test_utils import GitHubGroupTestResult
 from deye_tests.src.deye_test_utils import DeyeTestUtils
+from deye_storage.src.deye_storage_config import DeyeStorageConfig
 
 # Configuration
 BASE_URL = f"http://{DeyeTestUtils.storage_server_host}:{DeyeTestUtils.storage_server_port}"
 CACHE_URL = f"{BASE_URL}/cache"
 PING_URL = f"{BASE_URL}/ping"
+STRESS_REQUESTS = 1000
+
+logging.basicConfig(
+  level = logging.INFO,
+  format = "[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s",
+  datefmt = DeyeUtils.time_format_str,
+)
 
 log = logging.getLogger()
-
-STRESS_REQUESTS = 1000
 
 class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
   session: aiohttp.ClientSession
@@ -972,20 +978,20 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       pass
 
 if __name__ == '__main__':
-  logging.basicConfig(
-    level = logging.INFO,
-    format = "[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s",
-    datefmt = DeyeUtils.time_format_str,
-  )
-
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
   DeyeTestUtils.turn_on_remote_cache()
 
-  logger = logging.getLogger()
-
   if not DeyeLoggers().is_test_loggers:
-    logger.error('ERROR: your loggers are not test loggers')
+    log.error('ERROR: your loggers are not test loggers')
     sys.exit(1)
 
-  with DeyeTestUtils.storage_server():
-    unittest.main(verbosity = 2)
+  suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeCacheExtended)
+
+  with DeyeTestUtils.storage_server(log):
+    result = unittest.TextTestRunner(
+      stream = sys.stdout,
+      verbosity = 2,
+      resultclass = GitHubGroupTestResult,
+    ).run(suite)
+
+  sys.exit(0 if result.wasSuccessful() else 1)

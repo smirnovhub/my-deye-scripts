@@ -9,7 +9,6 @@ from typing import List
 current_path = Path(__file__).parent.resolve()
 modules_path = (current_path / 'modules').resolve()
 
-os.chdir(current_path)
 sys.path.append(str(modules_path))
 
 from common_modules import (
@@ -27,7 +26,7 @@ EXCLUDE_LIST = [
 settings_text = """{
   "python.pythonPath": ".venv/bin/python",
   "python.analysis.extraPaths": [
-    "..",
+    "!REPO_ROOT!",
     !MODULES!
   ],
   "python.analysis.useImportHeuristic": true,
@@ -72,12 +71,16 @@ def is_excluded(path: Path, exclude_list: List[str]) -> bool:
   return any(sub in path.as_posix() for sub in exclude_list if sub)
 
 def process(project_dir: Path):
+  resolved_project_dir = project_dir.resolve()
+  # Compute relative path from project root to repository root
+  rel_root = os.path.relpath(current_path, resolved_project_dir).replace('\\', '/')
   # Calculate relative path from the project root to modules_dir
-  rel_modules = os.path.relpath(modules_dir, project_dir.resolve())
+  rel_modules = os.path.relpath(modules_dir, resolved_project_dir).replace('\\', '/')
 
   modules_str = f'"{rel_modules}",\n' + '    "' + rel_modules + '/' + (f'",\n    "{rel_modules}/'.join(modules)) + '"'
 
-  text = settings_text.replace('!MODULES!', modules_str)
+  text = settings_text.replace('!REPO_ROOT!', rel_root)
+  text = text.replace('!MODULES!', modules_str)
   text = text.replace('\\', '/')
 
   settings_path = project_dir / '.vscode' / 'settings.json'

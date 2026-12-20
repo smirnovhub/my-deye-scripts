@@ -1,4 +1,3 @@
-import os
 import queue
 import sys
 import time
@@ -13,7 +12,6 @@ from typing import List
 current_path = Path(__file__).parent.resolve()
 parent_path = current_path.parent.parent
 
-os.chdir(current_path)
 sys.path.append(str(parent_path))
 sys.path.append(str(parent_path / "deye_storage"))
 
@@ -48,10 +46,15 @@ if not loggers.is_test_loggers:
   log.error('ERROR: your loggers are not test loggers')
   sys.exit(1)
 
+bot_script_path = parent_path / "deye_telebot" / "deyetelebot.py"
+if not bot_script_path.is_file():
+  log.error(f"Bot script not found: {bot_script_path}")
+  sys.exit(1)
+
 commands = [
   sys.executable,
   '-u',
-  '../../deye_telebot/deyetelebot.py',
+  str(bot_script_path),
 ]
 
 log.info(f'Command to execute: {commands}')

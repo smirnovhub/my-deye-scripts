@@ -1,4 +1,3 @@
-import os
 import sys
 
 from pathlib import Path
@@ -6,8 +5,6 @@ from pathlib import Path
 current_path = Path(__file__).resolve().parent
 repo_root = current_path.parent.parent
 sys.path.append(str(repo_root))
-
-os.chdir(repo_root)
 
 from modules.common_modules import setup_modules
 
@@ -21,19 +18,37 @@ EXCLUDE_DIRS = [
 ]
 
 def main() -> None:
-  DeyeTestUtils.run_dir_checks(
+  ignore_codes = [
+    "E111", # Indentation is not a multiple of 4
+    "E114", # Indentation is not a multiple of 4 (comment)
+    "E125", # Continuation line with same indent as next logical line
+    "E127", # Continuation line over-indented for visual indent
+    "E129", # Visually indented line with same indent as next logical line
+    "E131", # Continuation line unaligned for hanging indent
+    "E251", # Unexpected spaces around keyword / parameter equals
+    "E261", # At least two spaces before inline comment
+    "E266", # Too many leading '#' for block comment
+    "E302", # Expected 2 blank lines
+    "E305", # Expected 2 blank lines after class or function definition
+    "E402", # Module level import not at top of file
+    "E501", # Line too long
+  ]
+
+  result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
     test_name = "flake8",
     base_cmd = [
       "flake8",
-      "--extend-ignore=E402,E111,E114,E125,E127,E129,E131,E251,E261,E266,E302,E305,E501",
+      f"--extend-ignore={','.join(ignore_codes)}",
       "--show-source",
       "--statistics",
       "--jobs=1",
       "--extend-exclude=*.tmp.py",
     ],
   )
+
+  sys.exit(result)
 
 if __name__ == "__main__":
   main()

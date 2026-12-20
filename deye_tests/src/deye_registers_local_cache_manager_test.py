@@ -18,9 +18,10 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from common.exceptions.deye_exceptions import DeyeCacheException
-from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
 from deye.src.solarman.cache.deye_registers_local_cache_manager_async import DeyeRegistersLocalCacheManagerAsync
+from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
+from deye_tests.src.deye_test_utils import GitHubGroupTestResult
+from common.exceptions.deye_exceptions import DeyeCacheException
 
 class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
   # Annotations for mypy
@@ -365,4 +366,12 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     self.assertIn(safe_name, dm._cache_filename)
 
 if __name__ == '__main__':
-  unittest.main(verbosity = 2)
+  suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeRegistersLocalCacheManagerAsync)
+
+  result = unittest.TextTestRunner(
+    stream = sys.stdout,
+    verbosity = 2,
+    resultclass = GitHubGroupTestResult,
+  ).run(suite)
+
+  sys.exit(0 if result.wasSuccessful() else 1)
