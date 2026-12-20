@@ -4,7 +4,6 @@ import sys
 import asyncio
 import tempfile
 import time
-import logging
 import unittest
 
 from pathlib import Path
