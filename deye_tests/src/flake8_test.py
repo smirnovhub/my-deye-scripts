@@ -28,8 +28,8 @@ def main() -> None:
     "E251", # Unexpected spaces around keyword / parameter equals
     "E261", # At least two spaces before inline comment
     "E266", # Too many leading '#' for block comment
-    "E302", # Expected 2 blank lines, found 1
-    "E305", # Expected 2 blank lines after class or function definition, found 1
+    "E302", # Expected 2 blank lines
+    "E305", # Expected 2 blank lines after class or function definition
     "E402", # Module level import not at top of file
     "E501", # Line too long
   ]
