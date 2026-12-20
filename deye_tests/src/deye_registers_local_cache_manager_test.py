@@ -21,7 +21,7 @@ setup_modules()
 
 from deye.src.solarman.cache.deye_registers_local_cache_manager_async import DeyeRegistersLocalCacheManagerAsync
 from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
-from deye_tests.src.deye_test_utils import DeyeTestUtils
+from deye_tests.src.deye_test_utils import GitHubGroupTestResult
 from common.exceptions.deye_exceptions import DeyeCacheException
 
 class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
@@ -367,13 +367,12 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     self.assertIn(safe_name, dm._cache_filename)
 
 if __name__ == '__main__':
-  log = logging.getLogger()
   suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeRegistersLocalCacheManagerAsync)
 
   result = unittest.TextTestRunner(
     stream = sys.stdout,
     verbosity = 2,
-    resultclass = DeyeTestUtils.create_github_group_test_result(log),
+    resultclass = GitHubGroupTestResult,
   ).run(suite)
 
   sys.exit(0 if result.wasSuccessful() else 1)

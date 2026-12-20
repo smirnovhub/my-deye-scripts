@@ -21,6 +21,7 @@ from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.solarman.cache.deye_registers_remote_cache_manager_async import DeyeRegistersRemoteCacheManagerAsync
 from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
 from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye_tests.src.deye_test_utils import GitHubGroupTestResult
 from deye_tests.src.deye_test_utils import DeyeTestUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
@@ -364,7 +365,7 @@ if __name__ == '__main__':
     result = unittest.TextTestRunner(
       stream = sys.stdout,
       verbosity = 2,
-      resultclass = DeyeTestUtils.create_github_group_test_result(log),
+      resultclass = GitHubGroupTestResult,
     ).run(suite)
 
   sys.exit(0 if result.wasSuccessful() else 1)
