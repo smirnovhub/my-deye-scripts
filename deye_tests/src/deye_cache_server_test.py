@@ -27,10 +27,37 @@ from deye_tests.src.deye_test_utils import DeyeTestUtils
 BASE_URL = f"http://{DeyeTestUtils.storage_server_host}:{DeyeTestUtils.storage_server_port}"
 CACHE_URL = f"{BASE_URL}/cache"
 PING_URL = f"{BASE_URL}/ping"
+STRESS_REQUESTS = 1000
 
 log = logging.getLogger()
 
-STRESS_REQUESTS = 1000
+class GitHubGroupTestResult(unittest.TextTestResult):
+  def __init__(
+    self,
+    stream: Any,
+    descriptions: bool,
+    verbosity: int,
+  ) -> None:
+    # Accept any stream wrapper to satisfy typeshed _WritelnDecorator compatibility
+    super().__init__(stream, descriptions, verbosity)
+
+  def _get_test_name(self, test: unittest.TestCase) -> str:
+    method_name = getattr(test, "_testMethodName", None)
+    if isinstance(method_name, str) and method_name:
+      return method_name
+
+    # Fallback for custom test wrappers where _testMethodName is absent
+    return str(test).split(" ", 1)[0]
+
+  def startTest(self, test: unittest.TestCase) -> None:
+    DeyeTestUtils.log_github_group_start(self._get_test_name(test))
+    super().startTest(test)
+
+  def stopTest(self, test: unittest.TestCase) -> None:
+    # Flush stream before closing the group so unittest output stays inside
+    self.stream.flush()
+    super().stopTest(test)
+    DeyeTestUtils.log_github_group_end(log)
 
 class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
   session: aiohttp.ClientSession
@@ -987,5 +1014,15 @@ if __name__ == '__main__':
     logger.error('ERROR: your loggers are not test loggers')
     sys.exit(1)
 
+  suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeCacheExtended)
+
   with DeyeTestUtils.storage_server():
-    unittest.main(verbosity = 2)
+    # Keep unittest and logging on stdout so GitHub groups stay aligned
+    runner = unittest.TextTestRunner(
+      stream = sys.stdout,
+      verbosity = 2,
+      resultclass = GitHubGroupTestResult,
+    )
+    result = runner.run(suite)
+
+  sys.exit(0 if result.wasSuccessful() else 1)
