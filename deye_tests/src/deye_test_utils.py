@@ -11,9 +11,10 @@ import time
 import uvicorn
 import logging.config
 import multiprocessing
+import unittest
 
 from pathlib import Path
-from typing import AsyncGenerator, AsyncIterator, List, Tuple
+from typing import AsyncGenerator, AsyncIterator, List, Tuple, Any, Type
 from contextlib import asynccontextmanager, contextmanager, redirect_stdout
 
 from deye.src.utils.deye_test_helper import DeyeTestHelper
@@ -366,3 +367,36 @@ class DeyeTestUtils:
       DeyeTestUtils.log_github_group_end(logger)
 
     return 1 if failed_dirs else 0
+
+  @staticmethod
+  def create_github_group_test_result(log: logging.Logger) -> Type[unittest.TextTestResult[Any]]:
+    """Create a TextTestResult subclass that wraps each test in GitHub Actions groups."""
+    class GitHubGroupTestResult(unittest.TextTestResult):
+      def __init__(
+        self,
+        stream: Any,
+        descriptions: bool,
+        verbosity: int,
+      ) -> None:
+        # Accept any stream wrapper to satisfy typeshed _WritelnDecorator compatibility
+        super().__init__(stream, descriptions, verbosity)
+
+      def _get_test_name(self, test: unittest.TestCase) -> str:
+        method_name = getattr(test, "_testMethodName", None)
+        if isinstance(method_name, str) and method_name:
+          return method_name
+
+        # Fallback for custom test wrappers where _testMethodName is absent
+        return str(test).split(" ", 1)[0]
+
+      def startTest(self, test: unittest.TestCase) -> None:
+        DeyeTestUtils.log_github_group_start(self._get_test_name(test))
+        super().startTest(test)
+
+      def stopTest(self, test: unittest.TestCase) -> None:
+        # Flush stream before closing the group so unittest output stays inside
+        self.stream.flush()
+        super().stopTest(test)
+        DeyeTestUtils.log_github_group_end(log)
+
+    return GitHubGroupTestResult

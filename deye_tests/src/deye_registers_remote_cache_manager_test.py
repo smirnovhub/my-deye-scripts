@@ -33,6 +33,12 @@ CACHE_URL = f'{BASE_URL}/cache'
 test_inverter_name = get_safe_file_name('test_inverter')
 test_inverter_serial = 1234567
 
+logging.basicConfig(
+  level = logging.INFO,
+  format = '[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s',
+  datefmt = DeyeUtils.time_format_str,
+)
+
 log = logging.getLogger()
 
 class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
@@ -345,20 +351,20 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     self.assertEqual(results[402].values, [2])
 
 if __name__ == '__main__':
-  logging.basicConfig(
-    level = logging.INFO,
-    format = '[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s',
-    datefmt = DeyeUtils.time_format_str,
-  )
-
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
   DeyeTestUtils.turn_on_remote_cache()
 
-  logger = logging.getLogger()
-
   if not DeyeLoggers().is_test_loggers:
-    logger.error('ERROR: your loggers are not test loggers')
+    log.error('ERROR: your loggers are not test loggers')
     sys.exit(1)
 
+  suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeRegistersRemoteCacheManagerAsync)
+
   with DeyeTestUtils.storage_server(log):
-    unittest.main(verbosity = 2)
+    result = unittest.TextTestRunner(
+      stream = sys.stdout,
+      verbosity = 2,
+      resultclass = DeyeTestUtils.create_github_group_test_result(log),
+    ).run(suite)
+
+  sys.exit(0 if result.wasSuccessful() else 1)

@@ -29,35 +29,13 @@ CACHE_URL = f"{BASE_URL}/cache"
 PING_URL = f"{BASE_URL}/ping"
 STRESS_REQUESTS = 1000
 
+logging.basicConfig(
+  level = logging.INFO,
+  format = "[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s",
+  datefmt = DeyeUtils.time_format_str,
+)
+
 log = logging.getLogger()
-
-class GitHubGroupTestResult(unittest.TextTestResult):
-  def __init__(
-    self,
-    stream: Any,
-    descriptions: bool,
-    verbosity: int,
-  ) -> None:
-    # Accept any stream wrapper to satisfy typeshed _WritelnDecorator compatibility
-    super().__init__(stream, descriptions, verbosity)
-
-  def _get_test_name(self, test: unittest.TestCase) -> str:
-    method_name = getattr(test, "_testMethodName", None)
-    if isinstance(method_name, str) and method_name:
-      return method_name
-
-    # Fallback for custom test wrappers where _testMethodName is absent
-    return str(test).split(" ", 1)[0]
-
-  def startTest(self, test: unittest.TestCase) -> None:
-    DeyeTestUtils.log_github_group_start(self._get_test_name(test))
-    super().startTest(test)
-
-  def stopTest(self, test: unittest.TestCase) -> None:
-    # Flush stream before closing the group so unittest output stays inside
-    self.stream.flush()
-    super().stopTest(test)
-    DeyeTestUtils.log_github_group_end(log)
 
 class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
   session: aiohttp.ClientSession
@@ -999,30 +977,20 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       pass
 
 if __name__ == '__main__':
-  logging.basicConfig(
-    level = logging.INFO,
-    format = "[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s",
-    datefmt = DeyeUtils.time_format_str,
-  )
-
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
   DeyeTestUtils.turn_on_remote_cache()
 
-  logger = logging.getLogger()
-
   if not DeyeLoggers().is_test_loggers:
-    logger.error('ERROR: your loggers are not test loggers')
+    log.error('ERROR: your loggers are not test loggers')
     sys.exit(1)
 
   suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeCacheExtended)
 
   with DeyeTestUtils.storage_server(log):
-    # Keep unittest and logging on stdout so GitHub groups stay aligned
-    runner = unittest.TextTestRunner(
+    result = unittest.TextTestRunner(
       stream = sys.stdout,
       verbosity = 2,
-      resultclass = GitHubGroupTestResult,
-    )
-    result = runner.run(suite)
+      resultclass = DeyeTestUtils.create_github_group_test_result(log),
+    ).run(suite)
 
   sys.exit(0 if result.wasSuccessful() else 1)
