@@ -19,8 +19,6 @@ module = [
 follow_imports = "silent"
 
 [tool.pyright]
-include = ["."]
-exclude = ["modules"]
 extraPaths = [
   ".",
   "modules/pysolarmanv5",
