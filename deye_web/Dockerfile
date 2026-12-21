@@ -10,10 +10,10 @@ ARG DEYE_REPO_CLONE_DIR
 
 ARG DEYE_GRAPHS_DIR
 
-# Set application directory variable and preserve it across build stages
-ARG APP_DIR=/app
+ENV GRAPHS_PATH="/var/www/${DEYE_REPO_CLONE_DIR}/deye_web/data/${DEYE_GRAPHS_DIR}"
 
-ENV GRAPHS_PATH="${APP_DIR}/${DEYE_REPO_CLONE_DIR}/deye_web/data/${DEYE_GRAPHS_DIR}"
+# Set application directory variable
+ARG APP_DIR=/var/www
 
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
@@ -44,17 +44,18 @@ WORKDIR $APP_DIR
 
 # Clone the project and initialize submodules
 RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPO_CLONE_DIR && \
-  git -C $DEYE_REPO_CLONE_DIR submodule update --init --recursive
+  cd $DEYE_REPO_CLONE_DIR && \
+  git submodule update --init --recursive
 
 # Copy custom log rotator to container
 COPY --chmod=755 common/utils/hourly_log_rotator.py /usr/local/bin/
 
 # Find and copy only files from the icons directory to the parent directory
-RUN find $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web/images/icons/ -maxdepth 1 -type f -exec cp {} $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web/ \;
+RUN find $DEYE_REPO_CLONE_DIR/deye_web/images/icons/ -maxdepth 1 -type f -exec cp {} $DEYE_REPO_CLONE_DIR/deye_web/ \;
 
 # Create symlink
 RUN rm -rf /var/www/html && \
-  ln -sfn $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web /var/www/html
+  ln -s $DEYE_REPO_CLONE_DIR/deye_web html
 
 # Enable Apache rewrite module (common for PHP apps)
 RUN a2enmod rewrite && \
@@ -89,7 +90,7 @@ RUN a2dissite 000-default && \
 COPY --chmod=755 deye_web/entrypoint.sh /usr/local/bin/
 
 # Set proper permissions for Apache
-RUN chown -R www-data:www-data $APP_DIR/$DEYE_REPO_CLONE_DIR
+RUN chown -R www-data:www-data $DEYE_REPO_CLONE_DIR
 
 # Apache runs on ports 80 and 443
 EXPOSE 80 443
@@ -98,7 +99,7 @@ EXPOSE 80 443
 ENV PYTHONUNBUFFERED=1
 
 # Set working directory
-WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web
+WORKDIR $APP_DIR/html
 
 # Use the script as entrypoint
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
@@ -140,7 +141,7 @@ ENV HTTP_SERVER_PORT=80
 ARG USER_NAME=backserver
 
 # Set application directory variable
-ARG APP_DIR=/app
+ARG APP_DIR=/home/$USER_NAME
 
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
@@ -162,10 +163,7 @@ RUN apt-get update && \
 RUN pip install --no-cache-dir --break-system-packages fastapi uvicorn uvloop aiohttp
 
 # Create user without password, with home directory
-RUN useradd -m -u 7634 -s /usr/sbin/nologin $USER_NAME && \
-  mkdir -p $APP_DIR && \
-  chown $USER_NAME:$USER_NAME $APP_DIR && \
-  chmod 700 $APP_DIR
+RUN useradd -m -u 7634 -s /usr/sbin/nologin $USER_NAME
 
 # Switch to non-root user
 USER $USER_NAME

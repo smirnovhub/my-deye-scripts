@@ -78,7 +78,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/${DEYE_REPO_CLONE_DIR}/deye_web/data
+      - deye_shared_volume:/var/www/html/data
 
   deye-back-server:
     build:
@@ -142,7 +142,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/${DEYE_REPO_CLONE_DIR}/deye_web/data
+      - deye_shared_volume:/home/backserver/${DEYE_REPO_CLONE_DIR}/deye_web/data
 
   deye-data-collector:
     build:
@@ -197,7 +197,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/data_collector/data
+      - deye_shared_volume:/home/datacollector/data_collector/data
 
   telebot:
     build:
@@ -263,7 +263,7 @@ services:
           memory: ${DEYE_TELEBOT_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/${DEYE_REPO_CLONE_DIR}/deye_telebot/data
+      - deye_shared_volume:/home/telebot/${DEYE_REPO_CLONE_DIR}/deye_telebot/data
 
   deye-graph-server:
     build:
@@ -290,7 +290,7 @@ services:
           memory: ${GRAPH_SERVER_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/deye_graph_server/data
+      - deye_shared_volume:/home/deyegraphserver/deye_graph_server/data
 
   deye-graph-generator:
     build:
@@ -322,7 +322,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/deye_graph_generator/data
+      - deye_shared_volume:/home/graphgenerator/deye_graph_generator/data
 
   deye-storage:
     build:
@@ -361,7 +361,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/deye_storage/data
+      - deye_shared_volume:/home/deyestorage/deye_storage/data
 
   deye-proxy-master:
     build:
@@ -393,7 +393,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/deye_proxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   deye-proxy-slave1:
     profiles:
@@ -427,7 +427,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/deye_proxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   deye-proxy-slave2:
     profiles:
@@ -461,7 +461,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/deye_proxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   deye-proxy-slave3:
     profiles:
@@ -495,7 +495,7 @@ services:
           memory: ${GLOBAL_MEMORY_LIMIT}
     volumes:
       # Mount shared folder with read-write permissions
-      - deye_shared_volume:/app/deye_proxy/data
+      - deye_shared_volume:/home/deyeproxy/deye_proxy/data
 
   docker-socket-proxy:
     build:

@@ -8,7 +8,7 @@ ENV HTTP_SERVER_PORT=80
 ARG USER_NAME=deyegraphserver
 
 # Set application directory variable
-ARG APP_DIR=/app
+ARG APP_DIR=/home/$USER_NAME
 
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
@@ -30,10 +30,7 @@ RUN pip install --no-cache-dir --break-system-packages aiohttp fastapi uvicorn \
   uvloop pandas matplotlib mashumaro
 
 # Create user without password, with home directory
-RUN useradd -m -u 5395 -s /usr/sbin/nologin $USER_NAME && \
-  mkdir -p $APP_DIR && \
-  chown $USER_NAME:$USER_NAME $APP_DIR && \
-  chmod 700 $APP_DIR
+RUN useradd -m -u 5395 -s /usr/sbin/nologin $USER_NAME
 
 # Switch to non-root user
 USER $USER_NAME

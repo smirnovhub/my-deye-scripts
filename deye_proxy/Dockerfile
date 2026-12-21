@@ -14,7 +14,7 @@ ENV DATA_TIMEOUT=10
 ARG USER_NAME=deyeproxy
 
 # Set application directory variable
-ARG APP_DIR=/app
+ARG APP_DIR=/home/$USER_NAME
 
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
@@ -30,10 +30,7 @@ RUN apt-get update && \
   echo $TIMEZONE > /etc/timezone
 
 # Create user without password, with home directory
-RUN useradd -m -u 1673 -s /usr/sbin/nologin $USER_NAME && \
-  mkdir -p $APP_DIR && \
-  chown $USER_NAME:$USER_NAME $APP_DIR && \
-  chmod 700 $APP_DIR
+RUN useradd -m -u 1673 -s /usr/sbin/nologin $USER_NAME
 
 # Switch to non-root user
 USER $USER_NAME

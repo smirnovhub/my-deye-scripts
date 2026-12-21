@@ -7,7 +7,7 @@ ENV DEYE_LOG_NAME=data-collector
 ARG USER_NAME=datacollector
 
 # Set application directory variable
-ARG APP_DIR=/app
+ARG APP_DIR=/home/$USER_NAME
 
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
@@ -28,10 +28,7 @@ RUN apt-get update && \
 RUN pip install --no-cache-dir --break-system-packages aiohttp
 
 # Create user without password, with home directory
-RUN useradd -m -u 9327 -s /usr/sbin/nologin $USER_NAME && \
-  mkdir -p $APP_DIR && \
-  chown $USER_NAME:$USER_NAME $APP_DIR && \
-  chmod 700 $APP_DIR
+RUN useradd -m -u 9327 -s /usr/sbin/nologin $USER_NAME
 
 # Switch to non-root user
 USER $USER_NAME
