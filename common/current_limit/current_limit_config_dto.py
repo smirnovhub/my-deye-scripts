@@ -134,14 +134,22 @@ class CurrentLimitConfigDto(DataClassJSONMixin):
     # Validate dates to catch invalid days like Feb 31
     try:
       start_month = self.MONTH_TO_NUMBER[self.winter_start_month.lower()]
+    except (KeyError, AttributeError) as e:
+      raise ValueError(f"Invalid winter start month: {e}") from e
+
+    try:
       date(MINYEAR, start_month, self.winter_start_day)
-    except (KeyError, AttributeError, ValueError) as e:
+    except (ValueError, TypeError) as e:
       raise ValueError(f"Invalid winter start date: {e}") from e
 
     try:
       end_month = self.MONTH_TO_NUMBER[self.winter_end_month.lower()]
+    except (KeyError, AttributeError) as e:
+      raise ValueError(f"Invalid winter end month: {e}") from e
+
+    try:
       date(MINYEAR, end_month, self.winter_end_day)
-    except (KeyError, AttributeError, ValueError) as e:
+    except (ValueError, TypeError) as e:
       raise ValueError(f"Invalid winter end date: {e}") from e
 
   @property
