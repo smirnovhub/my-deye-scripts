@@ -14,6 +14,21 @@ class CurrentLimitConfigDto(DataClassJSONMixin):
   SELECTION_VALUES_KEY = "selection_values"
   SELECTION_GROUP_KEY = "selection_group"
 
+  MONTH_TO_NUMBER = {
+    "jan": 1,
+    "feb": 2,
+    "mar": 3,
+    "apr": 4,
+    "may": 5,
+    "jun": 6,
+    "jul": 7,
+    "aug": 8,
+    "sep": 9,
+    "oct": 10,
+    "nov": 11,
+    "dec": 12,
+  }
+
   max_charge_current: int = field(
     default = 60,
     metadata = {
@@ -57,13 +72,13 @@ class CurrentLimitConfigDto(DataClassJSONMixin):
     },
   )
 
-  winter_start_month: int = field(
-    default = 11,
+  winter_start_month: str = field(
+    default = "Nov",
     metadata = {
       SELECTION_VALUES_KEY: [
-        [1, 2, 3, 4],
-        [5, 6, 7, 8],
-        [9, 10, 11, 12],
+        ["Jan", "Feb", "Mar", "Apr"],
+        ["May", "Jun", "Jul", "Aug"],
+        ["Sep", "Oct", "Nov", "Dec"],
       ],
       SELECTION_GROUP_KEY: CurrentLimitConfigGroup.winter,
     },
@@ -85,13 +100,13 @@ class CurrentLimitConfigDto(DataClassJSONMixin):
     },
   )
 
-  winter_end_month: int = field(
-    default = 3,
+  winter_end_month: str = field(
+    default = "Mar",
     metadata = {
       SELECTION_VALUES_KEY: [
-        [1, 2, 3, 4],
-        [5, 6, 7, 8],
-        [9, 10, 11, 12],
+        ["Jan", "Feb", "Mar", "Apr"],
+        ["May", "Jun", "Jul", "Aug"],
+        ["Sep", "Oct", "Nov", "Dec"],
       ],
       SELECTION_GROUP_KEY: CurrentLimitConfigGroup.winter,
     },
@@ -118,14 +133,16 @@ class CurrentLimitConfigDto(DataClassJSONMixin):
   def validate(self) -> None:
     # Validate dates to catch invalid days like Feb 31
     try:
-      date(MINYEAR, self.winter_start_month, self.winter_start_day)
-    except ValueError as e:
+      start_month = self.MONTH_TO_NUMBER[self.winter_start_month.lower()]
+      date(MINYEAR, start_month, self.winter_start_day)
+    except (KeyError, AttributeError, ValueError) as e:
       raise ValueError(f"Invalid winter start date: {e}") from e
 
     try:
-      date(MINYEAR, self.winter_end_month, self.winter_end_day)
-    except ValueError as ee:
-      raise ValueError(f"Invalid winter end date: {ee}") from ee
+      end_month = self.MONTH_TO_NUMBER[self.winter_end_month.lower()]
+      date(MINYEAR, end_month, self.winter_end_day)
+    except (KeyError, AttributeError, ValueError) as e:
+      raise ValueError(f"Invalid winter end date: {e}") from e
 
   @property
   def is_winter(self) -> bool:
@@ -133,14 +150,18 @@ class CurrentLimitConfigDto(DataClassJSONMixin):
     now = datetime.now()
     current = (now.month, now.day)
 
-    start = (self.winter_start_month, self.winter_start_day)
-    end = (self.winter_end_month, self.winter_end_day)
+    # Normalize month abbreviations to numbers for tuple comparison
+    start_month = self.MONTH_TO_NUMBER[self.winter_start_month.lower()]
+    end_month = self.MONTH_TO_NUMBER[self.winter_end_month.lower()]
+
+    start = (start_month, self.winter_start_day)
+    end = (end_month, self.winter_end_day)
 
     if start <= end:
-      # Normal case (e.g., within one calendar year)
+      # Normal case within one calendar year.
       return start <= current < end
 
-    # Cross-year case (e.g., Nov 15 to Mar 1)
+    # Cross-year case such as Nov 15 to Mar 1.
     return current >= start or current < end
 
   @property
