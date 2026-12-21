@@ -17,3 +17,15 @@ module = [
   "suntime.*"
 ]
 follow_imports = "silent"
+
+[tool.pyright]
+include = ["."]
+exclude = ["modules"]
+extraPaths = [
+  ".",
+  "modules/pysolarmanv5",
+  "modules/uModbus",
+  "modules/pyTelegramBotAPI",
+  "modules/suntime",
+]
+reportMissingImports = true

@@ -14,6 +14,8 @@ setup_modules()
 
 from deye_tests.src.deye_test_utils import DeyeTestUtils
 
+TOOL_NAME = "mypy"
+
 EXCLUDE_DIRS = [
   "docker_socket_proxy",
   "docs",
@@ -22,7 +24,7 @@ EXCLUDE_DIRS = [
 
 def main() -> None:
   base_cmd = [
-    "mypy",
+    TOOL_NAME,
     "--check-untyped-defs",
   ]
 
@@ -36,7 +38,7 @@ def main() -> None:
   result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
-    test_name = "mypy",
+    test_name = TOOL_NAME,
     base_cmd = base_cmd,
   )
 
