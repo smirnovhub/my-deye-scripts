@@ -375,9 +375,12 @@ class DeyeTestUtils:
         stderr = (result.stderr or "").strip()
         output = f"{stdout}\n{stderr}".strip()
 
-        logger.info("Command output:")
-        for line in output.splitlines():
-          logger.info(line)
+        if output:
+          logger.info("Command output:")
+          for line in output.splitlines():
+            logger.info(line)
+        else:
+          logger.info("Command output: (empty)")
 
         if result.returncode != 0:
           logger.error(f"Command returned non-zero exit code: {result.returncode} for {dir_name}.")
