@@ -8,6 +8,7 @@ matplotlib
 mypy
 pandas
 pandas-stubs
+pyright
 requests
 types-aiofiles
 uvicorn
