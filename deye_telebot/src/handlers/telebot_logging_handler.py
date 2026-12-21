@@ -22,14 +22,14 @@ class TelebotLoggingMiddleware(BaseMiddleware):
     self.update_types = ['message', 'callback_query']
     self._handler = handler
 
-  async def pre_process(self, update, data):
+  async def pre_process(self, message, data):
     start_time = time.perf_counter()
 
     try:
-      if isinstance(update, telebot.types.Message):
-        self._handler.log_message_event(update)
-      elif isinstance(update, telebot.types.CallbackQuery):
-        self._handler.log_callback_event(update)
+      if isinstance(message, telebot.types.Message):
+        self._handler.log_message_event(message)
+      elif isinstance(message, telebot.types.CallbackQuery):
+        self._handler.log_callback_event(message)
     except Exception as e:
       logging.error("Error while writing log", exc_info = e)
 
@@ -41,7 +41,7 @@ class TelebotLoggingMiddleware(BaseMiddleware):
 
     return None
 
-  async def post_process(self, update, data, exception = None):
+  async def post_process(self, message, data, exception = None):
     pass
 
 class TelebotLoggingHandler(TelebotBaseHandler):

@@ -3,7 +3,7 @@ import logging
 import shutil
 
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 from deye.src.utils.deye_test_helper import DeyeTestHelper
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
@@ -69,6 +69,7 @@ class TeleTest:
     await DeyeTestHelper.wait_for_solarman_servers_ready(self._loggers.loggers)
 
     modules = self._get_test_modules(self._bot)
+    module: Optional[TelebotBaseTestModule] = None
 
     try:
       for module in modules:

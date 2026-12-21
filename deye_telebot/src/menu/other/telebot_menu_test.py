@@ -133,8 +133,9 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         await self.bot.send_message(chat_id, f"Test '{test_name}' not found")
         return
 
+    all_start_time = datetime.now()
+
     try:
-      all_start_time = datetime.now()
       tests = tests_scripts if test_name == self.all_tests else [test_name]
 
       failed_count = await self.run_tests(chat_id, tests)

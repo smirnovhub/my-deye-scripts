@@ -26,30 +26,24 @@ class CallbackCommandMiddleware(BaseMiddleware):
     self.update_types = ['callback_query']
     self._navigator_cls = navigator_cls
 
-  async def pre_process(
-    self,
-    call: telebot.types.CallbackQuery,
-    data: Dict[str, Any],
-  ) -> None:
-    if not call.data or not call.message:
+  async def pre_process(self, message, data) -> None:
+    if not isinstance(message, telebot.types.CallbackQuery):
+      raise ValueError(f"Message type should be {telebot.types.CallbackQuery.__name__}")
+
+    if not message.data or not message.message:
       return
 
-    button = TelebotUtils.get_inline_button_by_data(cast(telebot.types.Message, call.message), call.data)
+    button = TelebotUtils.get_inline_button_by_data(cast(telebot.types.Message, message.message), message.data)
     if not button or not button.callback_data or not button.callback_data.startswith("/"):
       return
 
-    chat_id = call.message.chat.id
+    chat_id = message.message.chat.id
     instance = self._navigator_cls._instances.get(chat_id)
 
     if instance:
       await instance._on_command_button_clicked(button.callback_data)
 
-  async def post_process(
-    self,
-    call: telebot.types.CallbackQuery,
-    data: Dict[str, Any],
-    exception: Optional[Exception] = None,
-  ) -> None:
+  async def post_process(self, message, data, exception) -> None:
     pass
 
 class TelebotPageNavigator:
