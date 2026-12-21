@@ -17,27 +17,27 @@ EXCLUDE_DIRS = [
   "modules",
 ]
 
-def main() -> None:
-  ignore_codes = [
-    "E125", # Continuation line with same indent as next logical line
-    "E127", # Continuation line over-indented for visual indent
-    "E129", # Visually indented line with same indent as next logical line
-    "E131", # Continuation line unaligned for hanging indent
-    "E251", # Unexpected spaces around keyword / parameter equals
-    "E261", # At least two spaces before inline comment
-    "E266", # Too many leading '#' for block comment
-    "E302", # Expected 2 blank lines
-    "E305", # Expected 2 blank lines after class or function definition
-    "E402", # Module level import not at top of file
-    "E501", # Line too long
-  ]
+IGNORE_CODES = [
+  "E125", # Continuation line with same indent as next logical line
+  "E127", # Continuation line over-indented for visual indent
+  "E129", # Visually indented line with same indent as next logical line
+  "E131", # Continuation line unaligned for hanging indent
+  "E251", # Unexpected spaces around keyword / parameter equals
+  "E261", # At least two spaces before inline comment
+  "E266", # Too many leading '#' for block comment
+  "E302", # Expected 2 blank lines
+  "E305", # Expected 2 blank lines after class or function definition
+  "E402", # Module level import not at top of file
+  "E501", # Line too long
+]
 
+def main() -> None:
   result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
     base_cmd = [
       "flake8",
-      f"--extend-ignore={','.join(ignore_codes)}",
+      f"--extend-ignore={','.join(IGNORE_CODES)}",
       "--show-source",
       "--statistics",
       "--jobs=1",

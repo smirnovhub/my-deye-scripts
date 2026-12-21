@@ -17,14 +17,28 @@ EXCLUDE_DIRS = [
   "modules",
 ]
 
+IGNORE_WORDS = [
+  "setted",
+]
+
+SKIP_PATTERNS = [
+  "*.csv",
+  "*.log",
+  "*.md",
+  "*.pdf",
+  "*.rsc",
+  "*.svg",
+  "*.txt",
+]
+
 def main() -> None:
   result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
     base_cmd = [
       "codespell",
-      "--ignore-words-list=setted",
-      "--skip=*.svg,*.pdf,*.log,*.txt,*.csv,*.md,*.rsc",
+      f"--ignore-words-list={','.join(IGNORE_WORDS)}",
+      f"--skip={','.join(SKIP_PATTERNS)}",
     ],
   )
 
