@@ -46,4 +46,4 @@ jobs:
 
       - name: Run pyright checks
         run: |
-          python -u deye_tests/src/pyright_test.py
+          python -u deye_tests/src/pyright_checks.py
