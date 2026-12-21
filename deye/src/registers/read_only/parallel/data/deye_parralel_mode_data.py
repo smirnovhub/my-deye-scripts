@@ -15,10 +15,10 @@ class DeyeParallelModeData:
   modbus_sn: int
 
   class EnumEncoder(json.JSONEncoder):
-    def default(self, obj) -> Any:
-      if isinstance(obj, Enum):
-        return obj.name
-      return super().default(obj)
+    def default(self, o) -> Any:
+      if isinstance(o, Enum):
+        return o.name
+      return super().default(o)
 
   def __str__(self):
     # Compact JSON in a single line

@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 
 from enum import Enum, auto
 from dataclasses import dataclass
@@ -95,15 +95,21 @@ class BatteryForecastUtils:
       300: True,
     }
 
+    last_forecast: Optional[BatteryForecastData] = None
+
     for step, skip in steps.items():
-      items = get_forecast(timedelta(minutes = step), skip)
-      if len(items.items) <= max_items:
-        return items
+      forecast = get_forecast(timedelta(minutes = step), skip)
+      last_forecast = forecast
+      if len(forecast.items) <= max_items:
+        return forecast
+
+    if last_forecast is None:
+      raise DeyeValueException('Forecast steps are empty')
 
     return BatteryForecastData(
-      type = items.type,
-      order_type = items.order_type,
-      items = items.items[:max_items - 1] + [items.items[-1]],
+      type = last_forecast.type,
+      order_type = last_forecast.order_type,
+      items = last_forecast.items[:max_items - 1] + [last_forecast.items[-1]],
     )
 
   ############ BY PERCENT ############
@@ -227,7 +233,7 @@ class BatteryForecastUtils:
 
     now = datetime.now()
 
-    # align start time upward
+    # Align start time upward
     step_seconds = step_timedelta.total_seconds()
     now_seconds = now.timestamp()
     remainder = now_seconds % step_seconds
@@ -242,17 +248,16 @@ class BatteryForecastUtils:
     t = datetime.fromtimestamp(aligned_seconds)
 
     while True:
-      # how many hours from now
+      # Compute elapsed hours from now
       hours_passed = (t - now).total_seconds() / 3600.0
 
-      # charged energy (kWh), negative current because charging
+      # Compute charged energy in kWh (negative current indicates charging)
       charged = hours_passed * abs(battery_current)
 
-      # convert charged energy to SOC
-      # capacity[percent] = energy[kWh] / battery_capacity * 100
+      # Convert charged energy to SOC percentage
       soc_gain = (charged / battery_capacity) * 100.0
 
-      # account for charge inefficiency
+      # Account for charge inefficiency
       soc_gain = soc_gain / charge_lost_coef
 
       forecast_soc = battery_soc + soc_gain
@@ -276,7 +281,7 @@ class BatteryForecastUtils:
 
       t += step_timedelta
 
-    # add final 100% element if last SOC < 100
+    # Add final 100% element if last SOC is below 100
     last_soc = items[-1].soc if items else battery_soc
     if last_soc < 100:
       remaining_soc = 100 - battery_soc
@@ -316,7 +321,7 @@ class BatteryForecastUtils:
 
     now = datetime.now()
 
-    # align "t" upward to this step
+    # Align t upward to this step
     step_seconds = step_timedelta.total_seconds()
     now_seconds = now.timestamp()
     remainder = now_seconds % step_seconds
@@ -353,18 +358,18 @@ class BatteryForecastUtils:
 
       t += step_timedelta
 
-    # add final soc element if last SOC > forecast_lower_soc
-    if items[-1].soc > BatteryForecastUtils.forecast_lower_soc:
+    # Add final SOC element if last SOC is above forecast_lower_soc
+    if items and items[-1].soc > BatteryForecastUtils.forecast_lower_soc:
       soc_delta = battery_soc - BatteryForecastUtils.forecast_lower_soc
       capacity = battery_capacity * (soc_delta / 100.0)
 
-      # calculate exact hours to reach final soc
+      # Calculate exact hours to reach final SOC
       hours_to_soc = abs(capacity / battery_current)
 
-      # exact datetime for final soc
+      # Exact datetime for final SOC
       soc_date = now + timedelta(hours = hours_to_soc)
 
-      # append the final soc point
+      # Append the final SOC point
       items.append(BatteryForecastItem(
         soc = BatteryForecastUtils.forecast_lower_soc,
         date = soc_date,

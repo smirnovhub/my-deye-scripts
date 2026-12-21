@@ -9,6 +9,7 @@ from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
 from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from deye.src.registers.enum.deye_register_group import DeyeRegisterGroup
+from deye.src.registers.read_write.time_of_use.data.time_of_use_data import TimeOfUseData
 from deye.src.solarman.deye_modbus_interactor import DeyeModbusInteractor
 from deye.src.utils.deye_utils import DeyeUtils
 
@@ -31,7 +32,7 @@ class BaseDeyeRegister(DeyeRegister):
     self._suffix = suffix
     self._group = group
     self._avg = avg
-    self._value: Union[int, float, str, datetime, DeyeBaseEnum, List[int]] = 0
+    self._value: Union[int, float, str, datetime, DeyeBaseEnum, List[int], TimeOfUseData] = 0
     self._min_value: Union[int, float] = 0
     self._max_value: Union[int, float] = 0
     self._caching_time = caching_time

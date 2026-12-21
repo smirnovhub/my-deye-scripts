@@ -16,7 +16,6 @@ TOOL_NAME = "pyright"
 
 EXCLUDE_DIRS = [
   "deye_telebot",
-  "deye",
   "docker_socket_proxy",
   "docs",
   "modules",
