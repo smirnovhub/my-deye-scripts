@@ -12,8 +12,6 @@ setup_modules()
 
 from deye_tests.src.deye_test_utils import DeyeTestUtils
 
-TOOL_NAME = "codespell"
-
 EXCLUDE_DIRS = [
   "docker_socket_proxy",
   "modules",
@@ -23,9 +21,8 @@ def main() -> None:
   result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
-    test_name = TOOL_NAME,
     base_cmd = [
-      TOOL_NAME,
+      "codespell",
       "--ignore-words-list=setted",
       "--skip=*.svg,*.pdf,*.log,*.txt,*.csv,*.md,*.rsc",
     ],

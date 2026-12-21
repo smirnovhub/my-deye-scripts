@@ -12,8 +12,6 @@ setup_modules()
 
 from deye_tests.src.deye_test_utils import DeyeTestUtils
 
-TOOL_NAME = "flake8"
-
 EXCLUDE_DIRS = [
   "docker_socket_proxy",
   "modules",
@@ -37,9 +35,8 @@ def main() -> None:
   result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
     exclude_dirs = EXCLUDE_DIRS,
-    test_name = TOOL_NAME,
     base_cmd = [
-      TOOL_NAME,
+      "flake8",
       f"--extend-ignore={','.join(ignore_codes)}",
       "--show-source",
       "--statistics",
