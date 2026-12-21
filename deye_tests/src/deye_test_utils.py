@@ -325,7 +325,6 @@ class DeyeTestUtils:
   def run_dir_checks(
     repo_root: Path,
     exclude_dirs: List[str],
-    test_name: str,
     base_cmd: List[str],
   ) -> int:
     if not base_cmd:
@@ -342,6 +341,8 @@ class DeyeTestUtils:
       shutil.rmtree(cache_dir)
       logger.info("Cache removed")
       DeyeTestUtils.log_github_group_end(logger)
+
+    test_name = base_cmd[0]
 
     dirs = DeyeTestUtils.get_code_check_dirs(
       resolved_root,
