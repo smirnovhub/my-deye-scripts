@@ -22,37 +22,37 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
     title: str = TelebotConstants.default_title,
   ):
     super().__init__(bot)
-    self.name = name
-    self.command = command
-    self.register_creator = register_creator
-    self.title = title
+    self._name = name
+    self._command = command
+    self._register_creator = register_creator
+    self._title = title
 
   @property
   def description(self) -> str:
-    return f"{self.command.command.format(self.name).replace('_', ' ')} test"
+    return f"{self._command.command.format(self._name).replace('_', ' ')} test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     user = TelebotTestUsers().test_user1
 
-    self.log.info(f'Running module {type(self).__name__}: '
-                  f"name = '{self.name}', "
-                  f"command = '{self.command}', "
-                  f"register_creator = '{type(self.register_creator(self.name)).__name__}'")
+    self._log.info(f'Running module {type(self).__name__}: '
+                   f"name = '{self._name}', "
+                   f"command = '{self._command}', "
+                   f"register_creator = '{type(self._register_creator(self._name)).__name__}'")
 
-    command = f'/{self.command.command.format(self.name)}'
+    command = f'/{self._command.command.format(self._name)}'
 
-    self.log.info(f'Run regular command: {command}')
+    self._log.info(f'Run regular command: {command}')
 
     holder = await self._init_registers(servers)
     await self.send_text(user, command)
     await self.call_with_retry(self._check_results, holder)
 
-    self.log.info(f'Run command from button: {command}')
+    self._log.info(f'Run command from button: {command}')
 
-    self.bot.clear_messages()
+    self._bot.clear_messages()
 
     holder = await self._init_registers(servers)
     await self.send_button_click(user, command)
@@ -63,7 +63,7 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
       server.clear_registers()
       server.clear_registers_status()
 
-    registers = self.register_creator(self.name)
+    registers = self._register_creator(self._name)
 
     for register in registers.all_registers:
       random_value = DeyeTestHelper.get_random_by_register_type(register)
@@ -79,8 +79,8 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = self.loggers.loggers,
-      register_creator = self.register_creator,
+      loggers = self._loggers.loggers,
+      register_creator = self._register_creator,
       **TelebotDeyeHelper.holder_kwargs,
     )
 
@@ -92,25 +92,25 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
     return holder
 
   def _check_results(self, holder: DeyeRegistersHolderAsync):
-    pattern = f'{self.title}: {self.name}|{self.name} settings:'
-    if not self.bot.is_messages_contains_regex(pattern):
+    pattern = f'{self._title}: {self._name}|{self._name} settings:'
+    if not self._bot.is_messages_contains_regex(pattern):
       raise DeyeKnownException(f"Messages don't contain expected title '{pattern}'")
 
     found = True
-    for register in holder.all_registers[self.name].all_registers:
+    for register in holder.all_registers[self._name].all_registers:
       desc = register.description.replace('Inverter ', '')
       desc = desc.replace('Today ', '')
       desc = desc.replace('Total ', '')
       suffix = f' {register.suffix}'.rstrip()
       info = f'{desc}: {register.pretty_value}{suffix}'
 
-      if self.bot.is_messages_contains(info):
-        self.log.info(f'{info} - OK')
+      if self._bot.is_messages_contains(info):
+        self._log.info(f'{info} - OK')
       else:
-        self.log.info(f'{info} - FAILED')
+        self._log.info(f'{info} - FAILED')
         found = False
 
     if not found:
       self.error('Some registers or values not found')
     else:
-      self.log.info('All registers and values found')
+      self._log.info('All registers and values found')

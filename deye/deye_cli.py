@@ -70,8 +70,9 @@ async def main(args_list: Optional[List[str]] = None) -> None:
 
   current = perf_counter()
 
+  processor = DeyeRegisterProcessor()
+
   try:
-    processor = DeyeRegisterProcessor()
     processor.add_command_line_parameters(parser)
     create_processor = perf_counter() - current
     current = perf_counter()
@@ -115,6 +116,11 @@ async def main(args_list: Optional[List[str]] = None) -> None:
     current = perf_counter()
 
     current = perf_counter()
+
+    check_parameters = 0.0
+    enqueue_registers = 0.0
+    process_registers = 0.0
+    process_parameters = 0.0
 
     if processor.check_parameters(parser, args):
       check_parameters = perf_counter() - current

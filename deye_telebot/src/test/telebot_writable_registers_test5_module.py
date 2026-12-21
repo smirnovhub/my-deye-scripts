@@ -44,15 +44,15 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
     bot: TestableTelebot,
   ):
     super().__init__(bot)
-    self.registers = DeyeRegisters()
-    self.user = TelebotTestUsers().test_user1
+    self._registers = DeyeRegisters()
+    self._user = TelebotTestUsers().test_user1
 
   @property
   def description(self) -> str:
     return 'writable registers test 5'
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     master_server = self.get_master_server(servers)
@@ -62,41 +62,41 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
     await self.test_registers(master_server, 0.01)
     await self.test_registers(master_server, -0.01)
 
-    self.log.info('Seems all writable registers with out-of-range values processed correctly')
+    self._log.info('Seems all writable registers with out-of-range values processed correctly')
 
   async def test_registers(self, server: SolarmanTestServer, shift: float):
-    for register in self.registers.all_registers:
+    for register in self._registers.all_registers:
       if not register.can_write:
         continue
 
       if not isinstance(register.value, int) and not isinstance(register.value, float):
         continue
 
-      self.log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
 
       if shift > 0:
         val = register.max_value + shift
-        self.log.info(f"Testing shift {shift} above register's max value {register.max_value}")
+        self._log.info(f"Testing shift {shift} above register's max value {register.max_value}")
       else:
         val = register.min_value + shift
-        self.log.info(f"Testing shift {shift} below register's min value {register.min_value}")
+        self._log.info(f"Testing shift {shift} below register's min value {register.min_value}")
 
       command = f'/{register.name}'
 
-      self.log.info(f"Sending command '{command}'")
+      self._log.info(f"Sending command '{command}'")
 
-      await self.send_text(self.user, command)
+      await self.send_text(self._user, command)
       await self.wait_for_text_regex(rf'Current.+{register.description}.+value.*Enter new value')
 
-      await self.send_text(self.user, str(val))
+      await self.send_text(self._user, str(val))
 
       await self.wait_for_text_regex(
         rf'value should be (int|float)?\s?from {register.min_value} to {register.max_value}')
 
       command = f'/{register.name} {val}'
 
-      self.log.info(f"Sending command '{command}'")
-      await self.send_text(self.user, command)
+      self._log.info(f"Sending command '{command}'")
+      await self.send_text(self._user, command)
 
       await self.wait_for_text_regex(
         rf'value should be (int|float)?\s?from {register.min_value} to {register.max_value}')

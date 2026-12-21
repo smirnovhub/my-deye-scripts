@@ -45,30 +45,30 @@ class TestableTelebot(AsyncTeleBot):
   """
   def __init__(self, token: str):
     super().__init__(token)
-    self.messages: List[MessageTestData] = []
-    self.log = logging.getLogger()
+    self._messages: List[MessageTestData] = []
+    self._log = logging.getLogger()
 
   def clear_messages(self):
-    self.messages.clear()
+    self._messages.clear()
 
   def is_messages_empty(self) -> bool:
-    return len(self.messages) == 0
+    return len(self._messages) == 0
 
   def is_messages_contains(self, text: str) -> bool:
     text_lower = text.lower()
-    for message in self.messages:
+    for message in self._messages:
       if text_lower in message.text:
         return True
     return False
 
   def is_messages_contains_regex(self, pattern: str) -> bool:
-    for message in self.messages:
+    for message in self._messages:
       if re.search(pattern, message.text, flags = re.IGNORECASE | re.DOTALL):
         return True
     return False
 
   def get_undo_data_regex(self, pattern: str) -> Optional[str]:
-    for message in self.messages:
+    for message in self._messages:
       if message.reply_markup is None:
         continue
 
@@ -83,7 +83,7 @@ class TestableTelebot(AsyncTeleBot):
     return None
 
   def get_buttons_data_regex(self, pattern: str) -> Optional[List[str]]:
-    for message in self.messages:
+    for message in self._messages:
       if not re.search(pattern, message.text, flags = re.IGNORECASE | re.DOTALL):
         continue
 
@@ -101,23 +101,23 @@ class TestableTelebot(AsyncTeleBot):
     return None
 
   async def set_my_commands(self, *args, **kwargs) -> bool:
-    self.log.info(f'[set_my_commands] {self.get_args(*args, **kwargs)}')
+    self._log.info(f'[set_my_commands] {self.get_args(*args, **kwargs)}')
     return True
 
   async def set_chat_menu_button(self, *args, **kwargs) -> bool:
-    self.log.info(f'[set_chat_menu_button] {self.get_args(*args, **kwargs)}')
+    self._log.info(f'[set_chat_menu_button] {self.get_args(*args, **kwargs)}')
     return True
 
   # Just for logging
   async def process_new_messages(self, new_messages: List[telebot.types.Message], *args, **kwargs):
     for message in new_messages:
-      self.log.info(f'[process_new_messages] {self.get_args(json = message.json, *args, **kwargs)}')
+      self._log.info(f'[process_new_messages] {self.get_args(json = message.json, *args, **kwargs)}')
     await super().process_new_messages(new_messages)
 
   # Just for logging
   async def process_new_callback_query(self, new_callback_queries: List[telebot.types.CallbackQuery], *args, **kwargs):
     for callback_query in new_callback_queries:
-      self.log.info(f'[process_new_callback_query] {self.get_args(data = callback_query.data, *args, **kwargs)}')
+      self._log.info(f'[process_new_callback_query] {self.get_args(data = callback_query.data, *args, **kwargs)}')
     await super().process_new_callback_query(new_callback_queries)
 
   async def send_message(
@@ -130,57 +130,59 @@ class TestableTelebot(AsyncTeleBot):
     if chat_id is None:
       raise ValueError("chat_id is None")
 
-    self.log.info(f'[send_message] {self.get_args(chat_id = chat_id, text = text, *args, **kwargs)}')
+    self._log.info(f'[send_message] {self.get_args(chat_id = chat_id, text = text, *args, **kwargs)}')
 
     reply_markup = kwargs.get("reply_markup")
     reply_markup = reply_markup if isinstance(reply_markup, telebot.types.InlineKeyboardMarkup) else None
-    self.messages.append(MessageTestData(text.lower(), reply_markup))
+    self._messages.append(MessageTestData(text.lower(), reply_markup))
 
     return TelebotFakeTestMessage.make(text = text, chat_id = chat_id)
 
-  async def send_photo(self, *args, **kwargs):
-    self.log.info("[send_photo]")
-    return None
+  async def send_photo(self, *args, **kwargs) -> telebot.types.Message:
+    self._log.info("[send_photo]")
+    return TelebotFakeTestMessage.make(text = "text")
 
-  async def send_document(self, *args, **kwargs):
-    self.log.info(f'[send_document] {self.get_args(*args, **kwargs)}')
-    return None
+  async def send_document(self, *args, **kwargs) -> telebot.types.Message:
+    self._log.info(f'[send_document] {self.get_args(*args, **kwargs)}')
+    return TelebotFakeTestMessage.make(text = "text")
 
-  async def send_audio(self, *args, **kwargs):
-    self.log.info(f'[send_audio] {self.get_args(*args, **kwargs)}')
-    return None
+  async def send_audio(self, *args, **kwargs) -> telebot.types.Message:
+    self._log.info(f'[send_audio] {self.get_args(*args, **kwargs)}')
+    return TelebotFakeTestMessage.make(text = "text")
 
-  async def send_video(self, *args, **kwargs):
-    self.log.info(f'[send_video] {self.get_args(*args, **kwargs)}')
-    return None
+  async def send_video(self, *args, **kwargs) -> telebot.types.Message:
+    self._log.info(f'[send_video] {self.get_args(*args, **kwargs)}')
+    return TelebotFakeTestMessage.make(text = "text")
 
-  async def send_media_group(self, *args, **kwargs):
-    self.log.info(f'[send_media_group] {self.get_args(*args, **kwargs)}')
+  async def send_media_group(self, *args, **kwargs) -> List[telebot.types.Message]:
+    self._log.info(f'[send_media_group] {self.get_args(*args, **kwargs)}')
+    return []
 
-  async def edit_message_text(self, *args, **kwargs):
-    self.log.info(f'[edit_message_text] {self.get_args(*args, **kwargs)}')
-    return None
+  async def edit_message_text(self, *args, **kwargs) -> Union[telebot.types.Message, bool]:
+    self._log.info(f'[edit_message_text] {self.get_args(*args, **kwargs)}')
+    return False
 
   async def edit_message_reply_markup(self, *args, **kwargs) -> Union[telebot.types.Message, bool]:
-    self.log.info(f'[edit_message_reply_markup] {self.get_args(*args, **kwargs)}')
+    self._log.info(f'[edit_message_reply_markup] {self.get_args(*args, **kwargs)}')
     return True
 
   async def delete_message(self, *args, **kwargs) -> bool:
-    self.log.info(f'[delete_message] {self.get_args(*args, **kwargs)}')
+    self._log.info(f'[delete_message] {self.get_args(*args, **kwargs)}')
     return True
 
-  async def answer_callback_query(self, *args, **kwargs):
-    self.log.info(f'[answer_callback_query] {self.get_args(*args, **kwargs)}')
+  async def answer_callback_query(self, *args, **kwargs) -> bool:
+    self._log.info(f'[answer_callback_query] {self.get_args(*args, **kwargs)}')
     return True
 
-  async def get_updates(self, *args, **kwargs):
-    self.log.info(f'[get_updates] {self.get_args(*args, **kwargs)}')
+  async def get_updates(self, *args, **kwargs) -> List[telebot.types.Update]:
+    self._log.info(f'[get_updates] {self.get_args(*args, **kwargs)}')
+    return []
 
   async def infinity_polling(self, *args, **kwargs):
-    self.log.info(f'[infinity_polling] {self.get_args(*args, **kwargs)}')
+    self._log.info(f'[infinity_polling] {self.get_args(*args, **kwargs)}')
 
   async def polling(self, *args, **kwargs):
-    self.log.info(f'[polling] {self.get_args(*args, **kwargs)}')
+    self._log.info(f'[polling] {self.get_args(*args, **kwargs)}')
 
   def get_args(self, *args, **kwargs) -> str:
     """

@@ -43,18 +43,18 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
     return 'allowed commands test'
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     user = TelebotTestUsers().test_user3
     registers = DeyeRegisters()
 
     allowed_commands: List[str] = [
-      TelebotMenuItem.deye_all_info.command.format(self.loggers.accumulated_registers_prefix),
-      TelebotMenuItem.deye_master_total_stat.command.format(self.loggers.master.name),
+      TelebotMenuItem.deye_all_info.command.format(self._loggers.accumulated_registers_prefix),
+      TelebotMenuItem.deye_master_total_stat.command.format(self._loggers.master.name),
     ]
 
-    for logger in self.loggers.slaves:
+    for logger in self._loggers.slaves:
       allowed_commands.append(TelebotMenuItem.deye_slave_today_stat.command.format(logger.name))
 
     allowed_registers: List[str] = [
@@ -70,11 +70,11 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
         if register.name not in allowed_registers:
           disabled_registers.append(register.name)
 
-    self.log.info('Checking commands without arguments...')
+    self._log.info('Checking commands without arguments...')
 
     for command in self.get_all_registered_commands():
       cmd = f'/{command}'
-      self.log.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
+      self._log.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
       await self.send_text(user, cmd)
 
       titles = [
@@ -96,14 +96,14 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
       else:
         await self.wait_for_text('Command is not allowed')
 
-    self.log.info('Checking commands with arguments...')
+    self._log.info('Checking commands with arguments...')
 
     for command in self.get_all_registered_commands():
       if command in allowed_registers or command in allowed_commands:
         continue
 
       cmd = f'/{command} {random.randint(1000, 9999)}'
-      self.log.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
+      self._log.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
       await self.send_text(user, cmd)
 
       if command in disabled_registers:
@@ -113,4 +113,4 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
       else:
         await self.wait_for_text('Command is not allowed')
 
-    self.log.info('Seems commands access rights processed correctly')
+    self._log.info('Seems commands access rights processed correctly')

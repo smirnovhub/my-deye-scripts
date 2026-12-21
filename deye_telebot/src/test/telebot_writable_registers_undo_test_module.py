@@ -38,7 +38,7 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
     return 'writable registers undo button test'
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     user = TelebotTestUsers().test_user1
@@ -51,7 +51,7 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
 
       old_random_value = DeyeTestHelper.get_random_by_register_type(register)
       if old_random_value is None:
-        self.log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
+        self._log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
         continue
 
       master_server.set_register_values(old_random_value.register.addresses, old_random_value.values)
@@ -71,8 +71,8 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
 
       command = f'/{register.name}'
 
-      self.log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-      self.log.info(f"Sending command '{command}'")
+      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(rf'Current.+{register.description}.+value.*Enter new value')
@@ -87,11 +87,11 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
       undo_data = await self.wait_for_text_regex_and_get_undo_data(rf'{register.description}.+changed from .+ to ')
 
       expected = f'/{register.name} {old_random_value.value}'
-      self.log.info(f"Checking expected undo data '{expected}' for register '{register.name}'...")
+      self._log.info(f"Checking expected undo data '{expected}' for register '{register.name}'...")
 
       if undo_data != expected:
         self.error(f"Undo data is wrong for register '{register.name}': expected '{expected}', but found '{undo_data}'")
       else:
-        self.log.info(f"Undo data is ok for register '{register.name}'")
+        self._log.info(f"Undo data is ok for register '{register.name}'")
 
-    self.log.info('Seems all registers have correct undo buttons')
+    self._log.info('Seems all registers have correct undo buttons')

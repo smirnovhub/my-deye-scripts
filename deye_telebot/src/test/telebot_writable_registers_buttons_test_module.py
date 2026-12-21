@@ -43,7 +43,7 @@ class TelebotWritableRegistersButtonsTestModule(TelebotBaseTestModule):
     return 'writable registers buttons test'
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     user = TelebotTestUsers().test_user1
@@ -58,8 +58,8 @@ class TelebotWritableRegistersButtonsTestModule(TelebotBaseTestModule):
 
       command = f'/{register.name}'
 
-      self.log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-      self.log.info(f"Sending command '{command}'")
+      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       data = await self.wait_for_text_regex_and_get_buttons_data(
@@ -94,4 +94,4 @@ class TelebotWritableRegistersButtonsTestModule(TelebotBaseTestModule):
           if register.value.parse(value).is_unknown:
             throw(register, cmd_str, f"Enum value '{value}' is unknown")
 
-    self.log.info('Seems all registers have correct buttons')
+    self._log.info('Seems all registers have correct buttons')

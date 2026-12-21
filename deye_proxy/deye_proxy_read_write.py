@@ -133,15 +133,14 @@ class SolarmanReadWriteProxy:
       client_sock.close()
       return
 
-    try:
-      session_start = time.time()
-      wait_duration = session_start - start_wait
+    session_start = time.time()
+    wait_duration = session_start - start_wait
+    logger_sock: Optional[socket.socket] = None
 
+    try:
       if self._shutdown_event.is_set():
         client_sock.close()
         return
-
-      logger_sock: Optional[socket.socket] = None
 
       self._logger.info(f"{client_ip}:{client_port} Lock acquired "
                         f"(waited {wait_duration:.2f}s). Connecting to logger...")

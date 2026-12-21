@@ -81,8 +81,9 @@ class DeyeGraphsInverterPage(TelebotNavigationPage):
       await navigator.stop(f"{self._title} already working")
       return
 
+    progress = TelebotProgressMessage(bot)
+
     try:
-      progress = TelebotProgressMessage(bot)
       await progress.show(chat_id, "Generating full report")
 
       await navigator.stop(f"{self._title} full report")

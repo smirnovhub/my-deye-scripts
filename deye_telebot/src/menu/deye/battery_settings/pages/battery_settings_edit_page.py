@@ -108,13 +108,13 @@ class BatterySettingsEditPage(TelebotNavigationPage):
     return self._batt_data.values != self._batt_data_original_values
 
   async def _handle_save(self, navigator: TelebotPageNavigator) -> None:
-    try:
-      holder = DeyeRegistersHolderAsync(
-        loggers = [self._loggers.master],
-        register_creator = lambda prefix: BatterySettingsRegisters(prefix),
-        **TelebotDeyeHelper.holder_kwargs,
-      )
+    holder = DeyeRegistersHolderAsync(
+      loggers = [self._loggers.master],
+      register_creator = lambda prefix: BatterySettingsRegisters(prefix),
+      **TelebotDeyeHelper.holder_kwargs,
+    )
 
+    try:
       await holder.read_registers()
 
       registers = holder.master_registers

@@ -5,6 +5,7 @@ import asyncio
 import logging
 
 from pathlib import Path
+from typing import Dict
 
 current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
@@ -65,6 +66,7 @@ async def main():
 
     sys.exit(1)
 
+  result: Dict[str, str] = {}
   dependency_provider = DeyeWebDependencyProvider()
 
   try:

@@ -45,7 +45,7 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
 
     registers = DeyeRegisters()
 
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     master_server = self.get_master_server(servers)
@@ -63,7 +63,7 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
 
       master_server.set_register_values(random_value.register.addresses, random_value.values)
 
-      self.bot.clear_messages()
+      self._bot.clear_messages()
 
       value = str(random_value.value)
 
@@ -72,12 +72,12 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
       if isinstance(random_value.value, DeyeBaseEnum):
         value = random_value.value.pretty
 
-      self.log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-      self.log.info(f"Sending command '{command}'")
+      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
 
       suffix = f' {register.suffix}'.rstrip()
       await self.wait_for_text(rf'New value ({value}{suffix}) is the same as old value. Nothing changed')
 
-    self.log.info('Seems all writable registers processed correctly')
+    self._log.info('Seems all writable registers processed correctly')

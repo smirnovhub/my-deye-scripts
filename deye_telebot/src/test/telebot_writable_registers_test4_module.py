@@ -61,7 +61,7 @@ class TelebotWritableRegistersTest4Module(TelebotBaseTestModule):
 
     registers = DeyeRegisters()
 
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     master_server = self.get_master_server(servers)
@@ -75,7 +75,7 @@ class TelebotWritableRegistersTest4Module(TelebotBaseTestModule):
       if not isinstance(register.value, DeyeBaseEnum):
         continue
 
-      self.log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
 
       random_value = DeyeTestHelper.get_random_by_register_type(register)
       if random_value is None or not isinstance(random_value.value, DeyeBaseEnum):
@@ -89,7 +89,7 @@ class TelebotWritableRegistersTest4Module(TelebotBaseTestModule):
 
       command = f'/{register.name}'
 
-      self.log.info(f"Sending command '{command}'")
+      self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(
@@ -102,7 +102,7 @@ class TelebotWritableRegistersTest4Module(TelebotBaseTestModule):
       value = ''.join(random.choices(string.ascii_letters, k = 8))
       command = f'/{register.name} {value}'
 
-      self.log.info(f"Sending command '{command}'")
+      self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(rf'Enum value for .*{register.description}.* is unknown')
@@ -110,4 +110,4 @@ class TelebotWritableRegistersTest4Module(TelebotBaseTestModule):
       if master_server.is_something_written():
         self.error(f"Register '{register.name}' should not be written with wrong enum value")
 
-    self.log.info('Seems all enum writable registers processed correctly')
+    self._log.info('Seems all enum writable registers processed correctly')

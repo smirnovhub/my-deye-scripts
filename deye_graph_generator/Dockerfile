@@ -36,6 +36,7 @@ USER $USER_NAME
 # Set working directory
 WORKDIR $APP_DIR
 
+# Copy scripts to container
 COPY --chown=$USER_NAME:$USER_NAME common/ ./common/
 COPY --chown=$USER_NAME:$USER_NAME deye_graph_generator/ ./deye_graph_generator/
 

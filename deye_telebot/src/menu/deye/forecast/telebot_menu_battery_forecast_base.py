@@ -53,8 +53,9 @@ class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
     finally:
       holder.disconnect()
 
+    result = f'<b>Inverter: {self.loggers.accumulated_registers_prefix}</b>\n'
+
     try:
-      result = f'<b>Inverter: {self.loggers.accumulated_registers_prefix}</b>\n'
       result += TelebotDeyeHelper.get_register_values(holder.accumulated_registers.all_registers)
 
       if self.order_type == BatteryForecastOrderType.by_percent:
