@@ -24,6 +24,7 @@ from deye_telebot.src.telebot_utils import TelebotUtils
 from common.utils.telegram_send_message_async import TelegramAsync
 from common.utils.log_utils import LogUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.env_utils import EnvUtils
 from common.utils.common_utils import CommonUtils
 
 async def main():
@@ -78,7 +79,6 @@ async def main():
 
   try:
     from deye_telebot.mytelebot import MyTelebot
-    from common.utils.env_utils import EnvUtils
 
     asyncio_helper.RETRY_ON_ERROR = True
 
