@@ -21,8 +21,6 @@ EXCLUDE_DIRS = [
 
 def main() -> None:
   ignore_codes = [
-    "E111", # Indentation is not a multiple of 4
-    "E114", # Indentation is not a multiple of 4 (comment)
     "E125", # Continuation line with same indent as next logical line
     "E127", # Continuation line over-indented for visual indent
     "E129", # Visually indented line with same indent as next logical line
@@ -46,6 +44,7 @@ def main() -> None:
       "--show-source",
       "--statistics",
       "--jobs=1",
+      "--indent-size=2",
       "--extend-exclude=*.tmp.py",
     ],
   )
