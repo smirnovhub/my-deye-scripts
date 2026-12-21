@@ -41,8 +41,6 @@ jobs:
           python -u deye_tests/src/flake8_test.py
 
       - name: Run mypy checks
-        env:
-          MYPY_PYTHON_VERSION: ${{ matrix.python-version }}
         run: |
           python -u deye_tests/src/mypy_test.py
 
