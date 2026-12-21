@@ -38,9 +38,9 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
     user = TelebotTestUsers().test_user1
 
     self._log.info(f'Running module {type(self).__name__}: '
-                  f"name = '{self._name}', "
-                  f"command = '{self._command}', "
-                  f"register_creator = '{type(self._register_creator(self._name)).__name__}'")
+                   f"name = '{self._name}', "
+                   f"command = '{self._command}', "
+                   f"register_creator = '{type(self._register_creator(self._name)).__name__}'")
 
     command = f'/{self._command.command.format(self._name)}'
 
