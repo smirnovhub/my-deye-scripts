@@ -146,6 +146,9 @@ class CurrentLimitConfigDto(DataClassJSONMixin):
 
   @property
   def is_winter(self) -> bool:
+    # Run validation first
+    self.validate()
+
     # Get current date as a (month, day) tuple
     now = datetime.now()
     current = (now.month, now.day)
