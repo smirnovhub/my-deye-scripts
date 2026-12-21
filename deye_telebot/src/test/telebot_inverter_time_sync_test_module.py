@@ -36,7 +36,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
     bot: TestableTelebot,
   ):
     super().__init__(bot)
-    self.registers = DeyeRegisters()
+    self._registers = DeyeRegisters()
 
   @property
   def description(self) -> str:
@@ -45,19 +45,19 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
   async def run_tests(self, servers: List[SolarmanTestServer]):
     user = TelebotTestUsers().test_user1
 
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     master_server = self.get_master_server(servers)
 
-    register = self.registers.inverter_system_time_register
+    register = self._registers.inverter_system_time_register
 
     rnd = DeyeTestHelper.get_random_by_register_type(register)
     if rnd is None:
       self.error(f"Unable to get random value for register '{register.name}' with type {type(register).__name__}")
       return
 
-    self.log.info(f'Setting time to server: {rnd.value}')
+    self._log.info(f'Setting time to server: {rnd.value}')
     master_server.set_register_values(register.addresses, rnd.values)
 
     date_time = datetime.strptime(rnd.value, DeyeUtils.time_format_str)
@@ -66,7 +66,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
 
     command = f'/{TelebotMenuItem.deye_sync_time.command}'
 
-    self.log.info(f'Run regular command: {command}')
+    self._log.info(f'Run regular command: {command}')
 
     await self.send_text(user, command)
 
@@ -74,7 +74,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
       await self.wait_for_text_regex(f'The difference is about {diff_seconds} seconds'
                                      '.+Are you sure to sync inverter time')
 
-      self.log.info("Replying 'yes' for time sync confirmation...")
+      self._log.info("Replying 'yes' for time sync confirmation...")
       await self.send_text(user, 'yes')
 
     changed_to = DeyeUtils.get_current_time().strftime(DeyeUtils.time_format_str)
@@ -85,9 +85,9 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
     await self.wait_for_text_regex(changed_pattern)
     await self.wait_for_server_changes(master_server, register)
 
-    self.log.info(f'Run command from button: {command}')
+    self._log.info(f'Run command from button: {command}')
 
-    self.bot.clear_messages()
+    self._bot.clear_messages()
 
     master_server.clear_registers()
     master_server.clear_registers_status()
@@ -97,7 +97,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
       self.error(f"Unable to get random value for register '{register.name}' with type {type(register).__name__}")
       return
 
-    self.log.info(f'Setting time to server: {rnd.value}')
+    self._log.info(f'Setting time to server: {rnd.value}')
     master_server.set_register_values(register.addresses, rnd.values)
 
     date_time = datetime.strptime(rnd.value, DeyeUtils.time_format_str)
@@ -110,7 +110,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
       await self.wait_for_text_regex(f'The difference is about {diff_seconds} seconds'
                                      '.+Are you sure to sync inverter time')
 
-      self.log.info("Replying 'yes' for time sync confirmation...")
+      self._log.info("Replying 'yes' for time sync confirmation...")
       await self.send_text(user, 'yes')
 
     changed_pattern = (rf'{register.description}.+changed '
@@ -120,4 +120,4 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
     await self.wait_for_text_regex(changed_pattern)
     await self.wait_for_server_changes(master_server, register)
 
-    self.log.info('Seems inverter time sync works correctly')
+    self._log.info('Seems inverter time sync works correctly')

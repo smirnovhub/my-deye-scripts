@@ -14,12 +14,15 @@ from deye.src.loggers.deye_loggers import DeyeLoggers
 from common.exceptions.deye_exceptions import DeyeKnownException
 
 class TelebotBaseTestModule:
-  def __init__(self, bot: TestableTelebot):
-    self.bot = bot
-    self.log = logging.getLogger()
-    self.loggers = DeyeLoggers()
-    self.retry_delay_sec = 0.01
-    self.retry_timeout = DeyeTestHelper.get_test_retry_timeout()
+  def __init__(
+    self,
+    bot: TestableTelebot,
+  ):
+    self._bot = bot
+    self._log = logging.getLogger()
+    self._loggers = DeyeLoggers()
+    self._retry_delay_sec = 0.01
+    self._retry_timeout = DeyeTestHelper.get_test_retry_timeout()
 
   @property
   def description(self) -> str:
@@ -32,7 +35,7 @@ class TelebotBaseTestModule:
     master_server: Optional[SolarmanTestServer] = None
 
     for srv in servers:
-      if srv.name == self.loggers.master.name:
+      if srv.name == self._loggers.master.name:
         master_server = srv
         break
 
@@ -54,7 +57,7 @@ class TelebotBaseTestModule:
     """
     commands: Set[str] = set()
 
-    for handler in self.bot.message_handlers:
+    for handler in self._bot.message_handlers:
       filters = handler.get("filters", {})
       if isinstance(filters, dict):
         cmds = filters.get("commands")
@@ -71,7 +74,7 @@ class TelebotBaseTestModule:
     )
 
     # Run message processing in the background without blocking
-    asyncio.create_task(self.bot.process_new_messages([message]))
+    asyncio.create_task(self._bot.process_new_messages([message]))
 
   async def send_button_click(self, user: TelebotUser, data: str):
     message = TelebotFakeTestMessage.make(
@@ -93,53 +96,53 @@ class TelebotBaseTestModule:
     )
 
     # Run message processing in the background without blocking
-    asyncio.create_task(self.bot.process_new_callback_query([query]))
+    asyncio.create_task(self._bot.process_new_callback_query([query]))
 
   async def wait_for_text(self, text: str):
     def check_message():
-      if not self.bot.is_messages_contains(text):
+      if not self._bot.is_messages_contains(text):
         raise DeyeKnownException(f"Waiting for message '{text}'...")
 
-    self.log.info(f"Waiting for message '{text}'...")
+    self._log.info(f"Waiting for message '{text}'...")
     await self.call_with_retry(check_message)
-    self.log.info(f"Received message '{text}'")
-    self.bot.clear_messages()
+    self._log.info(f"Received message '{text}'")
+    self._bot.clear_messages()
 
   async def wait_for_text_regex(self, text: str):
     def check_message():
-      if not self.bot.is_messages_contains_regex(text):
+      if not self._bot.is_messages_contains_regex(text):
         raise DeyeKnownException(f"Waiting for message '{text}'...")
 
-    self.log.info(f"Waiting for message '{text}'...")
+    self._log.info(f"Waiting for message '{text}'...")
     await self.call_with_retry(check_message)
-    self.log.info(f"Received message '{text}'")
-    self.bot.clear_messages()
+    self._log.info(f"Received message '{text}'")
+    self._bot.clear_messages()
 
   async def wait_for_text_regex_and_get_undo_data(self, text: str) -> str:
     def check_message() -> str:
-      data = self.bot.get_undo_data_regex(text)
+      data = self._bot.get_undo_data_regex(text)
       if data is None:
         raise DeyeKnownException(f"Waiting for message with undo '{text}'...")
       return str(data)
 
-    self.log.info(f"Waiting for message with undo '{text}'...")
+    self._log.info(f"Waiting for message with undo '{text}'...")
     result = await self.call_with_retry(check_message)
-    self.log.info(f"Received message with undo '{text}'")
-    self.bot.clear_messages()
+    self._log.info(f"Received message with undo '{text}'")
+    self._bot.clear_messages()
 
     return str(result)
 
   async def wait_for_text_regex_and_get_buttons_data(self, text: str) -> List[str]:
     def check_message() -> List[str]:
-      data = self.bot.get_buttons_data_regex(text)
+      data = self._bot.get_buttons_data_regex(text)
       if data is None:
         raise DeyeKnownException(f"Waiting for message with buttons '{text}'...")
       return data
 
-    self.log.info(f"Waiting for message with buttons '{text}'...")
+    self._log.info(f"Waiting for message with buttons '{text}'...")
     result = await self.call_with_retry(check_message)
-    self.log.info(f"Received message with buttons '{text}'")
-    self.bot.clear_messages()
+    self._log.info(f"Received message with buttons '{text}'")
+    self._bot.clear_messages()
 
     return result
 
@@ -148,9 +151,9 @@ class TelebotBaseTestModule:
       if not server.is_registers_written(register.address, register.quantity):
         raise DeyeKnownException(f"Waiting for register '{register.name}' change on server side...")
 
-    self.log.info(f"Waiting for register '{register.name}' change on server side...")
+    self._log.info(f"Waiting for register '{register.name}' change on server side...")
     await self.call_with_retry(check_server)
-    self.log.info(f"Register '{register.name}' changed on server side")
+    self._log.info(f"Register '{register.name}' changed on server side")
 
   async def call_with_retry(
     self,
@@ -169,10 +172,10 @@ class TelebotBaseTestModule:
     :raises Exception: Re-raises the last exception if all retries fail.
     """
     if retry_delay_sec is None:
-      retry_delay_sec = self.retry_delay_sec
+      retry_delay_sec = self._retry_delay_sec
 
     if retry_timeout is None:
-      retry_timeout = self.retry_timeout
+      retry_timeout = self._retry_timeout
 
     last_exception: Optional[Exception] = None
 
@@ -191,17 +194,17 @@ class TelebotBaseTestModule:
         last_exception = e
         if total_retry_time - last_print_time > 1:
           last_print_time = total_retry_time
-          self.log.info(f"Call to '{class_name}{func_name}' failed: '{e}'. "
-                        f"Retrying attempt {retry_attempt}...")
+          self._log.info(f"Call to '{class_name}{func_name}' failed: '{e}'. "
+                         f"Retrying attempt {retry_attempt}...")
         retry_attempt += 1
         total_retry_time += retry_delay_sec
         if retry_delay_sec < 0.5:
           retry_delay_sec *= 2
     else:
-      self.log.info(f"Retry timeout of {retry_timeout}s exceeded for {class_name}{func_name}")
+      self._log.info(f"Retry timeout of {retry_timeout}s exceeded for {class_name}{func_name}")
       if last_exception is not None:
         raise last_exception
 
   def error(self, message: str):
-    self.log.info(message)
+    self._log.info(message)
     raise DeyeKnownException(message)

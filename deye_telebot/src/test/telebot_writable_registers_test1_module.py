@@ -39,7 +39,7 @@ class TelebotWritableRegistersTest1Module(TelebotBaseTestModule):
     return 'writable registers test 1'
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     user = TelebotTestUsers().test_user1
@@ -52,13 +52,13 @@ class TelebotWritableRegistersTest1Module(TelebotBaseTestModule):
 
       value = DeyeTestHelper.get_random_by_register_value_type(register, skip_zero = True)
       if value is None:
-        self.log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
+        self._log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
         continue
 
       command = f'/{register.name}'
 
-      self.log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-      self.log.info(f"Sending command '{command}'")
+      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(rf'Current.+{register.description}.+value.*Enter new value')
@@ -72,4 +72,4 @@ class TelebotWritableRegistersTest1Module(TelebotBaseTestModule):
       await self.wait_for_server_changes(master_server, register)
       await self.wait_for_text_regex(rf'{register.description}.+changed from .+ to ')
 
-    self.log.info('Seems all writable registers processed correctly')
+    self._log.info('Seems all writable registers processed correctly')

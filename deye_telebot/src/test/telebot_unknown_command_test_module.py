@@ -53,7 +53,7 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
   async def run_tests(self, servers: List[SolarmanTestServer]):
     user = TelebotTestUsers().test_user1
 
-    if not self.loggers.is_test_loggers:
+    if not self._loggers.is_test_loggers:
       self.error('Your loggers are not test loggers')
 
     choices = string.ascii_letters + string.digits + '_'
@@ -61,7 +61,7 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
     for i in range(5):
       command = ''.join(random.choices(choices, k = 16))
 
-      self.log.info(f"Sending command '/{command}'")
+      self._log.info(f"Sending command '/{command}'")
 
       await self.send_text(user, f'/{command}')
       await self.wait_for_text_regex(rf'Unknown command: /.*{command}')
@@ -70,12 +70,12 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
       command = ''.join(random.choices(choices, k = 16))
       param = ''.join(random.choices(choices, k = 8))
 
-      self.log.info(f"Sending command '/{command} {param}'")
+      self._log.info(f"Sending command '/{command} {param}'")
 
       await self.send_text(user, f'/{command} {param}')
       await self.wait_for_text_regex(rf'Unknown command: /.*{command}')
 
-    self.log.info('Testing non-writable registers as a command...')
+    self._log.info('Testing non-writable registers as a command...')
 
     registers = DeyeRegisters()
 
@@ -86,11 +86,11 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
       if register.name == registers.time_of_use_register.name:
         continue
 
-      self.log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
 
       command = f'/{register.name}'
 
-      self.log.info(f"Sending command '{command}'")
+      self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(rf'Unknown command: /.*{register.name}')
@@ -98,9 +98,9 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
       value = ''.join(random.choices(string.ascii_letters, k = 8))
       command = f'/{register.name} {value}'
 
-      self.log.info(f"Sending command '{command}'")
+      self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(rf'Unknown command: /.*{register.name}')
 
-    self.log.info('Seems unknown commands processed correctly')
+    self._log.info('Seems unknown commands processed correctly')

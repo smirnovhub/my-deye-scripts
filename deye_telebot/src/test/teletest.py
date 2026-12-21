@@ -81,8 +81,8 @@ class TeleTest:
     except Exception as e:
       info = ''
       if isinstance(module, TelebotRegistersTestModule):
-        info = (f'(name = {module.name}, command = {module.command}, '
-                f'register_creator = {type(module.register_creator(module.name)).__name__})')
+        info = (f'(name = {module._name}, command = {module._command}, '
+                f'register_creator = {type(module._register_creator(module._name)).__name__})')
       msg = f'An exception occurred while running {type(module).__name__}{info}: {TelebotUtils.escape_html(str(e))}'
       self._log.info(msg)
       await asyncio.sleep(1)
