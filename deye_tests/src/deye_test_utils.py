@@ -336,9 +336,12 @@ class DeyeTestUtils:
 
     cache_dir = resolved_root / ".mypy_cache"
     if cache_dir.is_dir():
+      DeyeTestUtils.log_github_group_start("Initialize")
       # Remove stale mypy cache in the repository root
       logger.info("Removing mypy cache...")
       shutil.rmtree(cache_dir)
+      logger.info("Cache removed")
+      DeyeTestUtils.log_github_group_end(logger)
 
     dirs = DeyeTestUtils.get_code_check_dirs(
       resolved_root,
