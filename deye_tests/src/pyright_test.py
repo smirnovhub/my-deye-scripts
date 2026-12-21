@@ -29,6 +29,7 @@ def main() -> None:
     test_name = TOOL_NAME,
     base_cmd = [
       TOOL_NAME,
+      "--stats",
     ],
   )
 
