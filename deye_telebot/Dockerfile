@@ -14,11 +14,14 @@ ARG USER_NAME=telebot
 # Set application directory variable
 ARG APP_DIR=/app
 
+# Set project directory variable
+ARG PROJECT_DIR=deye_telebot
+
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
 ENV TIMEZONE=Europe/Kyiv
 
-# Install system dependencies: Python, pip, and other tools
+# Install system dependencies
 RUN apt-get update && \
   apt-get upgrade -y && \
   apt-get install -y --no-install-recommends \
@@ -31,7 +34,7 @@ RUN apt-get update && \
   echo $TIMEZONE > /etc/timezone
 
 # Install required Python packages
-COPY deye_telebot/requirements.txt .
+COPY $PROJECT_DIR/requirements.txt .
 RUN pip install --no-cache-dir --break-system-packages -r requirements.txt
 
 # Create user without password, with home directory
@@ -52,7 +55,7 @@ RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPO_CLONE_D
   git submodule update --init --recursive
 
 # Set working directory
-WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_telebot
+WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/$PROJECT_DIR
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1

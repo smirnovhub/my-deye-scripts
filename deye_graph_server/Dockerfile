@@ -10,11 +10,14 @@ ARG USER_NAME=deyegraphserver
 # Set application directory variable
 ARG APP_DIR=/app
 
+# Set project directory variable
+ARG PROJECT_DIR=deye_graph_server
+
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
 ENV TIMEZONE=Europe/Kyiv
 
-# Install system dependencies: Python, pip, and other tools
+# Install system dependencies
 RUN apt-get update && \
   apt-get upgrade -y && \
   apt-get install -y --no-install-recommends \
@@ -29,7 +32,7 @@ RUN apt-get update && \
 RUN pip install --no-cache-dir --break-system-packages aiohttp fastapi uvicorn \
   uvloop pandas matplotlib mashumaro
 
-# Create user without password, with home directory
+# Create user without password and prepare the application directory
 RUN useradd -m -u 5395 -s /usr/sbin/nologin $USER_NAME && \
   mkdir -p $APP_DIR && \
   chown $USER_NAME:$USER_NAME $APP_DIR && \
@@ -43,7 +46,10 @@ WORKDIR $APP_DIR
 
 # Copy scripts to container
 COPY --chown=$USER_NAME:$USER_NAME common/ ./common/
-COPY --chown=$USER_NAME:$USER_NAME deye_graph_server/ ./deye_graph_server/
+COPY --chown=$USER_NAME:$USER_NAME $PROJECT_DIR/ ./$PROJECT_DIR/
+
+# Set working directory
+WORKDIR $APP_DIR/$PROJECT_DIR
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1
@@ -51,12 +57,10 @@ ENV PYTHONUNBUFFERED=1
 # Expose proxy port
 EXPOSE $HTTP_SERVER_PORT
 
-# Set working directory
-WORKDIR $APP_DIR/deye_graph_server
-
 # Use tini as an init process to properly reap zombie processes (PID 1 problem).
 # This prevents processes from lingering in a <zombie> state when
 # the Python parent doesn't or can't collect their exit status.
 ENTRYPOINT ["/usr/bin/tini", "--"]
 
+# Starting the server
 CMD ["python3", "graph_server.py"]

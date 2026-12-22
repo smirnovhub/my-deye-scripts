@@ -13,11 +13,14 @@ ARG USER_NAME=deyestorage
 # Set application directory variable
 ARG APP_DIR=/app
 
+# Set project directory variable
+ARG PROJECT_DIR=deye_storage
+
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
 ENV TIMEZONE=Europe/Kyiv
 
-# Install system dependencies: Python, pip, and other tools
+# Install system dependencies
 RUN apt-get update && \
   apt-get upgrade -y && \
   apt-get autoremove -y && \
@@ -29,7 +32,7 @@ RUN apt-get update && \
 # Install required Python packages
 RUN pip install --no-cache-dir --break-system-packages aiohttp fastapi uvicorn uvloop
 
-# Create user without password, with home directory
+# Create user without password and prepare the application directory
 RUN useradd -m -u 7777 -s /usr/sbin/nologin $USER_NAME && \
   mkdir -p $APP_DIR && \
   chown $USER_NAME:$USER_NAME $APP_DIR && \
@@ -41,8 +44,12 @@ USER $USER_NAME
 # Set working directory
 WORKDIR $APP_DIR
 
+# Copy scripts to container
 COPY --chown=$USER_NAME:$USER_NAME common/utils/ ./common/utils
-COPY --chown=$USER_NAME:$USER_NAME deye_storage/ ./deye_storage/
+COPY --chown=$USER_NAME:$USER_NAME $PROJECT_DIR/ ./$PROJECT_DIR/
+
+# Set working directory
+WORKDIR $APP_DIR/$PROJECT_DIR
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1
@@ -50,7 +57,5 @@ ENV PYTHONUNBUFFERED=1
 # Expose server port
 EXPOSE $HTTP_SERVER_PORT
 
-# Set working directory
-WORKDIR $APP_DIR/deye_storage
-
+# Starting the server
 CMD ["python3", "deye_storage_server.py"]

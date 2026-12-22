@@ -16,11 +16,14 @@ ARG USER_NAME=deyeproxy
 # Set application directory variable
 ARG APP_DIR=/app
 
+# Set project directory variable
+ARG PROJECT_DIR=deye_proxy
+
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
 ENV TIMEZONE=Europe/Kyiv
 
-# Install system dependencies: Python, pip, and other tools
+# Install system dependencies
 RUN apt-get update && \
   apt-get upgrade -y && \
   apt-get autoremove -y && \
@@ -41,13 +44,14 @@ USER $USER_NAME
 # Set working directory
 WORKDIR $APP_DIR
 
+# Copy scripts to container
 COPY --chown=$USER_NAME:$USER_NAME common/ ./common/
 COPY --chown=$USER_NAME:$USER_NAME deye/ ./deye/
 COPY --chown=$USER_NAME:$USER_NAME modules/ ./modules/
-COPY --chown=$USER_NAME:$USER_NAME deye_proxy/ ./deye_proxy/
+COPY --chown=$USER_NAME:$USER_NAME $PROJECT_DIR/ ./$PROJECT_DIR/
 
 # Set working directory
-WORKDIR $APP_DIR/deye_proxy
+WORKDIR $APP_DIR/$PROJECT_DIR
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1
@@ -55,4 +59,5 @@ ENV PYTHONUNBUFFERED=1
 # Expose proxy port
 EXPOSE $PROXY_PORT
 
+# Starting the server
 CMD ["python3", "proxy_server.py"]
