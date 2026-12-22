@@ -10,7 +10,7 @@ from pathlib import Path
 from time import perf_counter
 from typing import List, Optional
 
-current_path = Path(__file__).parent.resolve()
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
 from modules.common_modules import setup_modules

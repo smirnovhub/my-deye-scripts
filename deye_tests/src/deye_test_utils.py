@@ -133,7 +133,7 @@ class DeyeTestUtils:
   @staticmethod
   def _run_server() -> None:
     # Load the config from the JSON file
-    current_dir = Path(__file__).parent.resolve()
+    current_dir = Path(__file__).resolve().parent
     config_path = current_dir / "log_config.json"
 
     if not config_path.exists():

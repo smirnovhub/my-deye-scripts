@@ -9,7 +9,7 @@ from queue import Queue
 from pathlib import Path
 from typing import List
 
-current_path = Path(__file__).parent.resolve()
+current_path = Path(__file__).resolve().parent
 parent_path = current_path.parent.parent
 
 sys.path.append(str(parent_path))

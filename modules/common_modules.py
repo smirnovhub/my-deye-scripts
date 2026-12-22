@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 # Resolve the directory containing this setup module
-modules_dir = Path(__file__).parent.resolve()
+modules_dir = Path(__file__).resolve().parent
 
 # List of common modules
 modules = [

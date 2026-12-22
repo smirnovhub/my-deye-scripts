@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import List
 
-current_path = Path(__file__).parent.resolve()
+current_path = Path(__file__).resolve().parent
 modules_path = (current_path / 'modules').resolve()
 
 sys.path.append(str(modules_path))

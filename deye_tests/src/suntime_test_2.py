@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from datetime import datetime, timezone
 
-current_path = Path(__file__).parent.resolve()
+current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent.parent))
 
 from modules.common_modules import setup_modules
