@@ -9,6 +9,7 @@ from deye_web.src.front.selections.deye_web_grid_peak_shaving_power_section impo
 from deye_web.src.front.selections.deye_web_grid_connect_voltage_low_section import DeyeWebGridConnectVoltageLowSection
 from deye_web.src.front.selections.deye_web_grid_charging_start_soc_section import DeyeWebGridChargingStartSocSection
 from deye_web.src.front.selections.deye_web_grid_charge_current_section import DeyeWebGridChargeCurrentSection
+from deye_web.src.front.selections.deye_web_gen_peak_shaving_power_section import DeyeWebGenPeakShavingPowerSection
 from deye_web.src.front.selections.deye_web_gen_charge_current_section import DeyeWebGenChargeCurrentSection
 from deye_web.src.front.info.deye_web_total_section import DeyeWebTotalSection
 from deye_web.src.front.info.deye_web_today_section import DeyeWebTodaySection
@@ -37,6 +38,7 @@ class DeyeWebSectionsHolder(DeyeWebSectionsHolderBase):
       DeyeWebGridChargeCurrentSection(registers),
       DeyeWebGenChargeCurrentSection(registers),
       DeyeWebGridPeakShavingPowerSection(registers),
+      DeyeWebGenPeakShavingPowerSection(registers),
       DeyeWebGridReconnectionTimeSection(registers),
       DeyeWebGridConnectVoltageLowSection(registers),
       DeyeWebBmsSection(registers),
