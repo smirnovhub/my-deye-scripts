@@ -7,20 +7,16 @@ from pathlib import Path
 from typing import List
 
 current_path = Path(__file__).resolve().parent
-modules_path = (current_path / 'modules').resolve()
+sys.path.append(str(current_path))
 
-sys.path.append(str(modules_path))
-
-from common_modules import (
-  modules,
-  modules_dir,
-)
+from modules.common_modules import modules
+from modules.common_modules import modules_dir
 
 # Substrings matched against normalized POSIX paths to exclude directories or projects
 EXCLUDE_LIST = [
-  '.git',
-  '__pycache__',
-  'docker_socket_proxy',
+  ".git",
+  "__pycache__",
+  "docker_socket_proxy",
 ]
 
 settings_text = """{
@@ -73,30 +69,30 @@ def is_excluded(path: Path, exclude_list: List[str]) -> bool:
 def process(project_dir: Path):
   resolved_project_dir = project_dir.resolve()
   # Compute relative path from project root to repository root
-  rel_root = os.path.relpath(current_path, resolved_project_dir).replace('\\', '/')
+  rel_root = os.path.relpath(current_path, resolved_project_dir).replace("\\", "/")
   # Calculate relative path from the project root to modules_dir
-  rel_modules = os.path.relpath(modules_dir, resolved_project_dir).replace('\\', '/')
+  rel_modules = os.path.relpath(modules_dir, resolved_project_dir).replace("\\", "/")
 
   modules_str = f'"{rel_modules}",\n' + '    "' + rel_modules + '/' + (f'",\n    "{rel_modules}/'.join(modules)) + '"'
 
-  text = settings_text.replace('!REPO_ROOT!', rel_root)
-  text = text.replace('!MODULES!', modules_str)
-  text = text.replace('\\', '/')
+  text = settings_text.replace("!REPO_ROOT!", rel_root)
+  text = text.replace("!MODULES!", modules_str)
+  text = text.replace("\\", "/")
 
-  settings_path = project_dir / '.vscode' / 'settings.json'
+  settings_path = project_dir / ".vscode" / "settings.json"
 
   try:
-    with open(settings_path, 'w', newline = '') as f:
+    with open(settings_path, "w", newline = "") as f:
       f.write(text)
       f.flush()
   except Exception as e:
     print(f"Failed to write settings to: {settings_path.resolve()}")
     print(str(e))
 
-  style_path = project_dir / '.style.yapf'
+  style_path = project_dir / ".style.yapf"
 
   try:
-    with open(style_path, 'w', newline = '') as f:
+    with open(style_path, "w", newline = "") as f:
       f.write(style_yapf_text)
       f.flush()
   except Exception as e:
@@ -115,13 +111,13 @@ def find_projects(root_dir: Path, exclude_list: List[str]) -> List[Path]:
       continue
 
     # A project directory is one that already has .vscode/settings.json
-    if current.name == '.vscode' and 'settings.json' in filenames:
+    if current.name == ".vscode" and "settings.json" in filenames:
       project_dir = current.parent
       if not is_excluded(project_dir, exclude_list):
         projects.append(project_dir)
 
   return sorted(projects)
 
-if __name__ == '__main__':
+if __name__ == "__main__":
   for project in find_projects(current_path, EXCLUDE_LIST):
     process(project)
