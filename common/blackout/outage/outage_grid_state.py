@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 
 from mashumaro.config import BaseConfig
 from mashumaro.mixins.json import DataClassJSONMixin
@@ -16,7 +16,7 @@ class MyDateTimeStrategy(SerializationStrategy):
 
 @dataclass
 class OutageGridState(DataClassJSONMixin):
-  date: datetime = datetime.min
+  date: datetime = datetime.min.replace(tzinfo = timezone.utc)
   state: str = "Unknown"
 
   class Config(BaseConfig):
