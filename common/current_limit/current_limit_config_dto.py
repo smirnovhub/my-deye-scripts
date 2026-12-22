@@ -33,7 +33,7 @@ class CurrentLimitConfigDto(DataClassJSONMixin):
     self.winter_start_month = self.winter_start_month.capitalize()
     self.winter_end_month = self.winter_end_month.capitalize()
 
-  def __pre_serialize__(self) -> CurrentLimitConfigDto:
+  def __pre_serialize__(self) -> "CurrentLimitConfigDto":
     self.winter_start_month = self.winter_start_month.capitalize()
     self.winter_end_month = self.winter_end_month.capitalize()
     return self
