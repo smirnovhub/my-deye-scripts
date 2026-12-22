@@ -19,6 +19,10 @@ from deye_telebot.src.test.telebot_test_utils import TelebotTestUtils
 start_time = datetime.datetime.now()
 scripts = TelebotTestUtils.find_tests()
 
+additional_scripts = TelebotTestUtils.find_tests(pattern = r".*_check(?:s)(?:_\d+)?\.py$")
+
+scripts.extend(additional_scripts)
+
 success: List[str] = []
 failed: List[str] = []
 
