@@ -1,4 +1,4 @@
-from typing import List
+from typing import Any, Dict, List
 from datetime import date, datetime, MINYEAR
 
 from dataclasses import dataclass, field
@@ -28,6 +28,15 @@ class CurrentLimitConfigDto(DataClassJSONMixin):
     "nov": 11,
     "dec": 12,
   }
+
+  def __post_init__(self) -> None:
+    self.winter_start_month = self.winter_start_month.capitalize()
+    self.winter_end_month = self.winter_end_month.capitalize()
+
+  def __pre_serialize__(self) -> CurrentLimitConfigDto:
+    self.winter_start_month = self.winter_start_month.capitalize()
+    self.winter_end_month = self.winter_end_month.capitalize()
+    return self
 
   max_charge_current: int = field(
     default = 60,
