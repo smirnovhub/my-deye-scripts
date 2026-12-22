@@ -51,8 +51,7 @@ WORKDIR $APP_DIR
 
 # Clone the project and initialize submodules
 RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPO_CLONE_DIR && \
-  cd $DEYE_REPO_CLONE_DIR && \
-  git submodule update --init --recursive
+  git -C $DEYE_REPO_CLONE_DIR submodule update --init --recursive
 
 # Set working directory
 WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/$PROJECT_DIR
