@@ -13,7 +13,7 @@ class DeyeWebSelectionsConfig:
       registers.battery_gen_charge_current_register.name: currents,
       registers.battery_grid_charge_current_register.name: currents,
       registers.battery_max_charge_current_register.name: currents,
-      registers.gen_peak_shaving_power_register.name: [250, 500, 750, 1000, 1500, 2000, 2500, 3000, 3500],
+      registers.gen_peak_shaving_power_register.name: [500, 750, 1000, 1250, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000],
       registers.grid_charging_start_soc_register.name: [50, 55, 60, 65, 70, 71, 72, 73, 74, 75, 76, 77, 80, 83, 85, 87, 88, 90],
       registers.grid_connect_voltage_low_register.name: [190, 195, 200, 205, 210, 215, 220, 225, 230],
       registers.grid_peak_shaving_power_register.name: [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500],
