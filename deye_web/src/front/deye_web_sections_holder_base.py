@@ -7,9 +7,7 @@ from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSectio
 from deye_web.src.front.deye_web_base_section import DeyeWebBaseSection
 from deye_web.src.deye_web_constants import DeyeWebConstants
 from deye_web.src.back.configs.deye_web_formatters_config import DeyeWebFormattersConfig
-from common.utils.simple_singleton import singleton
 
-@singleton
 class DeyeWebSectionsHolderBase(ABC):
   def __init__(self):
     self._settings_menu_position = 4
