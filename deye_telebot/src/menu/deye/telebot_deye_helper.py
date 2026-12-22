@@ -142,9 +142,9 @@ class TelebotDeyeHelper:
       ])
     elif register.name == registers.gen_peak_shaving_power_register.name:
       return TelebotDeyeHelper.build_keyboard_for_register(register, [
+        ['250', '500', '750'],
         ['1000', '1500', '2000'],
         ['2500', '3000', '3500'],
-        ['4000', '4500', '5000'],
       ])
     elif register.name == registers.time_of_use_power_register.name:
       return TelebotDeyeHelper.build_keyboard_for_register(register, [
