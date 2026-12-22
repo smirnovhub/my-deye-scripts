@@ -14,7 +14,16 @@ setup_modules()
 from suntime import Sun, SunTimeException
 
 def verify_suntime_calculations(file_path: str):
-  with open(current_path / file_path, "r", encoding = "utf-8") as f:
+  test_file = current_path / file_path
+
+  print("Suntime calculation tests: verifies sunrise/sunset "
+        "UTC times and expected SunTimeException cases for given dates and coordinates")
+
+  print(f"Test data file: {test_file}")
+
+  case_index = 0
+
+  with open(test_file, "r", encoding = "utf-8") as f:
     for line in f:
       line = line.strip()
       if not line:
@@ -24,6 +33,7 @@ def verify_suntime_calculations(file_path: str):
       if not meta_match:
         continue
 
+      case_index += 1
       number = meta_match.group(1)
       ref_date_str = meta_match.group(2)
       lat = float(meta_match.group(3))
@@ -82,7 +92,8 @@ def verify_suntime_calculations(file_path: str):
           print(f"Actual Exception: '{actual_exception}'")
           sys.exit(1)
 
-  print("All suntime calculations match successfully.")
+  print(
+    f"All suntime calculations match successfully. Verified {case_index} cases (sunrise/sunset and exception checks).")
 
 if __name__ == "__main__":
   verify_suntime_calculations("suntime_test_data.txt")
