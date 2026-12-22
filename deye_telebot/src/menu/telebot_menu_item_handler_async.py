@@ -6,6 +6,7 @@ from telebot.async_telebot import AsyncTeleBot
 
 from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.menu.telebot_menu_item_handler import TelebotMenuItemHandler
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.git.telebot_remote_update_checker_async import TelebotRemoteUpdateCheckerAsync
 from deye_telebot.src.git.telebot_local_update_checker_async import TelebotLocalUpdateCheckerAsync
 
@@ -69,6 +70,10 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
       f'{self.__class__.__name__}: process_message() for command {self.command.command} is not implemented')
 
   async def has_updates(self, message: telebot.types.Message) -> bool:
+    # Skip checking update on update command
+    if message.text and message.text.startswith(f"/{TelebotMenuItem.update.command}"):
+      return False
+
     try:
       if not await self._remote_update_checker.is_on_branch():
         await self.bot.send_message(
