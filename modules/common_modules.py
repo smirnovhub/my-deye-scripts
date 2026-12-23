@@ -7,10 +7,10 @@ modules_dir = Path(__file__).resolve().parent
 
 # List of common modules
 modules = [
-  'uModbus',
   'pysolarmanv5',
   'pyTelegramBotAPI',
   'suntime',
+  'uModbus',
 ]
 
 def _append_path(path: Path) -> None:
@@ -22,5 +22,5 @@ def _append_path(path: Path) -> None:
 
 def setup_modules() -> None:
   """Add all configured local module directories to sys.path."""
-  for parent_name in modules:
-    _append_path(modules_dir / parent_name)
+  for module in modules:
+    _append_path(modules_dir / module)
