@@ -1,3 +1,23 @@
+"""
+Deye Read-Only Caching Proxy Server
+
+Author: Dmitry Smirnov
+https://github.com/smirnovhub
+
+Asynchronous Modbus/Solarman server acting as a read-only caching proxy for
+holding and input registers, reducing direct queries to the physical logger.
+
+Architecture:
+  - Inherits from the base Solarman server and serves register reads over
+    asyncio while logging and acknowledging write attempts without mutating
+    hardware state.
+  - Maintains separate holding and input register caches guarded by a shared
+    asynchronous lock to serialize upstream logger access.
+  - Runs a periodic background ticker task to refresh both caches with
+    independent error handling and early exit on shutdown.
+  - Handles SIGINT and SIGTERM for graceful shutdown, cancelling the ticker
+    task, stopping the server, and flushing logs.
+"""
 import sys
 import asyncio
 import logging
@@ -10,9 +30,9 @@ from umodbus.functions import ReadInputRegisters
 from umodbus.functions import WriteMultipleRegisters
 
 from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
-from deye_proxy.src.deye_registers_cache import DeyeRegistersCache
-from deye_proxy.src.deye_register_type_enum import DeyeRegisterType
-from deye_proxy.src.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.caching_proxy.deye_registers_cache import DeyeRegistersCache
+from deye_proxy.src.caching_proxy.deye_register_type_enum import DeyeRegisterType
 from common.utils.log_utils import LogUtils
 from common.utils.common_utils import CommonUtils
 from common.utils.async_ticker import AsyncTicker
@@ -49,14 +69,14 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
 
     # Caches for Holding and Input registers
     self._holding_cache = DeyeRegistersCache(
-      type = DeyeRegisterType.Holding,
+      type = DeyeRegisterType.holding,
       logger_client_lock = logger_client_lock,
       config = config,
       logger = self._logger,
     )
 
     self._input_cache = DeyeRegistersCache(
-      type = DeyeRegisterType.Input,
+      type = DeyeRegisterType.input,
       logger_client_lock = logger_client_lock,
       config = config,
       logger = self._logger,
@@ -167,14 +187,13 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
 
     log_level_name = logging._levelToName[self._log_level]
 
-    self._logger.info("------- Deye Read-Only Caching Proxy Server started -------")
+    self._logger.info("------- Deye Read-Only Caching Proxy started -------")
     self._logger.info(f"Target logger         : {self._config.LOGGER_HOST}:{self._config.LOGGER_PORT}")
     self._logger.info(f"Logger real serial    : {self._config.LOGGER_SERIAL}")
     self._logger.info(f"Logger fake serial    : {self._config.LOGGER_FAKE_SERIAL}")
     self._logger.info(f"Listening on          : {actual_ip}:{self._config.PROXY_PORT}")
     self._logger.info(f"Cache update interval : {self._config.CACHE_UPDATE_INTERVAL}s")
     self._logger.info(f"Cache purge timeout   : {self._config.CACHE_PURGE_TIMEOUT}s")
-    self._logger.info(f"Read only             : {self._config.READ_ONLY}")
     self._logger.info(f"Log level             : {log_level_name}")
     self._logger.info("-----------------------------------------------------------")
 
@@ -182,7 +201,7 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
       # Main loop is waiting for stop event
       await stop_event.wait()
     finally:
-      self._logger.info("Shutting down caching proxy server...")
+      self._logger.info("Shutting down caching proxy...")
       ticker_task.cancel()
       await asyncio.gather(ticker_task, return_exceptions = True)
 

@@ -1,5 +1,5 @@
 ARG PYTHON_VERSION=unknown
-FROM python:${PYTHON_VERSION}
+FROM python:${PYTHON_VERSION} AS base_deye_proxy
 
 ENV DEYE_LOG_NAME=deye-proxy
 ENV LOG_LEVEL=INFO
@@ -59,5 +59,20 @@ ENV PYTHONUNBUFFERED=1
 # Expose proxy port
 EXPOSE $PROXY_PORT
 
+############################
+### read_only_deye_proxy ###
+############################
+
+FROM base_deye_proxy AS read_only_deye_proxy
+
 # Starting the server
-CMD ["python3", "proxy_server.py"]
+CMD ["python3", "read_only_proxy_server.py"]
+
+#############################
+### read_write_deye_proxy ###
+#############################
+
+FROM base_deye_proxy AS read_write_deye_proxy
+
+# Starting the server
+CMD ["python3", "read_write_proxy_server.py"]
