@@ -1,6 +1,7 @@
 import struct
 
-from pysolarmanv5.pysolarmanv5 import CONTROL_CODE, PySolarmanV5
+from pysolarmanv5 import PySolarmanV5
+from pysolarmanv5.pysolarmanv5 import CONTROL_CODE
 
 class MockDatalogger(PySolarmanV5):
   def __init__(self, address, serial, **kwargs):

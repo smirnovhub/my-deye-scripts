@@ -8,9 +8,9 @@ import platform
 
 from typing import Optional
 
+from pysolarmanv5 import PySolarmanV5
+from pysolarmanv5 import V5FrameError
 from pysolarmanv5.pysolarmanv5 import CONTROL_CODE
-from pysolarmanv5.pysolarmanv5 import PySolarmanV5
-from pysolarmanv5.pysolarmanv5 import V5FrameError
 from umodbus.client.serial.redundancy_check import add_crc
 from umodbus.functions import create_function_from_request_pdu
 from umodbus.functions import ReadCoils
