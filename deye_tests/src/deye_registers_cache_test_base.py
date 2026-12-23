@@ -4,15 +4,14 @@ import logging
 
 from typing import List
 
-from deye_tests.src.deye_test_utils import DeyeTestUtils
-from deye.src.utils.deye_test_helper import DeyeTestHelper
-from deye.src.utils.deye_test_helper import DeyeRegisterRandomValue
-from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
-from deye.src.registers.deye_registers import DeyeRegisters
-from deye.src.registers.deye_register import DeyeRegister
-from deye.src.loggers.deye_logger import DeyeLogger
-
 from deye.deye_cli import main as deye_main
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.utils.deye_test_helper import DeyeRegisterRandomValue
+from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 
 log = logging.getLogger()
 

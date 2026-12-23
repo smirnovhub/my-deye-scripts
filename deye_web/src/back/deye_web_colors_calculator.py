@@ -4,12 +4,12 @@ import tempfile
 
 from typing import Dict, cast
 
-from deye_web.src.front.deye_web_sections_holder import DeyeWebSectionsHolder
-from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
-from deye_web.src.deye_web_utils import DeyeWebUtils
-from deye_web.src.deye_web_constants import DeyeWebConstants
-from deye_web.src.deye_web_color import DeyeWebColor
 from common.locker.deye_file_with_lock import DeyeFileWithLock
+from deye_web.src.deye_web_color import DeyeWebColor
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.deye_web_utils import DeyeWebUtils
+from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
+from deye_web.src.front.deye_web_sections_holder import DeyeWebSectionsHolder
 
 class DeyeWebColorsCalculator:
   def __init__(

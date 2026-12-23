@@ -1,5 +1,5 @@
-from deye_web.src.deye_web_constants import DeyeWebConstants
 from deye_web.src.back.formatters.deye_web_threshold_formatter import DeyeWebThresholdFormatter
+from deye_web.src.deye_web_constants import DeyeWebConstants
 
 class DeyeWebGridConnectVoltageLowFormatter(DeyeWebThresholdFormatter):
   def __init__(

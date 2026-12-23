@@ -5,12 +5,12 @@ import time
 from typing import Dict, List, Optional
 from pysolarmanv5 import PySolarmanV5Async
 
-from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
 from deye.src.registers.deye_registers import DeyeRegisters
-from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
-from deye_proxy.src.caching_proxy.deye_virtual_registers import DeyeVirtualRegisterProvider
-from deye_proxy.src.caching_proxy.deye_registers_caching_time import DeyeRegistersCachingTimeHolder
+from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
 from deye_proxy.src.caching_proxy.deye_register_type_enum import DeyeRegisterType
+from deye_proxy.src.caching_proxy.deye_registers_caching_time import DeyeRegistersCachingTimeHolder
+from deye_proxy.src.caching_proxy.deye_virtual_registers import DeyeVirtualRegisterProvider
+from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
 
 class DeyeRegistersCache:
   def __init__(

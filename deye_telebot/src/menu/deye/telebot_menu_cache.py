@@ -2,10 +2,10 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
-from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 
 class TelebotMenuCache(TelebotMenuItemHandlerAsync):
   def __init__(

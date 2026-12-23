@@ -12,10 +12,10 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from deye.src.utils.deye_utils import DeyeUtils
-from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
-from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.utils.deye_utils import DeyeUtils
 from deye_tests.src.deye_test_utils import DeyeTestUtils
 
 async def main_test_logic(

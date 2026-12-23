@@ -2,20 +2,20 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
-from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
-from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
-from deye_telebot.src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
-from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_undo_page import TimeOfUseUndoPage
-from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_socs_page import TimeOfUseSocsPage
-from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_powers_page import TimeOfUsePowersPage
-from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
-from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_minutes_page import TimeOfUseMinutesPage
-from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_main_page import TimeOfUseMainPage
-from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_hours_page import TimeOfUseHoursPage
-from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_enable_page import TimeOfUseEnablePage
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_edit_page import TimeOfUseEditPage
+from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_enable_page import TimeOfUseEnablePage
+from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_hours_page import TimeOfUseHoursPage
+from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_main_page import TimeOfUseMainPage
+from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_minutes_page import TimeOfUseMinutesPage
+from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
+from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_powers_page import TimeOfUsePowersPage
+from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_socs_page import TimeOfUseSocsPage
+from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_undo_page import TimeOfUseUndoPage
+from deye_telebot.src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
+from deye_telebot.src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
 class TelebotMenuTimeOfUse(TelebotMenuItemHandlerAsync):
   def __init__(

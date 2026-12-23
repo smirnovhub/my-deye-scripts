@@ -14,11 +14,11 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from deye.src.utils.deye_utils import DeyeUtils
 from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye_tests.src.deye_test_utils import DeyeTestUtils
-from deye_tests.src.deye_registers_cache_test_base import main_test_write_logic
+from deye.src.utils.deye_utils import DeyeUtils
 from deye_tests.src.deye_registers_cache_test_base import main_test_read_logic
+from deye_tests.src.deye_registers_cache_test_base import main_test_write_logic
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 
 async def main():
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)

@@ -7,10 +7,10 @@ from datetime import datetime, timedelta
 current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent.parent))
 
-from common.blackout.parser.cek_power_outage_parser_v2 import CekPowerOutageParserV2
 from common.blackout.outage.power_outage_data import PowerOutageData
-from common.blackout.outage.power_outage_data import PowerOutageGroupData
 from common.blackout.outage.power_outage_data import PowerOutageEvent
+from common.blackout.outage.power_outage_data import PowerOutageGroupData
+from common.blackout.parser.cek_power_outage_parser_v2 import CekPowerOutageParserV2
 
 class TestCekPowerOutageParserV2(unittest.TestCase):
   def setUp(self):

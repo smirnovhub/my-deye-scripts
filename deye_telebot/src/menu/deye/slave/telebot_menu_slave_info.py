@@ -1,8 +1,8 @@
 from telebot.async_telebot import AsyncTeleBot
 
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.menu.deye.slave.telebot_menu_slave_base import TelebotMenuSlaveTotalBase
 from deye_telebot.src.menu.deye.registers.slave_info_registers import SlaveInfoRegisters
+from deye_telebot.src.menu.deye.slave.telebot_menu_slave_base import TelebotMenuSlaveTotalBase
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 
 class TelebotMenuSlaveInfo(TelebotMenuSlaveTotalBase):
   def __init__(

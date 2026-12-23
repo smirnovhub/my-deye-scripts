@@ -10,19 +10,19 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List, TextIO
 
-from deye.src.utils.deye_utils import DeyeUtils
-from deye.src.locker.deye_file_locker import DeyeFileLocker
-from deye_telebot.src.test.telebot_test_utils import TelebotTestUtils
-from deye_telebot.src.telebot_utils import TelebotUtils
-from deye_telebot.src.telebot_progress_message import TelebotProgressMessage
-from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
-from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
-from common.utils.common_utils import CommonUtils
-from common.locker.deye_file_lock import DeyeFileLock
-from common.exceptions.lock_exceptions import DeyeLockTimeoutException
 from common.exceptions.lock_exceptions import DeyeLockAlreadyAcquiredException
+from common.exceptions.lock_exceptions import DeyeLockTimeoutException
+from common.locker.deye_file_lock import DeyeFileLock
+from common.utils.common_utils import CommonUtils
+from deye.src.locker.deye_file_locker import DeyeFileLocker
+from deye.src.utils.deye_utils import DeyeUtils
+from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.telebot_progress_message import TelebotProgressMessage
+from deye_telebot.src.telebot_utils import TelebotUtils
+from deye_telebot.src.test.telebot_test_utils import TelebotTestUtils
 
 class TelebotMenuTest(TelebotMenuItemHandlerAsync):
   def __init__(

@@ -1,9 +1,9 @@
 from typing import Dict
 
-from deye_web.src.deye_web_constants import DeyeWebConstants
-from deye_web.src.back.selections.deye_web_grid_connect_voltage_low_selection_builder import DeyeWebGridConnectVoltageLowSelectionBuilder
-from deye_web.src.back.selections.deye_web_base_selection_builder import DeyeWebBaseSelectionBuilder
 from common.utils.simple_singleton import singleton
+from deye_web.src.back.selections.deye_web_base_selection_builder import DeyeWebBaseSelectionBuilder
+from deye_web.src.back.selections.deye_web_grid_connect_voltage_low_selection_builder import DeyeWebGridConnectVoltageLowSelectionBuilder
+from deye_web.src.deye_web_constants import DeyeWebConstants
 
 @singleton
 class DeyeWebSelectionsBuilderConfig:

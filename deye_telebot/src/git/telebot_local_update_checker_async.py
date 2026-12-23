@@ -6,14 +6,14 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import Optional
 
-from deye_telebot.src.telebot_utils import TelebotUtils
-from deye_telebot.src.telebot_constants import TelebotConstants
-from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
-from deye_telebot.src.choices.telebot_user_choices import UserChoices
-from deye_telebot.src.choices.countdown_with_cancel import CountdownWithCancel
-from common.utils.git_helper_async import GitHelperAsync
-from common.utils.env_utils import EnvUtils
 from common.utils.common_utils import CommonUtils
+from common.utils.env_utils import EnvUtils
+from common.utils.git_helper_async import GitHelperAsync
+from deye_telebot.src.choices.countdown_with_cancel import CountdownWithCancel
+from deye_telebot.src.choices.telebot_user_choices import UserChoices
+from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.telebot_constants import TelebotConstants
+from deye_telebot.src.telebot_utils import TelebotUtils
 
 class TelebotLocalUpdateCheckerAsync:
   """

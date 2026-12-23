@@ -3,8 +3,8 @@ import asyncio
 from datetime import timedelta
 from telebot.async_telebot import AsyncTeleBot
 
-from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 from deye_telebot.src.choices.countdown_with_cancel_page import CountdownWithCancelPage
+from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
 class CountdownWithCancel:
   @staticmethod

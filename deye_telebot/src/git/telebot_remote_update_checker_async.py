@@ -4,11 +4,11 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
-from deye_telebot.src.telebot_constants import TelebotConstants
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.choices.telebot_command_choice import CommandChoice
-from common.utils.git_helper_async import GitHelperAsync
 from common.utils.env_utils import EnvUtils
+from common.utils.git_helper_async import GitHelperAsync
+from deye_telebot.src.choices.telebot_command_choice import CommandChoice
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.telebot_constants import TelebotConstants
 
 class TelebotRemoteUpdateCheckerAsync:
   """

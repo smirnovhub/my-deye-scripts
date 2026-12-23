@@ -2,11 +2,11 @@ import random
 
 from typing import List
 
-from deye_telebot.src.users.telebot_user import TelebotUser
-from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
+from deye_telebot.src.test.testable_telebot import TestableTelebot
+from deye_telebot.src.users.telebot_user import TelebotUser
 
 class TelebotUnauthorizedUserTestModule(TelebotBaseTestModule):
   """

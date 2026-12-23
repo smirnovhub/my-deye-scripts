@@ -4,9 +4,9 @@ import telebot
 from enum import Enum, auto
 from typing import Union
 
-from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
-from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.buttons.telebot_buttons import CancelButtonNode
+from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
+from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
 class CountdownWithCancelPageType(Enum):
   main = auto()
