@@ -13,13 +13,16 @@ ARG DEYE_GRAPHS_DIR
 # Set application directory variable and preserve it across build stages
 ARG APP_DIR=/app
 
-ENV GRAPHS_PATH="${APP_DIR}/${DEYE_REPO_CLONE_DIR}/deye_web/data/${DEYE_GRAPHS_DIR}"
+# Set project directory variable
+ARG PROJECT_DIR=deye_web
+
+ENV GRAPHS_PATH="${APP_DIR}/${DEYE_REPO_CLONE_DIR}/$PROJECT_DIR/data/${DEYE_GRAPHS_DIR}"
 
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
 ENV TIMEZONE=Europe/Kyiv
 
-# Install system dependencies: Python, pip, and other tools
+# Install system dependencies
 RUN apt-get update && \
   apt-get upgrade -y && \
   apt-get install -y --no-install-recommends \
@@ -46,15 +49,15 @@ WORKDIR $APP_DIR
 RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPO_CLONE_DIR && \
   git -C $DEYE_REPO_CLONE_DIR submodule update --init --recursive
 
-# Copy custom log rotator to container
+# Copy some useful scripts
 COPY --chmod=755 common/utils/hourly_log_rotator.py /usr/local/bin/
 
 # Find and copy only files from the icons directory to the parent directory
-RUN find $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web/images/icons/ -maxdepth 1 -type f -exec cp {} $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web/ \;
+RUN find $APP_DIR/$DEYE_REPO_CLONE_DIR/$PROJECT_DIR/images/icons/ -maxdepth 1 -type f -exec cp {} $APP_DIR/$DEYE_REPO_CLONE_DIR/$PROJECT_DIR/ \;
 
 # Create symlink
 RUN rm -rf /var/www/html && \
-  ln -sfn $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web /var/www/html
+  ln -sfn $APP_DIR/$DEYE_REPO_CLONE_DIR/$PROJECT_DIR /var/www/html
 
 # Enable Apache rewrite module (common for PHP apps)
 RUN a2enmod rewrite && \
@@ -72,12 +75,12 @@ RUN openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
   -addext "basicConstraints=CA:FALSE"
 
 # Copy proxy configuration
-COPY deye_web/apache/apache-proxy-settings.conf /etc/apache2/conf-available/apache-proxy-settings.conf
+COPY $PROJECT_DIR/apache/apache-proxy-settings.conf /etc/apache2/conf-available/apache-proxy-settings.conf
 
 # Copy custom logs configuration
 # It also includes our ssl configuration
-COPY deye_web/apache/apache-custom-log.conf /etc/apache2/sites-available/apache-custom-log.conf
-COPY deye_web/apache/apache-custom-log-ssl.conf /etc/apache2/sites-available/apache-custom-log-ssl.conf
+COPY $PROJECT_DIR/apache/apache-custom-log.conf /etc/apache2/sites-available/apache-custom-log.conf
+COPY $PROJECT_DIR/apache/apache-custom-log-ssl.conf /etc/apache2/sites-available/apache-custom-log-ssl.conf
 
 # Enable our custom logging and ssl certificates
 RUN a2dissite 000-default && \
@@ -86,7 +89,7 @@ RUN a2dissite 000-default && \
   a2ensite apache-custom-log-ssl
 
 # Copy and prepare the entrypoint script
-COPY --chmod=755 deye_web/entrypoint.sh /usr/local/bin/
+COPY --chmod=755 $PROJECT_DIR/entrypoint.sh /usr/local/bin/
 
 # Set proper permissions for Apache
 RUN chown -R www-data:www-data $APP_DIR/$DEYE_REPO_CLONE_DIR
@@ -98,7 +101,7 @@ EXPOSE 80 443
 ENV PYTHONUNBUFFERED=1
 
 # Set working directory
-WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web
+WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/$PROJECT_DIR
 
 # Use the script as entrypoint
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
@@ -142,6 +145,9 @@ ARG USER_NAME=backserver
 # Set application directory variable
 ARG APP_DIR=/app
 
+# Set project directory variable
+ARG PROJECT_DIR=deye_web
+
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
 ENV TIMEZONE=Europe/Kyiv
@@ -175,8 +181,7 @@ WORKDIR $APP_DIR
 
 # Clone the project and initialize submodules
 RUN git clone -b $DEYE_REPOSITORY_BRANCH $DEYE_REPOSITORY_URL $DEYE_REPO_CLONE_DIR && \
-  cd $DEYE_REPO_CLONE_DIR && \
-  git submodule update --init --recursive
+  git -C $DEYE_REPO_CLONE_DIR submodule update --init --recursive
 
 # Expose proxy port
 EXPOSE $HTTP_SERVER_PORT
@@ -185,11 +190,12 @@ EXPOSE $HTTP_SERVER_PORT
 ENV PYTHONUNBUFFERED=1
 
 # Set working directory
-WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/deye_web
+WORKDIR $APP_DIR/$DEYE_REPO_CLONE_DIR/$PROJECT_DIR
 
 # Use tini as an init process to properly reap zombie processes (PID 1 problem).
 # This prevents processes from lingering in a <zombie> state when
 # the Python parent doesn't or can't collect their exit status.
 ENTRYPOINT ["/usr/bin/tini", "--"]
 
+# Starting the server
 CMD ["python3", "back_server.py"]

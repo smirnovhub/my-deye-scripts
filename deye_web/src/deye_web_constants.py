@@ -89,5 +89,6 @@ class DeyeWebConstants:
 
   registers_without_formatting: List[str] = [
     registers.grid_peak_shaving_power_register.name,
+    registers.gen_peak_shaving_power_register.name,
     registers.time_of_use_power_register.name,
   ]

@@ -15,6 +15,7 @@ class DeyeWebSection(Enum):
   battery_gen_charge_current = 'Gen Charge Current'
   grid_reconnection_time = 'Grid Reconnection'
   grid_peak_shaving_power = 'Grid Peak Shaving'
+  gen_peak_shaving_power = 'Gen Peak Shaving'
   bms = 'BMS'
   service = 'Service'
 

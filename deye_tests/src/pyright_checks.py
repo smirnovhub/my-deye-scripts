@@ -24,6 +24,7 @@ def main() -> None:
     exclude_dirs = EXCLUDE_DIRS,
     base_cmd = [
       "pyright",
+      "--warnings",
     ],
   )
 

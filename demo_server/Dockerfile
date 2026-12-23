@@ -12,11 +12,14 @@ ARG USER_NAME=demoserver
 # Set application directory variable
 ARG APP_DIR=/app
 
+# Set project directory variable
+ARG PROJECT_DIR=demo_server
+
 # Set the correct time zone according to your actual location.
 # Otherwise, the local time will be incorrect!
 ENV TIMEZONE=Europe/Kyiv
 
-# Install system dependencies: Python, pip, and other tools
+# Install system dependencies
 RUN apt-get update && \
   apt-get upgrade -y && \
   apt-get autoremove -y && \
@@ -28,7 +31,7 @@ RUN apt-get update && \
 # Install required Python packages
 RUN pip install --no-cache-dir --break-system-packages aiohttp
 
-# Create user without password, with home directory
+# Create user without password and prepare the application directory
 RUN useradd -m -u 5555 -s /usr/sbin/nologin $USER_NAME && \
   mkdir -p $APP_DIR && \
   chown $USER_NAME:$USER_NAME $APP_DIR && \
@@ -40,14 +43,14 @@ USER $USER_NAME
 # Set working directory
 WORKDIR $APP_DIR
 
-# Copy pre-configured configs to container
+# Copy scripts to container
 COPY --chown=$USER_NAME:$USER_NAME common/ ./common/
 COPY --chown=$USER_NAME:$USER_NAME deye/ ./deye/
 COPY --chown=$USER_NAME:$USER_NAME modules/ ./modules/
-COPY --chown=$USER_NAME:$USER_NAME demo_server/ ./demo_server/
+COPY --chown=$USER_NAME:$USER_NAME $PROJECT_DIR/ ./$PROJECT_DIR/
 
 # Set working directory
-WORKDIR $APP_DIR/demo_server
+WORKDIR $APP_DIR/$PROJECT_DIR
 
 # Use unbuffered output to see logs in docker logs
 ENV PYTHONUNBUFFERED=1
@@ -56,4 +59,4 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE ${PORTS}
 
 # Starting the bot
-CMD ["python3", "demo_server.py"]
+CMD ["python3", "demo_srv.py"]

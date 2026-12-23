@@ -1,12 +1,12 @@
 from typing import List
 
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.deye_register import DeyeRegister
 from deye_web.src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
 from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
 from deye_web.src.deye_web_utils import DeyeWebUtils
 from deye_web.src.deye_web_section import DeyeWebSection
 from deye_web.src.deye_web_constants import DeyeWebConstants
-from deye.src.registers.deye_registers import DeyeRegisters
-from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeWebSettingsSection(DeyeWebBaseInfoSection):
   def __init__(self, registers: DeyeRegisters):
@@ -23,6 +23,7 @@ class DeyeWebSettingsSection(DeyeWebBaseInfoSection):
       registers.battery_grid_charge_current_register,
       registers.battery_gen_charge_current_register,
       registers.grid_peak_shaving_power_register,
+      registers.gen_peak_shaving_power_register,
       registers.battery_capacity_register,
       registers.grid_reconnection_time_register,
     ]
