@@ -28,9 +28,9 @@ import threading
 
 from typing import Tuple, Optional
 
-from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
-from common.utils.log_utils import LogUtils
 from common.utils.common_utils import CommonUtils
+from common.utils.log_utils import LogUtils
+from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
 
 class SolarmanReadWriteProxy:
   def __init__(

@@ -17,10 +17,10 @@ from pathlib import Path
 from typing import AsyncGenerator, AsyncIterator, List, Tuple, Any
 from contextlib import asynccontextmanager, contextmanager, redirect_stdout
 
-from deye.src.utils.deye_test_helper import DeyeTestHelper
-from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
-from deye.src.loggers.deye_logger import DeyeLogger
 from common.utils.env_utils import EnvUtils
+from deye.src.loggers.deye_logger import DeyeLogger
+from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye.src.utils.deye_test_helper import DeyeTestHelper
 
 class GitHubGroupTestResult(unittest.TextTestResult):
   def __init__(

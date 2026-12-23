@@ -1,12 +1,12 @@
 from typing import List
 
-from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_register import DeyeRegister
-from deye_web.src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
-from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
-from deye_web.src.deye_web_utils import DeyeWebUtils
-from deye_web.src.deye_web_section import DeyeWebSection
+from deye.src.registers.deye_registers import DeyeRegisters
 from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.deye_web_section import DeyeWebSection
+from deye_web.src.deye_web_utils import DeyeWebUtils
+from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
+from deye_web.src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
 
 class DeyeWebSettingsSection(DeyeWebBaseInfoSection):
   def __init__(self, registers: DeyeRegisters):

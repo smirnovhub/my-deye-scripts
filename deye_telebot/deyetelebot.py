@@ -19,13 +19,13 @@ from telebot.async_telebot import AsyncTeleBot
 
 # Should be first in imports list to make possible
 # to send error messages if some import fails
-from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.telebot_utils import TelebotUtils
-from common.utils.telegram_send_message_async import TelegramAsync
-from common.utils.log_utils import LogUtils
-from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
-from common.utils.env_utils import EnvUtils
 from common.utils.common_utils import CommonUtils
+from common.utils.env_utils import EnvUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.log_utils import LogUtils
+from common.utils.telegram_send_message_async import TelegramAsync
+from deye_telebot.src.telebot_utils import TelebotUtils
+from deye_telebot.src.test.testable_telebot import TestableTelebot
 
 async def main():
   dir_name = TelebotUtils.get_data_dir()

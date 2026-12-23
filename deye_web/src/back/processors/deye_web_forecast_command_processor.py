@@ -1,17 +1,17 @@
 from typing import Any, Dict
 
-from deye_web.src.deye_web_utils import DeyeWebUtils
-from deye_web.src.deye_web_section import DeyeWebSection
-from deye_web.src.deye_web_constants import DeyeWebConstants
-from deye_web.src.deye_web_color import DeyeWebColor
-from deye_web.src.back.registers.deye_web_forecast_registers import DeyeWebForecastRegisters
-from deye_web.src.back.processors.deye_web_base_command_processor import DeyeWebBaseCommandProcessor
-from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
-from deye.src.utils.deye_utils import DeyeUtils
-from deye.src.utils.battery_forecast_utils import BatteryForecastUtils
-from deye.src.utils.battery_forecast_utils import BatteryForecastType
-from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.enum.deye_register_average_type import DeyeRegisterAverageType
+from deye.src.utils.battery_forecast_utils import BatteryForecastType
+from deye.src.utils.battery_forecast_utils import BatteryForecastUtils
+from deye.src.utils.deye_utils import DeyeUtils
+from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from deye_web.src.back.processors.deye_web_base_command_processor import DeyeWebBaseCommandProcessor
+from deye_web.src.back.registers.deye_web_forecast_registers import DeyeWebForecastRegisters
+from deye_web.src.deye_web_color import DeyeWebColor
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.deye_web_section import DeyeWebSection
+from deye_web.src.deye_web_utils import DeyeWebUtils
 
 class DeyeWebForecastCommandProcessor(DeyeWebBaseCommandProcessor):
   def __init__(self):

@@ -4,8 +4,8 @@ import asyncio
 from typing import Optional
 from telebot.async_telebot import AsyncTeleBot
 
-from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.telebot_async_step_manager import TelebotAsyncStepManager
+from deye_telebot.src.telebot_utils import TelebotUtils
 
 class TelebotProgressMessage:
   def __init__(self, bot: AsyncTeleBot) -> None:

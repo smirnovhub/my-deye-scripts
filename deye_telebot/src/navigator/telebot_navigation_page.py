@@ -7,8 +7,8 @@ from enum import Enum
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Union
 from abc import ABC, abstractmethod
 
-from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
 ButtonHandler = Union[
   Callable[[TelebotPageNavigator], Awaitable[Any]],

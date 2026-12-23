@@ -17,13 +17,13 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from deye.src.utils.deye_utils import DeyeUtils
-from deye.src.solarman.cache.deye_registers_remote_cache_manager_async import DeyeRegistersRemoteCacheManagerAsync
-from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
-from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye_tests.src.deye_test_utils import GitHubGroupTestResult
-from deye_tests.src.deye_test_utils import DeyeTestUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
+from deye.src.solarman.cache.deye_registers_remote_cache_manager_async import DeyeRegistersRemoteCacheManagerAsync
+from deye.src.utils.deye_utils import DeyeUtils
+from deye_tests.src.deye_test_utils import DeyeTestUtils
+from deye_tests.src.deye_test_utils import GitHubGroupTestResult
 
 def get_safe_file_name(string: str) -> str:
   return re.sub(r'[^a-zA-Z0-9-]+', '-', string).strip('-')

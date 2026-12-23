@@ -1,8 +1,8 @@
 from typing import List
 from functools import cached_property
 
-from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_registers import DeyeRegisters
 
 class BatterySettingsRegisters(DeyeRegisters):
   def __init__(self, prefix: str = ''):

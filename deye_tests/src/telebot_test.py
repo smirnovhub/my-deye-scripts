@@ -19,11 +19,11 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from deye.src.utils.deye_utils import DeyeUtils
-from deye.src.utils.deye_test_helper import DeyeTestHelper
-from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye_tests.src.deye_test_utils import DeyeTestUtils
 from common.utils.env_utils import EnvUtils
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye.src.utils.deye_utils import DeyeUtils
+from deye_tests.src.deye_test_utils import DeyeTestUtils
 
 DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
 

@@ -2,11 +2,11 @@ from typing import List
 from abc import ABC, abstractmethod
 
 from deye.src.registers.deye_registers import DeyeRegisters
-from deye_web.src.front.selections.deye_web_base_select_section import DeyeWebBaseSelectSection
-from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
-from deye_web.src.front.deye_web_base_section import DeyeWebBaseSection
-from deye_web.src.deye_web_constants import DeyeWebConstants
 from deye_web.src.back.configs.deye_web_formatters_config import DeyeWebFormattersConfig
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.front.deye_web_base_section import DeyeWebBaseSection
+from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
+from deye_web.src.front.selections.deye_web_base_select_section import DeyeWebBaseSelectSection
 
 class DeyeWebSectionsHolderBase(ABC):
   def __init__(self):

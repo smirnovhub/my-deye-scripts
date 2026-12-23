@@ -2,15 +2,15 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
-from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
-from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_main_page import DeyeGraphsMainPage
-from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_inverter_page import DeyeGraphsInverterPage
-from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_group_page import DeyeGraphsGroupPage
-from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_graph_name_page import DeyeGraphsGraphNamePage
-from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from common.utils.env_utils import EnvUtils
+from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
+from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_graph_name_page import DeyeGraphsGraphNamePage
+from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_group_page import DeyeGraphsGroupPage
+from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_inverter_page import DeyeGraphsInverterPage
+from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_main_page import DeyeGraphsMainPage
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
 class TelebotMenuGraphs(TelebotMenuItemHandlerAsync):
   def __init__(

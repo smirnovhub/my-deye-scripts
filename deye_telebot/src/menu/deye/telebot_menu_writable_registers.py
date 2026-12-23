@@ -6,21 +6,21 @@ from telebot.async_telebot import AsyncTeleBot
 from typing import Any, List, Optional
 from datetime import datetime
 
-from deye_telebot.src.telebot_utils import TelebotUtils
-from deye_telebot.src.telebot_fake_message import TelebotFakeMessage
-from deye_telebot.src.telebot_constants import TelebotConstants
-from deye_telebot.src.telebot_async_step_manager import TelebotAsyncStepManager
-from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
-from deye_telebot.src.choices.telebot_user_choices import UserChoices
-from deye_telebot.src.choices.telebot_command_choice import CommandChoice
-from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
-from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
-from deye.src.registers.deye_registers import DeyeRegisters
-from deye.src.registers.deye_register import DeyeRegister
-from deye.src.registers.deye_custom_single_registers import DeyeCustomSingleRegisters
 from common.exceptions.deye_exceptions import DeyeValueException
+from deye.src.registers.deye_custom_single_registers import DeyeCustomSingleRegisters
+from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
+from deye_telebot.src.choices.telebot_command_choice import CommandChoice
+from deye_telebot.src.choices.telebot_user_choices import UserChoices
+from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.telebot_async_step_manager import TelebotAsyncStepManager
+from deye_telebot.src.telebot_constants import TelebotConstants
+from deye_telebot.src.telebot_fake_message import TelebotFakeMessage
+from deye_telebot.src.telebot_utils import TelebotUtils
 
 class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   def __init__(

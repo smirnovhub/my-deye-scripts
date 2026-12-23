@@ -10,11 +10,11 @@ from datetime import timedelta
 current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
 
-from deye_graph_generator.src.graph_generator_config import GraphGeneratorConfig
-from deye_graph_generator.graph_generator import GraphGenerator
-from common.utils.log_utils import LogUtils
-from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.async_ticker import AsyncTicker
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.log_utils import LogUtils
+from deye_graph_generator.graph_generator import GraphGenerator
+from deye_graph_generator.src.graph_generator_config import GraphGeneratorConfig
 
 config = GraphGeneratorConfig()
 

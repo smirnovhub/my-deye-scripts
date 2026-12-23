@@ -4,14 +4,14 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List, Type
 
-from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.registers.deye_registers import DeyeRegisters
-from deye_telebot.src.telebot_constants import TelebotConstants
-from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
-from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_telebot.src.choices.telebot_command_choice import CommandChoice
+from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
+from deye_telebot.src.telebot_constants import TelebotConstants
 
 class TelebotMenuAllBase(TelebotMenuItemHandlerAsync):
   def __init__(

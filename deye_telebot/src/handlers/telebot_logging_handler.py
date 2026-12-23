@@ -9,11 +9,11 @@ from telebot.asyncio_handler_backends import BaseMiddleware
 from typing import Optional, cast
 from datetime import datetime
 
-from deye_telebot.src.users.telebot_users import TelebotUsers
-from deye_telebot.src.telebot_utils import TelebotUtils
-from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
-from deye.src.utils.deye_utils import DeyeUtils
 from common.locker.deye_file_lock import DeyeFileLock
+from deye.src.utils.deye_utils import DeyeUtils
+from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
+from deye_telebot.src.telebot_utils import TelebotUtils
+from deye_telebot.src.users.telebot_users import TelebotUsers
 
 class TelebotLoggingMiddleware(BaseMiddleware):
   """Middleware to log incoming messages and callback queries."""

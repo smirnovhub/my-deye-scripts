@@ -1,9 +1,9 @@
 from typing import Dict, List
 
-from deye_web.src.deye_web_section import DeyeWebSection
-from deye_web.src.deye_web_color import DeyeWebColor
-from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_register import DeyeRegister
+from deye.src.registers.deye_registers import DeyeRegisters
+from deye_web.src.deye_web_color import DeyeWebColor
+from deye_web.src.deye_web_section import DeyeWebSection
 
 class DeyeWebConstants:
   default_open_tab = DeyeWebSection.info

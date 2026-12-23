@@ -2,11 +2,11 @@ from pathlib import Path
 
 from typing import Any, List, Dict
 
-from deye_web.src.deye_web_utils import DeyeWebUtils
-from deye_web.src.deye_web_section import DeyeWebSection
-from deye_web.src.deye_web_constants import DeyeWebConstants
-from deye_web.src.back.processors.deye_web_base_command_processor import DeyeWebBaseCommandProcessor
 from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
+from deye_web.src.back.processors.deye_web_base_command_processor import DeyeWebBaseCommandProcessor
+from deye_web.src.deye_web_constants import DeyeWebConstants
+from deye_web.src.deye_web_section import DeyeWebSection
+from deye_web.src.deye_web_utils import DeyeWebUtils
 
 class DeyeWebInstallIosProfileCommandProcessor(DeyeWebBaseCommandProcessor):
   def __init__(self):

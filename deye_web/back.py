@@ -14,10 +14,10 @@ from modules.common_modules import setup_modules
 
 setup_modules()
 
-from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
-from common.utils.log_utils import LogUtils
-from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.env_utils import EnvUtils
+from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
+from common.utils.log_utils import LogUtils
+from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
 
 # import logging
 # from deye.src.utils.deye_utils import DeyeUtils
