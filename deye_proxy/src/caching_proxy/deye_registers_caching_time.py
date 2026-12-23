@@ -3,7 +3,7 @@ from datetime import timedelta
 from dataclasses import dataclass
 
 from deye.src.registers.deye_registers import DeyeRegisters
-from deye_proxy.src.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
 
 # Define register caching metadata class
 @dataclass

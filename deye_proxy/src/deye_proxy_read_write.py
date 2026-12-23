@@ -4,27 +4,19 @@ Deye TCP Proxy Server
 Author: Dmitry Smirnov
 https://github.com/smirnovhub
 
-This module provides a thread-safe, exclusive-access proxy for communicating with
-Solarman V5 data loggers (found in Deye, Sunsynk, and other inverters).
-
-The proxy solves the "single-connection" limitation of the hardware by queuing
-multiple client requests and ensuring only one session is active at a time
-using a global threading lock.
+Thread-safe TCP proxy for serializing access to Solarman V5 data loggers
+(Deye, Sunsynk, and compatible inverters) that only support a single active
+connection at a time.
 
 Architecture:
-    - Main thread listens for incoming TCP connections (e.g., from Home Assistant).
-    - Each client is handled in a separate 'ProxyMainThread'.
-    - A global 'logger_lock' ensures serialized access to the physical logger.
-    - Bi-directional data transfer is managed by two dedicated full-duplex threads.
-    - Strict timeouts and 'half-close' (TCP shutdown) patterns are used to
-      ensure the logger is released promptly.
-
-Usage:
-    Run the script with the required environment variables.
-    The proxy will listen on 0.0.0.0:8899 by default.
-
-    Example:
-        $ LOGGER_HOST=1.2.3.4 python3 deyeproxy.py
+  - Main loop listens for incoming TCP connections and handles termination
+    signals (SIGTERM, SIGINT).
+  - Client sessions run in separate daemon threads and wait for an instance-level
+    lock before opening a bridge to the logger.
+  - Two directional daemon threads forward traffic between the client and
+    logger sockets with per-direction idle timeouts.
+  - EOF uses a half-close (SHUT_WR) on the peer socket, while exceeding the
+    session timeout shuts down both sockets (SHUT_RDWR) before cleanup.
 """
 import sys
 import time
@@ -36,7 +28,7 @@ import threading
 
 from typing import Tuple, Optional
 
-from deye_proxy.src.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
 from common.utils.log_utils import LogUtils
 from common.utils.common_utils import CommonUtils
 
@@ -304,7 +296,6 @@ class SolarmanReadWriteProxy:
     self._logger.info(f"Client idle timeout : {self._config.CLIENT_IDLE_TIMEOUT:g}s")
     self._logger.info(f"Logger idle timeout : {self._config.LOGGER_IDLE_TIMEOUT:g}s")
     self._logger.info(f"Session timeout     : {self._config.SESSION_TIMEOUT:g}s")
-    self._logger.info(f"Read only           : {self._config.READ_ONLY}")
     self._logger.info(f"Log level           : {log_level_name}")
     self._logger.info("----------------------------------")
 

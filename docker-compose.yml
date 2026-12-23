@@ -367,6 +367,7 @@ services:
     build:
       context: .
       dockerfile: deye_proxy/Dockerfile
+      target: read_write_deye_proxy
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
     depends_on:
@@ -379,7 +380,7 @@ services:
       LOGGER_HOST: ${DEYE_MASTER_LOGGER_HOST}
       LOGGER_PORT: ${DEYE_MASTER_LOGGER_PORT:-8899}
       PROXY_PORT: 8899
-      MAX_CONCURRENT_CONNECTIONS: 10
+      MAX_CONCURRENT_CONNECTIONS: 15
       CONNECT_TIMEOUT: 5
       DATA_TIMEOUT: 10
       LOG_LEVEL: INFO
@@ -401,6 +402,7 @@ services:
     build:
       context: .
       dockerfile: deye_proxy/Dockerfile
+      target: read_write_deye_proxy
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
     depends_on:
@@ -413,7 +415,7 @@ services:
       LOGGER_HOST: ${DEYE_SLAVE1_LOGGER_HOST:-}
       LOGGER_PORT: ${DEYE_SLAVE1_LOGGER_PORT:-8899}
       PROXY_PORT: 8899
-      MAX_CONCURRENT_CONNECTIONS: 10
+      MAX_CONCURRENT_CONNECTIONS: 15
       CONNECT_TIMEOUT: 5
       DATA_TIMEOUT: 10
       LOG_LEVEL: INFO
@@ -435,6 +437,7 @@ services:
     build:
       context: .
       dockerfile: deye_proxy/Dockerfile
+      target: read_write_deye_proxy
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
     depends_on:
@@ -447,7 +450,7 @@ services:
       LOGGER_HOST: ${DEYE_SLAVE2_LOGGER_HOST:-}
       LOGGER_PORT: ${DEYE_SLAVE2_LOGGER_PORT:-8899}
       PROXY_PORT: 8899
-      MAX_CONCURRENT_CONNECTIONS: 10
+      MAX_CONCURRENT_CONNECTIONS: 15
       CONNECT_TIMEOUT: 5
       DATA_TIMEOUT: 10
       LOG_LEVEL: INFO
@@ -469,6 +472,7 @@ services:
     build:
       context: .
       dockerfile: deye_proxy/Dockerfile
+      target: read_write_deye_proxy
       args:
         PYTHON_VERSION: ${PYTHON_VERSION}
     depends_on:
@@ -481,7 +485,7 @@ services:
       LOGGER_HOST: ${DEYE_SLAVE3_LOGGER_HOST:-}
       LOGGER_PORT: ${DEYE_SLAVE3_LOGGER_PORT:-8899}
       PROXY_PORT: 8899
-      MAX_CONCURRENT_CONNECTIONS: 10
+      MAX_CONCURRENT_CONNECTIONS: 15
       CONNECT_TIMEOUT: 5
       DATA_TIMEOUT: 10
       LOG_LEVEL: INFO

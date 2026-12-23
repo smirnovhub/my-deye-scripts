@@ -41,7 +41,6 @@ class DeyeProxyConfig:
     # ensure the logger resource is eventually released.
     self._session_timeout = EnvVar("SESSION_TIMEOUT", "10", "Maximum duration for session")
 
-    self._read_only = EnvVar("READ_ONLY", "FALSE", "Is proxy in read-only mode (TRUE/FALSE)")
     self._logger_serial = EnvVar("LOGGER_SERIAL", "0",
                                  "Real logger serial number to call from real inverter in read-only mode (optional)")
     self._logger_fake_serial = EnvVar(
@@ -66,7 +65,6 @@ class DeyeProxyConfig:
       self._client_idle_timeout,
       self._logger_idle_timeout,
       self._session_timeout,
-      self._read_only,
       self._logger_serial,
       self._logger_fake_serial,
       self._cache_update_interval,
@@ -127,10 +125,6 @@ class DeyeProxyConfig:
   @property
   def SESSION_TIMEOUT(self) -> float:
     return self._session_timeout.as_float()
-
-  @property
-  def READ_ONLY(self) -> bool:
-    return self._read_only.value.lower() == "true"
 
   @property
   def CACHE_UPDATE_INTERVAL(self) -> int:

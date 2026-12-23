@@ -7,10 +7,10 @@ from pysolarmanv5 import PySolarmanV5Async
 
 from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
 from deye.src.registers.deye_registers import DeyeRegisters
-from deye_proxy.src.deye_virtual_registers import DeyeVirtualRegisterProvider
-from deye_proxy.src.deye_registers_caching_time import DeyeRegistersCachingTimeHolder
-from deye_proxy.src.deye_register_type_enum import DeyeRegisterType
-from deye_proxy.src.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.caching_proxy.deye_virtual_registers import DeyeVirtualRegisterProvider
+from deye_proxy.src.caching_proxy.deye_registers_caching_time import DeyeRegistersCachingTimeHolder
+from deye_proxy.src.caching_proxy.deye_register_type_enum import DeyeRegisterType
 
 class DeyeRegistersCache:
   def __init__(
@@ -58,8 +58,8 @@ class DeyeRegistersCache:
       quantity = len(values)
 
       addresses_str = ", ".join(str(addr) for addr in range(start_address, start_address + quantity))
-      self._log.info(f"{client_ip}:{client_port} Update virtual {self._register_type.name.lower()} "
-                     f"registers ({virtual_register.__class__.__name__}): {addresses_str}")
+      self._log.info(f"{client_ip}:{client_port} Update virtual {self._register_type.description} "
+                     f"({virtual_register.__class__.__name__}): {addresses_str}")
 
       for i, val in enumerate(values):
         address = start_address + i
@@ -121,7 +121,7 @@ class DeyeRegistersCache:
     junk_percentage = (junk_count / total_fetched_count * 100) if total_fetched_count > 0 else 0.0
 
     # Log register summary and efficiency metrics
-    self._log.info(f"{self._register_type.name} registers fetch summary: "
+    self._log.info(f"{self._register_type.description.capitalize()} fetch summary: "
                    f"{requested_count} requested, {total_fetched_count} total read, "
                    f"junk: {junk_count} ({junk_percentage:.0f}%)")
 
@@ -131,12 +131,14 @@ class DeyeRegistersCache:
     # Acquire client lock for the entire polling sequence
     async with self._logger_client_lock:
       if not self._registers_cache:
+        self._log.info(f"{self._register_type.description.capitalize()}: nothing to update")
         return
 
       # Purge cache items that have not been accessed for more than purge timeout
       self._purge_inactive_registers()
 
       if not self._registers_cache:
+        self._log.info(f"{self._register_type.description.capitalize()}: nothing to update after purge")
         return
 
       now = time.monotonic()
@@ -152,11 +154,12 @@ class DeyeRegistersCache:
           cache_snapshot[addr] = data
 
       if not cache_snapshot:
+        self._log.info(f"{self._register_type.description.capitalize()}: cache snapshot is empty")
         return
 
       # Output all expired addresses from cache snapshot at once
       expired_str = ", ".join(str(addr) for addr in sorted(cache_snapshot.keys()))
-      self._log.info(f"Expired {self._register_type.name.lower()} registers: {expired_str}")
+      self._log.info(f"Expired {self._register_type.description}: {expired_str}")
 
       groups = self._get_register_groups(cache_snapshot)
 
@@ -167,12 +170,12 @@ class DeyeRegistersCache:
         quantity_to_read = block_end - start_address
 
         addresses_str = ", ".join(str(addr) for addr in range(start_address, start_address + quantity_to_read))
-        self._log.info(f"Update {self._register_type.name.lower()} registers from inverter: {addresses_str}")
+        self._log.info(f"Update {self._register_type.description} from inverter: {addresses_str}")
 
         try:
           values = await self._fetch_registers_from_inverter(start_address, quantity_to_read)
         except Exception as e:
-          self._log.error(f"Failed to read {self._register_type.name.lower()} group starting at {start_address}: {e}")
+          self._log.error(f"Failed to read {self._register_type.description} group starting at {start_address}: {e}")
           continue
 
         for i, value in enumerate(values):
@@ -204,7 +207,7 @@ class DeyeRegistersCache:
 
     if inactive_addresses:
       addresses_str = ", ".join(str(addr) for addr in sorted(inactive_addresses))
-      self._log.info(f"Purge inactive {self._register_type.name.lower()} registers: {addresses_str}")
+      self._log.info(f"Purge inactive {self._register_type.description}: {addresses_str}")
 
       for address in inactive_addresses:
         del self._registers_cache[address]
@@ -217,8 +220,8 @@ class DeyeRegistersCache:
     client_port: int,
   ) -> List[int]:
     addresses_str = ", ".join(str(addr) for addr in range(start_address, start_address + quantity))
-    self._log.info(f"{client_ip}:{client_port} Read {self._register_type.name.lower()} "
-                   f"registers: {addresses_str}")
+    self._log.info(f"{client_ip}:{client_port} Read {self._register_type.description}: "
+                   f"{addresses_str}")
 
     # Update virtual registers locally before retrieving from cache
     self._update_virtual_registers(
@@ -249,8 +252,8 @@ class DeyeRegistersCache:
 
           if missing:
             missing_str = ", ".join(str(addr) for addr in range(start_address, start_address + quantity))
-            self._log.warning(f"{client_ip}:{client_port} Fetching missing {self._register_type.name.lower()} "
-                              f"registers from inverter: {missing_str}")
+            self._log.warning(f"{client_ip}:{client_port} Fetching missing {self._register_type.description} "
+                              f"from inverter: {missing_str}")
 
             fetched_values = await self._fetch_registers_from_inverter(start_address, quantity)
 
@@ -274,8 +277,8 @@ class DeyeRegistersCache:
               )
 
       except Exception as e:
-        self._log.error(f"Failed to fetch missing {self._register_type.name.lower()} "
-                        f"registers starting at {start_address}: {e}")
+        self._log.error(f"Failed to fetch missing {self._register_type.description} "
+                        f"starting at {start_address}: {e}")
 
     # Retrieve values from cache and recreate object with updated last access timestamp
     values: List[int] = []
@@ -306,9 +309,9 @@ class DeyeRegistersCache:
       try:
         await self._logger_client.connect()
         try:
-          if self._register_type == DeyeRegisterType.Holding:
+          if self._register_type == DeyeRegisterType.holding:
             return await self._logger_client.read_holding_registers(start_address, quantity)
-          elif self._register_type == DeyeRegisterType.Input:
+          elif self._register_type == DeyeRegisterType.input:
             return await self._logger_client.read_input_registers(start_address, quantity)
           else:
             raise ValueError(f"Unsupported register type: {self._register_type}")
@@ -316,8 +319,8 @@ class DeyeRegistersCache:
           try:
             await self._logger_client.disconnect()
           except Exception as e:
-            self._log.error(f"Error disconnecting from logger after fetching {self._register_type.name.lower()} "
-                            f"registers starting at {start_address}: {e}")
+            self._log.error(f"Error disconnecting from logger after fetching {self._register_type.description} "
+                            f"starting at {start_address}: {e}")
       except Exception as e:
         if isinstance(e, ValueError):
           raise
@@ -329,7 +332,7 @@ class DeyeRegistersCache:
 
         current_retry = attempt + 1
 
-        self._log.warning(f"Failed to fetch {quantity} {self._register_type.name.lower()} registers "
+        self._log.warning(f"Failed to fetch {quantity} {self._register_type.description} "
                           f"starting at {start_address} ({e}). Retrying attempt {current_retry}/{max_retries}...")
 
         await asyncio.sleep(retry_delay_sec)
@@ -337,5 +340,5 @@ class DeyeRegistersCache:
     if last_exception is not None:
       raise last_exception
 
-    raise RuntimeError(f"Failed to fetch {quantity} {self._register_type.name.lower()} registers "
+    raise RuntimeError(f"Failed to fetch {quantity} {self._register_type.description} "
                        f"starting at {start_address} after {max_retries + 1} attempts")
