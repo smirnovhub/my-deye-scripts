@@ -41,8 +41,6 @@ class TelebotMenuItem(Enum):
 
   unknown_command_echo = ('', '')
 
-  unknown = ('', '')
-
   @property
   def command(self) -> str:
     return self._command

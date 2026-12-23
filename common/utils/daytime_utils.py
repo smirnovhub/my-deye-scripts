@@ -1,6 +1,7 @@
-from suntime import Sun
 from typing import Optional
 from datetime import datetime, timedelta
+
+from suntime import Sun
 
 class DayTimeUtils:
   """
