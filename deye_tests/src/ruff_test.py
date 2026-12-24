@@ -26,9 +26,9 @@ IGNORE_CODES = [
   "PIE790", # Unnecessary `pass` statement
   "PLR2044", # Line with empty comment
   "PLW1510", # `subprocess.run` without explicit `check` argument
-  "RUF009", # Do not perform function call `datetime.min.replace` in dataclass defaults
   "RUF010", # Use explicit conversion flag
   "RUF012", # Mutable default value for class attribute
+  "S110", # `try`-`except`-`pass` detected, consider logging the exception
   "SIM102", # Use a single `if` statement instead of nested `if` statements
   "SIM114", # Combine `if` branches using logical `or` operator
   "SIM115", # Use a context manager for opening files
@@ -37,7 +37,6 @@ IGNORE_CODES = [
   "UP035", # `typing.Dict` is deprecated, use `dict` instead
   "UP041", # Replace aliased errors with `TimeoutError`
   "UP045", # Use `X | None` for type annotations
-  "S110", # `try`-`except`-`pass` detected, consider logging the exception
 ]
 
 def main() -> None:
