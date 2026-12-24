@@ -137,8 +137,8 @@ class EcoflowDeviceAggregatorV2Async:
 
     try:
       await self._interactor.set_power(device, power)
-    except Exception as e:
-      self._logger.error(f"{self._name}: failed to set power for {device.name} ({device.serial}): {e}")
+    except Exception:
+      self._logger.exception(f"{self._name}: failed to set power for {device.name} ({device.serial})")
       return
 
     if self._verbose:

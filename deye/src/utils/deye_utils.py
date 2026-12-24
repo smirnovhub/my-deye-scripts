@@ -67,7 +67,7 @@ class DeyeUtils:
     elif isinstance(val, int):
       return struct.pack('>h', val)
     else:
-      raise DeyeValueException(f'to_bytes(): not int / List[int]: {str(val)}')
+      raise DeyeValueException(f'to_bytes(): not int / List[int]: {val!s}')
 
   # Convert PDU integer(s) to byte(s)
   # Needed for registers marked with Wh/Wh_high/Wh_low in the Modbus documentation
@@ -78,7 +78,7 @@ class DeyeUtils:
     elif isinstance(val, int):
       return struct.pack('>H', val)
     else:
-      raise DeyeValueException(f'to_unsigned_bytes(): not int / List[int]: {str(val)}')
+      raise DeyeValueException(f'to_unsigned_bytes(): not int / List[int]: {val!s}')
 
   # Convert a sequence of integers (Year, Month, Date, Hour, Minute, Second)
   # to 3 bytes tuple suitable for writing though pysolarman
@@ -251,7 +251,7 @@ class DeyeUtils:
     except Exception as e:
       logger = logging.getLogger()
       # Log with the original exception context
-      logger.error(f"{message}: {str(exception)}", exc_info = exception)
+      logger.exception(message)
       return e
 
   @staticmethod

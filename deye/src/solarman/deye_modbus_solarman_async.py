@@ -57,9 +57,9 @@ class DeyeModbusSolarmanAsync:
     if self._modbus is not None:
       try:
         await self._modbus.disconnect()
-      except Exception as e:
+      except Exception:
         if self._verbose:
-          self._log.error(f'{self._logger.name}: error while disconnecting from inverter: {e}')
+          self._log.exception(f'{self._logger.name}: error while disconnecting from inverter')
         raise
       finally:
         self._modbus = None

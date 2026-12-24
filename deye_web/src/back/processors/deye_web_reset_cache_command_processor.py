@@ -37,7 +37,7 @@ class DeyeWebResetCacheCommandProcessor(DeyeWebBaseCommandProcessor):
     try:
       await holder.reset_cache()
     except Exception as e:
-      result[id] = f'<p style="color: red;">{str(e)}</p>'
+      result[id] = f'<p style="color: red;">{e}</p>'
       result['need_reload'] = 'false'
     finally:
       holder.disconnect()

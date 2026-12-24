@@ -129,7 +129,7 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
       # Just validate sizes
       data.check_bounds()
     except Exception as e:
-      self.error(f'read(): {str(e)}')
+      self.error(f'read(): {e}')
 
     return data
 
@@ -143,7 +143,7 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
       value.check_soc(min_soc = self.min_soc)
       value.check_time()
     except Exception as e:
-      self.error(f'write(): {str(e)}')
+      self.error(f'write(): {e}')
 
     # for chagres some strange bit2 is set:
     # bit0 - grid charge

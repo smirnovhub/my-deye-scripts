@@ -145,8 +145,8 @@ class DeyeRegistersRemoteCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
       )
 
       return rate
-    except Exception as e:
-      self._logger.error("%s: error getting global cache hit rate: %s", self._name, e, exc_info = True)
+    except Exception:
+      self._logger.exception(f"{self._name}: error getting global cache hit rate")
       raise
 
   async def update_cache_hit_rate(
@@ -179,8 +179,8 @@ class DeyeRegistersRemoteCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
       )
 
       return rate
-    except Exception as e:
-      self._logger.error("%s: error updating global cache hit rate: %s", self._name, e, exc_info = True)
+    except Exception:
+      self._logger.exception(f"{self._name}: error updating global cache hit rate")
       raise
 
   async def reset_cache_hit_rate(self) -> None:
@@ -195,5 +195,5 @@ class DeyeRegistersRemoteCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
         else:
           response.raise_for_status()
           self._logger.info(f'{self._name} global cache hit rate reset successful')
-    except Exception as e:
-      self._logger.error("%s: error resetting global cache hit rate: %s", self._name, e, exc_info = True)
+    except Exception:
+      self._logger.exception(f"{self._name}: error resetting global cache hit rate")

@@ -124,8 +124,8 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
         got_from_cache = got_from_cache,
         got_from_inverter = got_from_inverter,
       )
-    except Exception as e:
-      self._log.error(f"Failed to update cache hit rate: {e}", exc_info = True)
+    except Exception:
+      self._log.exception("Failed to update cache hit rate")
 
   async def _read_from_inverter(
     self,

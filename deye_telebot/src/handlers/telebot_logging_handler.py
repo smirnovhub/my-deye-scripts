@@ -82,7 +82,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
     self._log_event(
       user = call.from_user,
       event_type = 'press_button',
-      content = f'text = {repr(button_text)}, data = {repr(call.data)}',
+      content = f'text = {button_text!r}, data = {call.data!r}',
     )
 
   def _log_event(

@@ -95,7 +95,7 @@ async def handle_front_requests():
     except Exception as e:
       logger.error(traceback.format_exc())
       return HTMLResponse(
-        content = f"<h1>Frontend Error</h1><pre>{str(e)}\n{traceback.format_exc()}</pre>",
+        content = f"<h1>Frontend Error</h1><pre>{e}\n{traceback.format_exc()}</pre>",
         headers = headers,
         status_code = status.HTTP_500_INTERNAL_SERVER_ERROR,
       )

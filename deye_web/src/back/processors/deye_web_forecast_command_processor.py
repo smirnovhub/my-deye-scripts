@@ -98,7 +98,7 @@ class DeyeWebForecastCommandProcessor(DeyeWebBaseCommandProcessor):
           <table class="{style_id3}">
             <tr>
               <td class="{style_id1} {style_id2}">
-                {str(e)}
+                {e}
               </td>
             </tr>
           </tdble>

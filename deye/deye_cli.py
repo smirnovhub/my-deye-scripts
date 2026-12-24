@@ -135,11 +135,11 @@ async def main(args_list: Optional[List[str]] = None) -> None:
       process_parameters = perf_counter() - current
       current = perf_counter()
   except DeyeKnownException as e:
-    print(f'{os.path.basename(__file__)}: An exception occurred: {str(e)}')
+    print(f'{os.path.basename(__file__)}: An exception occurred: {e}')
     sys.exit(1)
   except Exception as e:
     callstack = traceback.format_exc()
-    print(f'{os.path.basename(__file__)}: An exception occurred: {str(e)}\n{callstack}')
+    print(f'{os.path.basename(__file__)}: An exception occurred: {e}\n{callstack}')
     sys.exit(1)
   finally:
     processor.disconnect()

@@ -20,13 +20,11 @@ EXCLUDE_DIRS = [
 IGNORE_CODES = [
   "ASYNC230", # Async functions should not open files with blocking methods like `open`
   "BLE001", # Do not catch blind exception: `Exception`
-  "G201", # Logging `.exception(...)` should be used instead of `.error(..., exc_info=True)`
   "I001", # Import block is un-sorted or un-formatted
   "LOG015", # `warning()` call on root logger
   "PIE790", # Unnecessary `pass` statement
   "PLR2044", # Line with empty comment
   "PLW1510", # `subprocess.run` without explicit `check` argument
-  "RUF010", # Use explicit conversion flag
   "RUF012", # Mutable default value for class attribute
   "S110", # `try`-`except`-`pass` detected, consider logging the exception
   "SIM102", # Use a single `if` statement instead of nested `if` statements
