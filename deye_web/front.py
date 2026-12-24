@@ -34,7 +34,7 @@ async def main():
       html = await builder.get_front_html()
       print(html)
     except Exception as e:
-      logger.error(traceback.format_exc())
+      logger.exception("Frontend error")
       print(f"<h1>Frontend Error</h1><pre>{e}\n{traceback.format_exc()}</pre>")
   else:
     # Get all errors as a formatted string

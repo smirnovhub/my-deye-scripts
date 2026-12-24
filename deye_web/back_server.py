@@ -93,7 +93,7 @@ async def handle_front_requests():
         status_code = status.HTTP_200_OK,
       )
     except Exception as e:
-      logger.error(traceback.format_exc())
+      logger.exception("Frontend error")
       return HTMLResponse(
         content = f"<h1>Frontend Error</h1><pre>{e}\n{traceback.format_exc()}</pre>",
         headers = headers,
@@ -119,7 +119,7 @@ async def handle_back_requests(json_data: Dict[str, Any]):
   try:
     return await processor.get_params(json_data = json_data, logger = logger)
   except Exception as e:
-    logger.error(traceback.format_exc())
+    logger.exception("Backend error")
     known_exception_class = dependency_provider.known_exception
     utils_class = dependency_provider.utils
 

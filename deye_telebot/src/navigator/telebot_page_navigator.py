@@ -109,8 +109,8 @@ class TelebotPageNavigator:
       if old_nav and old_nav != self:
         try:
           await old_nav.stop()
-        except Exception as e:
-          self._logger.error(f"Error stopping previous navigator for chat {chat_id}: {e}")
+        except Exception:
+          self._logger.exception(f"Error stopping previous navigator for chat {chat_id}")
 
       TelebotPageNavigator._instances[chat_id] = self
 
@@ -125,7 +125,7 @@ class TelebotPageNavigator:
         page.clear_buttons()
         page.create_buttons()
       except Exception:
-        self._logger.error(traceback.format_exc())
+        self._logger.exception("Navigation start error")
         raise
 
       keyboard = TelebotUtils.get_keyboard_for_buttons(
@@ -180,13 +180,13 @@ class TelebotPageNavigator:
       try:
         await page.on_navigate(navigator = self, **kwargs)
       except Exception as e:
-        self._logger.error(traceback.format_exc())
+        self._logger.exception("Navigate error")
         await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
       try:
         await self.update()
       except Exception as e:
-        self._logger.error(traceback.format_exc())
+        self._logger.exception("Navigate error")
         await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
   async def update(self) -> None:
@@ -200,7 +200,7 @@ class TelebotPageNavigator:
       try:
         await self._current_page.update()
       except Exception as e:
-        self._logger.error(traceback.format_exc())
+        self._logger.exception("Update error")
         await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
       self._current_page.clear_buttons()
@@ -208,7 +208,7 @@ class TelebotPageNavigator:
       try:
         self._current_page.create_buttons()
       except Exception as e:
-        self._logger.error(traceback.format_exc())
+        self._logger.exception("Update error")
         await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
       keyboard = TelebotUtils.get_keyboard_for_buttons(
@@ -253,7 +253,7 @@ class TelebotPageNavigator:
       except asyncio.CancelledError:
         raise
       except Exception as e:
-        self._logger.error(traceback.format_exc())
+        self._logger.exception("Delayed task error")
         await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
     task = asyncio.create_task(delayed_task_wrapper())
@@ -302,15 +302,14 @@ class TelebotPageNavigator:
               try:
                 data = json.loads(raw_message)
                 await self._handle_server_update(data)
-              except json.JSONDecodeError as e:
-                self._logger.error(f"Error parsing websocket update json: {e}")
-                pass
-              except Exception as ee:
-                self._logger.error(f"Error handling websocket update: {ee}")
+              except json.JSONDecodeError:
+                self._logger.exception("Error parsing websocket update json")
+              except Exception:
+                self._logger.exception("Error handling websocket update")
         except asyncio.CancelledError:
           raise
-        except Exception as e:
-          self._logger.error(f"WebSocket client error: {e}")
+        except Exception:
+          self._logger.exception("WebSocket client error")
           await asyncio.sleep(5)
 
     task = asyncio.create_task(instance_listener_worker())
@@ -343,7 +342,7 @@ class TelebotPageNavigator:
         except asyncio.CancelledError:
           raise
         except Exception as e:
-          self._logger.error(traceback.format_exc())
+          self._logger.exception("Auto update error")
           await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
     task = asyncio.create_task(auto_update_worker())
@@ -359,7 +358,7 @@ class TelebotPageNavigator:
     try:
       return page.text if page.text else "Untitled"
     except Exception as e:
-      self._logger.error(traceback.format_exc())
+      self._logger.exception("Get page text error")
       return TelebotUtils.escape_html(str(e))
 
   async def _resend(self, text: str) -> telebot.types.Message:
@@ -497,7 +496,7 @@ class TelebotPageNavigator:
           button_id = button_id,
         )
       except Exception as e:
-        self._logger.error(traceback.format_exc())
+        self._logger.exception("Handle callback error")
         await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
   async def _on_command_button_clicked(self, command: str) -> None:
@@ -573,7 +572,7 @@ class TelebotPageNavigator:
             await current_page.on_user_input(self, message.text)
 
         except Exception as e:
-          self._logger.error(traceback.format_exc())
+          self._logger.exception("Next ster handler error")
           await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
   async def _handle_message_error(self, e: Exception) -> None:

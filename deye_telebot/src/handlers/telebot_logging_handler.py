@@ -30,8 +30,8 @@ class TelebotLoggingMiddleware(BaseMiddleware):
         self._handler.log_message_event(message)
       elif isinstance(message, telebot.types.CallbackQuery):
         self._handler.log_callback_event(message)
-    except Exception as e:
-      logging.error("Error while writing log", exc_info = e)
+    except Exception:
+      logging.exception("Error while writing log")
 
     # Calculate execution time in milliseconds
     elapsed_ms = time.perf_counter() - start_time
