@@ -195,7 +195,7 @@ class TelebotBaseTestModule:
         if total_retry_time - last_print_time > 1:
           last_print_time = total_retry_time
           self._log.error(f"Call to '{class_name}{func_name}' failed: '{e}'. "
-                         f"Retrying attempt {retry_attempt}...")
+                          f"Retrying attempt {retry_attempt}...")
         retry_attempt += 1
         total_retry_time += retry_delay_sec
         if retry_delay_sec < 0.5:
