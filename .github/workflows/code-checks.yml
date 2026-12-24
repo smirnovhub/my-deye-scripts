@@ -47,6 +47,10 @@ jobs:
         run: |
           python -u deye_tests/src/mypy_test.py
 
+      - name: Run ruff checks
+        run: |
+          python -u deye_tests/src/ruff_test.py
+
       - name: Run pyright checks
         run: |
           python -u deye_tests/src/pyright_checks.py
