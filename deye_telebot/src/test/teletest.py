@@ -85,7 +85,7 @@ class TeleTest:
         info = (f'(name = {module._name}, command = {module._command}, '
                 f'register_creator = {type(module._register_creator(module._name)).__name__})')
       msg = f'An exception occurred while running {type(module).__name__}{info}: {TelebotUtils.escape_html(str(e))}'
-      self._log.info(msg)
+      self._log.error(msg)
       await asyncio.sleep(1)
       await TelegramAsync.send_private_telegram_message(
         f'{CommonUtils.large_red_circle_emoji} '

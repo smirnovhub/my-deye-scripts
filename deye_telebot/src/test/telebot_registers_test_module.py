@@ -107,7 +107,7 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
       if self._bot.is_messages_contains(info):
         self._log.info(f'{info} - OK')
       else:
-        self._log.info(f'{info} - FAILED')
+        self._log.error(f'{info} - FAILED')
         found = False
 
     if not found:
