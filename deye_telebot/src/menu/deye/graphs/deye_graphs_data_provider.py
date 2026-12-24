@@ -97,7 +97,7 @@ class DeyeGraphsDataProvider:
       data = await response.json()
 
     if not isinstance(data, dict):
-      raise RuntimeError(f"Graphs server {self._server_url} returned wrong json type")
+      raise TypeError(f"Graphs server {self._server_url} returned wrong json type")
 
     if 'dates' not in data:
       raise RuntimeError("No field 'dates' in graphs server response")

@@ -158,7 +158,7 @@ class DeyeStorageManager:
           loaded_data = json.load(f)
 
           if not isinstance(loaded_data, dict):
-            raise ValueError("Invalid storage format")
+            raise TypeError("Invalid storage format")
 
           self._storage.update(loaded_data)
           self._logger.info(f"Restored {len(loaded_data)} keys from {filename}")
@@ -274,7 +274,7 @@ class DeyeStorageManager:
       "last_update_by": request_client.host if request_client else "unknown",
     }
 
-  def _clean_num(self, v: Union[float, int]) -> Union[float, int]:
+  def _clean_num(self, v: float) -> Union[float, int]:
     """
     Normalizes a float value by rounding and type conversion.
 

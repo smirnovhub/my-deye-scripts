@@ -111,13 +111,13 @@ class TestableTelebot(AsyncTeleBot):
   # Just for logging
   async def process_new_messages(self, new_messages: List[telebot.types.Message], *args, **kwargs):
     for message in new_messages:
-      self._log.info(f'[process_new_messages] {self.get_args(json = message.json, *args, **kwargs)}')
+      self._log.info(f'[process_new_messages] {self.get_args(*args, json = message.json, **kwargs)}')
     await super().process_new_messages(new_messages)
 
   # Just for logging
   async def process_new_callback_query(self, new_callback_queries: List[telebot.types.CallbackQuery], *args, **kwargs):
     for callback_query in new_callback_queries:
-      self._log.info(f'[process_new_callback_query] {self.get_args(data = callback_query.data, *args, **kwargs)}')
+      self._log.info(f'[process_new_callback_query] {self.get_args(*args, data = callback_query.data, **kwargs)}')
     await super().process_new_callback_query(new_callback_queries)
 
   async def send_message(
@@ -130,7 +130,7 @@ class TestableTelebot(AsyncTeleBot):
     if chat_id is None:
       raise ValueError("chat_id is None")
 
-    self._log.info(f'[send_message] {self.get_args(chat_id = chat_id, text = text, *args, **kwargs)}')
+    self._log.info(f'[send_message] {self.get_args( *args,chat_id = chat_id, text = text, **kwargs)}')
 
     reply_markup = kwargs.get("reply_markup")
     reply_markup = reply_markup if isinstance(reply_markup, telebot.types.InlineKeyboardMarkup) else None

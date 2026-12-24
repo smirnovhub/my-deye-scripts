@@ -104,14 +104,6 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
         minute = int(time_value[-2:]),
       ))
 
-    powers: List[int] = []
-    for power in powers_data:
-      powers.append(power)
-
-    socs: List[int] = []
-    for soc in socs_data:
-      socs.append(soc)
-
     weeks = [
       TimeOfUseWeek(
         enabled = bool(week_data & (1 << 0)),
@@ -128,8 +120,8 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
     data = TimeOfUseData(
       charges = TimeOfUseCharges(charges),
       times = TimeOfUseTimes(times),
-      powers = TimeOfUsePowers(powers),
-      socs = TimeOfUseSocs(socs),
+      powers = TimeOfUsePowers(powers_data),
+      socs = TimeOfUseSocs(socs_data),
       weeks = TimeOfUseWeeks(weeks),
     )
 

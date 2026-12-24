@@ -200,10 +200,10 @@ class TelebotBaseTestModule:
         total_retry_time += retry_delay_sec
         if retry_delay_sec < 0.5:
           retry_delay_sec *= 2
-    else:
-      self._log.info(f"Retry timeout of {retry_timeout}s exceeded for {class_name}{func_name}")
-      if last_exception is not None:
-        raise last_exception
+
+    self._log.info(f"Retry timeout of {retry_timeout}s exceeded for {class_name}{func_name}")
+    if last_exception is not None:
+      raise last_exception
 
   def error(self, message: str):
     self._log.info(message)

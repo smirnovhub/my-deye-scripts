@@ -401,9 +401,8 @@ class TestCekPowerOutageParserV2(unittest.TestCase):
     ]
 
     for text in invalid_phrases:
-      with self.subTest(text = text):
-        with self.assertRaises(ValueError):
-          self.parser.parse(text)
+      with self.subTest(text = text), self.assertRaises(ValueError):
+        self.parser.parse(text)
 
   def test_standalone_numbers_and_out_of_range_groups_ignored(self):
     text = ("Увага: до 5 будинків, напруга 220 В, 100 будинків\n"
@@ -438,9 +437,8 @@ class TestCekPowerOutageParserV2(unittest.TestCase):
     ]
 
     for text in invalid_time_texts:
-      with self.subTest(text = text):
-        with self.assertRaises(ValueError):
-          self.parser.parse(text)
+      with self.subTest(text = text), self.assertRaises(ValueError):
+        self.parser.parse(text)
 
   def test_malformed_time_strings_are_ignored(self):
     text = ("1.1 черга: 12: - 14:00, aa:bb - cc:dd\n"

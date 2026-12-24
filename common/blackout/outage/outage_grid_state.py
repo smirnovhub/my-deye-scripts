@@ -16,7 +16,7 @@ class MyDateTimeStrategy(SerializationStrategy):
 
 @dataclass
 class OutageGridState(DataClassJSONMixin):
-  date: datetime = datetime.min.replace(tzinfo = timezone.utc)
+  date: datetime = datetime.min.replace(tzinfo = timezone.utc) # noqa: UP017
   state: str = "Unknown"
 
   class Config(BaseConfig):

@@ -113,7 +113,7 @@ class EcoflowDeviceAggregatorV2Async:
                          "device is offline")
       return
 
-    power = int(round(max(0, min(power, device.max_power))))
+    power = round(max(0, min(power, device.max_power)))
 
     if self._verbose:
       self._logger.info(f'{self._name}: setting power {power} W for {device.name}...')

@@ -84,8 +84,8 @@ async def main(args_list: Optional[List[str]] = None) -> None:
         datefmt = DeyeUtils.time_format_str,
       )
 
-    if hasattr(args, 'inverter'):
-      inverters = getattr(args, 'inverter').strip().split(',')
+    if args.inverter:
+      inverters = str(args.inverter).strip().split(",")
     else:
       inverters = [loggers.master.name]
 
@@ -98,17 +98,19 @@ async def main(args_list: Optional[List[str]] = None) -> None:
       logger = loggers.get_logger_by_name(inverter)
       if logger is None:
         parser.error(f"Inverter '{inverter}' is unknown. Pls use these: {inverters_str}")
-        exit()
+        sys.exit()
       else:
         loggers_list.append(logger)
 
     loggers_list.sort(key = lambda logger: logger.name)
 
     argv = args_list if args_list is not None else sys.argv[1:]
-    if not argv or not any(
-      (lambda: type(e) is str or type(e) is int or (type(e) is bool and e))() for e in vars(args).values()):
+
+    has_values = any(type(e) is str or type(e) is int or (type(e) is bool and e) for e in vars(args).values())
+
+    if not argv or not has_values:
       parser.print_help()
-      exit()
+      sys.exit()
 
     parse_inverters = perf_counter() - current
     current = perf_counter()

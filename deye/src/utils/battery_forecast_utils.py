@@ -394,7 +394,6 @@ class BatteryForecastUtils:
     # Apply the linear interpolation formula
     charge_lost_coef = coef1 + slope * (battery_current - current1)
 
-    if charge_lost_coef < 1:
-      charge_lost_coef = 1
+    charge_lost_coef = max(charge_lost_coef, 1)
 
     return charge_lost_coef

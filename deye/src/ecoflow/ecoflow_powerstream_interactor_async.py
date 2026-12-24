@@ -322,7 +322,7 @@ class EcoflowPowerStreamInteractorAsync:
     if self._verbose:
       self._logger.info(f'{self._name}: get_power() result {js}')
 
-    power = int(round(js['data'][self._permanent_watts_field] / self._power_scale))
+    power = round(js['data'][self._permanent_watts_field] / self._power_scale)
 
     if self._verbose:
       self._logger.info(f'{self._name}: current power for {device.name} is {power} W')

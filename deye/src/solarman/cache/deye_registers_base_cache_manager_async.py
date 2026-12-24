@@ -200,7 +200,7 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
 
         # Now iterating over dictionary items
         for addr, reg in registers_to_remove.items():
-          self._check_address_match(addr, registers_to_remove[addr].address)
+          self._check_address_match(addr, reg.address)
           cache_content["registers"][str(addr)] = {
             "ts_label": int(reg.read_ts * self._ts_multiplier),
             "data": [], # Just pass empty data. Register will be skipped on the next read cycle

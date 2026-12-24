@@ -34,7 +34,7 @@ class DeyeUtils:
   @staticmethod
   def to_long_register_values(val: float, scale: int, register_count: int) -> List[int]:
     # Convert the float value into a scaled integer (e.g. 123.45 * 100 = 12345)
-    scaled = int(round(val * scale))
+    scaled = round(val * scale)
 
     # Each register is 2 bytes → total length in bytes = register_count * 2
     byte_length = register_count * 2

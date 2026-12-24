@@ -30,8 +30,8 @@ DATA_DIR = f"data/{config.LOG_NAME}"
 try:
   # Ensure data dir exists
   os.makedirs(DATA_DIR, exist_ok = True)
-except Exception as e:
-  logging.exception(f"Failed to create data directory '{DATA_DIR}': {e}")
+except Exception:
+  logging.exception(f"Failed to create data directory '{DATA_DIR}'")
   raise
 
 # Path for the persistent storage file

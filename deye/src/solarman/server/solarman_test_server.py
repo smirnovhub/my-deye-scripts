@@ -244,7 +244,7 @@ class SolarmanTestServer(SolarmanBaseServer):
     new_values = self.get_new_registers_values(func.starting_address, read_values)
 
     with self._lock:
-      for address in new_values.keys():
+      for address in new_values:
         self._readed_registers.add(address)
 
     self._log.info(f'{self._name}: read registers {new_values}')
@@ -273,7 +273,7 @@ class SolarmanTestServer(SolarmanBaseServer):
 
     with self._lock:
       self._registers.update(write_values)
-      for address in write_values.keys():
+      for address in write_values:
         self._written_registers.add(address)
 
     self._log.info(f'{self._name}: write registers {write_values}')

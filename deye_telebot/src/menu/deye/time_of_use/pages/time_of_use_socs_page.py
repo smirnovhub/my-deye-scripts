@@ -28,8 +28,7 @@ class TimeOfUseSocsPage(TelebotNavigationPage):
     self._min_soc = min(self._socs)
     self._max_soc = max(self._socs)
 
-    if minimum_soc > self._min_soc:
-      self._min_soc = minimum_soc
+    self._min_soc = max(self._min_soc, minimum_soc)
 
     self._row_length = 4
 

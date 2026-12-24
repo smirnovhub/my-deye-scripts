@@ -56,7 +56,7 @@ class SequentialChoicePage(TelebotNavigationPage):
 
   async def _handle_step(self, navigator: TelebotPageNavigator, node: ButtonNode):
     if not isinstance(node, SequentialChoiceButton):
-      raise ValueError("Button type should be SequentialChoiceButton")
+      raise TypeError("Button type should be SequentialChoiceButton")
 
     self._results.append(node)
 

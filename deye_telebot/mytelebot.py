@@ -124,8 +124,7 @@ class MyTelebot:
     for menu_item in authorized_menu_items:
       if menu_item.command.is_acceptable(self._loggers.system_type):
         cmds = menu_item.get_commands()
-        for command in cmds:
-          admin_commands.append(command)
+        admin_commands.extend(cmds)
 
     try:
       await self._bot.set_my_commands(admin_commands,

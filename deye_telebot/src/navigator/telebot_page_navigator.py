@@ -28,7 +28,7 @@ class CallbackCommandMiddleware(BaseMiddleware):
 
   async def pre_process(self, message, data) -> None:
     if not isinstance(message, telebot.types.CallbackQuery):
-      raise ValueError(f"Message type should be {telebot.types.CallbackQuery.__name__}")
+      raise TypeError(f"Message type should be {telebot.types.CallbackQuery.__name__}")
 
     if not message.data or not message.message:
       return
@@ -68,9 +68,9 @@ class TelebotPageNavigator:
     self._auto_update_period = auto_update_period
     self._chat_id: Optional[int] = None
     self._message: Optional[telebot.types.Message] = None
-    self._pages: Dict[Enum, "TelebotNavigationPage"] = {}
-    self._current_page: Optional["TelebotNavigationPage"] = None
-    self._main_page: Optional["TelebotNavigationPage"] = None
+    self._pages: Dict[Enum, TelebotNavigationPage] = {}
+    self._current_page: Optional[TelebotNavigationPage] = None
+    self._main_page: Optional[TelebotNavigationPage] = None
     self._markup: Optional[telebot.types.InlineKeyboardMarkup] = None
     self._logger = logging.getLogger()
     self._tasks: List[asyncio.Task] = []

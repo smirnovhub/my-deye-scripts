@@ -12,6 +12,7 @@ from modules.common_modules import setup_modules
 setup_modules()
 
 from suntime import Sun
+from suntime import SunTimeException
 
 class TestSunTimeLibrary(unittest.TestCase):
   def setUp(self):
@@ -61,7 +62,7 @@ class TestSunTimeLibrary(unittest.TestCase):
     # Optional: testing how your library handles extreme values
     # Some versions might raise ValueError or return None
     extreme_sun = Sun(95, 200) # Invalid Lat/Lon
-    with self.assertRaises(Exception):
+    with self.assertRaises(SunTimeException):
       extreme_sun.get_sunrise_time(self.test_datetime)
 
   def test_sunrise_is_always_before_sunset(self):

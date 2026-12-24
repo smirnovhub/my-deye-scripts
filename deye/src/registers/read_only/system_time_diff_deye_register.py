@@ -44,7 +44,7 @@ class SystemTimeDiffDeyeRegister(IntDeyeRegister):
     value = self._system_time_register.read_internal(interactor)
     if not isinstance(value, datetime):
       raise DeyeValueException(f"{type(self).__name__}.read_internal(): system time value should by of type 'datetime'")
-    return int(round((value - DeyeUtils.get_current_time()).total_seconds()))
+    return round((value - DeyeUtils.get_current_time()).total_seconds())
 
   @property
   def system_time_register(self) -> DeyeRegister:
