@@ -64,5 +64,5 @@ class GraphGeneratorConfig:
     for var in self._all_vars:
       if not var.value:
         self.print_usage(logger)
-        logger.info(f"  {var.name} can't be empty")
+        logger.error(f"  {var.name} can't be empty")
         sys.exit(1)
