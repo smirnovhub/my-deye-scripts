@@ -39,7 +39,6 @@ class TelebotLoggingMiddleware(BaseMiddleware):
     # Output to console or system log
     logging.info(f"Log write took {elapsed_ms:.3f}s")
 
-
   async def post_process(self, message, data, exception = None):
     pass
 

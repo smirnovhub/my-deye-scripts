@@ -130,7 +130,7 @@ class TestableTelebot(AsyncTeleBot):
     if chat_id is None:
       raise ValueError("chat_id is None")
 
-    self._log.info(f'[send_message] {self.get_args( *args,chat_id = chat_id, text = text, **kwargs)}')
+    self._log.info(f'[send_message] {self.get_args(*args, chat_id = chat_id, text = text, **kwargs)}')
 
     reply_markup = kwargs.get("reply_markup")
     reply_markup = reply_markup if isinstance(reply_markup, telebot.types.InlineKeyboardMarkup) else None
