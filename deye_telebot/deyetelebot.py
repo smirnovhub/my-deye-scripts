@@ -44,14 +44,14 @@ async def main():
       # Send a final message synchronously
       await TelegramAsync.send_private_telegram_message(f"{CommonUtils.large_yellow_circle_emoji} "
                                                         "Telebot is going down...")
-    except Exception as e:
+    except Exception:
       # Log error if message fails
-      logger.info(f"Failed to send goodbye message: {e}")
+      logger.exception("Failed to send goodbye message")
 
     try:
       await HttpSessionSingletonAsync.close_session()
     except Exception:
-      logger.error("Failed to close async session", exc_info = True)
+      logger.exception("Failed to close async session")
 
     for handler in logging.getLogger().handlers:
       handler.flush()
@@ -98,7 +98,7 @@ async def main():
         await test_bot.close_session()
         await HttpSessionSingletonAsync.close_session()
       except Exception:
-        logger.error("Failed to close async session", exc_info = True)
+        logger.exception("Failed to close async session")
 
       for handler in logging.getLogger().handlers:
         handler.flush()
