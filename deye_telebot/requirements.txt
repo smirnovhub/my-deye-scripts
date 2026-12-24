@@ -9,6 +9,7 @@ mypy
 pandas
 pandas-stubs
 requests
+ruff
 types-aiofiles
 uvicorn
 uvloop
