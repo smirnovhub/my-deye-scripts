@@ -1,5 +1,4 @@
 import logging
-import traceback
 import telebot
 import asyncio
 import websockets
@@ -515,8 +514,8 @@ class TelebotPageNavigator:
         self._logger.info(f"Websocket update received for page {self._current_page.page_type}: {data}")
         await self._current_page.on_websocket_update(navigator = self, data = data)
       except Exception as e:
+        self._logger.exception("Websocket update error")
         await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
-        self._logger.error(traceback.format_exc())
 
   @staticmethod
   def _register_handlers(bot: AsyncTeleBot):
