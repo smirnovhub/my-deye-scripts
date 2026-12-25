@@ -39,8 +39,8 @@ class EcoflowDeviceAggregatorAsync:
       **kwargs,
     )
 
-    self._name = kwargs.get('name', 'ecoflow')
-    self._verbose = kwargs.get('verbose', False)
+    self._name = kwargs.get("name", "ecoflow")
+    self._verbose = kwargs.get("verbose", False)
     self._power_cache: Dict[str, int] = {}
     self._power_cache_last_update: Dict[str, datetime] = {}
     self._power_cache_update_interval = timedelta(minutes = 10)
@@ -102,25 +102,25 @@ class EcoflowDeviceAggregatorAsync:
     power = round(max(0, min(power, device.max_power)))
 
     if self._verbose:
-      self._logger.info(f'{self._name}: setting power {power} W for {device.name}...')
+      self._logger.info(f"{self._name}: setting power {power} W for {device.name}...")
 
     old_power = await self.get_cached_power(device)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: got power {old_power} W from cache for {device.name}')
+      self._logger.info(f"{self._name}: got power {old_power} W from cache for {device.name}")
 
     if old_power == power:
       if self._verbose:
-        self._logger.info(f'{self._name}: new power ({power} W) for {device.name} is the same as old power. do nothing')
+        self._logger.info(f"{self._name}: new power ({power} W) for {device.name} is the same as old power. do nothing")
       return
 
     if self._verbose:
-      self._logger.info(f'{self._name}: changing power for {device.name} to {power} W...')
+      self._logger.info(f"{self._name}: changing power for {device.name} to {power} W...")
 
     await self._interactor.set_power(device, power)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: writing power {power} W to cache for {device.name}...')
+      self._logger.info(f"{self._name}: writing power {power} W to cache for {device.name}...")
 
     self._set_cached_power(device, power)
 
@@ -160,7 +160,7 @@ class EcoflowDeviceAggregatorAsync:
 
     if not online_devices:
       if self._verbose:
-        self._logger.info(f'{self._name}: no online devices for change_power()')
+        self._logger.info(f"{self._name}: no online devices for change_power()")
       return
 
     total_power = await self.get_cached_total_power()
@@ -191,7 +191,7 @@ class EcoflowDeviceAggregatorAsync:
 
     if not online_devices:
       if self._verbose:
-        self._logger.info(f'{self._name}: no online devices for set_power()')
+        self._logger.info(f"{self._name}: no online devices for set_power()")
       return
 
     power = int(power / len(online_devices))
@@ -211,7 +211,7 @@ class EcoflowDeviceAggregatorAsync:
 
     if not online_devices:
       if self._verbose:
-        self._logger.info(f'{self._name}: no online devices for set_max_power()')
+        self._logger.info(f"{self._name}: no online devices for set_max_power()")
         await self._reset_power_cache_for_offline_devices(online_devices)
       return
 
@@ -234,7 +234,7 @@ class EcoflowDeviceAggregatorAsync:
 
     if not online_devices:
       if self._verbose:
-        self._logger.info(f'{self._name}: no online devices for get_power()')
+        self._logger.info(f"{self._name}: no online devices for get_power()")
       return 0
 
     powers = [await self._interactor.get_power(device) for device in online_devices]

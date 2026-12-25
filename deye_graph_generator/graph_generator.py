@@ -170,8 +170,8 @@ class GraphGenerator:
 
   def _delete_files_by_extension(self, folder_path: str, extension: str) -> None:
     # Ensure the extension starts with a dot
-    if not extension.startswith('.'):
-      extension = f'.{extension}'
+    if not extension.startswith("."):
+      extension = f".{extension}"
 
     # Check if the folder exists before proceeding
     if not os.path.exists(folder_path):

@@ -51,8 +51,8 @@ class EcoflowDeviceAggregatorV2Async:
       **kwargs,
     )
 
-    self._name = kwargs.get('name', 'ecoflow')
-    self._verbose = kwargs.get('verbose', False)
+    self._name = kwargs.get("name", "ecoflow")
+    self._verbose = kwargs.get("verbose", False)
     self._power_cache: Dict[EcoflowDevice, int] = {}
     self._power_cache_last_update: Dict[EcoflowDevice, datetime] = {}
     self._power_cache_update_interval = timedelta(minutes = 10)
@@ -116,16 +116,16 @@ class EcoflowDeviceAggregatorV2Async:
     power = round(max(0, min(power, device.max_power)))
 
     if self._verbose:
-      self._logger.info(f'{self._name}: setting power {power} W for {device.name}...')
+      self._logger.info(f"{self._name}: setting power {power} W for {device.name}...")
 
     old_power = self.get_cached_power(device)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: got power {old_power} W from cache for {device.name}')
+      self._logger.info(f"{self._name}: got power {old_power} W from cache for {device.name}")
 
     if old_power == power:
       if self._verbose:
-        self._logger.info(f'{self._name}: new power ({power} W) for {device.name} is the same as old power. do nothing')
+        self._logger.info(f"{self._name}: new power ({power} W) for {device.name} is the same as old power. do nothing")
 
       if power == 0 or power == device.max_power:
         self._last_changed_device = device
@@ -133,7 +133,7 @@ class EcoflowDeviceAggregatorV2Async:
       return
 
     if self._verbose:
-      self._logger.info(f'{self._name}: changing power for {device.name} to {power} W...')
+      self._logger.info(f"{self._name}: changing power for {device.name} to {power} W...")
 
     try:
       await self._interactor.set_power(device, power)
@@ -142,7 +142,7 @@ class EcoflowDeviceAggregatorV2Async:
       return
 
     if self._verbose:
-      self._logger.info(f'{self._name}: writing power {power} W to cache for {device.name}...')
+      self._logger.info(f"{self._name}: writing power {power} W to cache for {device.name}...")
 
     self._last_changed_device = device
     self._set_cached_power(device, power)
@@ -162,7 +162,7 @@ class EcoflowDeviceAggregatorV2Async:
 
     if not self._online_devices:
       if self._verbose:
-        self._logger.info(f'{self._name}: no online devices for get_cached_total_power()')
+        self._logger.info(f"{self._name}: no online devices for get_cached_total_power()")
       return 0
 
     await self._update_cached_power_for_one_device_at_once(self._online_devices)
@@ -254,7 +254,7 @@ class EcoflowDeviceAggregatorV2Async:
                  (increase) or negative (decrease).
     """
     if abs(power_delta) < 5:
-      self._logger.warning(f'{self._name}: power delta is too low in change_power()')
+      self._logger.warning(f"{self._name}: power delta is too low in change_power()")
       return
 
     if self._need_update_online_devices():
@@ -262,7 +262,7 @@ class EcoflowDeviceAggregatorV2Async:
 
     if not self._online_devices:
       if self._verbose:
-        self._logger.info(f'{self._name}: no online devices for change_power()')
+        self._logger.info(f"{self._name}: no online devices for change_power()")
       return
 
     if power_delta > 0:
@@ -289,7 +289,7 @@ class EcoflowDeviceAggregatorV2Async:
 
     if not self._online_devices:
       if self._verbose:
-        self._logger.info(f'{self._name}: no online devices for equalize_power()')
+        self._logger.info(f"{self._name}: no online devices for equalize_power()")
       return
 
     # Find devices that have non-negative cached power values
@@ -302,7 +302,7 @@ class EcoflowDeviceAggregatorV2Async:
     # Verify if the real system is already balanced within the threshold limit
     if disbalance <= 0:
       self._equalized_power = None
-      self._logger.info(f'{self._name}: power for all devices is equalized')
+      self._logger.info(f"{self._name}: power for all devices is equalized")
       return
 
     # Calculate and lock down target power value
@@ -318,7 +318,7 @@ class EcoflowDeviceAggregatorV2Async:
     # If all locked targets are physically met, clear the map and exit
     if not pending_devices:
       self._equalized_power = None
-      self._logger.info(f'{self._name}: power for all devices is equalized')
+      self._logger.info(f"{self._name}: power for all devices is equalized")
       return
 
     # Exclude the last changed device only if it doesn't leave the list empty
@@ -343,7 +343,7 @@ class EcoflowDeviceAggregatorV2Async:
 
     if not self._online_devices:
       if self._verbose:
-        self._logger.info(f'{self._name}: no online devices for set_max_power()')
+        self._logger.info(f"{self._name}: no online devices for set_max_power()")
       return
 
     device = self._get_device_with_min_power(

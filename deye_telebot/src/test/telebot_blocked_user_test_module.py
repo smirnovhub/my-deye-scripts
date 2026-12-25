@@ -31,11 +31,11 @@ class TelebotBlockedUserTestModule(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'blocked user test'
+    return "blocked user test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     users = TelebotUsers().blocked_users
 
@@ -43,7 +43,7 @@ class TelebotBlockedUserTestModule(TelebotBaseTestModule):
       for command in self.get_all_registered_commands():
         self._log.info(f"Sending command '/{command}' from user {user.id}")
 
-        await self.send_text(user, f'/{command}')
-        await self.wait_for_text('Command is not allowed for this user')
+        await self.send_text(user, f"/{command}")
+        await self.wait_for_text("Command is not allowed for this user")
 
-    self._log.info('Seems blocked users processed correctly')
+    self._log.info("Seems blocked users processed correctly")

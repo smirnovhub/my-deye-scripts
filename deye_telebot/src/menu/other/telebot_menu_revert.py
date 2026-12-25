@@ -34,7 +34,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
     if not await self._remote_update_checker.is_on_branch():
       await self.bot.send_message(
         message.chat.id,
-        'Unable to revert: the repository is not currently on a branch',
+        "Unable to revert: the repository is not currently on a branch",
       )
       return
 
@@ -46,7 +46,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
         await self.bot.send_message(
           message.chat.id,
           "Can't revert because repository is not up to date. "
-          'Pls run <b>/update</b> and then try again. '
+          "Pls run <b>/update</b> and then try again. "
           f"You are currently on branch '{branch_name}':\n<b>{last_commit}</b>",
           parse_mode = "HTML",
         )
@@ -59,9 +59,9 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
       )
       return
 
-    pos = message.text.find(' ')
+    pos = message.text.find(" ")
     if pos != -1:
-      commit_hash = re.sub(r'[^0-9a-f]', '', message.text[pos + 1:])
+      commit_hash = re.sub(r"[^0-9a-f]", "", message.text[pos + 1:])
       if len(commit_hash) >= 32:
         await self._do_revert(message.chat.id, commit_hash)
         return
@@ -102,7 +102,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
 
       short_hash = await self._git_helper.get_last_commit_short_hash()
       if commit_hash.startswith(short_hash):
-        await self.bot.send_message(chat_id, f'You are already on {short_hash}')
+        await self.bot.send_message(chat_id, f"You are already on {short_hash}")
         return
 
       await self._git_helper.stash_push()
@@ -112,18 +112,18 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
     except Exception as e:
       await self.bot.send_message(
         chat_id,
-        f'{e}: trying to reset to HEAD and then stash pop again...',
+        f"{e}: trying to reset to HEAD and then stash pop again...",
       )
       try:
-        await self._git_helper.revert_to_revision('HEAD')
+        await self._git_helper.revert_to_revision("HEAD")
         await self._git_helper.pull()
         await self._git_helper.submodule_update()
         await self._git_helper.stash_pop()
 
         await self.bot.send_message(
           chat_id,
-          'All changes rolled back to the latest commit. '
-          'Try to revert to another commit without conflicting changes',
+          "All changes rolled back to the latest commit. "
+          "Try to revert to another commit without conflicting changes",
         )
       except Exception as ee:
         await self.bot.send_message(
@@ -137,29 +137,29 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
     res = await UserChoices.ask_confirmation(
       self.bot,
       chat_id,
-      'Revert completed. For the changes to take effect, need to restart the bot. '
-      '<b>Do you want to restart it now?</b>',
+      "Revert completed. For the changes to take effect, need to restart the bot. "
+      "<b>Do you want to restart it now?</b>",
     )
 
     if not res:
-      await self.bot.send_message(chat_id, 'Restart cancelled')
+      await self.bot.send_message(chat_id, "Restart cancelled")
       return
 
     res = await CountdownWithCancel.show_countdown(
       bot = self.bot,
       chat_id = chat_id,
-      text = 'Will restart in: ',
+      text = "Will restart in: ",
       seconds = 5,
     )
 
     if res:
       await self.bot.send_message(
         chat_id,
-        f'{CommonUtils.clock_face_one_oclock} Restarting telebot...',
+        f"{CommonUtils.clock_face_one_oclock} Restarting telebot...",
       )
       await TelebotUtils.stop_bot()
     else:
       await self.bot.send_message(
         chat_id,
-        'Restart cancelled',
+        "Restart cancelled",
       )

@@ -22,7 +22,7 @@ class DeyeRegister(ABC):
     pass
 
   def write(self, interactor: DeyeModbusInteractor, value: Any) -> None:
-    DeyeNotImplementedException(f'{type(self).__name__} write() is not implemented')
+    DeyeNotImplementedException(f"{type(self).__name__} write() is not implemented")
 
   def can_read(self, interactor: DeyeModbusInteractor) -> bool:
     return interactor.is_master or (self.avg_type != DeyeRegisterAverageType.only_master

@@ -32,7 +32,7 @@ loggers = DeyeLoggers()
 for logger in loggers.loggers:
   server = SolarmanDemoServer(
     name = logger.name,
-    address = '0.0.0.0',
+    address = "0.0.0.0",
     serial = logger.serial,
     port = logger.port,
   )

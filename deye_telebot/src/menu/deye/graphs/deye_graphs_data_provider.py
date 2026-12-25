@@ -99,10 +99,10 @@ class DeyeGraphsDataProvider:
     if not isinstance(data, dict):
       raise TypeError(f"Graphs server {self._server_url} returned wrong json type")
 
-    if 'dates' not in data:
+    if "dates" not in data:
       raise RuntimeError("No field 'dates' in graphs server response")
 
-    self._dates = sorted([date.fromisoformat(d) for d in data['dates']], reverse = True)
+    self._dates = sorted([date.fromisoformat(d) for d in data["dates"]], reverse = True)
     return self._dates
 
   async def load_graph_inverters(self, graph_date: date) -> List[DeyeGraphInverterData]:

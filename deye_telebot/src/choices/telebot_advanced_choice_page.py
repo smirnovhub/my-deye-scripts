@@ -138,5 +138,5 @@ class AdvancedChoicePage(TelebotNavigationPage):
     return f"{self._text} cancel"
 
   def get_stop_by_command_message(self, command: str) -> Union[str, telebot.types.InputRichMessage]:
-    _, _, param = command.partition(' ')
+    _, _, param = command.partition(" ")
     return f"{self._text} {param.replace('_', ' ')}"

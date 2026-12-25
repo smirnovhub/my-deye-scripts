@@ -15,15 +15,15 @@ class EventDateTimeParser:
   - Partial date and time: MM-DD HH[:MM[:SS]] or DD HH[:MM[:SS]]
   - Time only: HH[:MM[:SS]]
   """
-  DAY_REGEXP = r'(?P<day>\d{1,2})'
-  MONTH_REGEXP = r'(?P<month>\d{1,2})'
-  YEAR_REGEXP = r'(?P<year>\d{4})'
-  TIME_REGEXP = r'(?P<hour>\d{1,2})(:(?P<minute>\d{1,2})(:(?P<second>\d{1,2}))?)?'
+  DAY_REGEXP = r"(?P<day>\d{1,2})"
+  MONTH_REGEXP = r"(?P<month>\d{1,2})"
+  YEAR_REGEXP = r"(?P<year>\d{4})"
+  TIME_REGEXP = r"(?P<hour>\d{1,2})(:(?P<minute>\d{1,2})(:(?P<second>\d{1,2}))?)?"
 
   PATTERNS = [
-    (re.compile(rf'{YEAR_REGEXP}-{MONTH_REGEXP}-{DAY_REGEXP}\s+{TIME_REGEXP}'), False),
-    (re.compile(rf'{MONTH_REGEXP}-{DAY_REGEXP}\s+{TIME_REGEXP}'), False),
-    (re.compile(rf'{DAY_REGEXP}\s+{TIME_REGEXP}'), False),
+    (re.compile(rf"{YEAR_REGEXP}-{MONTH_REGEXP}-{DAY_REGEXP}\s+{TIME_REGEXP}"), False),
+    (re.compile(rf"{MONTH_REGEXP}-{DAY_REGEXP}\s+{TIME_REGEXP}"), False),
+    (re.compile(rf"{DAY_REGEXP}\s+{TIME_REGEXP}"), False),
     (re.compile(TIME_REGEXP), True),
   ]
 
@@ -52,7 +52,7 @@ class EventDateTimeParser:
       if match := pattern.match(text):
         return EventDateTimeParser._handle_time_parsing_result(match, can_correct_day)
 
-    raise ValueError('Wrong date/time format')
+    raise ValueError("Wrong date/time format")
 
   @staticmethod
   def _handle_time_parsing_result(
@@ -91,39 +91,39 @@ class EventDateTimeParser:
     groups = match.groupdict()
 
     # Extract values with default fallbacks
-    year = int(groups['year']) if groups.get('year') else now.year
-    month = int(groups['month']) if groups.get('month') else now.month
-    day = int(groups['day']) if groups.get('day') else now.day
-    hour = int(groups['hour']) if groups.get('hour') else 0
-    minute = int(groups['minute']) if groups.get('minute') else 0
-    second = int(groups['second']) if groups.get('second') else 0
+    year = int(groups["year"]) if groups.get("year") else now.year
+    month = int(groups["month"]) if groups.get("month") else now.month
+    day = int(groups["day"]) if groups.get("day") else now.day
+    hour = int(groups["hour"]) if groups.get("hour") else 0
+    minute = int(groups["minute"]) if groups.get("minute") else 0
+    second = int(groups["second"]) if groups.get("second") else 0
 
     # Validate ranges
     if year < now.year:
-      raise ValueError(f'Year ({year}) should be greater or equal to {now.year}')
+      raise ValueError(f"Year ({year}) should be greater or equal to {now.year}")
     elif not (1 <= month <= 12):
-      raise ValueError(f'Month ({month}) should be from 1 to 12')
+      raise ValueError(f"Month ({month}) should be from 1 to 12")
     elif not (1 <= day <= 31):
-      raise ValueError(f'Day ({day}) should be from 1 to 31')
+      raise ValueError(f"Day ({day}) should be from 1 to 31")
     elif not (0 <= hour <= 23):
-      raise ValueError(f'Hour ({hour}) should be from 0 to 23')
+      raise ValueError(f"Hour ({hour}) should be from 0 to 23")
     elif not (0 <= minute <= 59):
-      raise ValueError(f'Minute ({minute}) should be from 0 to 59')
+      raise ValueError(f"Minute ({minute}) should be from 0 to 59")
     elif not (0 <= second <= 59):
-      raise ValueError(f'Second ({second}) should be from 0 to 59')
+      raise ValueError(f"Second ({second}) should be from 0 to 59")
 
     try:
       dt = datetime(year, month, day, hour, minute, second)
     except ValueError as e:
-      raise ValueError(f'Invalid date or time values: {e}')
+      raise ValueError(f"Invalid date or time values: {e}")
 
     # Ensure the date is in the future
     if dt < now:
       if not can_correct_day:
-        raise ValueError(f'Date/time ({dt}) should be greater than current time')
+        raise ValueError(f"Date/time ({dt}) should be greater than current time")
 
       dt += timedelta(days = 1)
       if dt < now:
-        raise ValueError(f'Date/time ({dt}) should be greater than current time')
+        raise ValueError(f"Date/time ({dt}) should be greater than current time")
 
     return dt

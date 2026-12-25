@@ -26,17 +26,17 @@ from deye_tests.src.deye_test_utils import DeyeTestUtils
 from deye_tests.src.deye_test_utils import GitHubGroupTestResult
 
 def get_safe_file_name(string: str) -> str:
-  return re.sub(r'[^a-zA-Z0-9-]+', '-', string).strip('-')
+  return re.sub(r"[^a-zA-Z0-9-]+", "-", string).strip("-")
 
-BASE_URL = f'http://{DeyeTestUtils.storage_server_host}:{DeyeTestUtils.storage_server_port}'
-CACHE_URL = f'{BASE_URL}/cache'
+BASE_URL = f"http://{DeyeTestUtils.storage_server_host}:{DeyeTestUtils.storage_server_port}"
+CACHE_URL = f"{BASE_URL}/cache"
 
-test_inverter_name = get_safe_file_name('test_inverter')
+test_inverter_name = get_safe_file_name("test_inverter")
 test_inverter_serial = 1234567
 
 logging.basicConfig(
   level = logging.INFO,
-  format = '[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s',
+  format = "[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s",
   datefmt = DeyeUtils.time_format_str,
 )
 
@@ -56,7 +56,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     try:
       await self.cache_manager.reset_cache()
     except Exception as e:
-      self.fail(f'Failed to reset cache before test: {e}')
+      self.fail(f"Failed to reset cache before test: {e}")
 
     # Shared test data
     self.reg_100 = DeyeRegisterCacheData(
@@ -76,7 +76,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     """
     LOGIC: Verify that the manager correctly appends the inverter name to the URL.
     """
-    expected_url = f'{CACHE_URL}/{test_inverter_name}-{test_inverter_serial}'
+    expected_url = f"{CACHE_URL}/{test_inverter_name}-{test_inverter_serial}"
     self.assertEqual(self.cache_manager._inverter_cache_endpoint, expected_url)
 
   async def test_remote_save_and_retrieve_integrity(self):
@@ -103,7 +103,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     rather than a crash, returning an empty dictionary.
     """
     # Manager for an inverter that definitely has no data yet
-    ghost_manager = DeyeRegistersRemoteCacheManagerAsync('UnknownInverter', 6263423454, CACHE_URL)
+    ghost_manager = DeyeRegistersRemoteCacheManagerAsync("UnknownInverter", 6263423454, CACHE_URL)
 
     # Should not raise exception, should return empty dict
     results = await ghost_manager.get_cached_registers(
@@ -161,7 +161,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
       current_ts = time.time(),
     )
 
-    self.assertEqual(len(res_initial), 3, 'Initially all 3 registers should be in cache')
+    self.assertEqual(len(res_initial), 3, "Initially all 3 registers should be in cache")
 
     # Wait for the short TTL to expire (TTL=1, wait 3s for stability)
     await asyncio.sleep(3)
@@ -173,10 +173,10 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     )
 
     # Assertions
-    self.assertEqual(len(res_after), 2, 'Only 2 registers should remain after partial expiration')
-    self.assertNotIn(short_ttl_reg.address, res_after, 'Register 500 should be filtered out (expired)')
-    self.assertIn(long_ttl_reg1.address, res_after, 'Register 600 should still be in cache')
-    self.assertIn(long_ttl_reg2.address, res_after, 'Register 700 should still be in cache')
+    self.assertEqual(len(res_after), 2, "Only 2 registers should remain after partial expiration")
+    self.assertNotIn(short_ttl_reg.address, res_after, "Register 500 should be filtered out (expired)")
+    self.assertIn(long_ttl_reg1.address, res_after, "Register 600 should still be in cache")
+    self.assertIn(long_ttl_reg2.address, res_after, "Register 700 should still be in cache")
 
     # Verify values of remaining registers
     self.assertEqual(res_after[long_ttl_reg1.address].values, long_ttl_reg1.values)
@@ -351,12 +351,12 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     self.assertEqual(results[401].values, [100])
     self.assertEqual(results[402].values, [2])
 
-if __name__ == '__main__':
+if __name__ == "__main__":
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
   DeyeTestUtils.turn_on_remote_cache()
 
   if not DeyeLoggers().is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeRegistersRemoteCacheManagerAsync)

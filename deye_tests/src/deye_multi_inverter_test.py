@@ -72,15 +72,15 @@ async def main_test_logic(
 
     total_val = DeyeUtils.custom_round(total_value)
 
-    inverters = ','.join(logger.name for logger in loggers.loggers)
+    inverters = ",".join(logger.name for logger in loggers.loggers)
 
     fake_args = [
-      '-v',
-      '--connection-timeout',
-      '5',
-      '-c',
-      '0',
-      '-i',
+      "-v",
+      "--connection-timeout",
+      "5",
+      "-c",
+      "0",
+      "-i",
       inverters,
       f"--get-{register.name.replace('_', '-')}",
     ]
@@ -94,13 +94,13 @@ async def main_test_logic(
         pass
       output = buffer.getvalue().strip()
 
-    log.info('Command output:')
+    log.info("Command output:")
 
     for line in output.splitlines():
       log.info(line)
 
-    if 'exception' in output or 'error' in output:
-      log.info('An exception occurred.')
+    if "exception" in output or "error" in output:
+      log.info("An exception occurred.")
       sys.exit(1)
 
     for server in servers:
@@ -114,24 +114,24 @@ async def main_test_logic(
         val = values[i]
         log.info(f"Getting '{register.name}' with expected value {val}...")
 
-        name = f'{logger.name}_{register.name} = {val} {register.suffix}'.strip()
+        name = f"{logger.name}_{register.name} = {val} {register.suffix}".strip()
         log.info(f"Finding '{name}'...")
         if name not in output:
-          log.error('Register or value not found. Test failed')
+          log.error("Register or value not found. Test failed")
           sys.exit(1)
         else:
-          log.info('Register and value found')
+          log.info("Register and value found")
 
     if register.avg_type != DeyeRegisterAverageType.only_master:
-      all_name = f'{loggers.accumulated_registers_prefix}_{register.name} = {total_val} {register.suffix}'.strip()
+      all_name = f"{loggers.accumulated_registers_prefix}_{register.name} = {total_val} {register.suffix}".strip()
       log.info(f"Finding '{all_name}'...")
       if all_name not in output:
-        log.error('Register or value not found. Test failed')
+        log.error("Register or value not found. Test failed")
         sys.exit(1)
       else:
-        log.info('Register and value found')
+        log.info("Register and value found")
 
-  log.info('All registers and values found. Test is ok')
+  log.info("All registers and values found. Test is ok")
 
 async def main():
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
@@ -146,7 +146,7 @@ async def main():
   loggers = DeyeLoggers()
 
   if not loggers.is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   async with DeyeTestUtils.solarman_servers(loggers.loggers) as servers:

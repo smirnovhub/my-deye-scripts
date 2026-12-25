@@ -36,7 +36,7 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'writable registers test 2'
+    return "writable registers test 2"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     user = TelebotTestUsers().test_user1
@@ -44,7 +44,7 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
     registers = DeyeRegisters()
 
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     self._bot.clear_messages()
 
@@ -70,7 +70,7 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
         self._log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
         continue
 
-      command = f'/{register.name} {value}'
+      command = f"/{register.name} {value}"
 
       self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
       self._log.info(f"Sending command '{command}'")
@@ -92,28 +92,28 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
         self._log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
         continue
 
-      command = f'/{register.name} {value}'
+      command = f"/{register.name} {value}"
 
       self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
       self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
 
-      await self.wait_for_text('Do you really want to change')
-      await self.send_text(user, 'yes')
+      await self.wait_for_text("Do you really want to change")
+      await self.send_text(user, "yes")
 
       await self.wait_for_server_changes(master_server, register)
-      await self.wait_for_text_regex(rf'{register.description}.+changed from .+ to ')
+      await self.wait_for_text_regex(rf"{register.description}.+changed from .+ to ")
 
-    self._log.info('Seems all writable registers processed correctly')
+    self._log.info("Seems all writable registers processed correctly")
 
   def _check_results(self, server: SolarmanTestServer, registers: List[DeyeRegister]):
     for register in registers:
       if not server.is_registers_written(
           register.address,
           register.quantity,
-      ) or not self._bot.is_messages_contains_regex(rf'.*{register.description}.+changed from.+to.+'):
-        self._log.error(f'Checking {register.name} - FAILED')
+      ) or not self._bot.is_messages_contains_regex(rf".*{register.description}.+changed from.+to.+"):
+        self._log.error(f"Checking {register.name} - FAILED")
         self.error(f"No changes after writing '{register.name}'")
       else:
-        self._log.info(f'Checking {register.name} - OK')
+        self._log.info(f"Checking {register.name} - OK")

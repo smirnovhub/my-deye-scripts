@@ -47,5 +47,5 @@ class TelebotMenuCache(TelebotMenuItemHandlerAsync):
     await self.bot.send_message(
       message.chat.id,
       result,
-      parse_mode = 'HTML',
+      parse_mode = "HTML",
     )

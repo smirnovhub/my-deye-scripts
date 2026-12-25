@@ -37,14 +37,14 @@ class OnOffWritableDeyeRegister(IntDeyeRegister):
 
   def write(self, interactor: DeyeModbusInteractor, value: Any) -> None:
     if not isinstance(value, DeyeOnOffState):
-      self.error(f'write(): value should be of type {DeyeOnOffState.__name__}')
+      self.error(f"write(): value should be of type {DeyeOnOffState.__name__}")
 
     if value == DeyeOnOffState.unknown:
       self.error(f"write(): incorrect value of {DeyeOnOffState.__name__}, "
                  f"should be one of: {value.allowed_names}")
 
     if value.value < 0:
-      self.error(f'write(): value of {DeyeOnOffState.__name__} should be >= 0')
+      self.error(f"write(): value of {DeyeOnOffState.__name__} should be >= 0")
 
     interactor.write_register(self.address, [value.value])
 

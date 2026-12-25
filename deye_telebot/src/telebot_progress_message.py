@@ -39,7 +39,7 @@ class TelebotProgressMessage:
     self._message = await self._bot.send_message(
       chat_id = self._chat_id,
       text = self._text,
-      parse_mode = 'HTML',
+      parse_mode = "HTML",
     )
 
     # Start animation task instead of thread
@@ -69,7 +69,7 @@ class TelebotProgressMessage:
           text = text,
           chat_id = self._chat_id,
           message_id = self._message.message_id,
-          parse_mode = 'HTML',
+          parse_mode = "HTML",
         )
         dots = (dots + 1) % 4
         count += 1
@@ -81,10 +81,10 @@ class TelebotProgressMessage:
     try:
       if self._running and self._message and self._chat_id:
         await self._bot.edit_message_text(
-          text = f'{self._text}...',
+          text = f"{self._text}...",
           chat_id = self._chat_id,
           message_id = self._message.message_id,
-          parse_mode = 'HTML',
+          parse_mode = "HTML",
         )
     except Exception:
       pass

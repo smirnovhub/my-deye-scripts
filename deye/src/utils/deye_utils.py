@@ -22,14 +22,14 @@ from common.utils.env_utils import EnvUtils
 from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
 
 class DeyeUtils:
-  time_format_str = '%Y-%m-%d %H:%M:%S'
+  time_format_str = "%Y-%m-%d %H:%M:%S"
 
   # some code is based on githubDante / deye-controller
   # https://github.com/githubDante/deye-controller
   @staticmethod
   def from_long_register_values(values: List[int], scale: int) -> float:
     value = DeyeUtils.to_unsigned_bytes(values[::-1])
-    return int.from_bytes(value, byteorder = 'big') / scale
+    return int.from_bytes(value, byteorder = "big") / scale
 
   @staticmethod
   def to_long_register_values(val: float, scale: int, register_count: int) -> List[int]:
@@ -40,10 +40,10 @@ class DeyeUtils:
     byte_length = register_count * 2
 
     # Convert the scaled integer into bytes in big-endian order
-    b = scaled.to_bytes(byte_length, byteorder = 'big')
+    b = scaled.to_bytes(byte_length, byteorder = "big")
 
     # Split the byte sequence into 16-bit (2-byte) registers
-    regs = [int.from_bytes(b[i:i + 2], byteorder = 'big') for i in range(0, byte_length, 2)]
+    regs = [int.from_bytes(b[i:i + 2], byteorder = "big") for i in range(0, byte_length, 2)]
 
     # Reverse the order, because from_long_register_values() expects reversed registers
     return regs[::-1]
@@ -52,39 +52,39 @@ class DeyeUtils:
   # It's needed for a bunch of Deye registers (SN, Time, etc.)
   @staticmethod
   def to_signed(val: int) -> int:
-    return struct.unpack('>h', struct.pack('>H', val))[0]
+    return struct.unpack(">h", struct.pack(">H", val))[0]
 
   @staticmethod
   def to_unsigned(val: int) -> int:
-    return struct.unpack('>H', struct.pack('>h', val))[0]
+    return struct.unpack(">H", struct.pack(">h", val))[0]
 
   # Convert PDU integer or list with integers to bytes (signed)
   # It's needed for a bunch of Deye registers (SN, Time, etc.)
   @staticmethod
   def to_bytes(val: Union[int, List[int]]):
     if isinstance(val, List):
-      return bytes.fromhex(''.join([struct.pack('>h', x).hex() for x in val]))
+      return bytes.fromhex("".join([struct.pack(">h", x).hex() for x in val]))
     elif isinstance(val, int):
-      return struct.pack('>h', val)
+      return struct.pack(">h", val)
     else:
-      raise DeyeValueException(f'to_bytes(): not int / List[int]: {val!s}')
+      raise DeyeValueException(f"to_bytes(): not int / List[int]: {val!s}")
 
   # Convert PDU integer(s) to byte(s)
   # Needed for registers marked with Wh/Wh_high/Wh_low in the Modbus documentation
   @staticmethod
   def to_unsigned_bytes(val: Union[int, List[int]]) -> bytes:
     if isinstance(val, List):
-      return bytes.fromhex(''.join([struct.pack('>H', x).hex() for x in val]))
+      return bytes.fromhex("".join([struct.pack(">H", x).hex() for x in val]))
     elif isinstance(val, int):
-      return struct.pack('>H', val)
+      return struct.pack(">H", val)
     else:
-      raise DeyeValueException(f'to_unsigned_bytes(): not int / List[int]: {val!s}')
+      raise DeyeValueException(f"to_unsigned_bytes(): not int / List[int]: {val!s}")
 
   # Convert a sequence of integers (Year, Month, Date, Hour, Minute, Second)
   # to 3 bytes tuple suitable for writing though pysolarman
   @staticmethod
   def to_inv_time(vals: List[int]) -> List[int]:
-    return list(struct.unpack('>hhh', struct.pack('>bbbbbb', *vals)))
+    return list(struct.unpack(">hhh", struct.pack(">bbbbbb", *vals)))
 
   @staticmethod
   def format_end_date(date: datetime) -> str:
@@ -110,13 +110,13 @@ class DeyeUtils:
     today_day = today.date()
     tomorrow_day = tomorrow.date()
 
-    time_str = date.strftime('%H:%M')
+    time_str = date.strftime("%H:%M")
 
     if date_day == today_day:
       return f"today, {time_str}"
     if date_day == tomorrow_day:
       return f"tomorrow, {time_str}"
-    return date.strftime('%Y-%m-%d, %H:%M')
+    return date.strftime("%Y-%m-%d, %H:%M")
 
   @staticmethod
   def custom_round(value: float, digits: int = 2) -> str:
@@ -220,7 +220,7 @@ class DeyeUtils:
   def ensure_file_exists(path, mode = 0o644):
     # Create the file itself if it does not exist
     if not os.path.exists(path):
-      open(path, 'w').close()
+      open(path, "w").close()
       os.chmod(path, mode)
 
   # Ensure that both the parent directory and the file exist
@@ -240,14 +240,14 @@ class DeyeUtils:
     try:
       raise exception
     except queue.Empty:
-      return DeyeQueueIsEmptyException(f'{message}: Queue is empty (get() timed out)')
+      return DeyeQueueIsEmptyException(f"{message}: Queue is empty (get() timed out)")
     except NoSocketAvailableError as e:
       return DeyeNoSocketAvailableException(f'{message}: {e.__class__.__name__} ({str(e).strip(".")})')
     except (asyncio.TimeoutError, TimeoutError):
-      return DeyeConnectionErrorException(f'{message}: Connection timed out')
+      return DeyeConnectionErrorException(f"{message}: Connection timed out")
     except OSError as e:
       text = DeyeUtils.get_exception_text(e)
-      return DeyeOSErrorException(f'{message}: OS error ({text})')
+      return DeyeOSErrorException(f"{message}: OS error ({text})")
     except Exception as e:
       logger = logging.getLogger()
       # Log with the original exception context
@@ -257,7 +257,7 @@ class DeyeUtils:
   @staticmethod
   def get_exception_text(exc: OSError) -> str:
     if exc.errno and exc.strerror:
-      return f'[Error {exc.errno}] {exc.strerror}'
+      return f"[Error {exc.errno}] {exc.strerror}"
 
     match = re.search(r"\[(?:Errno|WinError)\s+-?\d+\][^')]+", str(exc))
     return match.group(0) if match else str(exc)

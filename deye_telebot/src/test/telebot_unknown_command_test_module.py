@@ -48,34 +48,34 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'unknown commands test'
+    return "unknown commands test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     user = TelebotTestUsers().test_user1
 
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
-    choices = string.ascii_letters + string.digits + '_'
+    choices = string.ascii_letters + string.digits + "_"
 
     for i in range(5):
-      command = ''.join(random.choices(choices, k = 16))
+      command = "".join(random.choices(choices, k = 16))
 
       self._log.info(f"Sending command '/{command}'")
 
-      await self.send_text(user, f'/{command}')
-      await self.wait_for_text_regex(rf'Unknown command: /.*{command}')
+      await self.send_text(user, f"/{command}")
+      await self.wait_for_text_regex(rf"Unknown command: /.*{command}")
 
     for i in range(5):
-      command = ''.join(random.choices(choices, k = 16))
-      param = ''.join(random.choices(choices, k = 8))
+      command = "".join(random.choices(choices, k = 16))
+      param = "".join(random.choices(choices, k = 8))
 
       self._log.info(f"Sending command '/{command} {param}'")
 
-      await self.send_text(user, f'/{command} {param}')
-      await self.wait_for_text_regex(rf'Unknown command: /.*{command}')
+      await self.send_text(user, f"/{command} {param}")
+      await self.wait_for_text_regex(rf"Unknown command: /.*{command}")
 
-    self._log.info('Testing non-writable registers as a command...')
+    self._log.info("Testing non-writable registers as a command...")
 
     registers = DeyeRegisters()
 
@@ -88,19 +88,19 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
 
       self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
 
-      command = f'/{register.name}'
+      command = f"/{register.name}"
 
       self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
-      await self.wait_for_text_regex(rf'Unknown command: /.*{register.name}')
+      await self.wait_for_text_regex(rf"Unknown command: /.*{register.name}")
 
-      value = ''.join(random.choices(string.ascii_letters, k = 8))
-      command = f'/{register.name} {value}'
+      value = "".join(random.choices(string.ascii_letters, k = 8))
+      command = f"/{register.name} {value}"
 
       self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
-      await self.wait_for_text_regex(rf'Unknown command: /.*{register.name}')
+      await self.wait_for_text_regex(rf"Unknown command: /.*{register.name}")
 
-    self._log.info('Seems unknown commands processed correctly')
+    self._log.info("Seems unknown commands processed correctly")

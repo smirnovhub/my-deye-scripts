@@ -35,25 +35,25 @@ class TelebotUnauthorizedUserTestModule(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'unauthorized user test'
+    return "unauthorized user test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     for command in self.get_all_registered_commands():
       user = TelebotUser(
-        name = 'Fake user',
+        name = "Fake user",
         id = random.randint(1000, 9999),
       )
 
       self._log.info(f"Sending command '/{command}' from user {user.id}")
 
-      await self.send_text(user, f'/{command}')
+      await self.send_text(user, f"/{command}")
 
       if command == TelebotMenuItem.start.command:
-        await self.wait_for_text(f'Access requested for user {user.id}')
+        await self.wait_for_text(f"Access requested for user {user.id}")
       else:
-        await self.wait_for_text(f'User {user.id} is not authorized')
+        await self.wait_for_text(f"User {user.id} is not authorized")
 
-    self._log.info('Seems unauthorized users processed correctly')
+    self._log.info("Seems unauthorized users processed correctly")

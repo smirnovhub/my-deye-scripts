@@ -28,11 +28,11 @@ class DeyeWebInstallIosProfileCommandProcessor(DeyeWebBaseCommandProcessor):
     return result
 
   def generate_icons_table(self, columns_count: int) -> str:
-    names = self.get_image_file_names('images/icons/ios')
+    names = self.get_image_file_names("images/icons/ios")
 
-    style_id_table = self.style_manager.register_style('border-collapse: collapse;')
-    style_id1 = self.style_manager.register_style('padding: 15px; text-align: center;')
-    style_id2 = self.style_manager.register_style('border-radius: 20px; width: 100px; display: block;')
+    style_id_table = self.style_manager.register_style("border-collapse: collapse;")
+    style_id1 = self.style_manager.register_style("padding: 15px; text-align: center;")
+    style_id2 = self.style_manager.register_style("border-radius: 20px; width: 100px; display: block;")
 
     # Start the table tag with some basic styling
     html = f'<table class="{style_id_table}">'
@@ -41,7 +41,7 @@ class DeyeWebInstallIosProfileCommandProcessor(DeyeWebBaseCommandProcessor):
 
     # Iterate through the list in chunks (rows)
     for i in range(0, len(names), columns_count):
-      html += '<tr>'
+      html += "<tr>"
 
       # Get the current row
       row_items = names[i:i + columns_count]
@@ -64,15 +64,15 @@ class DeyeWebInstallIosProfileCommandProcessor(DeyeWebBaseCommandProcessor):
       # Fill remaining empty cells if the last row is incomplete
       if len(row_items) < columns_count:
         for _ in range(columns_count - len(row_items)):
-          html += '<td></td>'
+          html += "<td></td>"
 
-      html += '</tr>'
-    html += '</table>'
+      html += "</tr>"
+    html += "</table>"
 
     return html
 
   def get_image_file_names(self, directory_path: str) -> List[str]:
     path = Path(directory_path)
-    filenames = [file.stem for file in path.glob('*.png')]
+    filenames = [file.stem for file in path.glob("*.png")]
     filenames.sort()
     return filenames

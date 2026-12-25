@@ -50,7 +50,7 @@ class DeyeWebValueFormatter:
 
   @staticmethod
   def get_formatted_voltage_value(value: float, suffix: str) -> FormattedValue:
-    val = '0' if value < 15 else str(round(value))
+    val = "0" if value < 15 else str(round(value))
     return FormattedValue(value = val, unit = suffix)
 
   @staticmethod
@@ -68,7 +68,7 @@ class DeyeWebValueFormatter:
       return FormattedValue(val, suffix)
     else:
       val = DeyeUtils.custom_round(value / 1000, 2)
-      return FormattedValue(val, 'MWh')
+      return FormattedValue(val, "MWh")
 
   @staticmethod
   def get_formatted_power_value(value: int, suffix: str) -> FormattedValue:
@@ -76,7 +76,7 @@ class DeyeWebValueFormatter:
       return FormattedValue(str(value), suffix)
 
     val = DeyeUtils.custom_round(value / 1000, 1)
-    return FormattedValue(val, 'kW')
+    return FormattedValue(val, "kW")
 
   @staticmethod
   def get_formatted_current_value(value: float, suffix: str) -> FormattedValue:

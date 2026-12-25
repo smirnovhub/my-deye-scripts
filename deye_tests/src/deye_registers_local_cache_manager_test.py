@@ -29,7 +29,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
   cache_manager: DeyeRegistersLocalCacheManagerAsync
 
   def get_safe_file_name(self, string: str) -> str:
-    return re.sub(r'[^a-zA-Z0-9-]+', '-', string).strip('-')
+    return re.sub(r"[^a-zA-Z0-9-]+", "-", string).strip("-")
 
   def setUp(self):
     # Create a truly isolated temporary directory for this test run
@@ -37,17 +37,17 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
 
     # Patch the lock_path BEFORE initializing the manager
     # This redirects all DeyeUtils and path logic to our temp folder
-    self.patcher = patch('common.locker.deye_file_lock.DeyeFileLock.lock_path', self.temp_dir.name)
+    self.patcher = patch("common.locker.deye_file_lock.DeyeFileLock.lock_path", self.temp_dir.name)
     self.patcher.start()
 
-    self.name = 'test_inverter'
+    self.name = "test_inverter"
     self.serial = 1234567
     self.cache_manager = DeyeRegistersLocalCacheManagerAsync(self.name, self.serial)
 
     safe_name = self.get_safe_file_name(self.name)
 
     # Path to the file created by the manager
-    self.expected_file_path = os.path.join(self.temp_dir.name, f'registers-cache-{safe_name}-{self.serial}.json')
+    self.expected_file_path = os.path.join(self.temp_dir.name, f"registers-cache-{safe_name}-{self.serial}.json")
 
     # Sample register for base logic testing
     self.reg_100 = DeyeRegisterCacheData(
@@ -66,7 +66,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     """
     Verify that LocalCacheManager correctly triggers directory and file creation during init.
     """
-    self.assertTrue(os.path.exists(self.expected_file_path), 'Cache file should be created on init')
+    self.assertTrue(os.path.exists(self.expected_file_path), "Cache file should be created on init")
 
   async def test_save_and_retrieve(self):
     """
@@ -134,7 +134,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
       current_ts = time.time(),
     )
 
-    self.assertEqual(len(res_initial), 3, 'Initially all 3 registers should be in cache')
+    self.assertEqual(len(res_initial), 3, "Initially all 3 registers should be in cache")
 
     # Wait for the short TTL to expire (TTL=1, wait 3s for stability)
     await asyncio.sleep(3)
@@ -146,10 +146,10 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     )
 
     # Assertions
-    self.assertEqual(len(res_after), 2, 'Only 2 registers should remain after partial expiration')
-    self.assertNotIn(short_ttl_reg.address, res_after, 'Register 500 should be filtered out (expired)')
-    self.assertIn(long_ttl_reg1.address, res_after, 'Register 600 should still be in cache')
-    self.assertIn(long_ttl_reg2.address, res_after, 'Register 700 should still be in cache')
+    self.assertEqual(len(res_after), 2, "Only 2 registers should remain after partial expiration")
+    self.assertNotIn(short_ttl_reg.address, res_after, "Register 500 should be filtered out (expired)")
+    self.assertIn(long_ttl_reg1.address, res_after, "Register 600 should still be in cache")
+    self.assertIn(long_ttl_reg2.address, res_after, "Register 700 should still be in cache")
 
     # Verify values of remaining registers
     self.assertEqual(res_after[long_ttl_reg1.address].values, long_ttl_reg1.values)
@@ -192,8 +192,8 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     If the file is corrupted, the base class must raise DeyeCacheException.
     """
     # Manually corrupt the file
-    with open(self.expected_file_path, 'w') as f:
-      f.write('{ broken json ...')
+    with open(self.expected_file_path, "w") as f:
+      f.write("{ broken json ...")
 
     with self.assertRaises(DeyeCacheException) as cm:
       await self.cache_manager.get_cached_registers(
@@ -201,7 +201,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
         current_ts = time.time(),
       )
 
-    self.assertIn('json parse error', str(cm.exception))
+    self.assertIn("json parse error", str(cm.exception))
 
   async def test_reset(self):
     """
@@ -301,14 +301,14 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     SECURITY/ROBUSTNESS: Handle cases where the cache file is read-only.
     """
     # Create the file and remove write permissions
-    with open(self.expected_file_path, 'w') as f:
-      f.write('{}')
+    with open(self.expected_file_path, "w") as f:
+      f.write("{}")
     os.chmod(self.expected_file_path, 0o444) # Read-only
 
     try:
       with self.assertRaises(DeyeCacheException) as cm:
         await self.cache_manager.save_to_cache({100: self.reg_100})
-      self.assertIn('cache write error', str(cm.exception).lower())
+      self.assertIn("cache write error", str(cm.exception).lower())
     finally:
       os.chmod(self.expected_file_path, 0o666)
 
@@ -352,20 +352,20 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
       current_ts = time.time(),
     )
 
-    self.assertEqual(len(results), 2, 'Should contain data from both managers')
+    self.assertEqual(len(results), 2, "Should contain data from both managers")
 
   async def test_dangerous_inverter_names(self):
     """
     SECURITY: Ensure that names like '../../etc/passwd' don't cause issues.
     (Actually, your code uses os.path.join, so it might create a file there).
     """
-    dangerous_name = '../traversal_test'
+    dangerous_name = "../traversal_test"
     dm = DeyeRegistersLocalCacheManagerAsync(dangerous_name, self.serial)
     # Check if the filename is properly constructed or escaped
     safe_name = self.get_safe_file_name(dangerous_name)
     self.assertIn(safe_name, dm._cache_filename)
 
-if __name__ == '__main__':
+if __name__ == "__main__":
   suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeRegistersLocalCacheManagerAsync)
 
   result = unittest.TextTestRunner(

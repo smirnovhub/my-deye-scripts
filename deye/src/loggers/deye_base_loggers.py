@@ -7,15 +7,15 @@ from deye.src.loggers.deye_logger import DeyeLogger
 class DeyeBaseLoggers:
   @property
   def master(self) -> DeyeLogger:
-    raise DeyeNotImplementedException('master')
+    raise DeyeNotImplementedException("master")
 
   @property
   def slaves(self) -> List[DeyeLogger]:
-    raise DeyeNotImplementedException('slaves')
+    raise DeyeNotImplementedException("slaves")
 
   @property
   def remote_cache_server(self) -> str:
-    raise DeyeNotImplementedException('remote_cache_server')
+    raise DeyeNotImplementedException("remote_cache_server")
 
   @property
   def loggers(self) -> List[DeyeLogger]:
@@ -28,7 +28,7 @@ class DeyeBaseLoggers:
   @property
   def is_test_loggers(self) -> bool:
     for logger in self.loggers:
-      if logger.address != '127.0.0.1':
+      if logger.address != "127.0.0.1":
         return False
     return True
 
@@ -44,4 +44,4 @@ class DeyeBaseLoggers:
 
   @property
   def accumulated_registers_prefix(self) -> str:
-    return 'all'
+    return "all"

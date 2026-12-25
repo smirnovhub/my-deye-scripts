@@ -53,7 +53,7 @@ class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
     if message.text is None:
       raise ValueError("message.text is None")
 
-    command_name = message.text.lstrip('/')
+    command_name = message.text.lstrip("/")
 
     pattern = re.compile(self.slave_command.command.replace("{0}", r"(.+)"))
     match = pattern.fullmatch(command_name)
@@ -61,7 +61,7 @@ class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
 
     logger = self.loggers.get_logger_by_name(slave_name)
     if logger is None:
-      await self.bot.send_message(message.chat.id, f'Logger with name {slave_name} not found')
+      await self.bot.send_message(message.chat.id, f"Logger with name {slave_name} not found")
       return
 
     # should be local to avoid issues with locks
@@ -96,14 +96,14 @@ class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
       # add line break for keyboard
       choices[BreakButtonNode.row_break_str] = BreakButtonNode.row_break_str
       # add time sync command
-      choices[TelebotConstants.sync_inverter_time_button_name] = f'/{TelebotMenuItem.deye_sync_time.command}'
+      choices[TelebotConstants.sync_inverter_time_button_name] = f"/{TelebotMenuItem.deye_sync_time.command}"
 
     info = TelebotDeyeHelper.get_register_values(registers.all_registers)
 
     await CommandChoice.ask_command_choice(
       self.bot,
       message.chat.id,
-      f'<b>{self.title}: {slave_name}</b>\n{info}',
+      f"<b>{self.title}: {slave_name}</b>\n{info}",
       choices,
       max_per_row = 2,
     )

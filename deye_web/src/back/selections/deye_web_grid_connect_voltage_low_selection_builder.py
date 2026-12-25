@@ -30,7 +30,7 @@ class DeyeWebGridConnectVoltageLowSelectionBuilder(DeyeWebBaseSelectionBuilder):
       "text-align: center; font-size: 30px; font-weight: bold; color: red; width: 100%; box-sizing: border-box; padding: 0 10px;"
     )
 
-    warning = ''
+    warning = ""
     if is_power_too_high:
       warning = f"""
         <div class="{style_id1}">

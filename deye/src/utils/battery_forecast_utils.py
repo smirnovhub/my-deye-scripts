@@ -36,7 +36,7 @@ class BatteryForecastUtils:
     percent_step: int = 5,
   ) -> BatteryForecastData:
     if abs(battery_current) < 0.1:
-      raise DeyeValueException('Battery is in idle mode')
+      raise DeyeValueException("Battery is in idle mode")
 
     if battery_current > 0:
       return BatteryForecastUtils.get_discharge_forecast_by_percent(
@@ -61,7 +61,7 @@ class BatteryForecastUtils:
     max_items: int = 25,
   ) -> BatteryForecastData:
     if abs(battery_current) < 0.1:
-      raise DeyeValueException('Battery is in idle mode')
+      raise DeyeValueException("Battery is in idle mode")
 
     def get_forecast(step_timedelta: timedelta, skip_duplicated_soc: bool = False) -> BatteryForecastData:
       if battery_current > 0:
@@ -104,7 +104,7 @@ class BatteryForecastUtils:
         return forecast
 
     if last_forecast is None:
-      raise DeyeValueException('Forecast steps are empty')
+      raise DeyeValueException("Forecast steps are empty")
 
     return BatteryForecastData(
       type = last_forecast.type,
@@ -122,15 +122,15 @@ class BatteryForecastUtils:
     percent_step: int = 5,
   ) -> BatteryForecastData:
     if abs(battery_current) < 0.1:
-      raise DeyeValueException('Battery is in idle mode')
+      raise DeyeValueException("Battery is in idle mode")
 
     if battery_current > 0:
-      raise DeyeValueException('Battery is discharging')
+      raise DeyeValueException("Battery is discharging")
 
     soc = battery_soc - battery_soc % percent_step
 
     if soc >= 100:
-      raise DeyeValueException('Battery is fully charged')
+      raise DeyeValueException("Battery is fully charged")
 
     items: List[BatteryForecastItem] = []
 
@@ -173,13 +173,13 @@ class BatteryForecastUtils:
   ) -> BatteryForecastData:
     # For tests
     if battery_soc > 100:
-      raise DeyeValueException('Battery is overcharged')
+      raise DeyeValueException("Battery is overcharged")
 
     if abs(battery_current) < 0.1:
-      raise DeyeValueException('Battery is in idle mode')
+      raise DeyeValueException("Battery is in idle mode")
 
     if battery_current < 0:
-      raise DeyeValueException('Battery is charging')
+      raise DeyeValueException("Battery is charging")
 
     items: List[BatteryForecastItem] = []
 
@@ -221,13 +221,13 @@ class BatteryForecastUtils:
     skip_duplicated_soc: bool = False,
   ) -> BatteryForecastData:
     if abs(battery_current) < 0.1:
-      raise DeyeValueException('Battery is in idle mode')
+      raise DeyeValueException("Battery is in idle mode")
 
     if battery_current > 0:
-      raise DeyeValueException('Battery is discharging')
+      raise DeyeValueException("Battery is discharging")
 
     if battery_soc >= 100:
-      raise DeyeValueException('Battery is fully charged')
+      raise DeyeValueException("Battery is fully charged")
 
     items: List[BatteryForecastItem] = []
 
@@ -309,13 +309,13 @@ class BatteryForecastUtils:
   ) -> BatteryForecastData:
     # For tests
     if battery_soc > 100:
-      raise DeyeValueException('Battery is overcharged')
+      raise DeyeValueException("Battery is overcharged")
 
     if abs(battery_current) < 0.1:
-      raise DeyeValueException('Battery is in idle mode')
+      raise DeyeValueException("Battery is in idle mode")
 
     if battery_current < 0:
-      raise DeyeValueException('Battery is charging')
+      raise DeyeValueException("Battery is charging")
 
     items: List[BatteryForecastItem] = []
 

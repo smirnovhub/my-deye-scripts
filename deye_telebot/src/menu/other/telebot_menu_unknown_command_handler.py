@@ -22,7 +22,7 @@ class TelebotMenuUnknownCommandHandler(TelebotMenuItemHandlerAsync):
     return []
 
   def register_handlers(self) -> None:
-    @self.bot.message_handler(func = lambda message: message.text and message.text.startswith('/'))
+    @self.bot.message_handler(func = lambda message: message.text and message.text.startswith("/"))
     async def handle(message: telebot.types.Message):
       if not await self.is_authorized(message):
         return

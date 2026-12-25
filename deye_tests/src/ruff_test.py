@@ -44,6 +44,7 @@ def main() -> None:
     base_cmd = [
       "ruff",
       "check",
+      "--extend-select=Q",
       f"--ignore={','.join(IGNORE_CODES)}",
       "--extend-exclude=*.tmp.py",
     ],

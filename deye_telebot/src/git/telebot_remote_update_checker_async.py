@@ -35,7 +35,7 @@ class TelebotRemoteUpdateCheckerAsync:
       return True
 
     try:
-      result = await self._git_helper.get_current_branch_name() != 'HEAD'
+      result = await self._git_helper.get_current_branch_name() != "HEAD"
       if not result:
         # Save the current check time
         await self._save_last_remote_update_ask_time(time.time())
@@ -76,10 +76,10 @@ class TelebotRemoteUpdateCheckerAsync:
       await CommandChoice.ask_command_choice(
         bot,
         message.chat.id,
-        '<b>Telebot has updates. Do you want to update it now?</b>',
+        "<b>Telebot has updates. Do you want to update it now?</b>",
         {
-          'Yes, update now': f'/{TelebotMenuItem.update.command}',
-          'No, update later': f'{message.text}',
+          "Yes, update now": f"/{TelebotMenuItem.update.command}",
+          "No, update later": f"{message.text}",
         },
       )
 

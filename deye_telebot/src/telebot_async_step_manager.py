@@ -46,7 +46,7 @@ class TelebotAsyncStepManager:
   class _StepMiddleware(BaseMiddleware):
     def __init__(self):
       super().__init__()
-      self.update_types = ['message']
+      self.update_types = ["message"]
 
     async def pre_process(self, message: telebot.types.Message, data):
       if not message.chat:

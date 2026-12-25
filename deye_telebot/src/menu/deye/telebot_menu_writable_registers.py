@@ -88,7 +88,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
       if diff_seconds > TelebotConstants.inverter_system_time_need_sync_difference_sec:
         return TelebotDeyeHelper.build_keyboard_for_register(register, [
           {
-            TelebotConstants.sync_inverter_time_button_name: f'/{TelebotMenuItem.deye_sync_time.command}'
+            TelebotConstants.sync_inverter_time_button_name: f"/{TelebotMenuItem.deye_sync_time.command}"
           },
         ])
       else:
@@ -114,7 +114,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
 
     register = registers.get_register_by_name(register_name)
     if register is None:
-      await self.bot.send_message(message.chat.id, f'Register {register_name} not found')
+      await self.bot.send_message(message.chat.id, f"Register {register_name} not found")
       TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
       return
 
@@ -129,11 +129,11 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
         message.chat.id,
         f"You can't change <b>{register.description}</b>. "
         f"Available registers to change:\n{available_registers}",
-        parse_mode = 'HTML',
+        parse_mode = "HTML",
       )
       return
 
-    pos = message.text.find(' ')
+    pos = message.text.find(" ")
     if message.from_user and pos != -1:
       param = message.text[pos + 1:].strip()
       if param:
@@ -158,7 +158,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
         message.chat.id,
         text,
         reply_markup = keyboard,
-        parse_mode = 'HTML',
+        parse_mode = "HTML",
       )
       TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
       TelebotAsyncStepManager.register_next_step_handler(message, next_step_callback, sent.message_id, registers)
@@ -188,7 +188,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     )
 
     if not message.text:
-      await self.bot.send_message(message.chat.id, 'Register value is empty')
+      await self.bot.send_message(message.chat.id, "Register value is empty")
       return
 
     # if we received new command, process it
@@ -197,7 +197,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
 
     register = registers.get_register_by_name(register_name)
     if register is None:
-      await self.bot.send_message(message.chat.id, f'Register {register_name} not found')
+      await self.bot.send_message(message.chat.id, f"Register {register_name} not found")
       TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
       return
 
@@ -223,13 +223,13 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     finally:
       holder.disconnect()
 
-    suffix = f' {register.suffix}'.rstrip()
-    result = f'Current <b>{register.description}</b> value: {register.pretty_value}{suffix}\n'
+    suffix = f" {register.suffix}".rstrip()
+    result = f"Current <b>{register.description}</b> value: {register.pretty_value}{suffix}\n"
 
     if register.min_value != register.max_value:
-      result += f'Enter new value (from {register.min_value} to {register.max_value}):'
+      result += f"Enter new value (from {register.min_value} to {register.max_value}):"
     else:
-      result += 'Enter new value:'
+      result += "Enter new value:"
 
     return result
 
@@ -239,7 +239,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     message: telebot.types.Message,
   ):
     if message.text is None:
-      raise DeyeValueException('Message text is empty')
+      raise DeyeValueException("Message text is empty")
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
@@ -257,14 +257,14 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
         try:
           value = int(message.text)
         except Exception:
-          raise DeyeValueException(f'Value should be int from {register.min_value} to {register.max_value}')
+          raise DeyeValueException(f"Value should be int from {register.min_value} to {register.max_value}")
         if register.value == value:
           raise self.get_nothing_changed_exception(register)
       elif isinstance(register.value, float):
         try:
           value = float(message.text)
         except Exception:
-          raise DeyeValueException(f'Value should be float from {register.min_value} to {register.max_value}')
+          raise DeyeValueException(f"Value should be float from {register.min_value} to {register.max_value}")
         if register.value == value:
           raise self.get_nothing_changed_exception(register)
       elif isinstance(register.value, DeyeBaseEnum):
@@ -275,7 +275,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
         value = str(message.text)
 
       if isinstance(value, DeyeBaseEnum) and value.is_unknown:
-        raise DeyeValueException(f'Enum value for <b>{register.description}</b> is unknown')
+        raise DeyeValueException(f"Enum value for <b>{register.description}</b> is unknown")
 
       if str(register.value) == message.text:
         raise self.get_nothing_changed_exception(register)
@@ -289,16 +289,16 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
       ) is not None
 
       if isinstance(value, DeyeBaseEnum) and not is_undo_button_pressed:
-        suffix = f' {register.suffix}'.rstrip()
+        suffix = f" {register.suffix}".rstrip()
         result = await UserChoices.ask_confirmation(
           self.bot,
           message.chat.id,
-          f'Do you really want to change <b>{register.description}</b> '
-          f'to {value.pretty}{suffix}?',
+          f"Do you really want to change <b>{register.description}</b> "
+          f"to {value.pretty}{suffix}?",
         )
 
         if not result:
-          await self.bot.send_message(message.chat.id, 'Nothing changed')
+          await self.bot.send_message(message.chat.id, "Nothing changed")
           return
 
         try:
@@ -348,9 +348,9 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     old_value: Any,
     old_pretty_value: str,
   ):
-    suffix = f' {register.suffix}'.rstrip()
-    text = (f'<b>{register.description}</b> changed from {old_pretty_value} '
-            f'to {register.pretty_value}{suffix}')
+    suffix = f" {register.suffix}".rstrip()
+    text = (f"<b>{register.description}</b> changed from {old_pretty_value} "
+            f"to {register.pretty_value}{suffix}")
 
     pretty = str(old_value) if isinstance(old_value, DeyeBaseEnum) else old_pretty_value
 
@@ -364,7 +364,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
         self.bot,
         message.chat.id,
         text,
-        {TelebotConstants.undo_button_name: f'/{register.name} {pretty}'},
+        {TelebotConstants.undo_button_name: f"/{register.name} {pretty}"},
         max_per_row = 2,
       )
 
@@ -375,9 +375,9 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
         delay = TelebotConstants.undo_button_remove_delay_sec,
       )
     else:
-      await self.bot.send_message(message.chat.id, text, parse_mode = 'HTML')
+      await self.bot.send_message(message.chat.id, text, parse_mode = "HTML")
 
   def get_nothing_changed_exception(self, register: DeyeRegister) -> Exception:
-    suffix = f' {register.suffix}'.rstrip()
-    return DeyeValueException(f'New value ({register.pretty_value}{suffix}) is '
-                              'the same as old value. Nothing changed')
+    suffix = f" {register.suffix}".rstrip()
+    return DeyeValueException(f"New value ({register.pretty_value}{suffix}) is "
+                              "the same as old value. Nothing changed")

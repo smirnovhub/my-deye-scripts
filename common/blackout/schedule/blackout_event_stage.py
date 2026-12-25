@@ -10,11 +10,11 @@ from common.blackout.enum.blackout_stage import BlackoutStage
 class MyDateTimeStrategy(SerializationStrategy):
   # Serializing datetime to your specific string format
   def serialize(self, value: datetime) -> str:
-    return value.strftime('%Y-%m-%d %H:%M:%S')
+    return value.strftime("%Y-%m-%d %H:%M:%S")
 
   # Deserializing string back to datetime object
   def deserialize(self, value: str) -> datetime:
-    return datetime.strptime(value, '%Y-%m-%d %H:%M:%S')
+    return datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
 
 class SchedulerStageStrategy(SerializationStrategy):
   # Serializing enum member to its name (string)

@@ -106,7 +106,7 @@ class DataCollector:
     best_holder: Optional[DeyeRegistersHolderAsync] = None
     last_exception: Any = None
 
-    logger.info(f'Load power ratio threshold: {load_power_ratio_threshold}')
+    logger.info(f"Load power ratio threshold: {load_power_ratio_threshold}")
 
     for attempt in range(1, retry_attempts + 1):
       if attempt > 1:
@@ -115,7 +115,7 @@ class DataCollector:
       holder = DeyeRegistersHolderAsync(
         loggers = self._loggers.loggers,
         register_creator = lambda prefix: DataCollectorRegisters(prefix),
-        name = 'data_collector',
+        name = "data_collector",
         socket_timeout = 7,
         verbose = False,
       )
@@ -126,7 +126,7 @@ class DataCollector:
         await holder.read_registers()
       except Exception as e:
         last_exception = e
-        logger.error(f'An exception occurred: {e}. Retrying attempt {attempt}/{retry_attempts}...')
+        logger.error(f"An exception occurred: {e}. Retrying attempt {attempt}/{retry_attempts}...")
         continue
       finally:
         holder.disconnect()
@@ -142,25 +142,25 @@ class DataCollector:
       load_power_ratio = self._get_ratio(load_powers)
 
       if holder.accumulated_registers.grid_state_register.value == DeyeGridState.off_grid:
-        logger.warning('Grid state is off-grid. Skip load power ratio checking')
-        logger.info(f'Load power ratio: {load_power_ratio:.5f}')
+        logger.warning("Grid state is off-grid. Skip load power ratio checking")
+        logger.info(f"Load power ratio: {load_power_ratio:.5f}")
         return holder
 
       if load_power_ratio > load_power_ratio_threshold:
-        logger.info(f'Load power ratio is ok: {load_power_ratio:.5f}')
+        logger.info(f"Load power ratio is ok: {load_power_ratio:.5f}")
         return holder
 
       if load_power_ratio > best_ratio:
         best_ratio = load_power_ratio
         best_holder = holder
-        logger.info(f'Got holder with ratio: {load_power_ratio:.5f}')
+        logger.info(f"Got holder with ratio: {load_power_ratio:.5f}")
 
-      logger.warning(f'Load power ratio is wrong: {load_power_ratio:.5f}. '
-                     f'Attempt {attempt}/{retry_attempts}. '
-                     f'Retrying in {retry_delay_sec} seconds...')
+      logger.warning(f"Load power ratio is wrong: {load_power_ratio:.5f}. "
+                     f"Attempt {attempt}/{retry_attempts}. "
+                     f"Retrying in {retry_delay_sec} seconds...")
     # Executed only if all attempts are exhausted
-    logger.warning(f'Load power ratio is still wrong ({best_ratio:.5f}) '
-                   f'after {retry_attempts} attempts.')
+    logger.warning(f"Load power ratio is still wrong ({best_ratio:.5f}) "
+                   f"after {retry_attempts} attempts.")
 
     if best_holder:
       return best_holder

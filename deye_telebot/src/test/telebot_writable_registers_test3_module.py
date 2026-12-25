@@ -38,7 +38,7 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'writable registers test 3'
+    return "writable registers test 3"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     user = TelebotTestUsers().test_user1
@@ -46,7 +46,7 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
     registers = DeyeRegisters()
 
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     master_server = self.get_master_server(servers)
 
@@ -67,7 +67,7 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
 
       value = str(random_value.value)
 
-      command = f'/{register.name} {value}'
+      command = f"/{register.name} {value}"
 
       if isinstance(random_value.value, DeyeBaseEnum):
         value = random_value.value.pretty
@@ -77,7 +77,7 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
 
       await self.send_text(user, command)
 
-      suffix = f' {register.suffix}'.rstrip()
-      await self.wait_for_text(rf'New value ({value}{suffix}) is the same as old value. Nothing changed')
+      suffix = f" {register.suffix}".rstrip()
+      await self.wait_for_text(rf"New value ({value}{suffix}) is the same as old value. Nothing changed")
 
-    self._log.info('Seems all writable registers processed correctly')
+    self._log.info("Seems all writable registers processed correctly")

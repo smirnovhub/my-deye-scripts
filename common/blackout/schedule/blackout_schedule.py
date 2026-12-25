@@ -27,7 +27,7 @@ class BlackoutSchedule(DataClassJSONMixin):
   def is_event_exist(self, dt: datetime) -> bool:
     return self.get_event(dt) is not None
 
-  def get_upcoming_events(self, max_expired_events: int = 0) -> 'BlackoutSchedule':
+  def get_upcoming_events(self, max_expired_events: int = 0) -> "BlackoutSchedule":
     """
     Returns all future events and up to N most recent past events
     """
@@ -46,7 +46,7 @@ class BlackoutSchedule(DataClassJSONMixin):
 
     return BlackoutSchedule(events = combined)
 
-  def get_only_unique_events(self) -> 'BlackoutSchedule':
+  def get_only_unique_events(self) -> "BlackoutSchedule":
     """
     Returns a new BlackoutSchedule instance with unique events by date.
     """

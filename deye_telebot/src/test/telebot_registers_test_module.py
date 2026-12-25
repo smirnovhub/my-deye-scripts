@@ -33,24 +33,24 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     user = TelebotTestUsers().test_user1
 
-    self._log.info(f'Running module {type(self).__name__}: '
+    self._log.info(f"Running module {type(self).__name__}: "
                    f"name = '{self._name}', "
                    f"command = '{self._command}', "
                    f"register_creator = '{type(self._register_creator(self._name)).__name__}'")
 
-    command = f'/{self._command.command.format(self._name)}'
+    command = f"/{self._command.command.format(self._name)}"
 
-    self._log.info(f'Run regular command: {command}')
+    self._log.info(f"Run regular command: {command}")
 
     holder = await self._init_registers(servers)
     await self.send_text(user, command)
     await self.call_with_retry(self._check_results, holder)
 
-    self._log.info(f'Run command from button: {command}')
+    self._log.info(f"Run command from button: {command}")
 
     self._bot.clear_messages()
 
@@ -92,25 +92,25 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
     return holder
 
   def _check_results(self, holder: DeyeRegistersHolderAsync):
-    pattern = f'{self._title}: {self._name}|{self._name} settings:'
+    pattern = f"{self._title}: {self._name}|{self._name} settings:"
     if not self._bot.is_messages_contains_regex(pattern):
       raise DeyeKnownException(f"Messages don't contain expected title '{pattern}'")
 
     found = True
     for register in holder.all_registers[self._name].all_registers:
-      desc = register.description.replace('Inverter ', '')
-      desc = desc.replace('Today ', '')
-      desc = desc.replace('Total ', '')
-      suffix = f' {register.suffix}'.rstrip()
-      info = f'{desc}: {register.pretty_value}{suffix}'
+      desc = register.description.replace("Inverter ", "")
+      desc = desc.replace("Today ", "")
+      desc = desc.replace("Total ", "")
+      suffix = f" {register.suffix}".rstrip()
+      info = f"{desc}: {register.pretty_value}{suffix}"
 
       if self._bot.is_messages_contains(info):
-        self._log.info(f'{info} - OK')
+        self._log.info(f"{info} - OK")
       else:
-        self._log.error(f'{info} - FAILED')
+        self._log.error(f"{info} - FAILED")
         found = False
 
     if not found:
-      self.error('Some registers or values not found')
+      self.error("Some registers or values not found")
     else:
-      self._log.info('All registers and values found')
+      self._log.info("All registers and values found")

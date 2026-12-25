@@ -27,7 +27,7 @@ success: List[str] = []
 failed: List[str] = []
 
 for i, script in enumerate(scripts):
-  br = '\n' if i > 0 else ''
+  br = "\n" if i > 0 else ""
   print(f"{br}--- RUNNING {i + 1}/{len(scripts)} {script} ---\n")
 
   time.sleep(3)
@@ -47,12 +47,12 @@ for i, script in enumerate(scripts):
 t = DeyeUtils.format_timedelta(datetime.datetime.now() - start_time, add_seconds = True)
 
 if len(success) == 0:
-  print(f'\nAll tests failed after {t}')
+  print(f"\nAll tests failed after {t}")
 elif len(success) == len(scripts):
-  print(f'\nAll tests completed successfully after {t}')
+  print(f"\nAll tests completed successfully after {t}")
 else:
-  print(f'\n{len(failed)} test(s) failed and {len(success)} test(s) completed successfully after {t}\n')
-  success_tests = '\n  '.join(success)
-  failed_tests = '\n  '.join(failed)
+  print(f"\n{len(failed)} test(s) failed and {len(success)} test(s) completed successfully after {t}\n")
+  success_tests = "\n  ".join(success)
+  failed_tests = "\n  ".join(failed)
   print(f"Success tests:\n  {success_tests}\n")
   print(f"Failed tests:\n  {failed_tests}")

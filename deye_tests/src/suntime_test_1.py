@@ -112,6 +112,6 @@ class TestSunTimeLibrary(unittest.TestCase):
 
       current_time += interval
 
-if __name__ == '__main__':
+if __name__ == "__main__":
   # Running with verbosity=2 for detailed output
   unittest.main(verbosity = 2)

@@ -27,7 +27,7 @@ class DeyeWebWriteRegistersCommandProcessor(DeyeWebBaseCommandProcessor):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      name = 'deyeweb',
+      name = "deyeweb",
       loggers = [self.loggers.master],
       socket_timeout = 5,
     )
@@ -51,7 +51,7 @@ class DeyeWebWriteRegistersCommandProcessor(DeyeWebBaseCommandProcessor):
     colors_calculator = DeyeWebColorsCalculator(self.sections_holder, session_id)
     colors = colors_calculator.load_colors()
 
-    id = DeyeWebUtils.short(f'{self.loggers.master.name}_{register.name}')
+    id = DeyeWebUtils.short(f"{self.loggers.master.name}_{register.name}")
     result[id] = DeyeWebUtils.clean(
       self.make_register_value(
         inverter = self.loggers.master.name,

@@ -39,7 +39,7 @@ class DeyeWebDependencyProvider:
     self._known_exception_error: Optional[str] = None
 
   @property
-  def front_builder(self) -> Optional['DeyeWebFrontContentBuilder']:
+  def front_builder(self) -> Optional["DeyeWebFrontContentBuilder"]:
     if self._front_builder_instance:
       return self._front_builder_instance
 
@@ -55,7 +55,7 @@ class DeyeWebDependencyProvider:
         return None
 
   @property
-  def back_params_processor(self) -> Optional['DeyeWebParamsProcessor']:
+  def back_params_processor(self) -> Optional["DeyeWebParamsProcessor"]:
     if self._back_params_processor_instance:
       return self._back_params_processor_instance
 
@@ -71,7 +71,7 @@ class DeyeWebDependencyProvider:
         return None
 
   @property
-  def constants(self) -> Optional[Type['DeyeWebConstants']]:
+  def constants(self) -> Optional[Type["DeyeWebConstants"]]:
     if self._constants_class:
       return self._constants_class
 
@@ -87,7 +87,7 @@ class DeyeWebDependencyProvider:
         return None
 
   @property
-  def utils(self) -> Optional[Type['DeyeWebUtils']]:
+  def utils(self) -> Optional[Type["DeyeWebUtils"]]:
     if self._utils_class:
       return self._utils_class
 
@@ -103,7 +103,7 @@ class DeyeWebDependencyProvider:
         return None
 
   @property
-  def known_exception(self) -> Optional[Type['DeyeKnownException']]:
+  def known_exception(self) -> Optional[Type["DeyeKnownException"]]:
     if self._known_exception_class:
       return self._known_exception_class
 

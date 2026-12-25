@@ -25,4 +25,4 @@ class TimeOfUseTime:
     return (self.hour, self.minute) < (other.hour, other.minute)
 
   def __str__(self) -> str:
-    return f'{self.hour:02d}:{self.minute:02d}'
+    return f"{self.hour:02d}:{self.minute:02d}"

@@ -68,20 +68,20 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
     else:
       # Reset cache during the last and first 5 minutes of the day
       if self._verbose:
-        self._log.info(f'{self.name} resetting cache because midnight...')
+        self._log.info(f"{self.name} resetting cache because midnight...")
       await self.reset_cache()
 
     if self._verbose:
       registers_caching_time = {addr: reg.caching_time for addr, reg in self._registers.items()}
-      self._log.info(f'{self.name} registers cache times: {registers_caching_time}')
+      self._log.info(f"{self.name} registers cache times: {registers_caching_time}")
       cached_data_map = {addr: reg.values for addr, reg in cached_registers.items()}
-      self._log.info(f'{self.name} cached registers: {cached_data_map}')
+      self._log.info(f"{self.name} cached registers: {cached_data_map}")
 
     # Create a new dictionary containing only registers NOT found in cache
     uncached_registers = {addr: val for addr, val in self._registers.items() if addr not in cached_registers}
 
     if self._verbose:
-      self._log.info(f'{self.name} uncached registers: {list(uncached_registers.keys())}')
+      self._log.info(f"{self.name} uncached registers: {list(uncached_registers.keys())}")
 
     if uncached_registers:
       polled_registers = await self._read_from_inverter(uncached_registers)
@@ -151,8 +151,8 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
         current_ts = time.time() # Should be exact after read_holding_registers() call
 
         if len(data) != count:
-          raise RuntimeError(f'{self.name}: expected to read {count} values '
-                             f'at address {start}, but got {len(data)}')
+          raise RuntimeError(f"{self.name}: expected to read {count} values "
+                             f"at address {start}, but got {len(data)}")
 
         for reg in group:
           offset = reg.address - start
@@ -164,7 +164,7 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
             values = data[offset:offset + reg.quantity],
           )
     except Exception as e:
-      raise DeyeUtils.get_reraised_exception(e, f'{self.name}: error while reading registers') from e
+      raise DeyeUtils.get_reraised_exception(e, f"{self.name}: error while reading registers") from e
     finally:
       await self._solarman.disconnect()
 
@@ -182,11 +182,11 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
         result = await self._solarman.write_multiple_holding_registers(reg.address, reg.values)
         current_ts = time.time() # Should be exact after write_multiple_holding_registers() call
 
-        self._log.info(f'{self.name} wrote register at address {reg.address} with data {reg.values} to inverter')
+        self._log.info(f"{self.name} wrote register at address {reg.address} with data {reg.values} to inverter")
 
         if result != len(reg.values):
-          raise RuntimeError(f'{self.name}: expected to write {len(reg.values)} values '
-                             f'at address {reg.address}, but wrote {result}')
+          raise RuntimeError(f"{self.name}: expected to write {len(reg.values)} values "
+                             f"at address {reg.address}, but wrote {result}")
 
         # Update the local dictionary with the new object
         # This ensures subsequent reads within this session get the new value
@@ -207,7 +207,7 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
 
       self._registers_to_write.clear()
     except Exception as e:
-      raise DeyeUtils.get_reraised_exception(e, f'{self.name}: error while writing registers') from e
+      raise DeyeUtils.get_reraised_exception(e, f"{self.name}: error while writing registers") from e
     finally:
       await self._solarman.disconnect()
 

@@ -10,7 +10,7 @@ from common.exceptions.git_exceptions import GitException
 class GitHelperAsync:
   def __init__(self):
     self._current_dir = os.path.dirname(__file__)
-    self._local_repo_mark = 'git.dmitry'
+    self._local_repo_mark = "git.dmitry"
 
   async def is_repository_up_to_date(self) -> bool:
     """
@@ -28,50 +28,50 @@ class GitHelperAsync:
     # Run 'git remote show origin' to get information about remote branches
     result = await self._run_git_command_and_get_result_async(
       ["remote", "show", "origin"],
-      'remote show origin',
+      "remote show origin",
     )
-    return 'up to date' in result.lower()
+    return "up to date" in result.lower()
 
   async def stash_push(self) -> str:
     return await self._run_git_command_and_get_result_async(
-      ['stash', 'push'],
-      'stash push',
+      ["stash", "push"],
+      "stash push",
     )
 
   async def stash_pop(self) -> str:
     return await self._run_git_command_and_get_result_async(
-      ['stash', 'pop'],
-      'stash pop',
+      ["stash", "pop"],
+      "stash pop",
     )
 
   async def stash_clear(self) -> str:
     return await self._run_git_command_and_get_result_async(
-      ['stash', 'clear'],
-      'stash clear',
+      ["stash", "clear"],
+      "stash clear",
     )
 
   async def pull(self) -> str:
     return await self._run_git_command_and_get_result_async(
       ["pull"],
-      'pull',
+      "pull",
     )
 
   async def submodule_update(self) -> str:
     return await self._run_git_command_and_get_result_async(
       ["submodule", "update", "--init", "--recursive"],
-      'submodule update',
+      "submodule update",
     )
 
   async def revert_to_revision(self, commit_hash: str) -> str:
     return await self._run_git_command_and_get_result_async(
-      ['reset', '--hard', commit_hash],
-      'reset --hard',
+      ["reset", "--hard", commit_hash],
+      "reset --hard",
     )
 
   async def get_current_branch_name(self) -> str:
     return await self._run_git_command_and_get_result_async(
       ["rev-parse", "--abbrev-ref", "HEAD"],
-      'rev-parse --abbrev-ref HEAD',
+      "rev-parse --abbrev-ref HEAD",
     )
 
   async def get_last_commit_hash(self) -> str:
@@ -81,7 +81,7 @@ class GitHelperAsync:
     if self._local_repo_mark not in repo_name:
       return await self._run_git_command_and_get_result_async(
         ["rev-parse", "HEAD"],
-        'rev-parse HEAD',
+        "rev-parse HEAD",
       )
 
     # Return last commit hash for top-level folder in working repo
@@ -89,8 +89,8 @@ class GitHelperAsync:
     # Find the root of the Git repository
     # This command returns the absolute path to the folder containing the .git directory
     repo_root = await self._run_git_command_and_get_result_async(
-      ['rev-parse', '--show-toplevel'],
-      'rev-parse --show-toplevel',
+      ["rev-parse", "--show-toplevel"],
+      "rev-parse --show-toplevel",
       cwd = self._current_dir,
     )
 
@@ -113,27 +113,27 @@ class GitHelperAsync:
     # Get the hash of the latest commit that affected this specific folder
     # 'rev-list -1 HEAD -- <path>' returns the most recent commit ID for the given path
     return await self._run_git_command_and_get_result_async(
-      ['rev-list', '-1', 'HEAD', '--', target_path],
-      'rev-list -1 HEAD',
+      ["rev-list", "-1", "HEAD", "--", target_path],
+      "rev-list -1 HEAD",
       cwd = repo_root,
     )
 
   async def get_repo_name(self) -> str:
     return await self._run_git_command_and_get_result_async(
       ["config", "--get", "remote.origin.url"],
-      'config --get remote.origin.url',
+      "config --get remote.origin.url",
     )
 
   async def get_last_commit_short_hash(self) -> str:
     return await self._run_git_command_and_get_result_async(
       ["rev-parse", "--short", "HEAD"],
-      'rev-parse --short HEAD',
+      "rev-parse --short HEAD",
     )
 
   async def get_last_commit_hash_and_comment(self) -> str:
     last_commit = await self._run_git_command_and_get_result_async(
       ["log", "-1", "--pretty=format:%h %ad %s", "--date=short"],
-      'log -1',
+      "log -1",
     )
 
     match = re.search(r"(.*)Merge pull request #(\d+)", last_commit)
@@ -169,13 +169,13 @@ class GitHelperAsync:
           "--pretty=format:%H %ad %s",
           "--date=short",
         ],
-        'log -n --grep -E',
+        "log -n --grep -E",
       )
 
-      lines = result.strip().split('\n')
+      lines = result.strip().split("\n")
 
       # If no merge commits are found, get the last `max_count` commits with date
-      if not lines or lines == ['']:
+      if not lines or lines == [""]:
         max_count = regular_commits_max_count
         result = await self._run_git_command_and_get_result_async(
           [
@@ -184,10 +184,10 @@ class GitHelperAsync:
             "--pretty=format:%H %ad %s",
             "--date=short",
           ],
-          'log -n',
+          "log -n",
         )
 
-        lines = result.strip().split('\n')
+        lines = result.strip().split("\n")
 
       # First, collect all base keys and their hashes
       base_keys: List[Tuple[str, str]] = []
@@ -196,7 +196,7 @@ class GitHelperAsync:
           break
         if not line:
           continue
-        parts = line.split(' ', 2)
+        parts = line.split(" ", 2)
         if len(parts) < 3:
           continue
         commit_hash, date, message = parts
@@ -224,7 +224,7 @@ class GitHelperAsync:
         commits_dict[key] = commit_hash
 
     except Exception as e:
-      raise DeyeValueException(f'{e.__class__.__name__}: {e}')
+      raise DeyeValueException(f"{e.__class__.__name__}: {e}")
 
     return commits_dict
 
@@ -263,9 +263,9 @@ class GitHelperAsync:
       return stdout
 
     except GitException as e:
-      raise GitException(f'git {command_name} failed: {e}')
+      raise GitException(f"git {command_name} failed: {e}")
     except Exception as e:
-      raise GitException(f'git {command_name} failed: {e}')
+      raise GitException(f"git {command_name} failed: {e}")
 
   def _check_git_result_and_raise(
     self,
@@ -284,15 +284,15 @@ class GitHelperAsync:
     stderr = stderr.lower()
     output = stdout + stderr
 
-    if 'no stash entries found' in output:
+    if "no stash entries found" in output:
       return
 
-    if 'conflict' in output or 'would be overwritten' in output:
-      raise GitException('local changes conflict with remote changes')
+    if "conflict" in output or "would be overwritten" in output:
+      raise GitException("local changes conflict with remote changes")
 
-    if 'fatal:' in stderr:
-      index = stderr.find('fatal:') + len('fatal:')
-      newline_index = stderr.find('\n', index)
+    if "fatal:" in stderr:
+      index = stderr.find("fatal:") + len("fatal:")
+      newline_index = stderr.find("\n", index)
 
       if newline_index != -1:
         error_text = stderr[index:newline_index].strip()

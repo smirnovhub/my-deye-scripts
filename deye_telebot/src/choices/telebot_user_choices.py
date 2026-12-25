@@ -16,8 +16,8 @@ class UserChoices:
     chat_id: int,
     text: Union[str, telebot.types.InputRichMessage],
   ) -> bool:
-    yes_button = ButtonNode(text = 'Yes')
-    no_button = ButtonNode(text = 'No')
+    yes_button = ButtonNode(text = "Yes")
+    no_button = ButtonNode(text = "No")
 
     button = await UserChoices.ask_choice(
       bot = bot,
@@ -37,7 +37,7 @@ class UserChoices:
     options: List[ButtonNode],
     max_per_row: int = 5,
     accept_wrong_choice_from_user_input: bool = False,
-    wrong_choice_text: str = 'No such option',
+    wrong_choice_text: str = "No such option",
   ) -> ButtonNode:
     navigator = TelebotPageNavigator(bot)
 

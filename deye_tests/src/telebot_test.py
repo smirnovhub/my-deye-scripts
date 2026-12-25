@@ -39,11 +39,11 @@ start_time = time.time()
 
 token = EnvUtils.get_telegram_bot_api_test_token()
 if not token:
-  log.error('Telegram bot api test token not found in your environment')
+  log.error("Telegram bot api test token not found in your environment")
   sys.exit(1)
 
 if not loggers.is_test_loggers:
-  log.error('ERROR: your loggers are not test loggers')
+  log.error("ERROR: your loggers are not test loggers")
   sys.exit(1)
 
 bot_script_path = parent_path / "deye_telebot" / "deyetelebot.py"
@@ -53,12 +53,12 @@ if not bot_script_path.is_file():
 
 commands = [
   sys.executable,
-  '-u',
+  "-u",
   str(bot_script_path),
 ]
 
-log.info(f'Command to execute: {commands}')
-log.info('Command output:')
+log.info(f"Command to execute: {commands}")
+log.info("Command output:")
 
 # Timeout for test execution in seconds (e.g., 300 seconds / 5 minutes)
 TEST_TIMEOUT_SEC = 180
@@ -77,7 +77,7 @@ output_queue: Queue[str] = Queue()
 # Read process output in a background thread to prevent blocking
 def read_output(pipe, q):
   try:
-    for line in iter(pipe.readline, ''):
+    for line in iter(pipe.readline, ""):
       q.put(line)
   finally:
     pipe.close()
@@ -96,7 +96,7 @@ while True:
   if time.time() - exec_start_time > TEST_TIMEOUT_SEC:
     process.kill()
     reader_thread.join()
-    log.error(f'Test execution timed out after {TEST_TIMEOUT_SEC} seconds')
+    log.error(f"Test execution timed out after {TEST_TIMEOUT_SEC} seconds")
     sys.exit(1)
 
   try:
@@ -108,7 +108,7 @@ while True:
   except queue.Empty:
     continue
 
-output = ''.join(output_lines)
+output = "".join(output_lines)
 str_to_find = DeyeTestHelper.test_success_str.lower()
 
 if str_to_find in output.lower():

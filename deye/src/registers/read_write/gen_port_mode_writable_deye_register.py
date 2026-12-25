@@ -37,14 +37,14 @@ class GenPortModeWritableDeyeRegister(IntDeyeRegister):
 
   def write(self, interactor: DeyeModbusInteractor, value: Any) -> None:
     if not isinstance(value, DeyeGenPortMode):
-      self.error(f'write(): value should be of type {DeyeGenPortMode.__name__}')
+      self.error(f"write(): value should be of type {DeyeGenPortMode.__name__}")
 
     if value == DeyeGenPortMode.unknown:
       self.error(f"write(): incorrect value of {DeyeGenPortMode.__name__}, "
                  f"should be one of: {value.allowed_names}")
 
     if value.value < 0:
-      self.error(f'write(): value of {DeyeGenPortMode.__name__} should be >= 0')
+      self.error(f"write(): value of {DeyeGenPortMode.__name__} should be >= 0")
 
     interactor.write_register(self.address, [value.value])
 

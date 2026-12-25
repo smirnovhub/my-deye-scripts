@@ -22,12 +22,12 @@ class TelegramAsync:
         message = message,
         token = token,
         chat_id = chat_id,
-        message_type = 'private',
+        message_type = "private",
         logger = logger,
       )
     except Exception:
       # Caught a specific exception or generic error to prevent crash
-      logger.exception('Failed to send private telegram message')
+      logger.exception("Failed to send private telegram message")
 
   @staticmethod
   async def send_public_telegram_message(
@@ -44,12 +44,12 @@ class TelegramAsync:
         message = message,
         token = token,
         chat_id = chat_id,
-        message_type = 'public',
+        message_type = "public",
         logger = logger,
       )
     except Exception:
       # Caught a specific exception or generic error to prevent crash
-      logger.exception('Failed to send public telegram message')
+      logger.exception("Failed to send public telegram message")
 
   @staticmethod
   async def _send_telegram_message(
@@ -60,9 +60,9 @@ class TelegramAsync:
     logger: logging.Logger,
   ) -> None:
     payload = {
-      'chat_id': chat_id,
-      'text': message[:3072],
-      'parse_mode': 'HTML',
+      "chat_id": chat_id,
+      "text": message[:3072],
+      "parse_mode": "HTML",
     }
 
     session = await HttpSessionSingletonAsync.get_session()

@@ -10,7 +10,7 @@ class DeyeFileLock:
   LOCK_NB = 0x4 # Non-blocking
   LOCK_UN = 0x8 # Unlock
 
-  inverter_lock_file_name_template = 'inverter{0}.lock'
+  inverter_lock_file_name_template = "inverter{0}.lock"
 
   @staticmethod
   async def flock_async(
@@ -57,13 +57,13 @@ class DeyeFileLock:
         # Wait and let other async tasks run
         await asyncio.sleep(retry_interval)
 
-  if os.name == 'nt':
+  if os.name == "nt":
     import msvcrt
     import tempfile
 
     # Path to a temporary lock file used for Windows file locking.
     # Stored in the system's temporary directory.
-    lock_path = os.path.join(tempfile.gettempdir(), 'deye')
+    lock_path = os.path.join(tempfile.gettempdir(), "deye")
 
     @staticmethod
     def flock(file: IO[Any], flags: int) -> None:
@@ -101,7 +101,7 @@ class DeyeFileLock:
     # Path to the lock file used on Unix-like systems.
     # NEED TO SET CORRECT RIGHTS FOR /var/lock:
     # chmod 1777 /var/lock
-    lock_path = '/var/lock/deye'
+    lock_path = "/var/lock/deye"
 
     @staticmethod
     def flock(file: IO[Any], flags: int) -> None:

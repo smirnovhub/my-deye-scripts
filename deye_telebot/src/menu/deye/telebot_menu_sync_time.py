@@ -46,7 +46,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
         message.chat.id,
         f"You can't change <b>{register.description}</b>. "
         f"Available registers to change:\n{available_registers}",
-        parse_mode = 'HTML',
+        parse_mode = "HTML",
       )
       return
 
@@ -71,7 +71,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
     if not isinstance(register.value, datetime):
       await self.bot.send_message(
         message.chat.id,
-        f'Register type is not {datetime.__name__}',
+        f"Register type is not {datetime.__name__}",
       )
       return
 
@@ -82,12 +82,12 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
       result = await UserChoices.ask_confirmation(
         self.bot,
         message.chat.id,
-        f'<b>Warning!</b> '
-        f'Difference between inverter time and current time is too big:\n'
-        f'Current time: <b>{now}</b>\n'
-        f'Inverter time: <b>{register.value.strftime(DeyeUtils.time_format_str)}</b>\n'
-        f'The difference is about {diff_seconds} seconds.\n'
-        f'<b>Are you sure to sync inverter time?</b>',
+        f"<b>Warning!</b> "
+        f"Difference between inverter time and current time is too big:\n"
+        f"Current time: <b>{now}</b>\n"
+        f"Inverter time: <b>{register.value.strftime(DeyeUtils.time_format_str)}</b>\n"
+        f"The difference is about {diff_seconds} seconds.\n"
+        f"<b>Are you sure to sync inverter time?</b>",
       )
       await self._on_confirmation(register, message.chat.id, result)
     elif diff_seconds > TelebotConstants.inverter_system_time_need_sync_difference_sec:
@@ -95,7 +95,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
     else:
       await self.bot.send_message(
         message.chat.id,
-        'The inverter time is already synced',
+        "The inverter time is already synced",
       )
 
   async def _on_confirmation(
@@ -105,7 +105,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
     result: bool,
   ):
     if not result:
-      await self.bot.send_message(chat_id, 'Time sync cancelled')
+      await self.bot.send_message(chat_id, "Time sync cancelled")
       return
 
     try:
@@ -128,14 +128,14 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
       finally:
         holder.disconnect()
 
-      text = (f'<b>{register.description}</b> changed from {old_value} '
-              f'to {value} {register.suffix}')
+      text = (f"<b>{register.description}</b> changed from {old_value} "
+              f"to {value} {register.suffix}")
 
       sent = await CommandChoice.ask_command_choice(
         self.bot,
         chat_id,
         text,
-        {TelebotConstants.undo_button_name: f'/{register.name} {old_value}'},
+        {TelebotConstants.undo_button_name: f"/{register.name} {old_value}"},
         max_per_row = 2,
       )
 

@@ -1,11 +1,11 @@
 from enum import Enum
 
 class BlackoutAction(Enum):
-  test = 'Test'
-  empty = 'Empty'
-  stop_charging = 'Stop Charging'
-  switch_to_battery = 'Switch To Battery'
-  turn_grid_off = 'Turn Grid Off'
+  test = "Test"
+  empty = "Empty"
+  stop_charging = "Stop Charging"
+  switch_to_battery = "Switch To Battery"
+  turn_grid_off = "Turn Grid Off"
 
   _title: str
 

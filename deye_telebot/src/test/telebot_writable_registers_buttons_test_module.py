@@ -40,11 +40,11 @@ class TelebotWritableRegistersButtonsTestModule(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'writable registers buttons test'
+    return "writable registers buttons test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     user = TelebotTestUsers().test_user1
     registers = DeyeRegisters()
@@ -56,42 +56,42 @@ class TelebotWritableRegistersButtonsTestModule(TelebotBaseTestModule):
       if not register.can_write:
         continue
 
-      command = f'/{register.name}'
+      command = f"/{register.name}"
 
       self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
       self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       data = await self.wait_for_text_regex_and_get_buttons_data(
-        rf'Current.+{register.description}.+value.*Enter new value')
+        rf"Current.+{register.description}.+value.*Enter new value")
 
       for cmd_str in data:
-        if not cmd_str.startswith('/'):
-          throw(register, cmd_str, 'Command should start with /')
+        if not cmd_str.startswith("/"):
+          throw(register, cmd_str, "Command should start with /")
 
-        if cmd_str == f'/{TelebotMenuItem.deye_sync_time.command}':
+        if cmd_str == f"/{TelebotMenuItem.deye_sync_time.command}":
           continue
 
-        if ' ' not in cmd_str:
-          throw(register, cmd_str, 'Command should contain space')
+        if " " not in cmd_str:
+          throw(register, cmd_str, "Command should contain space")
 
-        cmd, value = cmd_str.lstrip('/').split(' ', 1)
+        cmd, value = cmd_str.lstrip("/").split(" ", 1)
 
         if cmd != register.name:
-          throw(register, cmd_str, 'Command name should match register name')
+          throw(register, cmd_str, "Command name should match register name")
 
         if isinstance(register.value, int):
-          if not re.fullmatch(r'[+-]?\d+', value):
-            throw(register, cmd_str, 'Command value should be int')
+          if not re.fullmatch(r"[+-]?\d+", value):
+            throw(register, cmd_str, "Command value should be int")
           if int(value) < register.min_value or int(value) > register.max_value:
-            throw(register, cmd_str, f'Command value should be from {register.min_value} to {register.max_value}')
+            throw(register, cmd_str, f"Command value should be from {register.min_value} to {register.max_value}")
         elif isinstance(register.value, float):
-          if not re.fullmatch(r'[+-]?\d+(\.\d{1,2})?', value):
-            throw(register, cmd_str, 'Command value should be int or float with maximum two signs')
+          if not re.fullmatch(r"[+-]?\d+(\.\d{1,2})?", value):
+            throw(register, cmd_str, "Command value should be int or float with maximum two signs")
           if float(value) < register.min_value or float(value) > register.max_value:
-            throw(register, cmd_str, f'Command value should be from {register.min_value} to {register.max_value}')
+            throw(register, cmd_str, f"Command value should be from {register.min_value} to {register.max_value}")
         elif isinstance(register.value, DeyeBaseEnum):
           if register.value.parse(value).is_unknown:
             throw(register, cmd_str, f"Enum value '{value}' is unknown")
 
-    self._log.info('Seems all registers have correct buttons')
+    self._log.info("Seems all registers have correct buttons")

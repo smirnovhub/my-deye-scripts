@@ -23,7 +23,7 @@ class TelebotRunCommandFromButtonHandler(TelebotBaseHandler):
     and executed using process_new_messages().
     Otherwise, the callback will be handled as a normal inline button.
     """
-    @self.bot.callback_query_handler(func = TelebotUtils.make_callback_query_filter('/'))
+    @self.bot.callback_query_handler(func = TelebotUtils.make_callback_query_filter("/"))
     async def handle(call: telebot.types.CallbackQuery):
       # Run callback answering in the background to avoid blocking execution
       asyncio.create_task(self.bot.answer_callback_query(call.id))

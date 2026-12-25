@@ -27,15 +27,15 @@ class DeyeGraphsInverterPage(TelebotNavigationPage):
     super().__init__()
     self._provider = provider
     self._title = title
-    lockfile = os.path.join(DeyeFileLock.lock_path, 'full_report.lock')
-    self._locker = DeyeFileLocker('graphs', lockfile, verbose = True)
+    lockfile = os.path.join(DeyeFileLock.lock_path, "full_report.lock")
+    self._locker = DeyeFileLocker("graphs", lockfile, verbose = True)
     self._progress: Optional[TelebotProgressMessage] = None
 
     self._allowed_inverters = [
-      'master',
-      r'slave\d+',
-      'all',
-      'combined',
+      "master",
+      r"slave\d+",
+      "all",
+      "combined",
     ]
 
   @property

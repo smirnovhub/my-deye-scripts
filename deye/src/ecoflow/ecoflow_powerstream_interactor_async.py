@@ -40,15 +40,15 @@ class EcoflowPowerStreamInteractorAsync:
   ):
     self._access_key = access_key
     self._secret_key = secret_key
-    self._name = kwargs.get('name', 'ecoflow')
-    self._verbose = kwargs.get('verbose', False)
-    self._quota_url = 'https://api.ecoflow.com/iot-open/sign/device/quota'
-    self._device_url = 'https://api.ecoflow.com/iot-open/sign/device/list'
-    self._set_permanent_watts_cmd = 'WN511_SET_PERMANENT_WATTS_PACK'
-    self._permanent_watts_field = '20_1.permanentWatts'
-    self._pv1_input_watts_field = '20_1.pv1InputWatts'
-    self._pv2_input_watts_field = '20_1.pv2InputWatts'
-    self._inverter_output_watts_field = '20_1.invOutputWatts'
+    self._name = kwargs.get("name", "ecoflow")
+    self._verbose = kwargs.get("verbose", False)
+    self._quota_url = "https://api.ecoflow.com/iot-open/sign/device/quota"
+    self._device_url = "https://api.ecoflow.com/iot-open/sign/device/list"
+    self._set_permanent_watts_cmd = "WN511_SET_PERMANENT_WATTS_PACK"
+    self._permanent_watts_field = "20_1.permanentWatts"
+    self._pv1_input_watts_field = "20_1.pv1InputWatts"
+    self._pv2_input_watts_field = "20_1.pv2InputWatts"
+    self._inverter_output_watts_field = "20_1.invOutputWatts"
     self._power_scale = 10
     delay = delay_between_requests if delay_between_requests else timedelta()
     self._rate_limiter = AsyncRateLimiter(delay = delay, verbose = self._verbose)
@@ -65,9 +65,9 @@ class EcoflowPowerStreamInteractorAsync:
     Returns:
       EcoflowDeviceStatus: Status of the device (online, offline, unknown, etc.).
     """
-    for status in payload.get('data', []):
-      if status.get('sn') == device.serial and status.get('productName') == device.device_type:
-        online_status = status.get('online', 0)
+    for status in payload.get("data", []):
+      if status.get("sn") == device.serial and status.get("productName") == device.device_type:
+        online_status = status.get("online", 0)
         for state in EcoflowDeviceStatus:
           if online_status == state.value:
             return state
@@ -89,7 +89,7 @@ class EcoflowPowerStreamInteractorAsync:
       List[EcoflowDevice]: Devices that are online according to the API.
     """
     if self._verbose:
-      self._logger.info(f'{self._name}: getting devices list...')
+      self._logger.info(f"{self._name}: getting devices list...")
 
     async with await self._get_request(
         self._device_url,
@@ -98,16 +98,16 @@ class EcoflowPowerStreamInteractorAsync:
     ) as response:
       if response.status != HTTPStatus.OK:
         if self._verbose:
-          self._logger.info(f'{self._name}: server returned http error {response.status} while getting devices list')
+          self._logger.info(f"{self._name}: server returned http error {response.status} while getting devices list")
         raise EcoflowHttpErrorException(
-          f'{self._name}: server returned http error {response.status} while getting devices list')
+          f"{self._name}: server returned http error {response.status} while getting devices list")
 
       js = await response.json()
 
-    self._check_error(js, 'getting devices list')
+    self._check_error(js, "getting devices list")
 
     if self._verbose:
-      self._logger.info(f'{self._name}: get_online_devices() result {js}')
+      self._logger.info(f"{self._name}: get_online_devices() result {js}")
 
     online_devices = []
 
@@ -117,7 +117,7 @@ class EcoflowPowerStreamInteractorAsync:
         online_devices.append(device)
 
       if self._verbose:
-        self._logger.info(f'{self._name}: device {device.name} status is {device_status.name}')
+        self._logger.info(f"{self._name}: device {device.name} status is {device_status.name}")
 
     return online_devices
 
@@ -135,11 +135,11 @@ class EcoflowPowerStreamInteractorAsync:
     Returns:
       Dict[str, Any]: Dictionary of all quota keys and values from the response.
     """
-    all_quota_url = f'{self._quota_url}/all'
-    query_params = {'sn': device.serial}
+    all_quota_url = f"{self._quota_url}/all"
+    query_params = {"sn": device.serial}
 
     if self._verbose:
-      self._logger.info(f'{self._name}: getting all quotas for {device.name}...')
+      self._logger.info(f"{self._name}: getting all quotas for {device.name}...")
 
     async with await self._get_request(
         all_quota_url,
@@ -150,18 +150,18 @@ class EcoflowPowerStreamInteractorAsync:
       if response.status != HTTPStatus.OK:
         if self._verbose:
           self._logger.info(
-            f'{self._name}: server returned http error {response.status} while getting all quotas for {device.name}')
+            f"{self._name}: server returned http error {response.status} while getting all quotas for {device.name}")
         raise EcoflowHttpErrorException(
-          f'{self._name}: server returned http error {response.status} while getting all quotas for {device.name}')
+          f"{self._name}: server returned http error {response.status} while getting all quotas for {device.name}")
 
       js = await response.json()
 
     self._check_error(js, device.name)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: get_all_quotas() result {js}')
+      self._logger.info(f"{self._name}: get_all_quotas() result {js}")
 
-    quota_data = js.get('data')
+    quota_data = js.get("data")
 
     if not isinstance(quota_data, dict):
       raise EcoflowResponseErrorException(
@@ -184,12 +184,12 @@ class EcoflowPowerStreamInteractorAsync:
       int: Total solar input power in watts across PV channels.
     """
     if self._verbose:
-      self._logger.info(f'{self._name}: getting solar power for {device.name}...')
+      self._logger.info(f"{self._name}: getting solar power for {device.name}...")
 
     payload = {
-      'sn': device.serial,
-      'params': {
-        'quotas': [
+      "sn": device.serial,
+      "params": {
+        "quotas": [
           self._pv1_input_watts_field,
           self._pv2_input_watts_field,
         ]
@@ -205,25 +205,25 @@ class EcoflowPowerStreamInteractorAsync:
       if response.status != HTTPStatus.OK:
         if self._verbose:
           self._logger.info(
-            f'{self._name}: server returned http error {response.status} while getting solar power for {device.name}')
+            f"{self._name}: server returned http error {response.status} while getting solar power for {device.name}")
         raise EcoflowHttpErrorException(
-          f'{self._name}: server returned http error {response.status} while getting solar power for {device.name}')
+          f"{self._name}: server returned http error {response.status} while getting solar power for {device.name}")
 
       js = await response.json()
 
     self._check_error(js, device.name)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: get_solar_power() result {js}')
+      self._logger.info(f"{self._name}: get_solar_power() result {js}")
 
-    quota_data = js.get('data') or {}
+    quota_data = js.get("data") or {}
     pv1_watts = float(quota_data.get(self._pv1_input_watts_field) or 0) / self._power_scale
     pv2_watts = float(quota_data.get(self._pv2_input_watts_field) or 0) / self._power_scale
     total_power = round(pv1_watts + pv2_watts)
 
     if self._verbose:
       self._logger.info(
-        f'{self._name}: solar power for {device.name} is {total_power} W (pv1={pv1_watts} W, pv2={pv2_watts} W)')
+        f"{self._name}: solar power for {device.name} is {total_power} W (pv1={pv1_watts} W, pv2={pv2_watts} W)")
 
     return total_power
 
@@ -242,12 +242,12 @@ class EcoflowPowerStreamInteractorAsync:
       int: Current inverter output power in watts.
     """
     if self._verbose:
-      self._logger.info(f'{self._name}: getting inverter output power for {device.name}...')
+      self._logger.info(f"{self._name}: getting inverter output power for {device.name}...")
 
     payload = {
-      'sn': device.serial,
-      'params': {
-        'quotas': [
+      "sn": device.serial,
+      "params": {
+        "quotas": [
           self._inverter_output_watts_field,
         ]
       },
@@ -262,10 +262,10 @@ class EcoflowPowerStreamInteractorAsync:
       if response.status != HTTPStatus.OK:
         if self._verbose:
           self._logger.info(
-            f'{self._name}: server returned http error {response.status} while getting inverter output power for {device.name}'
+            f"{self._name}: server returned http error {response.status} while getting inverter output power for {device.name}"
           )
         raise EcoflowHttpErrorException(
-          f'{self._name}: server returned http error {response.status} while getting inverter output power for {device.name}'
+          f"{self._name}: server returned http error {response.status} while getting inverter output power for {device.name}"
         )
 
       js = await response.json()
@@ -273,14 +273,14 @@ class EcoflowPowerStreamInteractorAsync:
     self._check_error(js, device.name)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: get_inverter_output_power() result {js}')
+      self._logger.info(f"{self._name}: get_inverter_output_power() result {js}")
 
-    quota_data = js.get('data') or {}
+    quota_data = js.get("data") or {}
     output_watts = float(quota_data.get(self._inverter_output_watts_field) or 0) / self._power_scale
     result = round(output_watts)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: inverter output power for {device.name} is {result} W')
+      self._logger.info(f"{self._name}: inverter output power for {device.name} is {result} W")
 
     return result
 
@@ -298,14 +298,14 @@ class EcoflowPowerStreamInteractorAsync:
       int: Current power in watts (rounded from API value).
     """
     quotas = [self._permanent_watts_field]
-    params = {'quotas': quotas}
+    params = {"quotas": quotas}
 
     if self._verbose:
-      self._logger.info(f'{self._name}: getting power for {device.name}...')
+      self._logger.info(f"{self._name}: getting power for {device.name}...")
 
     payload = {
-      'sn': device.serial,
-      'params': params,
+      "sn": device.serial,
+      "params": params,
     }
 
     async with await self._post_request(
@@ -317,21 +317,21 @@ class EcoflowPowerStreamInteractorAsync:
       if response.status != HTTPStatus.OK:
         if self._verbose:
           self._logger.info(
-            f'{self._name}: server returned http error {response.status} while getting power for {device.name}')
+            f"{self._name}: server returned http error {response.status} while getting power for {device.name}")
         raise EcoflowHttpErrorException(
-          f'{self._name}: server returned http error {response.status} while getting power for {device.name}')
+          f"{self._name}: server returned http error {response.status} while getting power for {device.name}")
 
       js = await response.json()
 
     self._check_error(js, device.name)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: get_power() result {js}')
+      self._logger.info(f"{self._name}: get_power() result {js}")
 
-    power = round(js['data'][self._permanent_watts_field] / self._power_scale)
+    power = round(js["data"][self._permanent_watts_field] / self._power_scale)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: current power for {device.name} is {power} W')
+      self._logger.info(f"{self._name}: current power for {device.name} is {power} W")
 
     return power
 
@@ -349,13 +349,13 @@ class EcoflowPowerStreamInteractorAsync:
     power = max(0, min(power, device.max_power))
 
     if self._verbose:
-      self._logger.info(f'{self._name}: set new power for {device.name} to {power} W')
+      self._logger.info(f"{self._name}: set new power for {device.name} to {power} W")
 
     payload = {
-      'sn': device.serial,
-      'cmdCode': self._set_permanent_watts_cmd,
-      'params': {
-        'permanentWatts': power * self._power_scale,
+      "sn": device.serial,
+      "cmdCode": self._set_permanent_watts_cmd,
+      "params": {
+        "permanentWatts": power * self._power_scale,
       },
     }
 
@@ -368,16 +368,16 @@ class EcoflowPowerStreamInteractorAsync:
       if response.status != HTTPStatus.OK:
         if self._verbose:
           self._logger.info(
-            f'{self._name}: server returned http error {response.status} while setting power for {device.name}')
+            f"{self._name}: server returned http error {response.status} while setting power for {device.name}")
         raise EcoflowHttpErrorException(
-          f'{self._name}: server returned http error {response.status} while setting power for {device.name}')
+          f"{self._name}: server returned http error {response.status} while setting power for {device.name}")
 
       js = await response.json()
 
     self._check_error(js, device.name)
 
     if self._verbose:
-      self._logger.info(f'{self._name}: set_power() result {js}')
+      self._logger.info(f"{self._name}: set_power() result {js}")
 
   def _check_error(self, js: Dict[str, Any], device_name: str):
     """
@@ -390,7 +390,7 @@ class EcoflowPowerStreamInteractorAsync:
     Raises:
       EcoflowException: If API response contains error code or invalid format.
     """
-    if 'code' not in js:
+    if "code" not in js:
       raise EcoflowResponseErrorException(f"{self._name}: response missing 'code' field for {device_name}")
 
     try:
@@ -399,7 +399,7 @@ class EcoflowPowerStreamInteractorAsync:
       raise EcoflowResponseErrorException(f"{self._name}: invalid 'code' value ({js['code']}) for {device_name}")
 
     if code != 0:
-      message = f': {js["message"]}' if 'message' in js else ""
+      message = f': {js["message"]}' if "message" in js else ""
       raise EcoflowResponseErrorException(f"{self._name}: server returned error code {code} for {device_name}{message}")
 
   async def _put_request(
@@ -421,7 +421,7 @@ class EcoflowPowerStreamInteractorAsync:
     Returns:
         aiohttp.ClientResponse: Response object returned by the requests library.
     """
-    self._logger.info(f'{self._name}: SEND PUT REQUEST')
+    self._logger.info(f"{self._name}: SEND PUT REQUEST")
     session = await HttpSessionSingletonAsync.get_session()
     headers = EcoflowUtils.get_headers(key, secret, params)
 
@@ -447,7 +447,7 @@ class EcoflowPowerStreamInteractorAsync:
     Returns:
         aiohttp.ClientResponse: Response object returned by the aiohttp client session.
     """
-    self._logger.info(f'{self._name}: SEND GET REQUEST')
+    self._logger.info(f"{self._name}: SEND GET REQUEST")
     session = await HttpSessionSingletonAsync.get_session()
     headers = EcoflowUtils.get_headers(key, secret, params)
 
@@ -473,7 +473,7 @@ class EcoflowPowerStreamInteractorAsync:
     Returns:
         aiohttp.ClientResponse: Response object returned by the requests library.
     """
-    self._logger.info(f'{self._name}: SEND POST REQUEST')
+    self._logger.info(f"{self._name}: SEND POST REQUEST")
     session = await HttpSessionSingletonAsync.get_session()
     headers = EcoflowUtils.get_headers(key, secret, params)
 

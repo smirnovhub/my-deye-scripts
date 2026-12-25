@@ -69,7 +69,7 @@ class EnvUtils:
 
   @staticmethod
   def get_slave_logger_host(num: int) -> str:
-    return os.getenv(EnvUtils.DEYE_SLAVE_LOGGER_HOST.format(num), '').strip()
+    return os.getenv(EnvUtils.DEYE_SLAVE_LOGGER_HOST.format(num), "").strip()
 
   @staticmethod
   def get_slave_logger_serial(num: int) -> int:
@@ -81,7 +81,7 @@ class EnvUtils:
 
   @staticmethod
   def get_remote_cache_server_url() -> str:
-    return os.getenv(EnvUtils.REMOTE_CACHE_SERVER_URL, '').strip()
+    return os.getenv(EnvUtils.REMOTE_CACHE_SERVER_URL, "").strip()
 
   @staticmethod
   def get_remote_graph_server_url() -> str:
@@ -140,7 +140,7 @@ class EnvUtils:
 
   @staticmethod
   def get_telegram_public_chat_id() -> str:
-    val = os.getenv(EnvUtils.TELEGRAM_PUBLIC_CHAT_ID, '').strip()
+    val = os.getenv(EnvUtils.TELEGRAM_PUBLIC_CHAT_ID, "").strip()
 
     if val and not re.fullmatch(r"-\d+", val):
       raise RuntimeError(f"Telegram public chat id '{EnvUtils.TELEGRAM_PUBLIC_CHAT_ID}' is invalid")
@@ -167,7 +167,7 @@ class EnvUtils:
         raise RuntimeError(f"Latitude {val} is out of range [-90, 90]")
       return val
     except (ValueError, TypeError) as e:
-      raise RuntimeError(f'Wrong GPS latitude format or value: {lat}') from e
+      raise RuntimeError(f"Wrong GPS latitude format or value: {lat}") from e
 
   @staticmethod
   def get_gps_longitude() -> float:
@@ -181,7 +181,7 @@ class EnvUtils:
       return val
     except (ValueError, TypeError) as e:
       # Re-raise as RuntimeError with a descriptive message
-      raise RuntimeError(f'Wrong GPS longitude format or value: {lon}') from e
+      raise RuntimeError(f"Wrong GPS longitude format or value: {lon}") from e
 
   @staticmethod
   def get_open_weather_map_appid() -> str:
@@ -197,28 +197,28 @@ class EnvUtils:
 
   @staticmethod
   def get_ecoflow_device_json(num: int) -> str:
-    val = os.getenv(EnvUtils.ECOFLOW_DEVICE_JSON.format(num), '{}').strip()
-    return val if val else '{}'
+    val = os.getenv(EnvUtils.ECOFLOW_DEVICE_JSON.format(num), "{}").strip()
+    return val if val else "{}"
 
   @staticmethod
   def get_deye_pv_energy_costs_json() -> str:
-    val = os.getenv(EnvUtils.DEYE_PV_ENERGY_COSTS_JSON, '{}').strip()
-    return val if val else '{}'
+    val = os.getenv(EnvUtils.DEYE_PV_ENERGY_COSTS_JSON, "{}").strip()
+    return val if val else "{}"
 
   @staticmethod
   def get_deye_grid_purchased_energy_costs_json() -> str:
-    val = os.getenv(EnvUtils.DEYE_GRID_PURCHASED_ENERGY_COSTS_JSON, '{}').strip()
-    return val if val else '{}'
+    val = os.getenv(EnvUtils.DEYE_GRID_PURCHASED_ENERGY_COSTS_JSON, "{}").strip()
+    return val if val else "{}"
 
   @staticmethod
   def get_deye_grid_feed_in_energy_costs_json() -> str:
-    val = os.getenv(EnvUtils.DEYE_GRID_FEED_IN_ENERGY_COSTS_JSON, '{}').strip()
-    return val if val else '{}'
+    val = os.getenv(EnvUtils.DEYE_GRID_FEED_IN_ENERGY_COSTS_JSON, "{}").strip()
+    return val if val else "{}"
 
   @staticmethod
   def get_deye_gen_energy_costs_json() -> str:
-    val = os.getenv(EnvUtils.DEYE_GEN_ENERGY_COSTS_JSON, '{}').strip()
-    return val if val else '{}'
+    val = os.getenv(EnvUtils.DEYE_GEN_ENERGY_COSTS_JSON, "{}").strip()
+    return val if val else "{}"
 
   @staticmethod
   def get_deye_energy_cost_currency_code() -> str:
@@ -226,15 +226,15 @@ class EnvUtils:
 
   @staticmethod
   def get_log_name() -> str:
-    log_name = os.getenv(EnvUtils.DEYE_LOG_NAME, '')
-    log_name = re.sub(r'[^a-zA-Z0-9-]+', '-', log_name).strip('-')
+    log_name = os.getenv(EnvUtils.DEYE_LOG_NAME, "")
+    log_name = re.sub(r"[^a-zA-Z0-9-]+", "-", log_name).strip("-")
     if not log_name:
       raise RuntimeError(f"Environment variable '{EnvUtils.DEYE_LOG_NAME}' is not set")
     return log_name
 
   @staticmethod
   def get_http_server_port() -> int:
-    port = os.getenv(EnvUtils.HTTP_SERVER_PORT, '80').strip()
+    port = os.getenv(EnvUtils.HTTP_SERVER_PORT, "80").strip()
 
     if not EnvUtils._is_port_correct(port):
       raise RuntimeError(f"HTTP server port '{port}' is invalid")
@@ -243,34 +243,34 @@ class EnvUtils:
 
   @staticmethod
   def get_deye_web_register_value_corrections_json() -> str:
-    val = os.getenv(EnvUtils.DEYE_WEB_REGISTER_VALUE_CORRECTIONS_JSON, '{}').strip()
-    return val if val else '{}'
+    val = os.getenv(EnvUtils.DEYE_WEB_REGISTER_VALUE_CORRECTIONS_JSON, "{}").strip()
+    return val if val else "{}"
 
   @staticmethod
   def get_deye_web_section_title_corrections_json() -> str:
-    val = os.getenv(EnvUtils.DEYE_WEB_SECTION_TITLE_CORRECTIONS_JSON, '{}').strip()
-    return val if val else '{}'
+    val = os.getenv(EnvUtils.DEYE_WEB_SECTION_TITLE_CORRECTIONS_JSON, "{}").strip()
+    return val if val else "{}"
 
   @staticmethod
   def get_deye_web_register_description_replacements_json() -> str:
-    val = os.getenv(EnvUtils.DEYE_WEB_REGISTER_DESCRIPTION_REPLACEMENTS_JSON, '{}').strip()
-    return val if val else '{}'
+    val = os.getenv(EnvUtils.DEYE_WEB_REGISTER_DESCRIPTION_REPLACEMENTS_JSON, "{}").strip()
+    return val if val else "{}"
 
   @staticmethod
   def get_deye_web_graphs_base_url() -> str:
-    return os.getenv(EnvUtils.DEYE_WEB_GRAPHS_BASE_URL, '').strip()
+    return os.getenv(EnvUtils.DEYE_WEB_GRAPHS_BASE_URL, "").strip()
 
   @staticmethod
   def get_deye_data_collector_dir() -> str:
-    dir_name = os.getenv(EnvUtils.DEYE_DATA_COLLECTOR_DIR, '').strip()
-    dir_name = re.sub(r'[^a-zA-Z0-9-]+', '-', dir_name).strip('-')
+    dir_name = os.getenv(EnvUtils.DEYE_DATA_COLLECTOR_DIR, "").strip()
+    dir_name = re.sub(r"[^a-zA-Z0-9-]+", "-", dir_name).strip("-")
     if not dir_name:
       raise RuntimeError(f"Environment variable '{EnvUtils.DEYE_DATA_COLLECTOR_DIR}' is not set")
     return dir_name
 
   @staticmethod
   def get_deye_data_collector_load_power_ratio() -> float:
-    ratio = os.getenv(EnvUtils.DEYE_DATA_COLLECTOR_LOAD_POWER_RATIO, '0.9').strip()
+    ratio = os.getenv(EnvUtils.DEYE_DATA_COLLECTOR_LOAD_POWER_RATIO, "0.9").strip()
     if not ratio:
       raise RuntimeError(f"Environment variable '{EnvUtils.DEYE_DATA_COLLECTOR_LOAD_POWER_RATIO}' is not set")
 
@@ -284,19 +284,19 @@ class EnvUtils:
       return val
     except (ValueError, TypeError) as e:
       # Re-raise as RuntimeError with a descriptive message
-      raise RuntimeError(f'Wrong load power ratio format or value: {ratio}') from e
+      raise RuntimeError(f"Wrong load power ratio format or value: {ratio}") from e
 
   @staticmethod
   def get_deye_graphs_dir() -> str:
-    dir_name = os.getenv(EnvUtils.DEYE_GRAPHS_DIR, '').strip()
-    dir_name = re.sub(r'[^a-zA-Z0-9-]+', '-', dir_name).strip('-')
+    dir_name = os.getenv(EnvUtils.DEYE_GRAPHS_DIR, "").strip()
+    dir_name = re.sub(r"[^a-zA-Z0-9-]+", "-", dir_name).strip("-")
     if not dir_name:
       raise RuntimeError(f"Environment variable '{EnvUtils.DEYE_GRAPHS_DIR}' is not set")
     return dir_name
 
   @staticmethod
   def get_deye_graphs_format() -> str:
-    format = os.getenv(EnvUtils.DEYE_GRAPHS_FORMAT, '').lower().strip()
+    format = os.getenv(EnvUtils.DEYE_GRAPHS_FORMAT, "").lower().strip()
     if not format:
       raise RuntimeError(f"Environment variable '{EnvUtils.DEYE_GRAPHS_FORMAT}' is not set. "
                          f"Pls use one of them: {', '.join(EnvUtils.DEYE_GRAPHS_FORMATS).upper()}.")
@@ -310,12 +310,12 @@ class EnvUtils:
 
   @staticmethod
   def is_tests_on() -> bool:
-    value = os.getenv(EnvUtils.IS_TEST_RUN, '').strip().lower()
-    return value in ('true', 'yes')
+    value = os.getenv(EnvUtils.IS_TEST_RUN, "").strip().lower()
+    return value in ("true", "yes")
 
   @staticmethod
   def _get_logger_serial(name: str) -> int:
-    serial = os.getenv(name, '').strip()
+    serial = os.getenv(name, "").strip()
 
     if not serial:
       raise RuntimeError(f"Environment variable '{name}' is not set")
@@ -327,10 +327,10 @@ class EnvUtils:
 
   @staticmethod
   def _get_logger_port(name: str) -> int:
-    port = os.getenv(name, '8899').strip()
+    port = os.getenv(name, "8899").strip()
 
     if not port:
-      port = '8899'
+      port = "8899"
 
     if not EnvUtils._is_port_correct(port):
       raise RuntimeError(f"Logger port '{name}' is invalid")
@@ -339,17 +339,17 @@ class EnvUtils:
 
   @staticmethod
   def _is_serial_correct(serial: str) -> bool:
-    return re.fullmatch(r'\d+', serial) is not None
+    return re.fullmatch(r"\d+", serial) is not None
 
   @staticmethod
   def _is_port_correct(port_num: str) -> bool:
-    if not re.fullmatch(r'\d+', port_num):
+    if not re.fullmatch(r"\d+", port_num):
       return False
     return 1 <= int(port_num) <= 65535
 
   @staticmethod
   def _get_required_env(env_name: str) -> str:
-    val = os.getenv(env_name, '').strip()
+    val = os.getenv(env_name, "").strip()
     if not val:
       raise RuntimeError(f"Environment variable '{env_name}' is not set")
     return val

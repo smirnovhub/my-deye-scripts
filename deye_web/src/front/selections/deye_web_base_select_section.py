@@ -11,7 +11,7 @@ class DeyeWebBaseSelectSection(DeyeWebRegistersSection):
     super().__init__(section)
 
   def build_registers(self, registers: List[DeyeRegister]) -> str:
-    result = ''
+    result = ""
     for register in registers:
       result += self.build_register_with_selection(self.loggers.master.name, register)
 
@@ -26,7 +26,7 @@ class DeyeWebBaseSelectSection(DeyeWebRegistersSection):
     """.strip()
 
   def build_register_with_selection(self, prefix: str, register: DeyeRegister) -> str:
-    id3 = DeyeWebUtils.short(f'{register.name}_list_field')
+    id3 = DeyeWebUtils.short(f"{register.name}_list_field")
     id4 = DeyeWebUtils.short(DeyeWebConstants.selection_list_template.format(prefix, register.name))
 
     style_id = self.style_manager.register_style(DeyeWebConstants.flex_center_style)

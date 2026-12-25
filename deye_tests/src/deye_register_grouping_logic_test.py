@@ -30,10 +30,10 @@ async def main_test_logic(
     server.set_sequential_mode(True)
 
   holder_kwargs = {
-    'name': 'test',
-    'socket_timeout': 1,
-    'caching_time': 0,
-    'verbose': False,
+    "name": "test",
+    "socket_timeout": 1,
+    "caching_time": 0,
+    "verbose": False,
   }
 
   registers = DeyeRegisters()
@@ -62,7 +62,7 @@ async def main_test_logic(
       log.error(f"All register values: {register.value}")
       sys.exit(1)
 
-  log.info('All register values matched. Test is ok')
+  log.info("All register values matched. Test is ok")
 
 async def main():
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
@@ -77,7 +77,7 @@ async def main():
   loggers = DeyeLoggers()
 
   if not loggers.is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   master = [loggers.master]

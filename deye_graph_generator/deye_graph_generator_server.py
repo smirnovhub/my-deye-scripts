@@ -36,7 +36,7 @@ async def run_ticker(ticker: AsyncTicker):
     async for _ in ticker:
       try:
         await graph_generator.main_logic()
-        logger.info('-------------------------------------')
+        logger.info("-------------------------------------")
       except Exception:
         callstack = traceback.format_exc()
         logger.error(f"Error during task execution: {callstack}")
@@ -69,7 +69,7 @@ async def main():
 
   logger.info("Graph Generator server started.")
   config.print_config(logger)
-  logger.info('-------------------------------------')
+  logger.info("-------------------------------------")
   config.validate_or_exit(logger)
 
   try:
@@ -83,7 +83,7 @@ async def main():
     await HttpSessionSingletonAsync.close_session()
 
     logger.info("Graph Generator server stopped.")
-    logger.info('-------------------------------------')
+    logger.info("-------------------------------------")
 
     for handler in logging.getLogger().handlers:
       handler.flush()

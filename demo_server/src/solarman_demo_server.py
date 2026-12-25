@@ -95,7 +95,7 @@ class SolarmanDemoServer(SolarmanBaseServer):
     read_values = self.get_existing_registers_values(func.starting_address, func.quantity)
     new_values = self.get_new_registers_values(func.starting_address, read_values)
 
-    self._log.info(f'{client_ip}:{client_port} {self.name}: read registers {new_values}')
+    self._log.info(f"{client_ip}:{client_port} {self.name}: read registers {new_values}")
     return func.create_response_pdu(read_values)
 
   async def on_write_multiple_registers(
@@ -110,5 +110,5 @@ class SolarmanDemoServer(SolarmanBaseServer):
     write_values = self.get_new_registers_values(func.starting_address, func.values)
     self.registers_data.update(write_values)
 
-    self._log.info(f'{client_ip}:{client_port} {self.name}: write registers {write_values}')
+    self._log.info(f"{client_ip}:{client_port} {self.name}: write registers {write_values}")
     return func.create_response_pdu()

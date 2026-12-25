@@ -57,12 +57,12 @@ class DeyeRegistersRemoteCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
     on its side via dict.update(). Local read-modify-write cycle is
     not required for the remote cache manager.
     """
-    return ''
+    return ""
 
   async def _save_json(self, json_string: str) -> None:
     """Send JSON data to the remote server using persistent session."""
     try:
-      headers = {'Content-Type': 'application/json'}
+      headers = {"Content-Type": "application/json"}
       session = await HttpSessionSingletonAsync.get_session()
 
       async with session.post(
@@ -122,7 +122,7 @@ class DeyeRegistersRemoteCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
       session = await HttpSessionSingletonAsync.get_session()
       async with session.get(self._average_hit_rate_endpoint) as response:
         if response.status == HTTPStatus.NOT_FOUND:
-          self._logger.warning(f'{self._name} global cache hit rate not found')
+          self._logger.warning(f"{self._name} global cache hit rate not found")
           # Read the entire response body to allow aiohttp to reuse the connection (Keep-Alive)
           await response.read()
           return DeyeRegisterCacheHitRate.zero()
@@ -191,9 +191,9 @@ class DeyeRegistersRemoteCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
         await response.read()
 
         if response.status == HTTPStatus.NOT_FOUND:
-          self._logger.warning(f'{self._name} global cache hit rate not found')
+          self._logger.warning(f"{self._name} global cache hit rate not found")
         else:
           response.raise_for_status()
-          self._logger.info(f'{self._name} global cache hit rate reset successful')
+          self._logger.info(f"{self._name} global cache hit rate reset successful")
     except Exception:
       self._logger.exception(f"{self._name}: error resetting global cache hit rate")

@@ -24,30 +24,30 @@ class TelebotMenuRestart(TelebotMenuItemHandlerAsync):
     result = await UserChoices.ask_confirmation(
       self.bot,
       message.chat.id,
-      '<b>Warning!</b> Bot process will be killed '
-      'and will <b>not</b> restart automatically if you didn\'t configure it '
-      'for automatic restart. <b>Do you really want to kill bot process?</b>',
+      "<b>Warning!</b> Bot process will be killed "
+      "and will <b>not</b> restart automatically if you didn't configure it "
+      "for automatic restart. <b>Do you really want to kill bot process?</b>",
     )
 
     if not result:
-      await self.bot.send_message(message.chat.id, 'Restart cancelled')
+      await self.bot.send_message(message.chat.id, "Restart cancelled")
       return
 
     result = await CountdownWithCancel.show_countdown(
       bot = self.bot,
       chat_id = message.chat.id,
-      text = 'Will restart in: ',
+      text = "Will restart in: ",
       seconds = 5,
     )
 
     if result:
       await self.bot.send_message(
         message.chat.id,
-        f'{CommonUtils.clock_face_one_oclock} Restarting telebot...',
+        f"{CommonUtils.clock_face_one_oclock} Restarting telebot...",
       )
       await TelebotUtils.stop_bot()
     else:
       await self.bot.send_message(
         message.chat.id,
-        'Restart cancelled',
+        "Restart cancelled",
       )

@@ -16,7 +16,7 @@ class DeyeModbusSolarmanAsync:
     self._kwargs = kwargs
     self._log = logging.getLogger()
     self._modbus: Optional[PySolarmanV5Async] = None
-    self._verbose = kwargs.get('verbose', False)
+    self._verbose = kwargs.get("verbose", False)
 
   async def read_holding_registers(self, address: int, quantity: int) -> List[int]:
     if self._verbose:
@@ -59,7 +59,7 @@ class DeyeModbusSolarmanAsync:
         await self._modbus.disconnect()
       except Exception:
         if self._verbose:
-          self._log.exception(f'{self._logger.name}: error while disconnecting from inverter')
+          self._log.exception(f"{self._logger.name}: error while disconnecting from inverter")
         raise
       finally:
         self._modbus = None

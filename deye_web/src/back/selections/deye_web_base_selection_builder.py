@@ -33,7 +33,7 @@ class DeyeWebBaseSelectionBuilder:
     result = DeyeWebUtils.clean(self.build_selections_html(holder, register, selections))
 
     id = DeyeWebUtils.short(
-      f'{DeyeWebConstants.selection_list_template.format(self.loggers.master.name, register.name)}')
+      f"{DeyeWebConstants.selection_list_template.format(self.loggers.master.name, register.name)}")
 
     return {id: result}
 
@@ -95,11 +95,11 @@ class DeyeWebBaseSelectionBuilder:
       val_color = color if equal(value, val) else DeyeWebColor.gray
       register_field_id = DeyeWebUtils.short(
         DeyeWebConstants.selection_content_field_template.format(registers.prefix, register.name))
-      field_id = DeyeWebUtils.short(f'{register.name}_{idx}')
+      field_id = DeyeWebUtils.short(f"{register.name}_{idx}")
       command = DeyeWebRemoteCommand.write_register.name
       confirm = str(self.confirm).lower()
 
-      on_click = ''
+      on_click = ""
       if not disabled and not equal(value, val):
         on_click = f"""onclick="{command}('{register_field_id}', '{field_id}', '{register.name}', '{(val - correction):g}', {confirm});" """
 

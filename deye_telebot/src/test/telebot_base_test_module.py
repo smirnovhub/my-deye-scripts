@@ -26,10 +26,10 @@ class TelebotBaseTestModule:
 
   @property
   def description(self) -> str:
-    raise NotImplementedError(f'{self.__class__.__name__}: description() is not implemented')
+    raise NotImplementedError(f"{self.__class__.__name__}: description() is not implemented")
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
-    raise NotImplementedError(f'{self.__class__.__name__}: run_tests() is not implemented')
+    raise NotImplementedError(f"{self.__class__.__name__}: run_tests() is not implemented")
 
   def get_master_server(self, servers: List[SolarmanTestServer]) -> SolarmanTestServer:
     master_server: Optional[SolarmanTestServer] = None
@@ -40,7 +40,7 @@ class TelebotBaseTestModule:
         break
 
     if master_server is None:
-      raise DeyeKnownException('Master server not found')
+      raise DeyeKnownException("Master server not found")
 
     return master_server
 
@@ -88,8 +88,8 @@ class TelebotBaseTestModule:
 
     query = telebot.types.CallbackQuery(
       id = "321",
-      chat_instance = 'fake',
-      json_string = '',
+      chat_instance = "fake",
+      json_string = "",
       from_user = message.from_user,
       data = data,
       message = message,
@@ -180,7 +180,7 @@ class TelebotBaseTestModule:
     last_exception: Optional[Exception] = None
 
     owner = getattr(func, "__self__", None)
-    class_name = f'{owner.__class__.__name__}.' if owner else ''
+    class_name = f"{owner.__class__.__name__}." if owner else ""
     func_name = func.__name__
     retry_attempt = 1
     total_retry_time = 0.0

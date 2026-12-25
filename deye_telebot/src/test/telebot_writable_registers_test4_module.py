@@ -54,7 +54,7 @@ class TelebotWritableRegistersTest4Module(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'writable registers test 4'
+    return "writable registers test 4"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     user = TelebotTestUsers().test_user1
@@ -62,7 +62,7 @@ class TelebotWritableRegistersTest4Module(TelebotBaseTestModule):
     registers = DeyeRegisters()
 
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     master_server = self.get_master_server(servers)
     master_server.clear_registers()
@@ -85,29 +85,29 @@ class TelebotWritableRegistersTest4Module(TelebotBaseTestModule):
       master_server.set_register_values(random_value.register.addresses, random_value.values)
 
       # Check wrong enum values
-      value = ''.join(random.choices(string.ascii_letters, k = 8))
+      value = "".join(random.choices(string.ascii_letters, k = 8))
 
-      command = f'/{register.name}'
+      command = f"/{register.name}"
 
       self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(
-        rf'Current.+{register.description}.+value: {random_value.value.pretty}.*Enter new value')
+        rf"Current.+{register.description}.+value: {random_value.value.pretty}.*Enter new value")
 
       await self.send_text(user, value)
 
-      await self.wait_for_text_regex(rf'Enum value for .*{register.description}.* is unknown')
+      await self.wait_for_text_regex(rf"Enum value for .*{register.description}.* is unknown")
 
-      value = ''.join(random.choices(string.ascii_letters, k = 8))
-      command = f'/{register.name} {value}'
+      value = "".join(random.choices(string.ascii_letters, k = 8))
+      command = f"/{register.name} {value}"
 
       self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
-      await self.wait_for_text_regex(rf'Enum value for .*{register.description}.* is unknown')
+      await self.wait_for_text_regex(rf"Enum value for .*{register.description}.* is unknown")
 
       if master_server.is_something_written():
         self.error(f"Register '{register.name}' should not be written with wrong enum value")
 
-    self._log.info('Seems all enum writable registers processed correctly')
+    self._log.info("Seems all enum writable registers processed correctly")

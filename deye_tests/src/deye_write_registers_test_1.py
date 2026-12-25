@@ -39,14 +39,14 @@ async def main_test_logic(
 
     server.clear_registers()
 
-    register_value = f'{register.name} = {value}'
+    register_value = f"{register.name} = {value}"
 
     log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-    log.info(f'Trying to write: {register_value}')
+    log.info(f"Trying to write: {register_value}")
 
     write_fake_args = [
       f"--set-{register.name.replace('_', '-')}",
-      f'{value}',
+      f"{value}",
     ]
 
     log.info(f'Command to execute: {" ".join(write_fake_args)}')
@@ -58,7 +58,7 @@ async def main_test_logic(
         pass
       write_output = buffer.getvalue().strip()
 
-    log.info('Write command output:')
+    log.info("Write command output:")
 
     for line in write_output.splitlines():
       log.info(line)
@@ -67,10 +67,10 @@ async def main_test_logic(
       log.error(f"No changes on the server side after writing '{register.name}'")
       sys.exit(1)
 
-    log.info(f'Trying to read: {register_value}')
+    log.info(f"Trying to read: {register_value}")
 
     read_fake_args = [
-      '-c 0',
+      "-c 0",
       f"--get-{register.name.replace('_', '-')}",
     ]
 
@@ -83,7 +83,7 @@ async def main_test_logic(
         pass
       read_output = buffer.getvalue().strip()
 
-    log.info('Read command output:')
+    log.info("Read command output:")
 
     for line in read_output.splitlines():
       log.info(line)
@@ -92,7 +92,7 @@ async def main_test_logic(
       log.error(f"No request for read on the server side after reading '{register.name}'")
       sys.exit(1)
 
-    reg_name = f'{logger.name}_{register.name}'
+    reg_name = f"{logger.name}_{register.name}"
     pattern = rf"^{reg_name}\s+=\s+(.+?){register.suffix}"
 
     write_match = re.search(pattern, write_output, re.MULTILINE)
@@ -100,7 +100,7 @@ async def main_test_logic(
       value = write_match.group(1).strip()
       log.info(f"Write passed for register '{register.name}' and value '{value}'")
 
-      if f'{reg_name} = {value}' in read_output:
+      if f"{reg_name} = {value}" in read_output:
         log.info(f"Read passed for register '{reg_name}' and value '{value}'")
       else:
         log.error(f"Read failed for register '{reg_name}' and value '{value}'")
@@ -109,7 +109,7 @@ async def main_test_logic(
       log.error(f"Write failed for '{register.name}'")
       sys.exit(1)
 
-  log.info('All registers have been written and read correctly. Test is ok')
+  log.info("All registers have been written and read correctly. Test is ok")
 
 async def main():
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
@@ -124,7 +124,7 @@ async def main():
   loggers = DeyeLoggers()
 
   if not loggers.is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   logger = loggers.master

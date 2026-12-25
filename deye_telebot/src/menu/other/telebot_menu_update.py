@@ -26,7 +26,7 @@ class TelebotMenuUpdate(TelebotMenuItemHandlerAsync):
 
   async def process_message(self, message: telebot.types.Message) -> None:
     if not await self._remote_update_checker.is_on_branch():
-      await self.bot.send_message(message.chat.id, 'Unable to update: the repository is not currently on a branch')
+      await self.bot.send_message(message.chat.id, "Unable to update: the repository is not currently on a branch")
       return
 
     try:
@@ -39,7 +39,7 @@ class TelebotMenuUpdate(TelebotMenuItemHandlerAsync):
       )
       return
 
-    if 'up to date' in result.lower():
+    if "up to date" in result.lower():
       try:
         branch_name = await self._git_helper.get_current_branch_name()
         last_commit = await self._git_helper.get_last_commit_hash_and_comment()
@@ -54,7 +54,7 @@ class TelebotMenuUpdate(TelebotMenuItemHandlerAsync):
 
       await self.bot.send_message(
         message.chat.id,
-        'Already up to date. '
+        "Already up to date. "
         f"You are currently on branch '{branch_name}':\n<b>{last_commit}</b>",
         parse_mode = "HTML",
       )
@@ -63,7 +63,7 @@ class TelebotMenuUpdate(TelebotMenuItemHandlerAsync):
 
       return
 
-    pattern = r'\d+ files? changed.*'
+    pattern = r"\d+ files? changed.*"
     matches = re.findall(pattern, result)
 
     for match in matches:
@@ -72,29 +72,29 @@ class TelebotMenuUpdate(TelebotMenuItemHandlerAsync):
     res = await UserChoices.ask_confirmation(
       self.bot,
       message.chat.id,
-      'Update completed. For the changes to take effect, need to restart the bot. '
-      '<b>Do you want to restart it now?</b>',
+      "Update completed. For the changes to take effect, need to restart the bot. "
+      "<b>Do you want to restart it now?</b>",
     )
 
     if not res:
-      await self.bot.send_message(message.chat.id, 'Restart cancelled')
+      await self.bot.send_message(message.chat.id, "Restart cancelled")
       return
 
     res = await CountdownWithCancel.show_countdown(
       bot = self.bot,
       chat_id = message.chat.id,
-      text = 'Will restart in: ',
+      text = "Will restart in: ",
       seconds = 5,
     )
 
     if res:
       await self.bot.send_message(
         message.chat.id,
-        f'{CommonUtils.clock_face_one_oclock} Restarting telebot...',
+        f"{CommonUtils.clock_face_one_oclock} Restarting telebot...",
       )
       await TelebotUtils.stop_bot()
     else:
       await self.bot.send_message(
         message.chat.id,
-        'Restart cancelled',
+        "Restart cancelled",
       )

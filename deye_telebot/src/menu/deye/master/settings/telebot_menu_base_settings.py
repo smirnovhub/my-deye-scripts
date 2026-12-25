@@ -78,7 +78,7 @@ class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
     await CommandChoice.ask_command_choice(
       self.bot,
       message.chat.id,
-      f'<b>{inverter_name} settings:</b>\n{info}',
+      f"<b>{inverter_name} settings:</b>\n{info}",
       choices,
       max_per_row = 2,
     )

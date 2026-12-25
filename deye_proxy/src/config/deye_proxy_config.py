@@ -52,7 +52,7 @@ class DeyeProxyConfig:
 
     self._log_level = EnvVar("LOG_LEVEL", "INFO", "Log level for logging")
 
-    self._proxy_host = '0.0.0.0'
+    self._proxy_host = "0.0.0.0"
 
     self._all_vars: List[EnvVar] = [
       EnvVars.DEYE_LOG_NAME,

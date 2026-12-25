@@ -10,11 +10,11 @@ from common.blackout.enum.blackout_action import BlackoutAction
 class MyDateTimeStrategy(SerializationStrategy):
   # Serializing datetime to your specific string format
   def serialize(self, value: datetime) -> str:
-    return value.strftime('%Y-%m-%d %H:%M:%S')
+    return value.strftime("%Y-%m-%d %H:%M:%S")
 
   # Deserializing string back to datetime object
   def deserialize(self, value: str) -> datetime:
-    return datetime.strptime(value, '%Y-%m-%d %H:%M:%S')
+    return datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
 
 class SchedulerActionStrategy(SerializationStrategy):
   # Serializing enum member to its name (string)
@@ -40,7 +40,7 @@ class BlackoutScheduledEvent(DataClassJSONMixin):
   @property
   def date_str(self) -> str:
     # Format datetime to string without seconds
-    return self.date.strftime('%Y-%m-%d %H:%M')
+    return self.date.strftime("%Y-%m-%d %H:%M")
 
   class Config(BaseConfig):
     # Apply strategies to specific types in this class

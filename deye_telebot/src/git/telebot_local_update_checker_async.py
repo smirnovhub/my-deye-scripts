@@ -67,16 +67,16 @@ class TelebotLocalUpdateCheckerAsync:
     if await self._is_local_repository_changed():
       # Prompt the user to restart the bot to apply local changes
       options = [
-        ButtonNode(text = 'Yes, restart now'),
-        ButtonNode(text = 'No, restart later'),
+        ButtonNode(text = "Yes, restart now"),
+        ButtonNode(text = "No, restart later"),
       ]
 
       button = await UserChoices.ask_choice(
         bot = bot,
         chat_id = chat_id,
-        text = 'The local repository has changed. '
-        'For the changes to take effect, need to restart the bot. '
-        '<b>Do you want to restart it now?</b>',
+        text = "The local repository has changed. "
+        "For the changes to take effect, need to restart the bot. "
+        "<b>Do you want to restart it now?</b>",
         options = options,
         accept_wrong_choice_from_user_input = True,
       )
@@ -84,7 +84,7 @@ class TelebotLocalUpdateCheckerAsync:
       if "yes" in button.text.lower():
         await self._ask_for_restart(bot, chat_id)
       else:
-        await bot.send_message(chat_id, 'Restart cancelled')
+        await bot.send_message(chat_id, "Restart cancelled")
         if message is not None:
           await TelebotUtils.forward_next(bot, message)
 
@@ -110,20 +110,20 @@ class TelebotLocalUpdateCheckerAsync:
     result = await CountdownWithCancel.show_countdown(
       bot = bot,
       chat_id = chat_id,
-      text = 'Will restart in: ',
+      text = "Will restart in: ",
       seconds = 5,
     )
 
     if result:
       await bot.send_message(
         chat_id,
-        f'{CommonUtils.clock_face_one_oclock} Restarting telebot...',
+        f"{CommonUtils.clock_face_one_oclock} Restarting telebot...",
       )
       await TelebotUtils.stop_bot()
     else:
       await bot.send_message(
         chat_id,
-        'Restart cancelled',
+        "Restart cancelled",
       )
 
   async def _is_local_repository_changed(self) -> bool:

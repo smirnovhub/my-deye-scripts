@@ -27,10 +27,10 @@ async def main_test_logic(
   log: logging.Logger,
 ):
   holder_kwargs = {
-    'name': 'test',
-    'socket_timeout': 1,
-    'caching_time': 0,
-    'verbose': False,
+    "name": "test",
+    "socket_timeout": 1,
+    "caching_time": 0,
+    "verbose": False,
   }
 
   # should be local to avoid issues with locks
@@ -52,10 +52,10 @@ async def main_test_logic(
         log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
         continue
 
-      register_value = f'{register.name} = {value}'
+      register_value = f"{register.name} = {value}"
 
       log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-      log.info(f'Trying to write: {register_value}')
+      log.info(f"Trying to write: {register_value}")
 
       write_value = value
 
@@ -67,7 +67,7 @@ async def main_test_logic(
         await holder.write_register(register, write_value)
         write_values[register.name] = write_value
 
-    log.info('Reading of all registers...')
+    log.info("Reading of all registers...")
 
     await holder.read_registers()
   finally:
@@ -84,7 +84,7 @@ async def main_test_logic(
     else:
       log.info(f"Register values successfully matched for '{register.name}'")
 
-  log.info('All registers have been written and read correctly. Test is ok')
+  log.info("All registers have been written and read correctly. Test is ok")
 
 async def main():
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
@@ -99,7 +99,7 @@ async def main():
   loggers = DeyeLoggers()
 
   if not loggers.is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   logger = loggers.master

@@ -22,7 +22,7 @@ class CallbackCommandMiddleware(BaseMiddleware):
   """Middleware to intercept command-like callback queries and route them to the active navigator instance."""
   def __init__(self, navigator_cls: Type["TelebotPageNavigator"]) -> None:
     super().__init__()
-    self.update_types = ['callback_query']
+    self.update_types = ["callback_query"]
     self._navigator_cls = navigator_cls
 
   async def pre_process(self, message, data) -> None:
@@ -232,7 +232,7 @@ class TelebotPageNavigator:
             chat_id = self._chat_id,
             message_id = self._message.message_id,
             reply_markup = keyboard,
-            parse_mode = 'HTML',
+            parse_mode = "HTML",
           )
       except Exception as e:
         await self._handle_message_error(e)
@@ -387,7 +387,7 @@ class TelebotPageNavigator:
           text = f"{page_text} {text}",
           chat_id = self._chat_id,
           message_id = self._message.message_id,
-          parse_mode = 'HTML',
+          parse_mode = "HTML",
         )
       except Exception as ee:
         await self._handle_message_error(ee)
@@ -449,7 +449,7 @@ class TelebotPageNavigator:
             chat_id = chat_id,
             message_id = message_id,
             reply_markup = None,
-            parse_mode = 'HTML',
+            parse_mode = "HTML",
           )
         elif isinstance(text, telebot.types.InputRichMessage):
           await bot.edit_message_text(

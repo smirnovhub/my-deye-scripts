@@ -77,7 +77,7 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
 
   async def read_registers(self) -> None:
     if not self._interactors:
-      raise DeyeValueException(f'{type(self).__name__}: interactors list is empty')
+      raise DeyeValueException(f"{type(self).__name__}: interactors list is empty")
 
     if not self._cache_available:
       self._cache_available = await self._interactors[0].is_cache_available()
@@ -102,7 +102,7 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
           tasks.append(task)
         except Exception as e:
           raise DeyeUtils.get_reraised_exception(
-            e, f'{type(self).__name__}: error while enqueueing {interactor.name}') from e
+            e, f"{type(self).__name__}: error while enqueueing {interactor.name}") from e
 
       if not tasks:
         return
@@ -126,7 +126,7 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
         raise TimeoutError(f"Some interactors timed out: {', '.join(unfinished)}")
       except Exception as e:
         # Propagation of errors occurred during register processing
-        raise DeyeUtils.get_reraised_exception(e, f'{type(self).__name__}: error while reading registers') from e
+        raise DeyeUtils.get_reraised_exception(e, f"{type(self).__name__}: error while reading registers") from e
 
       # Check results after gather is finished
       for task in tasks:
@@ -162,7 +162,7 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
             register.read([interactor])
       except Exception as e:
         raise DeyeUtils.get_reraised_exception(
-          e, f'{type(self).__name__}: error while reading {interactor.name} registers') from e
+          e, f"{type(self).__name__}: error while reading {interactor.name} registers") from e
 
     # Final step: read accumulated registers
     base_interactors = cast(List[DeyeModbusInteractor], self._interactors)
@@ -171,7 +171,7 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
         register.read(base_interactors)
       except Exception as e:
         raise DeyeUtils.get_reraised_exception(
-          e, f'{type(self).__name__}: error while reading register {register.name}') from e
+          e, f"{type(self).__name__}: error while reading register {register.name}") from e
 
   async def write_register(
     self,
@@ -258,7 +258,7 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
       except Exception as e:
         try:
           raise DeyeUtils.get_reraised_exception(
-            e, f'{type(self).__name__}: error while disconnecting from inverter {interactor.name}') from e
+            e, f"{type(self).__name__}: error while disconnecting from inverter {interactor.name}") from e
         except Exception as handled:
           # remember last exception
           last_exception = handled

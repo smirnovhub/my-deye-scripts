@@ -29,10 +29,10 @@ class DeyeWebBaseFormatter:
 
   def get_formatted_value(self, register: DeyeRegister) -> str:
     if register.name in DeyeWebConstants.registers_without_formatting:
-      return f'{register.pretty_value}{self.get_suffix(register.suffix)}'
+      return f"{register.pretty_value}{self.get_suffix(register.suffix)}"
     else:
       val = DeyeWebValueFormatter.get_formatted_value(register)
-      return f'{val.value}{self.get_suffix(val.unit)}'.strip()
+      return f"{val.value}{self.get_suffix(val.unit)}".strip()
 
   def get_suffix(self, suffix: str) -> str:
     suffix = suffix.strip()
@@ -41,7 +41,7 @@ class DeyeWebBaseFormatter:
       suffix = suffix.replace(replace_from, replace_to)
 
     if len(suffix) > 1:
-      return f'&nbsp;{suffix}'
+      return f"&nbsp;{suffix}"
 
     return suffix
 
@@ -50,17 +50,17 @@ class DeyeWebBaseFormatter:
 
   def get_onclick(self, registers: DeyeRegisters, register: DeyeRegister) -> str:
     if registers.prefix == self.loggers.accumulated_registers_prefix:
-      return ''
+      return ""
 
     url = self.graphs_config.get_url_for_register(register.name)
-    return f"""onclick="openInNewTab('{url}');" """ if url else ''
+    return f"""onclick="openInNewTab('{url}');" """ if url else ""
 
   def get_cursor(self, registers: DeyeRegisters, register: DeyeRegister) -> str:
     if registers.prefix == self.loggers.accumulated_registers_prefix:
       return DeyeWebConstants.cursor_style
 
     url = self.graphs_config.get_url_for_register(register.name)
-    return DeyeWebConstants.cursor_style if url else ''
+    return DeyeWebConstants.cursor_style if url else ""
 
   def format_register(
     self,

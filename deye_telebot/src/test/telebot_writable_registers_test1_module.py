@@ -36,11 +36,11 @@ class TelebotWritableRegistersTest1Module(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'writable registers test 1'
+    return "writable registers test 1"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     user = TelebotTestUsers().test_user1
     registers = DeyeRegisters()
@@ -55,21 +55,21 @@ class TelebotWritableRegistersTest1Module(TelebotBaseTestModule):
         self._log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
         continue
 
-      command = f'/{register.name}'
+      command = f"/{register.name}"
 
       self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
       self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
-      await self.wait_for_text_regex(rf'Current.+{register.description}.+value.*Enter new value')
+      await self.wait_for_text_regex(rf"Current.+{register.description}.+value.*Enter new value")
 
       await self.send_text(user, value)
 
       if isinstance(register.value, DeyeBaseEnum):
-        await self.wait_for_text('Do you really want to change')
-        await self.send_text(user, 'yes')
+        await self.wait_for_text("Do you really want to change")
+        await self.send_text(user, "yes")
 
       await self.wait_for_server_changes(master_server, register)
-      await self.wait_for_text_regex(rf'{register.description}.+changed from .+ to ')
+      await self.wait_for_text_regex(rf"{register.description}.+changed from .+ to ")
 
-    self._log.info('Seems all writable registers processed correctly')
+    self._log.info("Seems all writable registers processed correctly")

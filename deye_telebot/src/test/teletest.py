@@ -51,7 +51,7 @@ class TeleTest:
 
   async def run_tests(self):
     if not self._loggers.is_test_loggers:
-      raise ValueError('Your loggers are not test loggers')
+      raise ValueError("Your loggers are not test loggers")
 
     self._clear_old_logs()
 
@@ -74,23 +74,23 @@ class TeleTest:
     try:
       for module in modules:
         self._clear_data(servers, self._log)
-        self._log.info(f'Running module {type(module).__name__}...')
+        self._log.info(f"Running module {type(module).__name__}...")
         with DebugTimerWithLog(type(module).__name__):
           await module.run_tests(servers)
-        self._log.info(f'Module {type(module).__name__} done successfully')
+        self._log.info(f"Module {type(module).__name__} done successfully")
       self._log.info(DeyeTestHelper.test_success_str)
     except Exception as e:
-      info = ''
+      info = ""
       if isinstance(module, TelebotRegistersTestModule):
-        info = (f'(name = {module._name}, command = {module._command}, '
-                f'register_creator = {type(module._register_creator(module._name)).__name__})')
-      msg = f'An exception occurred while running {type(module).__name__}{info}: {TelebotUtils.escape_html(str(e))}'
+        info = (f"(name = {module._name}, command = {module._command}, "
+                f"register_creator = {type(module._register_creator(module._name)).__name__})")
+      msg = f"An exception occurred while running {type(module).__name__}{info}: {TelebotUtils.escape_html(str(e))}"
       self._log.error(msg)
       await asyncio.sleep(1)
       await TelegramAsync.send_private_telegram_message(
-        f'{CommonUtils.large_red_circle_emoji} '
-        f'<b>Telebot test failed</b> while running '
-        f'{type(module).__name__}{info}: {TelebotUtils.escape_html(str(e))}')
+        f"{CommonUtils.large_red_circle_emoji} "
+        f"<b>Telebot test failed</b> while running "
+        f"{type(module).__name__}{info}: {TelebotUtils.escape_html(str(e))}")
 
   def _clear_old_logs(self) -> None:
     data_dir = Path(TelebotUtils.get_data_dir())

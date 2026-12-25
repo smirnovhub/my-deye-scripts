@@ -84,7 +84,7 @@ class TelebotAuthHelper:
     if user is None:
       return False
 
-    register_name = register_name.lstrip('/')
+    register_name = register_name.lstrip("/")
 
     for register in user.disabled_writable_registers:
       if register_name == register.name:

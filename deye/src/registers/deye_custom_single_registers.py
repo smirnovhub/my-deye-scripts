@@ -5,7 +5,7 @@ from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.deye_registers import DeyeRegisters
 
 class DeyeCustomSingleRegisters(DeyeRegisters):
-  def __init__(self, register: DeyeRegister, prefix: str = ''):
+  def __init__(self, register: DeyeRegister, prefix: str = ""):
     super().__init__(prefix)
     self._registers: List[DeyeRegister] = [register]
 

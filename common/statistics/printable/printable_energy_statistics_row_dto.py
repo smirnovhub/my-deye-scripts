@@ -8,7 +8,7 @@ class PrintableEnergyStatisticsRowDto(DataClassJSONMixin):
   kwh: float
   percent: float
 
-  def __add__(self, other: 'PrintableEnergyStatisticsRowDto') -> 'PrintableEnergyStatisticsRowDto':
+  def __add__(self, other: "PrintableEnergyStatisticsRowDto") -> "PrintableEnergyStatisticsRowDto":
     return PrintableEnergyStatisticsRowDto(
       label = f"{self.label} + {other.label}",
       kw = self.kw + other.kw,

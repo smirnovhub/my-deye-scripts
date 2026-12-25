@@ -8,7 +8,7 @@ class TelebotTestUsers(TelebotBaseUsers):
   @property
   def test_user1(self) -> TelebotUser:
     return TelebotUser(
-      name = 'Andreas Karagiannis',
+      name = "Andreas Karagiannis",
       id = 1234567,
       # Empty - means all allowed
       allowed_menu_items = [],
@@ -23,7 +23,7 @@ class TelebotTestUsers(TelebotBaseUsers):
   @property
   def test_user2(self) -> TelebotUser:
     return TelebotUser(
-      name = 'Andreas Karagiannis',
+      name = "Andreas Karagiannis",
       id = 123123123,
       # Empty - means all allowed
       allowed_menu_items = [
@@ -45,7 +45,7 @@ class TelebotTestUsers(TelebotBaseUsers):
   @property
   def test_user3(self) -> TelebotUser:
     return TelebotUser(
-      name = 'Nikos Panagiotopoulos',
+      name = "Nikos Panagiotopoulos",
       id = 112233,
       # Empty - means all allowed
       allowed_menu_items = [
@@ -80,14 +80,14 @@ class TelebotTestUsers(TelebotBaseUsers):
   @property
   def blocked_user1(self) -> TelebotUser:
     return TelebotUser(
-      name = 'Maria Georgiou',
+      name = "Maria Georgiou",
       id = 7654321,
     )
 
   @property
   def blocked_user2(self) -> TelebotUser:
     return TelebotUser(
-      name = 'Sophia Dimitriadis',
+      name = "Sophia Dimitriadis",
       id = 234235646,
     )
 

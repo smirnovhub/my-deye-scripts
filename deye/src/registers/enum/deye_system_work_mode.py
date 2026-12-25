@@ -8,4 +8,4 @@ class DeyeSystemWorkMode(DeyeBaseEnum):
 
   @property
   def pretty(self):
-    return super().pretty.replace('Ct', 'CT')
+    return super().pretty.replace("Ct", "CT")

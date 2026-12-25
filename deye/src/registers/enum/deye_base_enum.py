@@ -10,7 +10,7 @@ class DeyeBaseEnum(enum.Enum):
     Return a string representation of the enum member where
     underscores are replaced with dashes.
     """
-    return self.name.replace('_', '-')
+    return self.name.replace("_", "-")
 
   @property
   def pretty(self) -> str:
@@ -18,7 +18,7 @@ class DeyeBaseEnum(enum.Enum):
     Return a human-friendly string representation of the enum member
     where underscores are replaced with spaces and words are title-cased.
     """
-    return self.name.replace('_', ' ').title()
+    return self.name.replace("_", " ").title()
 
   @property
   def is_unknown(self) -> bool:

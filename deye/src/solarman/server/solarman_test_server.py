@@ -247,7 +247,7 @@ class SolarmanTestServer(SolarmanBaseServer):
       for address in new_values:
         self._readed_registers.add(address)
 
-    self._log.info(f'{self._name}: read registers {new_values}')
+    self._log.info(f"{self._name}: read registers {new_values}")
     return func.create_response_pdu(read_values)
 
   async def on_read_input_registers(
@@ -276,5 +276,5 @@ class SolarmanTestServer(SolarmanBaseServer):
       for address in write_values:
         self._written_registers.add(address)
 
-    self._log.info(f'{self._name}: write registers {write_values}')
+    self._log.info(f"{self._name}: write registers {write_values}")
     return func.create_response_pdu()
