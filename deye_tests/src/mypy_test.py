@@ -25,6 +25,7 @@ def main() -> None:
     base_cmd = [
       "mypy",
       "--check-untyped-defs",
+      "--explicit-package-bases",
     ],
   )
 

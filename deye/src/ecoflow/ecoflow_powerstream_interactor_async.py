@@ -186,19 +186,21 @@ class EcoflowPowerStreamInteractorAsync:
     if self._verbose:
       self._logger.info(f'{self._name}: getting solar power for {device.name}...')
 
+    payload = {
+      'sn': device.serial,
+      'params': {
+        'quotas': [
+          self._pv1_input_watts_field,
+          self._pv2_input_watts_field,
+        ]
+      },
+    }
+
     async with await self._post_request(
         self._quota_url,
         self._access_key,
         self._secret_key,
-      {
-        'sn': device.serial,
-        'params': {
-          'quotas': [
-            self._pv1_input_watts_field,
-            self._pv2_input_watts_field,
-          ]
-        },
-      },
+        payload,
     ) as response:
       if response.status != HTTPStatus.OK:
         if self._verbose:
@@ -242,18 +244,20 @@ class EcoflowPowerStreamInteractorAsync:
     if self._verbose:
       self._logger.info(f'{self._name}: getting inverter output power for {device.name}...')
 
+    payload = {
+      'sn': device.serial,
+      'params': {
+        'quotas': [
+          self._inverter_output_watts_field,
+        ]
+      },
+    }
+
     async with await self._post_request(
         self._quota_url,
         self._access_key,
         self._secret_key,
-      {
-        'sn': device.serial,
-        'params': {
-          'quotas': [
-            self._inverter_output_watts_field,
-          ]
-        },
-      },
+        payload,
     ) as response:
       if response.status != HTTPStatus.OK:
         if self._verbose:
@@ -299,14 +303,16 @@ class EcoflowPowerStreamInteractorAsync:
     if self._verbose:
       self._logger.info(f'{self._name}: getting power for {device.name}...')
 
+    payload = {
+      'sn': device.serial,
+      'params': params,
+    }
+
     async with await self._post_request(
         self._quota_url,
         self._access_key,
         self._secret_key,
-      {
-        'sn': device.serial,
-        'params': params
-      },
+        payload,
     ) as response:
       if response.status != HTTPStatus.OK:
         if self._verbose:
@@ -345,17 +351,19 @@ class EcoflowPowerStreamInteractorAsync:
     if self._verbose:
       self._logger.info(f'{self._name}: set new power for {device.name} to {power} W')
 
-    params = {'permanentWatts': power * self._power_scale}
+    payload = {
+      'sn': device.serial,
+      'cmdCode': self._set_permanent_watts_cmd,
+      'params': {
+        'permanentWatts': power * self._power_scale,
+      },
+    }
 
     async with await self._put_request(
         self._quota_url,
         self._access_key,
         self._secret_key,
-      {
-        'sn': device.serial,
-        'cmdCode': self._set_permanent_watts_cmd,
-        'params': params
-      },
+        payload,
     ) as response:
       if response.status != HTTPStatus.OK:
         if self._verbose:
