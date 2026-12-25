@@ -192,9 +192,9 @@ def ping():
   """
   return {"status": "success"}
 
-#######################################
-### CACHE LOGIC (TEMPORARY STORAGE) ###
-#######################################
+# ===================================
+# = CACHE LOGIC (TEMPORARY STORAGE) =
+# ===================================
 
 @app.get("/cache/{key}", tags = ["Cache Read Operations"])
 async def get_cache_by_key(key: str):
@@ -236,9 +236,9 @@ async def remove_all_cache():
 async def get_cache_stat():
   return cache_manager.get_stat()
 
-#########################################
-### STORAGE LOGIC (PERMANENT STORAGE) ###
-#########################################
+# =====================================
+# = STORAGE LOGIC (PERMANENT STORAGE) =
+# =====================================
 
 @app.get("/storage/{key}", tags = ["Storage Read Operations"])
 async def get_storage_by_key(key: str):
@@ -273,9 +273,9 @@ async def remove_storage_by_key(key: str):
 async def get_storage_stat():
   return storage_manager.get_stat()
 
-#########################################
-### AVERAGE LOGIC (TEMPORARY STORAGE) ###
-#########################################
+# =====================================
+# = AVERAGE LOGIC (TEMPORARY STORAGE) =
+# =====================================
 
 @app.get("/average/{key}", tags = ["Average Operations"])
 async def get_average(key: str):

@@ -23,7 +23,6 @@ IGNORE_CODES = [
   "I001", # Import block is un-sorted or un-formatted
   "LOG015", # `warning()` call on root logger
   "PIE790", # Unnecessary `pass` statement
-  "PLR2044", # Line with empty comment
   "PLW1510", # `subprocess.run` without explicit `check` argument
   "RUF012", # Mutable default value for class attribute
   "S110", # `try`-`except`-`pass` detected, consider logging the exception

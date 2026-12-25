@@ -112,7 +112,7 @@ class BatteryForecastUtils:
       items = last_forecast.items[:max_items - 1] + [last_forecast.items[-1]],
     )
 
-  ############ BY PERCENT ############
+  # ======= BY PERCENT =======
 
   @staticmethod
   def get_charge_forecast_by_percent(
@@ -209,7 +209,7 @@ class BatteryForecastUtils:
       items = items,
     )
 
-  ############ BY TIME ############
+  # ======= BY TIME =======
 
   @staticmethod
   def get_charge_forecast_by_time(
