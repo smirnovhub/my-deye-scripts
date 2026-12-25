@@ -2,16 +2,16 @@ from enum import Enum
 
 class DeyeWebColor(Enum):
   # Order matters, because id is increasing
-  gray = '#dddddd'
+  gray = "#dddddd"
 
-  light_green = '#c1ffd1'
-  green = '#20db50'
+  light_green = "#c1ffd1"
+  green = "#20db50"
 
-  light_yellow = '#fff0b3'
-  yellow = '#ffcc00'
+  light_yellow = "#fff0b3"
+  yellow = "#ffcc00"
 
-  light_red = '#ffb3b3'
-  red = '#ff4d4d'
+  light_red = "#ffb3b3"
+  red = "#ff4d4d"
 
   # Needed to pass mypy checks
   _color: str

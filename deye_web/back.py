@@ -41,16 +41,16 @@ async def main():
 
   dependency_provider = DeyeWebDependencyProvider()
 
-  def send_error_and_exit(message: str, callstack: str = '') -> None:
-    logger.error(f'{message}\n{callstack}')
+  def send_error_and_exit(message: str, callstack: str = "") -> None:
+    logger.error(f"{message}\n{callstack}")
     constants = dependency_provider.constants
     if constants:
       result = {
-        constants.result_error_field: f'Error: {message}',
+        constants.result_error_field: f"Error: {message}",
       }
 
       if callstack and constants.print_call_stack_on_exception:
-        result[constants.result_callstack_field] = f'<pre>{callstack}</pre>'
+        result[constants.result_callstack_field] = f"<pre>{callstack}</pre>"
     else:
       result = {
         "error": f"Error: {message} (constants module not available)",
@@ -74,7 +74,7 @@ async def main():
     raw = sys.stdin.read()
 
     if not raw:
-      send_error_and_exit('JSON request is empty')
+      send_error_and_exit("JSON request is empty")
 
     json_data = json.loads(raw)
 
@@ -94,7 +94,7 @@ async def main():
     # Handle known exception safely (without crashing if class not loaded)
     if known_exception_class and isinstance(known_exception_class, type) and isinstance(
         e, known_exception_class) and utils_class:
-      exception_str = utils_class.get_tail(str(e).strip('"'), ':')
+      exception_str = utils_class.get_tail(str(e).strip('"'), ":")
       send_error_and_exit(exception_str, traceback.format_exc())
     else:
       send_error_and_exit(str(e), traceback.format_exc())

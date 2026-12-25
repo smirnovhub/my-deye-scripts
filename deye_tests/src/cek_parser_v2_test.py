@@ -470,5 +470,5 @@ class TestCekPowerOutageParserV2(unittest.TestCase):
     self.assertEqual(self.parser.get_power_provider("згадка дтек, а потім цек"), "DTEK")
     self.assertIsNone(self.parser.get_power_provider("звичайне повідомлення без оператора"))
 
-if __name__ == '__main__':
+if __name__ == "__main__":
   unittest.main(verbosity = 2)

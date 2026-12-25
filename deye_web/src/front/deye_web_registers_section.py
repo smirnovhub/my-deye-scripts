@@ -20,4 +20,4 @@ class DeyeWebRegistersSection(DeyeWebBaseSection):
     return self.build_registers(self._registers)
 
   def build_registers(self, registers: List[DeyeRegister]) -> str:
-    raise NotImplementedError('build_registers() is not implemented')
+    raise NotImplementedError("build_registers() is not implemented")

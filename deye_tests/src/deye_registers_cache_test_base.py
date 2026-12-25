@@ -24,10 +24,10 @@ async def execute_command(
   Retries up to 10 times if 'exception' or 'error' is found in the output.
   """
   fake_args = [
-    '-v',
-    f'-c {cache_time}',
-    f'-i {logger.name}',
-    '-a',
+    "-v",
+    f"-c {cache_time}",
+    f"-i {logger.name}",
+    "-a",
   ]
 
   log.info(f'Command to execute: {" ".join(fake_args)}')
@@ -39,13 +39,13 @@ async def execute_command(
       pass
     output = buffer.getvalue().strip()
 
-    log.info('Command output:')
+    log.info("Command output:")
 
     for line in output.splitlines():
       log.info(line)
 
-  if 'exception' in output or 'error' in output:
-    log.error('An exception occurred.')
+  if "exception" in output or "error" in output:
+    log.error("An exception occurred.")
     sys.exit(1)
 
   return output
@@ -71,7 +71,7 @@ async def read_and_check(
       delay_before: Optional delay before executing command (seconds).
   """
   if delay_before > 0:
-    log.info(f'Waiting {delay_before} seconds before reading...')
+    log.info(f"Waiting {delay_before} seconds before reading...")
     await asyncio.sleep(delay_before)
 
   server.clear_registers_status()
@@ -115,7 +115,7 @@ async def main_test_read_logic(
 
     randoms.append(random_value)
 
-    suffix = f' {read_register.suffix}'.rstrip()
+    suffix = f" {read_register.suffix}".rstrip()
     log.info(f"Generated random value for register '{read_register.name}' is {random_value.value}{suffix}...")
 
     server.clear_registers_status()
@@ -158,7 +158,7 @@ async def main_test_read_logic(
   )
 
   # 4. Cache expires → should read new value from server
-  log.info('Waiting for cache expiration...')
+  log.info("Waiting for cache expiration...")
 
   await asyncio.sleep(5)
 
@@ -203,14 +203,14 @@ async def main_test_write_logic(
 
     randoms.append(random_value)
 
-    suffix = f' {read_register.suffix}'.rstrip()
+    suffix = f" {read_register.suffix}".rstrip()
     log.info(f"Generated random value for register '{read_register.name}' is {random_value.value}{suffix}...")
 
     server.clear_registers_status()
     if random_value.register.address > 0:
       server.set_register_values(random_value.register.addresses, random_value.values)
 
-  log.info('Testing cache invalidation after write...')
+  log.info("Testing cache invalidation after write...")
 
   write_register = registers.battery_max_charge_current_register
 
@@ -241,8 +241,8 @@ async def main_test_write_logic(
   # from the inverter during the next read cycle.
   new_value_to_set = 20
   write_args = [
-    '-v',
-    f'-i {logger.name}',
+    "-v",
+    f"-i {logger.name}",
     f'--set-{write_register.name.replace("_", "-")}',
     str(new_value_to_set),
   ]
@@ -265,4 +265,4 @@ async def main_test_write_logic(
     delay_before = 1,
   )
 
-  log.info('Cache logic works properly. Test is ok')
+  log.info("Cache logic works properly. Test is ok")

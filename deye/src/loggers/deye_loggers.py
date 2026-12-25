@@ -10,7 +10,7 @@ class DeyeLoggers(DeyeBaseLoggers):
   @property
   def master(self) -> DeyeLogger:
     return DeyeLogger(
-      name = 'master',
+      name = "master",
       address = EnvUtils.get_master_logger_host(),
       serial = EnvUtils.get_master_logger_serial(),
       port = EnvUtils.get_master_logger_port(),
@@ -31,7 +31,7 @@ class DeyeLoggers(DeyeBaseLoggers):
       # Append the slave logger if validation passes
       slaves.append(
         DeyeLogger(
-          name = f'slave{i}',
+          name = f"slave{i}",
           address = address,
           serial = EnvUtils.get_slave_logger_serial(i),
           port = EnvUtils.get_slave_logger_port(i),

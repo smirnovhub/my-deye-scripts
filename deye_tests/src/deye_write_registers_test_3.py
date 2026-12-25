@@ -37,17 +37,17 @@ async def main_test_logic(
       continue
 
     for slave in loggers.slaves:
-      register_value = f'{register.name} = {value}'
+      register_value = f"{register.name} = {value}"
 
       log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-      log.info(f'Trying to write: {register_value}')
+      log.info(f"Trying to write: {register_value}")
 
       fake_args = [
-        '-v',
-        '-i',
+        "-v",
+        "-i",
         slave.name,
         f"--set-{register.name.replace('_', '-')}",
-        f'{value}',
+        f"{value}",
       ]
 
       log.info(f'Command to execute: {" ".join(fake_args)}')
@@ -59,12 +59,12 @@ async def main_test_logic(
           pass
         output = buffer.getvalue().strip()
 
-      log.info('Write command output:')
+      log.info("Write command output:")
 
       for line in output.splitlines():
         log.info(line)
 
-      resp_message = 'An exception occurred: You can write only to master inverter'
+      resp_message = "An exception occurred: You can write only to master inverter"
 
       if resp_message.lower() not in output.lower():
         log.error(f"Response message is incorrect. Should be: '{resp_message}'")
@@ -75,7 +75,7 @@ async def main_test_logic(
           log.error(f"Changes on server '{server.name}' detected. We should not write to slaves")
           sys.exit(1)
 
-  log.info('No changes on server side tedected. Test is ok')
+  log.info("No changes on server side tedected. Test is ok")
 
 async def main():
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
@@ -90,7 +90,7 @@ async def main():
   loggers = DeyeLoggers()
 
   if not loggers.is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   async with DeyeTestUtils.solarman_servers(loggers.loggers) as servers:

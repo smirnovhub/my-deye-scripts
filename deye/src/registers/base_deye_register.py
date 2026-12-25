@@ -167,4 +167,4 @@ class BaseDeyeRegister(DeyeRegister):
     return self._caching_time
 
   def error(self, message: str):
-    raise DeyeValueException(f'{type(self).__name__}.{message}')
+    raise DeyeValueException(f"{type(self).__name__}.{message}")

@@ -24,12 +24,12 @@ from deye.src.utils.deye_utils import DeyeUtils
 
 class DeyeArgumentParser(argparse.ArgumentParser):
   def error(self, message):
-    sys.stderr.write(f'{os.path.basename(__file__)}: error: {message}\n')
+    sys.stderr.write(f"{os.path.basename(__file__)}: error: {message}\n")
     sys.exit(2)
 
 async def main(args_list: Optional[List[str]] = None) -> None:
   parser = DeyeArgumentParser(
-    description = 'read/write deye parameters',
+    description = "read/write deye parameters",
     formatter_class = lambda prog: argparse.HelpFormatter(prog, max_help_position = 50, width = 100))
 
   loggers = DeyeLoggers()
@@ -38,7 +38,7 @@ async def main(args_list: Optional[List[str]] = None) -> None:
   for lg in loggers.loggers:
     inverters_list.append(lg.name)
 
-  inverters_str = ','.join(inverters_list)
+  inverters_str = ",".join(inverters_list)
 
   def int_range(min_value, max_value):
     def checker(x):
@@ -49,22 +49,22 @@ async def main(args_list: Optional[List[str]] = None) -> None:
 
     return checker
 
-  parser.add_argument('-v', '--verbose-output', action = 'store_true', help = 'verbose output')
-  parser.add_argument('-c', '--caching-time', type = int, default = 3, help = 'caching time for requests')
-  parser.add_argument('-p', '--print-addresses', action = 'store_true', help = 'print register addresses')
-  parser.add_argument('--connection-timeout', type = int_range(1, 60), default = 10, help = argparse.SUPPRESS)
-  parser.add_argument('-i',
-                      '--inverter',
-                      help = f'specify inverter ({inverters_str})' if loggers.count > 1 else argparse.SUPPRESS,
+  parser.add_argument("-v", "--verbose-output", action = "store_true", help = "verbose output")
+  parser.add_argument("-c", "--caching-time", type = int, default = 3, help = "caching time for requests")
+  parser.add_argument("-p", "--print-addresses", action = "store_true", help = "print register addresses")
+  parser.add_argument("--connection-timeout", type = int_range(1, 60), default = 10, help = argparse.SUPPRESS)
+  parser.add_argument("-i",
+                      "--inverter",
+                      help = f"specify inverter ({inverters_str})" if loggers.count > 1 else argparse.SUPPRESS,
                       default = loggers.master.name)
-  parser.add_argument('-a', '--get-all', action = 'store_true', help = 'get all parameters')
-  parser.add_argument('-o',
-                      '--only-accumulated',
-                      action = 'store_true',
-                      help = 'get only accumulated parameters for all inverters')
-  parser.add_argument('-t', '--test', action = 'store_true', help = 'get test registers')
-  parser.add_argument('--get-all-read-only', action = 'store_true', help = 'get all read only parameters')
-  parser.add_argument('--get-all-read-write', action = 'store_true', help = 'get all read/write parameters')
+  parser.add_argument("-a", "--get-all", action = "store_true", help = "get all parameters")
+  parser.add_argument("-o",
+                      "--only-accumulated",
+                      action = "store_true",
+                      help = "get only accumulated parameters for all inverters")
+  parser.add_argument("-t", "--test", action = "store_true", help = "get test registers")
+  parser.add_argument("--get-all-read-only", action = "store_true", help = "get all read only parameters")
+  parser.add_argument("--get-all-read-write", action = "store_true", help = "get all read/write parameters")
 
   current = perf_counter()
 
@@ -135,11 +135,11 @@ async def main(args_list: Optional[List[str]] = None) -> None:
       process_parameters = perf_counter() - current
       current = perf_counter()
   except DeyeKnownException as e:
-    print(f'{os.path.basename(__file__)}: An exception occurred: {e}')
+    print(f"{os.path.basename(__file__)}: An exception occurred: {e}")
     sys.exit(1)
   except Exception as e:
     callstack = traceback.format_exc()
-    print(f'{os.path.basename(__file__)}: An exception occurred: {e}\n{callstack}')
+    print(f"{os.path.basename(__file__)}: An exception occurred: {e}\n{callstack}")
     sys.exit(1)
   finally:
     processor.disconnect()
@@ -151,11 +151,11 @@ async def main(args_list: Optional[List[str]] = None) -> None:
     enqueue_registers + process_registers + process_parameters + disconnect
 
   if False:
-    print(f'create processor took   : {round(create_processor, 3):.3f} s')
-    print(f'parse invertors took    : {round(parse_inverters, 3):.3f} s')
-    print(f'check parameters took   : {round(check_parameters, 3):.3f} s')
-    print(f'enqueue registers took  : {round(enqueue_registers, 3):.3f} s')
-    print(f'process registers took  : {round(process_registers, 3):.3f} s')
-    print(f'process parameters took : {round(process_parameters, 3):.3f} s')
-    print(f'disconnect took         : {round(disconnect, 3):.3f} s')
-    print(f'total took              : {round(total, 3):.3f} s')
+    print(f"create processor took   : {round(create_processor, 3):.3f} s")
+    print(f"parse invertors took    : {round(parse_inverters, 3):.3f} s")
+    print(f"check parameters took   : {round(check_parameters, 3):.3f} s")
+    print(f"enqueue registers took  : {round(enqueue_registers, 3):.3f} s")
+    print(f"process registers took  : {round(process_registers, 3):.3f} s")
+    print(f"process parameters took : {round(process_parameters, 3):.3f} s")
+    print(f"disconnect took         : {round(disconnect, 3):.3f} s")
+    print(f"total took              : {round(total, 3):.3f} s")

@@ -14,12 +14,12 @@ class DeyeWebStyleManager:
   def register_style(self, style_str: str) -> str:
     style_str = DeyeWebUtils.clean(style_str)
     if not style_str:
-      return ''
+      return ""
 
     id = DeyeWebUtils.get_shortened_string(style_str)
 
     if not id[0].isalpha():
-      id = f's{id}'
+      id = f"s{id}"
 
     with self._lock:
       self._styles[id] = style_str
@@ -37,7 +37,7 @@ class DeyeWebStyleManager:
     """
     with self._lock:
       if not self._styles:
-        return ''
+        return ""
 
     parts = []
 

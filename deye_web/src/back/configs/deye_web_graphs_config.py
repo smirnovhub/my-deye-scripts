@@ -34,7 +34,7 @@ class DeyeWebGraphsConfig:
 
   def get_url_for_register(self, register_name: str) -> str:
     if not self._graphs_base_url:
-      return ''
+      return ""
 
-    url = self._urls.get(register_name, '')
-    return urljoin(self._graphs_base_url, url) if url else ''
+    url = self._urls.get(register_name, "")
+    return urljoin(self._graphs_base_url, url) if url else ""

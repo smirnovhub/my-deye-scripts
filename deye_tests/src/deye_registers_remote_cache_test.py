@@ -35,7 +35,7 @@ async def main():
   loggers = DeyeLoggers()
 
   if not loggers.is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   logger = random.choice(loggers.loggers)

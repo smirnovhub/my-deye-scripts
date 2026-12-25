@@ -41,7 +41,7 @@ async def main_test_logic(
 
     randoms.append(random_value)
 
-    suffix = f' {register.suffix}'.rstrip()
+    suffix = f" {register.suffix}".rstrip()
 
     log.info(f"Generated random value for register '{register.name}' is {random_value.value}{suffix}...")
 
@@ -50,12 +50,12 @@ async def main_test_logic(
       server.set_register_values(random_value.register.addresses, random_value.values)
 
     fake_args = [
-      '-v',
-      '--connection-timeout',
-      '5',
-      '-c',
-      '0',
-      '-i',
+      "-v",
+      "--connection-timeout",
+      "5",
+      "-c",
+      "0",
+      "-i",
       logger.name,
       f"--get-{register.name.replace('_', '-')}",
     ]
@@ -69,28 +69,28 @@ async def main_test_logic(
         pass
       output = buffer.getvalue().strip()
 
-    log.info('Command output:')
+    log.info("Command output:")
 
     for line in output.splitlines():
       log.info(line)
 
-    if 'exception' in output or 'error' in output:
-      log.error('An exception occurred.')
+    if "exception" in output or "error" in output:
+      log.error("An exception occurred.")
       sys.exit(1)
 
     if not server.is_registers_readed(register.address, register.quantity):
       log.error(f"No request for read on the server side after reading '{register.name}'")
       sys.exit(1)
 
-    name = f'{logger.name}_{register.name} = {random_value.value}{suffix}'.strip()
+    name = f"{logger.name}_{register.name} = {random_value.value}{suffix}".strip()
     log.info(f"Finding '{name}'...")
     if name not in output:
-      log.error('Register or value not found. Test failed')
+      log.error("Register or value not found. Test failed")
       sys.exit(1)
     else:
-      log.info('Register and value found')
+      log.info("Register and value found")
 
-  log.info('All registers and values found. Test is ok')
+  log.info("All registers and values found. Test is ok")
 
 async def main():
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
@@ -105,7 +105,7 @@ async def main():
   loggers = DeyeLoggers()
 
   if not loggers.is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   logger = loggers.master

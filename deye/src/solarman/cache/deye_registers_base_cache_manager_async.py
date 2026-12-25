@@ -22,7 +22,7 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
     name: str,
     serial: int,
   ):
-    self._name = re.sub(r'[^a-zA-Z0-9-]+', '-', name).strip('-')
+    self._name = re.sub(r"[^a-zA-Z0-9-]+", "-", name).strip("-")
     self._serial = abs(serial)
     self._logger = logging.getLogger()
     # 1000 means milliseconds
@@ -206,7 +206,7 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
             "data": [], # Just pass empty data. Register will be skipped on the next read cycle
           }
 
-          self._logger.info(f'{self._name} removed register at address {addr} from cache')
+          self._logger.info(f"{self._name} removed register at address {addr} from cache")
 
         json_string = json.dumps(
           cache_content,
@@ -229,7 +229,7 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
     try:
       async with self._exclusive_lock_context():
         await self._reset()
-      self._logger.info(f'{self._name} cache reset successful')
+      self._logger.info(f"{self._name} cache reset successful")
     except DeyeKnownException:
       self._logger.error(f"{self._name}: cache reset error")
       raise

@@ -35,11 +35,11 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'writable registers undo button test'
+    return "writable registers undo button test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     user = TelebotTestUsers().test_user1
     registers = DeyeRegisters()
@@ -69,24 +69,24 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
         self.error("Can't generate register random value")
         break
 
-      command = f'/{register.name}'
+      command = f"/{register.name}"
 
       self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
       self._log.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
-      await self.wait_for_text_regex(rf'Current.+{register.description}.+value.*Enter new value')
+      await self.wait_for_text_regex(rf"Current.+{register.description}.+value.*Enter new value")
 
       await self.send_text(user, new_random_value)
 
       if isinstance(register.value, DeyeBaseEnum):
-        await self.wait_for_text('Do you really want to change')
-        await self.send_text(user, 'yes')
+        await self.wait_for_text("Do you really want to change")
+        await self.send_text(user, "yes")
 
       await self.wait_for_server_changes(master_server, register)
-      undo_data = await self.wait_for_text_regex_and_get_undo_data(rf'{register.description}.+changed from .+ to ')
+      undo_data = await self.wait_for_text_regex_and_get_undo_data(rf"{register.description}.+changed from .+ to ")
 
-      expected = f'/{register.name} {old_random_value.value}'
+      expected = f"/{register.name} {old_random_value.value}"
       self._log.info(f"Checking expected undo data '{expected}' for register '{register.name}'...")
 
       if undo_data != expected:
@@ -94,4 +94,4 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
       else:
         self._log.info(f"Undo data is ok for register '{register.name}'")
 
-    self._log.info('Seems all registers have correct undo buttons')
+    self._log.info("Seems all registers have correct undo buttons")

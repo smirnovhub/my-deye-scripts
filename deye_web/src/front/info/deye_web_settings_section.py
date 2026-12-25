@@ -32,7 +32,7 @@ class DeyeWebSettingsSection(DeyeWebBaseInfoSection):
     from deye_web.src.front.deye_web_sections_holder import DeyeWebSectionsHolder
     sections_holder = DeyeWebSectionsHolder()
 
-    result = ''
+    result = ""
 
     for register in registers:
       on_click = self.get_on_click(register, sections_holder.writable_sections)
@@ -44,7 +44,7 @@ class DeyeWebSettingsSection(DeyeWebBaseInfoSection):
     for section in sections:
       if any(reg.name == register.name for reg in section.registers):
         return self.format_click_string(section.section.id)
-    return ''
+    return ""
 
   def format_click_string(self, section_id: str) -> str:
     tab_id = DeyeWebUtils.short(DeyeWebConstants.tab_template.format(section_id))

@@ -34,7 +34,7 @@ class DeyeRegisterRandomValue:
     self.values = values
 
 class DeyeTestHelper:
-  test_success_str = 'All tests passed'
+  test_success_str = "All tests passed"
 
   unsigned_max_value = 2**16 - 1
   signed_max_value = 2**15 - 1

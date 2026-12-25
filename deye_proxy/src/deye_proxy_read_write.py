@@ -238,7 +238,7 @@ class SolarmanReadWriteProxy:
         session_duration = time.time() - session_start + wait_duration
         self._logger.info(f"{client_ip}:{client_port} Session finished "
                           f"(duration {session_duration:.2f}s). Lock released")
-        self._logger.info('-----------------------------------------------------------------------')
+        self._logger.info("-----------------------------------------------------------------------")
       except Exception as e:
         self._logger.error(str(e))
       finally:

@@ -38,7 +38,7 @@ class DeyeWebForecastCommandProcessor(DeyeWebBaseCommandProcessor):
   ) -> Dict[str, str]:
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      name = 'deyeweb',
+      name = "deyeweb",
       loggers = self.loggers.loggers,
       caching_time = 5,
       socket_timeout = 5,
@@ -64,7 +64,7 @@ class DeyeWebForecastCommandProcessor(DeyeWebBaseCommandProcessor):
         if not register.can_accumulate and inverter == self.loggers.accumulated_registers_prefix:
           continue
 
-        reg_id = DeyeWebUtils.short(f'{inverter}_{register.name}')
+        reg_id = DeyeWebUtils.short(f"{inverter}_{register.name}")
         result[reg_id] = DeyeWebUtils.clean(
           self.make_register_value(
             inverter = inverter,
@@ -113,7 +113,7 @@ class DeyeWebForecastCommandProcessor(DeyeWebBaseCommandProcessor):
     color = DeyeWebColor.green if forecast.type == BatteryForecastType.charge else DeyeWebColor.yellow
     style_id4 = self.style_manager.register_style(DeyeWebConstants.item_td_style_with_color.format(color.color))
 
-    result_str = ''
+    result_str = ""
 
     result_str += f"""
         <table class="{style_id3}">
@@ -122,9 +122,9 @@ class DeyeWebForecastCommandProcessor(DeyeWebBaseCommandProcessor):
       """
 
     if forecast.type == BatteryForecastType.charge:
-      result_str += 'Charge forecast'
+      result_str += "Charge forecast"
     else:
-      result_str += 'Discharge forecast'
+      result_str += "Discharge forecast"
 
     result_str += """
           </td>
@@ -142,7 +142,7 @@ class DeyeWebForecastCommandProcessor(DeyeWebBaseCommandProcessor):
           </tr>
         """
 
-    result_str += '</table>'
+    result_str += "</table>"
 
     result[section_id] = result_str
 

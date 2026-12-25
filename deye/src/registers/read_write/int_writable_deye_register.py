@@ -39,7 +39,7 @@ class IntWritableDeyeRegister(IntDeyeRegister):
       self.error("write(): can't convert value to int")
 
     if value < self.min_value or value > self.max_value:
-      self.error(f'write(): value should be from {self.min_value} to {self.max_value}')
+      self.error(f"write(): value should be from {self.min_value} to {self.max_value}")
 
     interactor.write_register(self.address, [value])
 

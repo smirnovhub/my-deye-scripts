@@ -25,12 +25,12 @@ class DeyeWebResetCacheCommandProcessor(DeyeWebBaseCommandProcessor):
     DeyeWebUtils.file_truncate(cache_file_path)
 
     id = DeyeWebUtils.short(DeyeWebSection.service.title)
-    result[id] = 'Cache has been reset. Please wait for page refresh to apply the changes...'
+    result[id] = "Cache has been reset. Please wait for page refresh to apply the changes..."
 
-    result['need_reload'] = 'true'
+    result["need_reload"] = "true"
 
     holder = DeyeRegistersHolderAsync(
-      name = 'deyeweb',
+      name = "deyeweb",
       loggers = self.loggers.loggers,
     )
 
@@ -38,7 +38,7 @@ class DeyeWebResetCacheCommandProcessor(DeyeWebBaseCommandProcessor):
       await holder.reset_cache()
     except Exception as e:
       result[id] = f'<p style="color: red;">{e}</p>'
-      result['need_reload'] = 'false'
+      result["need_reload"] = "false"
     finally:
       holder.disconnect()
 

@@ -74,11 +74,11 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
       return False
 
     if self.users.is_user_blocked(message.from_user.id):
-      await self.bot.send_message(message.chat.id, 'Command is not allowed for this user')
+      await self.bot.send_message(message.chat.id, "Command is not allowed for this user")
       return False
 
     if not self.users.is_user_allowed(message.from_user.id):
-      await self.bot.send_message(message.chat.id, f'User {message.from_user.id} is not authorized')
+      await self.bot.send_message(message.chat.id, f"User {message.from_user.id} is not authorized")
       return False
 
     return await self._is_item_allowed(message.from_user.id, message.chat.id)
@@ -98,6 +98,6 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
       return False
 
     if not self.auth_helper.is_menu_item_allowed(user_id, self.command):
-      await self.bot.send_message(chat_id, f'Command is not allowed for user {user_id}')
+      await self.bot.send_message(chat_id, f"Command is not allowed for user {user_id}")
       return False
     return True

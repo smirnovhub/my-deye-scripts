@@ -83,7 +83,7 @@ class TimeOfUseMinutesPage(TelebotNavigationPage):
       raise ValueError("Minute value should be from 0 to 55")
 
     if minute % 5 != 0:
-      raise ValueError('Minute should be a multiple of 5')
+      raise ValueError("Minute should be a multiple of 5")
 
     await self._set_minute_and_go_back(
       navigator = navigator,

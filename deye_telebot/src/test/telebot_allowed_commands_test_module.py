@@ -40,11 +40,11 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
 
   @property
   def description(self) -> str:
-    return 'allowed commands test'
+    return "allowed commands test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]):
     if not self._loggers.is_test_loggers:
-      self.error('Your loggers are not test loggers')
+      self.error("Your loggers are not test loggers")
 
     user = TelebotTestUsers().test_user3
     registers = DeyeRegisters()
@@ -70,10 +70,10 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
         if register.name not in allowed_registers:
           disabled_registers.append(register.name)
 
-    self._log.info('Checking commands without arguments...')
+    self._log.info("Checking commands without arguments...")
 
     for command in self.get_all_registered_commands():
-      cmd = f'/{command}'
+      cmd = f"/{command}"
       self._log.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
       await self.send_text(user, cmd)
 
@@ -92,17 +92,17 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
         if reg:
           await self.wait_for_text_regex(f"Current.+{reg.description}.+value:.*Enter new value")
       elif command in allowed_commands:
-        await self.wait_for_text_regex(':|'.join(titles))
+        await self.wait_for_text_regex(":|".join(titles))
       else:
-        await self.wait_for_text('Command is not allowed')
+        await self.wait_for_text("Command is not allowed")
 
-    self._log.info('Checking commands with arguments...')
+    self._log.info("Checking commands with arguments...")
 
     for command in self.get_all_registered_commands():
       if command in allowed_registers or command in allowed_commands:
         continue
 
-      cmd = f'/{command} {random.randint(1000, 9999)}'
+      cmd = f"/{command} {random.randint(1000, 9999)}"
       self._log.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
       await self.send_text(user, cmd)
 
@@ -111,6 +111,6 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
         if reg:
           await self.wait_for_text_regex(f"You can't change.+{reg.description}")
       else:
-        await self.wait_for_text('Command is not allowed')
+        await self.wait_for_text("Command is not allowed")
 
-    self._log.info('Seems commands access rights processed correctly')
+    self._log.info("Seems commands access rights processed correctly")

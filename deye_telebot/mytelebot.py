@@ -89,7 +89,7 @@ class MyTelebot:
       await self._update_checker.update_last_commit_hash()
     except Exception as e:
       self._logger.exception("Error while updating last commit hash")
-      await TelegramAsync.send_private_telegram_message(f'Error while updating last commit hash: {e}')
+      await TelegramAsync.send_private_telegram_message(f"Error while updating last commit hash: {e}")
 
     # Register common handlers
     for handler in self.get_common_handlers(self._bot):
@@ -129,7 +129,7 @@ class MyTelebot:
       await self._bot.set_my_commands(admin_commands,
                                       scope = telebot.types.BotCommandScopeChat(chat_id = self._admin_user_id))
     except Exception:
-      self._logger.exception(f'An exception occurred while setting commands for user {self._admin_user_id}')
+      self._logger.exception(f"An exception occurred while setting commands for user {self._admin_user_id}")
 
     for user in self._users.allowed_users:
       if user.id == self._admin_user_id:
@@ -157,7 +157,7 @@ class MyTelebot:
         await self._bot.set_my_commands(authorized_commands,
                                         scope = telebot.types.BotCommandScopeChat(chat_id = user.id))
       except Exception:
-        self._logger.exception(f'An exception occurred while setting commands for user {user.id}')
+        self._logger.exception(f"An exception occurred while setting commands for user {user.id}")
 
     for user in self._users.blocked_users:
       if user.id == self._admin_user_id:
@@ -167,7 +167,7 @@ class MyTelebot:
       try:
         await self._bot.set_my_commands([], scope = telebot.types.BotCommandScopeChat(chat_id = user.id))
       except Exception:
-        self._logger.exception(f'An exception occurred while setting command for blocked user {user.id}')
+        self._logger.exception(f"An exception occurred while setting command for blocked user {user.id}")
 
   def get_common_handlers(self, bot: AsyncTeleBot) -> List[TelebotBaseHandler]:
     return [

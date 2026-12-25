@@ -48,7 +48,7 @@ class DeyeWebFrontContentBuilder:
       result += self._build_tab_content(self._sections_holder.sections, self._style_manager)
       result += self._style_manager.generate_css()
     except Exception as e:
-      result += f'{e}\n{traceback.format_exc()}'
+      result += f"{e}\n{traceback.format_exc()}"
 
     for command in DeyeWebRemoteCommand:
       style_id = DeyeWebConstants.styles_template.format(command.name)
@@ -70,7 +70,7 @@ class DeyeWebFrontContentBuilder:
     return DeyeWebUtils.clean(result)
 
   def _build_tab_header(self, sections: List[DeyeWebBaseSection]) -> str:
-    menu = ''
+    menu = ""
     for section in sections:
       menu += section.build_tab_header()
 
@@ -95,7 +95,7 @@ class DeyeWebFrontContentBuilder:
     sections: List[DeyeWebBaseSection],
     style_manager: DeyeWebStyleManager,
   ) -> str:
-    content = ''
+    content = ""
     for section in sections:
       content += section.build_tab_content()
 

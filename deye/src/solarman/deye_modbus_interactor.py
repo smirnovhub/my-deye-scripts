@@ -22,8 +22,8 @@ class DeyeModbusInteractor:
     self._log = logging.getLogger()
     self._registers: Dict[int, DeyeRegisterCacheData] = {}
     self._registers_to_write: Dict[int, DeyeRegisterCacheData] = {}
-    self._verbose = bool(kwargs.get('verbose', False))
-    self._default_caching_time = max(0, int(kwargs.get('caching_time', 3)))
+    self._verbose = bool(kwargs.get("verbose", False))
+    self._default_caching_time = max(0, int(kwargs.get("caching_time", 3)))
     self._max_register_count = 120
     self._max_register_length = 10
     self._cache_hit_rate: DeyeRegisterCacheHitRate = DeyeRegisterCacheHitRate.zero()
@@ -72,7 +72,7 @@ class DeyeModbusInteractor:
     if reg and len(reg.values) >= quantity:
       return reg.values[:quantity]
 
-    self._log.warning(f'{self.name} constructing register at address {address}, quantity {quantity} from pieces')
+    self._log.warning(f"{self.name} constructing register at address {address}, quantity {quantity} from pieces")
 
     # Initialize the result array with zeros of the requested size
     result = [0] * quantity
@@ -149,7 +149,7 @@ class DeyeModbusInteractor:
 
       # Join all groups with newlines and wrap in square brackets
       grp = "[\n" + ",\n".join(formatted_groups) + "\n]"
-      self._log.info(f'register groups to read from {self.name}:\n{grp}')
+      self._log.info(f"register groups to read from {self.name}:\n{grp}")
 
     return groups
 

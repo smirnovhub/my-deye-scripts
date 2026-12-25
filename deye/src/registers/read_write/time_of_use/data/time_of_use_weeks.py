@@ -10,4 +10,4 @@ class TimeOfUseWeeks:
 
   def check_bounds(self, items_count: int) -> None:
     if self.values and len(self.values) != items_count:
-      raise ValueError(f'weeks count should be {items_count}')
+      raise ValueError(f"weeks count should be {items_count}")

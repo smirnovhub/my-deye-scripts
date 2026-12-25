@@ -95,7 +95,7 @@ class SwitchButtonNode(ButtonNode):
     return self._enabled
 
 class BreakButtonNode(ButtonNode):
-  row_break_str = '!break!'
+  row_break_str = "!break!"
 
   def __init__(self):
     super().__init__(text = BreakButtonNode.row_break_str)

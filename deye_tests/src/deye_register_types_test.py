@@ -28,10 +28,10 @@ async def main_test_logic(
     server.set_random_mode(True)
 
   holder_kwargs = {
-    'name': 'test',
-    'socket_timeout': 1,
-    'caching_time': 0,
-    'verbose': True,
+    "name": "test",
+    "socket_timeout": 1,
+    "caching_time": 0,
+    "verbose": True,
   }
 
   # should be local to avoid issues with locks
@@ -64,7 +64,7 @@ async def main_test_logic(
     else:
       log.info(f"Register value type '{register_type}' matched for accumulated register '{register.name}'")
 
-  log.info('All accumulated registers types matched. Test is ok')
+  log.info("All accumulated registers types matched. Test is ok")
 
 async def main():
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
@@ -79,7 +79,7 @@ async def main():
   loggers = DeyeLoggers()
 
   if not loggers.is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   async with DeyeTestUtils.solarman_servers(loggers.loggers) as servers:

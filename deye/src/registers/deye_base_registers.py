@@ -5,7 +5,7 @@ from typing import List, Dict, Optional
 from deye.src.registers.deye_register import DeyeRegister
 
 class DeyeBaseRegisters(ABC):
-  def __init__(self, prefix: str = ''):
+  def __init__(self, prefix: str = ""):
     self._prefix = prefix
 
   @cached_property

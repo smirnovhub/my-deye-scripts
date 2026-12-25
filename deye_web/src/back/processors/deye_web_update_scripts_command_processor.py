@@ -36,13 +36,13 @@ class DeyeWebUpdateScriptsCommandProcessor(DeyeWebBaseCommandProcessor):
     try:
       current_branch_name = await self._git_helper.get_current_branch_name()
 
-      if current_branch_name == 'HEAD':
-        return get_result('Unable to update: the repository is not currently on a branch')
+      if current_branch_name == "HEAD":
+        return get_result("Unable to update: the repository is not currently on a branch")
 
       pull_result = await self._git_helper.pull()
       await self._git_helper.submodule_update()
 
-      if 'up to date' in pull_result.lower():
+      if "up to date" in pull_result.lower():
         last_commit = await self._git_helper.get_last_commit_hash_and_comment()
         return get_result('<p style="color: green;">'
                           "Already up to date.<br>"
@@ -53,7 +53,7 @@ class DeyeWebUpdateScriptsCommandProcessor(DeyeWebBaseCommandProcessor):
       DeyeWebUtils.file_truncate(cache_file_path)
 
       holder = DeyeRegistersHolderAsync(
-        name = 'deyeweb',
+        name = "deyeweb",
         loggers = self.loggers.loggers,
       )
 
@@ -64,16 +64,16 @@ class DeyeWebUpdateScriptsCommandProcessor(DeyeWebBaseCommandProcessor):
 
       await DeyeWebUtils.shutdown_with_delay()
     except Exception as e:
-      err = str(e).replace(': ', ':<br>').replace('\n', '<br>')
+      err = str(e).replace(": ", ":<br>").replace("\n", "<br>")
       return get_result(f'<p style="color: red;">{err}</p>')
 
-    pattern = r'\d+ files? changed.*'
+    pattern = r"\d+ files? changed.*"
     matches = re.findall(pattern, pull_result)
 
     text = "\n".join(matches)
-    text += '<br>Update completed. Please wait for page refresh to apply the changes...'
+    text += "<br>Update completed. Please wait for page refresh to apply the changes..."
 
     result = get_result(text)
-    result['need_reload'] = 'true'
+    result["need_reload"] = "true"
 
     return result

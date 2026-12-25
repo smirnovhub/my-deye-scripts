@@ -19,8 +19,8 @@ class EcoflowUtils:
     Returns:
         str: Hexadecimal representation of the HMAC-SHA256 signature.
     """
-    hashed = hmac.new(key.encode('utf-8'), data.encode('utf-8'), hashlib.sha256).digest()
-    sign = binascii.hexlify(hashed).decode('utf-8')
+    hashed = hmac.new(key.encode("utf-8"), data.encode("utf-8"), hashlib.sha256).digest()
+    sign = binascii.hexlify(hashed).decode("utf-8")
     return sign
 
   @staticmethod
@@ -61,7 +61,7 @@ class EcoflowUtils:
     Returns:
         str: Query string in the form "key1=value1&key2=value2".
     """
-    return '&'.join([f"{key}={params[key]}" for key in sorted(params.keys())])
+    return "&".join([f"{key}={params[key]}" for key in sorted(params.keys())])
 
   @staticmethod
   def get_headers(key: str, secret: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, str]:
@@ -79,10 +79,10 @@ class EcoflowUtils:
     nonce = str(random.randint(100000, 999999))
     timestamp = str(int(time.time() * 1000))
 
-    headers = {'accessKey': key, 'nonce': nonce, 'timestamp': timestamp}
+    headers = {"accessKey": key, "nonce": nonce, "timestamp": timestamp}
 
-    sign_str = ((EcoflowUtils.get_qstr(EcoflowUtils.get_map(params)) + '&' if params else '') +
+    sign_str = ((EcoflowUtils.get_qstr(EcoflowUtils.get_map(params)) + "&" if params else "") +
                 EcoflowUtils.get_qstr(headers))
-    headers['sign'] = EcoflowUtils.hmac_sha256(sign_str, secret)
+    headers["sign"] = EcoflowUtils.hmac_sha256(sign_str, secret)
 
     return headers

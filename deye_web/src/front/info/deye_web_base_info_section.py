@@ -19,7 +19,7 @@ class DeyeWebBaseInfoSection(DeyeWebRegistersSection):
     self.register_description_replacements.update(json.loads(js))
 
   def build_registers_str(self, registers: List[DeyeRegister]) -> str:
-    result = ''
+    result = ""
     for register in registers:
       result += self.build_register(register.description, register)
     return result
@@ -47,7 +47,7 @@ class DeyeWebBaseInfoSection(DeyeWebRegistersSection):
       {DeyeWebUtils.end_comment(self)}
     """.strip()
 
-  def build_register(self, title: str, register: DeyeRegister, on_click: str = '') -> str:
+  def build_register(self, title: str, register: DeyeRegister, on_click: str = "") -> str:
     for replace_from, replace_to in self.register_description_replacements.items():
       title = title.replace(replace_from, replace_to)
 
@@ -63,9 +63,9 @@ class DeyeWebBaseInfoSection(DeyeWebRegistersSection):
     style_id2 = self.style_manager.register_style(f"padding: {spacing}px;")
 
     if self.loggers.count > 1 and not self.only_master and register.avg_type != DeyeRegisterAverageType.only_master:
-      details = ''
+      details = ""
       for logger in self.loggers.loggers:
-        details += f'{self.build_register_with_prefix(logger.name, register, on_click)}\n'
+        details += f"{self.build_register_with_prefix(logger.name, register, on_click)}\n"
 
       prefix = self.loggers.accumulated_registers_prefix
 
@@ -101,11 +101,11 @@ class DeyeWebBaseInfoSection(DeyeWebRegistersSection):
         {DeyeWebUtils.end_comment(self)}
       """.strip()
 
-  def build_register_with_prefix(self, prefix: str, register: DeyeRegister, on_click: str = '') -> str:
+  def build_register_with_prefix(self, prefix: str, register: DeyeRegister, on_click: str = "") -> str:
     id = DeyeWebUtils.short(f"{prefix}_{register.name}")
-    on_click = f'onclick="{on_click}"' if on_click else ''
-    cursor_style = DeyeWebConstants.cursor_style if on_click else ''
-    cursor_style_id = f' {self.style_manager.register_style(cursor_style)}'.rstrip()
+    on_click = f'onclick="{on_click}"' if on_click else ""
+    cursor_style = DeyeWebConstants.cursor_style if on_click else ""
+    cursor_style_id = f" {self.style_manager.register_style(cursor_style)}".rstrip()
 
     return f"""
       {DeyeWebUtils.begin_comment(self)}
@@ -114,4 +114,4 @@ class DeyeWebBaseInfoSection(DeyeWebRegistersSection):
     """.strip()
 
   def build_additional_data(self) -> str:
-    return ''
+    return ""

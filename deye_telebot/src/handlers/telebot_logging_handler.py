@@ -19,7 +19,7 @@ class TelebotLoggingMiddleware(BaseMiddleware):
   """Middleware to log incoming messages and callback queries."""
   def __init__(self, handler: "TelebotLoggingHandler"):
     super().__init__()
-    self.update_types = ['message', 'callback_query']
+    self.update_types = ["message", "callback_query"]
     self._handler = handler
 
   async def pre_process(self, message, data):
@@ -43,8 +43,8 @@ class TelebotLoggingMiddleware(BaseMiddleware):
     pass
 
 class TelebotLoggingHandler(TelebotBaseHandler):
-  KNOWN_USERS_MESSAGES_PATH = 'logs/known_users'
-  UNKNOWN_USERS_MESSAGES_PATH = 'logs/unknown_users'
+  KNOWN_USERS_MESSAGES_PATH = "logs/known_users"
+  UNKNOWN_USERS_MESSAGES_PATH = "logs/unknown_users"
 
   def __init__(self, bot: AsyncTeleBot):
     self._bot = bot
@@ -64,7 +64,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
   def log_message_event(self, message: telebot.types.Message) -> None:
     self._log_event(
       user = message.from_user,
-      event_type = 'send_message',
+      event_type = "send_message",
       content = repr(message.text),
     )
 
@@ -77,12 +77,12 @@ class TelebotLoggingHandler(TelebotBaseHandler):
       call.data,
     ) if call.data else None
 
-    button_text = button.text if button is not None else 'Unknown'
+    button_text = button.text if button is not None else "Unknown"
 
     self._log_event(
       user = call.from_user,
-      event_type = 'press_button',
-      content = f'text = {button_text!r}, data = {call.data!r}',
+      event_type = "press_button",
+      content = f"text = {button_text!r}, data = {call.data!r}",
     )
 
   def _log_event(
@@ -94,10 +94,10 @@ class TelebotLoggingHandler(TelebotBaseHandler):
     if user is None:
       return
 
-    first_name = user.first_name if user and user.first_name else 'None'
-    last_name = user.last_name if user and user.last_name else 'None'
+    first_name = user.first_name if user and user.first_name else "None"
+    last_name = user.last_name if user and user.last_name else "None"
 
-    name = f'{first_name} {last_name}'.strip() if (first_name or last_name) else 'None'
+    name = f"{first_name} {last_name}".strip() if (first_name or last_name) else "None"
 
     if self._users.is_user_allowed(user.id):
       self._log_to_file(
@@ -136,7 +136,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
     type: str,
     message: str,
   ):
-    file_name = os.path.join(file_path, f'{user_id}.txt')
+    file_name = os.path.join(file_path, f"{user_id}.txt")
     with open(file_name, "a+", encoding = "utf-8") as f:
       try:
         # Acquire exclusive lock for writing
@@ -146,7 +146,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
         milliseconds = int(now.microsecond / 1000)
         now_str = f"{now.strftime(DeyeUtils.time_format_str)}.{milliseconds:03d}"
 
-        f.write(f'[{now_str}] [{user_id}] [{user_name}] [{type}] [{message}]\n')
+        f.write(f"[{now_str}] [{user_id}] [{user_name}] [{type}] [{message}]\n")
         f.flush()
       finally:
         DeyeFileLock.flock(f, DeyeFileLock.LOCK_UN)
@@ -157,7 +157,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
     trim_size: int,
     user_id: int,
   ):
-    file_name = os.path.join(file_path, f'{user_id}.txt')
+    file_name = os.path.join(file_path, f"{user_id}.txt")
     if not os.path.exists(file_name):
       return
 

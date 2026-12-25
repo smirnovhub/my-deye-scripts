@@ -21,7 +21,7 @@ class UserChoicePage(TelebotNavigationPage):
     result_future: asyncio.Future[ButtonNode],
     max_per_row: int = 5,
     accept_wrong_choice_from_user_input: bool = False,
-    wrong_choice_text: str = 'No such option',
+    wrong_choice_text: str = "No such option",
   ):
     super().__init__()
     self._text = text

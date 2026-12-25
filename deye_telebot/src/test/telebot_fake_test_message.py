@@ -22,7 +22,7 @@ class TelebotFakeTestMessage:
     text: str,
     user_id: int = 1234,
     chat_id: Union[int, str] = 1234,
-    first_name = 'Tester',
+    first_name = "Tester",
   ) -> telebot.types.Message:
     """
     Generate a fake Telegram Message object.

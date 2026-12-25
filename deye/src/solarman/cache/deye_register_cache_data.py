@@ -51,7 +51,7 @@ class DeyeRegisterCacheData:
 
   def __repr__(self) -> str:
     # Convert timestamp to human-readable format if it exists
-    ts_str = datetime.fromtimestamp(self._read_ts).strftime('%Y-%m-%d %H:%M:%S') if self._read_ts > 0 else "N/A"
+    ts_str = datetime.fromtimestamp(self._read_ts).strftime("%Y-%m-%d %H:%M:%S") if self._read_ts > 0 else "N/A"
 
     # Return formatted string representation of the register data
     return (f"Register(address: {self._address}, "

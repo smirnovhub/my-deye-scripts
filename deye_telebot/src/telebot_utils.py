@@ -162,7 +162,7 @@ class TelebotUtils:
   @staticmethod
   def get_keyboard_for_buttons(
     buttons: Sequence[ButtonNode],
-    data_prefix: str = '',
+    data_prefix: str = "",
     max_per_row: int = -1,
   ) -> telebot.types.InlineKeyboardMarkup:
     """
@@ -223,11 +223,11 @@ class TelebotUtils:
 
       # Priority: 'result' -> 'detail' -> empty string
       # We use str() to ensure the return type is always a string
-      if 'result' in data and data['result'] is not None:
-        return str(data['result'])
+      if "result" in data and data["result"] is not None:
+        return str(data["result"])
 
-      if 'detail' in data and data['detail'] is not None:
-        return str(data['detail'])
+      if "detail" in data and data["detail"] is not None:
+        return str(data["detail"])
 
       return str(data)
     except ValueError:
@@ -261,7 +261,7 @@ class TelebotUtils:
   async def forward_next(bot: AsyncTeleBot, message: telebot.types.Message) -> bool:
     is_forward = message.forward_from_chat is not None and message.forward_from_chat.username is not None
     # Forward new commands or forwarded message to the bot
-    if is_forward or (message.text and message.text.startswith('/')):
+    if is_forward or (message.text and message.text.startswith("/")):
       asyncio.create_task(bot.process_new_messages([message]))
       return True
     return False

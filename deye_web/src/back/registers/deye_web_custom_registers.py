@@ -8,7 +8,7 @@ class DeyeWebCustomRegisters(DeyeRegisters):
   def __init__(
     self,
     register_names: List[str],
-    prefix: str = '',
+    prefix: str = "",
   ):
     super().__init__(prefix)
     self._register_names = register_names

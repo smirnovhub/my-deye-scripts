@@ -65,7 +65,7 @@ class DeyeSerialNumberVirtualRegister(BaseDeyeVirtualRegister):
   ):
     super().__init__(start_address, quantity)
 
-    sn = serial_number.ljust(quantity * 2, ' ')[:quantity * 2]
+    sn = serial_number.ljust(quantity * 2, " ")[:quantity * 2]
     self._values: List[int] = []
     for i in range(quantity):
       high_byte = ord(sn[i * 2])

@@ -47,7 +47,7 @@ class DeyeFileLocker(DeyeBaseLocker):
     DeyeUtils.ensure_dir_and_file_exists(path, dir_mode = 0o777, file_mode = 0o666)
 
     self._rnd: int = random.randint(1000000, 9999999)
-    self._log_filename: str = f'{os.path.dirname(path)}/locker.log'
+    self._log_filename: str = f"{os.path.dirname(path)}/locker.log"
 
     DeyeUtils.ensure_dir_and_file_exists(self._log_filename, dir_mode = 0o777, file_mode = 0o666)
 
@@ -124,10 +124,10 @@ class DeyeFileLocker(DeyeBaseLocker):
         message (str): The message to log.
     """
     now = datetime.now()
-    date = now.strftime(f'[{DeyeUtils.time_format_str}]')
+    date = now.strftime(f"[{DeyeUtils.time_format_str}]")
 
     with DeyeFileWithLock(self._log_filename, "a") as f:
-      f.write(f'{date} [{self._rnd}] {message}\n')
+      f.write(f"{date} [{self._rnd}] {message}\n")
 
     if self._verbose:
       self._logger.info(message)

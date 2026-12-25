@@ -31,14 +31,14 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
   ):
     super().__init__(bot)
     self.progress = TelebotProgressMessage(bot)
-    lockfile = os.path.join(DeyeFileLock.lock_path, 'teletest.lock')
-    self.locker = DeyeFileLocker('teletest', lockfile)
+    lockfile = os.path.join(DeyeFileLock.lock_path, "teletest.lock")
+    self.locker = DeyeFileLocker("teletest", lockfile)
     data_dir = TelebotUtils.get_data_dir()
-    self.logs_path = f'{data_dir}/logs'
-    self.running_test = 'none'
-    self.intro_text = 'Select test to run:'
-    self.tests_base_dir = '../deye_tests/src'
-    self.all_tests = 'all_tests'
+    self.logs_path = f"{data_dir}/logs"
+    self.running_test = "none"
+    self.intro_text = "Select test to run:"
+    self.tests_base_dir = "../deye_tests/src"
+    self.all_tests = "all_tests"
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -58,7 +58,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       tests_scripts = TelebotTestUtils.find_tests(self.tests_base_dir)
       self.remove_logs(tests_scripts)
 
-      pos = message.text.find(' ')
+      pos = message.text.find(" ")
       if message.from_user and pos != -1:
         test_name = message.text[pos + 1:].strip()
         if test_name:
@@ -73,7 +73,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       tests_names.sort()
 
       options: List[ButtonNode] = [
-        ButtonNode(text = self.all_tests, data = f'/{TelebotMenuItem.test.command} {self.all_tests}'),
+        ButtonNode(text = self.all_tests, data = f"/{TelebotMenuItem.test.command} {self.all_tests}"),
       ]
 
       options.extend([ButtonNode(text = s, data = f"/{TelebotMenuItem.test.command} {s}") for s in tests_names])
@@ -118,7 +118,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     tests_scripts: List[str],
   ):
     if not test_name:
-      await self.bot.send_message(chat_id, 'Test name is empty')
+      await self.bot.send_message(chat_id, "Test name is empty")
       return
 
     if test_name != self.all_tests:
@@ -147,15 +147,15 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         await self.send_results(
           tests_scripts,
           chat_id,
-          f'{CommonUtils.large_red_circle_emoji} '
-          f'<b>All tests failed</b> after {t}. '
-          'Check logs for details.',
+          f"{CommonUtils.large_red_circle_emoji} "
+          f"<b>All tests failed</b> after {t}. "
+          "Check logs for details.",
         )
       elif failed_count > 0:
         await self.send_results(
           tests_scripts,
           chat_id,
-          f'{CommonUtils.large_yellow_circle_emoji} '
+          f"{CommonUtils.large_yellow_circle_emoji} "
           f"<b>{failed_count} test(s) failed</b> and "
           f"{len(tests_scripts) - failed_count} test(s) completed successfully in {t}. "
           "Check logs for details.",
@@ -164,24 +164,24 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         await self.send_results(
           tests_scripts,
           chat_id,
-          f'{CommonUtils.large_green_circle_emoji} '
-          f'All tests completed successfully in {t}.',
+          f"{CommonUtils.large_green_circle_emoji} "
+          f"All tests completed successfully in {t}.",
         )
     except Exception as e:
       t = DeyeUtils.format_timedelta(datetime.now() - all_start_time, add_seconds = True)
       await asyncio.sleep(1)
       await self.bot.send_message(
         chat_id,
-        f'{CommonUtils.large_red_circle_emoji} '
-        f'Tests failed after {t}. '
-        f'Check log files for details: {e}',
+        f"{CommonUtils.large_red_circle_emoji} "
+        f"Tests failed after {t}. "
+        f"Check log files for details: {e}",
       )
     finally:
       self.remove_logs(tests_scripts)
 
   def remove_logs(self, scripts: List[str]):
     for script in scripts:
-      log_file = os.path.join(self.logs_path, os.path.basename(script).replace('.py', '.log'))
+      log_file = os.path.join(self.logs_path, os.path.basename(script).replace(".py", ".log"))
       try:
         os.remove(log_file)
       except Exception:
@@ -195,16 +195,16 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     failed_count = 0
     last_iteration_time = time.time()
     for i, script in enumerate(scripts):
-      log_file = os.path.join(self.logs_path, os.path.basename(script).replace('.py', '.log'))
-      test_name = os.path.basename(script).replace('.py', '').replace('_', ' ')
+      log_file = os.path.join(self.logs_path, os.path.basename(script).replace(".py", ".log"))
+      test_name = os.path.basename(script).replace(".py", "").replace("_", " ")
 
       # Initialize log file with running header
-      with open(log_file, 'w', encoding = 'utf-8') as f:
+      with open(log_file, "w", encoding = "utf-8") as f:
         self.write_and_flush(f, f"--- RUNNING [{i + 1}/{len(scripts)}] {test_name} ---\n\n")
 
       await asyncio.sleep(1)
-      self.running_test = (f'{CommonUtils.white_circle_emoji} '
-                           f'[{i + 1}/{len(scripts)}] Running: {test_name}')
+      self.running_test = (f"{CommonUtils.white_circle_emoji} "
+                           f"[{i + 1}/{len(scripts)}] Running: {test_name}")
       await self.progress.show(
         chat_id,
         self.running_test,
@@ -222,16 +222,16 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       except Exception as e:
         await self.progress.hide()
         await asyncio.sleep(1)
-        with open(log_file, 'a', encoding = 'utf-8') as f:
+        with open(log_file, "a", encoding = "utf-8") as f:
           self.write_and_flush(f, f"An exception while running {test_name}: {e}\n")
 
         t = DeyeUtils.format_timedelta(datetime.now() - start_time, add_seconds = True)
         await self.bot.send_message(
           chat_id,
-          f'{CommonUtils.large_red_circle_emoji} '
-          f'[{i + 1}/{len(scripts)}] '
-          f'<b>Failed</b> after {t}: {test_name}',
-          parse_mode = 'HTML',
+          f"{CommonUtils.large_red_circle_emoji} "
+          f"[{i + 1}/{len(scripts)}] "
+          f"<b>Failed</b> after {t}: {test_name}",
+          parse_mode = "HTML",
         )
         failed_count += 1
         continue
@@ -240,16 +240,16 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         await self.progress.hide()
         await asyncio.sleep(1)
         msg = f"Error: {test_name} exited with code {returncode}. Tests failed."
-        with open(log_file, 'a', encoding = 'utf-8') as f:
+        with open(log_file, "a", encoding = "utf-8") as f:
           self.write_and_flush(f, f"{msg}\n")
 
         t = DeyeUtils.format_timedelta(datetime.now() - start_time, add_seconds = True)
         await self.bot.send_message(
           chat_id,
-          f'{CommonUtils.large_red_circle_emoji} '
-          f'[{i + 1}/{len(scripts)}] '
-          f'<b>Failed</b> after {t}: {test_name}',
-          parse_mode = 'HTML',
+          f"{CommonUtils.large_red_circle_emoji} "
+          f"[{i + 1}/{len(scripts)}] "
+          f"<b>Failed</b> after {t}: {test_name}",
+          parse_mode = "HTML",
         )
         failed_count += 1
         continue
@@ -267,10 +267,10 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       last_iteration_time = time.time()
       await self.bot.send_message(
         chat_id,
-        f'{CommonUtils.large_green_circle_emoji} '
-        f'[{i + 1}/{len(scripts)}] '
-        f'<b>Success</b> after {t}: {test_name}',
-        parse_mode = 'HTML',
+        f"{CommonUtils.large_green_circle_emoji} "
+        f"[{i + 1}/{len(scripts)}] "
+        f"<b>Success</b> after {t}: {test_name}",
+        parse_mode = "HTML",
       )
 
     await asyncio.sleep(1)
@@ -306,7 +306,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
 
     # Collect log files from scripts
     for script in scripts:
-      file_path = os.path.join(self.logs_path, os.path.basename(script).replace('.py', '.log'))
+      file_path = os.path.join(self.logs_path, os.path.basename(script).replace(".py", ".log"))
       if os.path.exists(file_path):
         all_log_files.append(file_path)
 
@@ -318,11 +318,11 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     zip_file_name = self.create_combined_zip(all_log_files)
 
     try:
-      with open(zip_file_name, 'rb') as f:
+      with open(zip_file_name, "rb") as f:
         await self.bot.send_document(
           chat_id,
           telebot.types.InputFile(f, file_name = os.path.basename(zip_file_name)),
-          caption = message + ' Log files attached.',
+          caption = message + " Log files attached.",
           parse_mode = "HTML",
         )
     finally:
@@ -353,7 +353,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       f"test-logs-{datetime.now().strftime('%Y-%m-%d-%H-%M-%S')}.zip",
     )
 
-    with zipfile.ZipFile(zip_file_name, 'w', zipfile.ZIP_DEFLATED) as zf:
+    with zipfile.ZipFile(zip_file_name, "w", zipfile.ZIP_DEFLATED) as zf:
       for file_path in files:
         zf.write(file_path, arcname = os.path.basename(file_path))
 

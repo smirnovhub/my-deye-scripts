@@ -79,14 +79,14 @@ class TelebotMenuAllBase(TelebotMenuItemHandlerAsync):
       # add line break for keyboard
       choices[BreakButtonNode.row_break_str] = BreakButtonNode.row_break_str
       # add time sync command
-      choices[TelebotConstants.sync_inverter_time_button_name] = f'/{TelebotMenuItem.deye_sync_time.command}'
+      choices[TelebotConstants.sync_inverter_time_button_name] = f"/{TelebotMenuItem.deye_sync_time.command}"
 
     info = TelebotDeyeHelper.get_register_values(registers.all_registers)
 
     await CommandChoice.ask_command_choice(
       self.bot,
       message.chat.id,
-      f'<b>{self.title}: {self.loggers.accumulated_registers_prefix}</b>\n{info}',
+      f"<b>{self.title}: {self.loggers.accumulated_registers_prefix}</b>\n{info}",
       choices,
       max_per_row = 2,
     )

@@ -96,8 +96,8 @@ class CekPowerOutageParserV2:
 
       # Find all time ranges on the line (supports multiple intervals on the same line)
       for time_match in self._time_pattern.finditer(line):
-        start = time_match.group('from')
-        end = time_match.group('to')
+        start = time_match.group("from")
+        end = time_match.group("to")
 
         # Handle midnight edge cases where end time represents the end of the day
         is_midnight = end in ("00:00", "24:00")
@@ -174,13 +174,13 @@ class CekPowerOutageParserV2:
         groups = match.groupdict()
 
         # Handle numeric date formats with year, month, and day
-        if groups.get('year') and groups.get('month') and groups.get('day'):
-          return datetime(int(groups['year']), int(groups['month']), int(groups['day']))
+        if groups.get("year") and groups.get("month") and groups.get("day"):
+          return datetime(int(groups["year"]), int(groups["month"]), int(groups["day"]))
 
         # Handle textual day and month name format
-        if groups.get('day') and groups.get('month_name'):
-          day_val = int(groups['day'])
-          month_str = groups['month_name']
+        if groups.get("day") and groups.get("month_name"):
+          day_val = int(groups["day"])
+          month_str = groups["month_name"]
           month_val = month
 
           for key, value in self._monthes_map.items():

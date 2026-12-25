@@ -128,23 +128,23 @@ async def handle_back_requests(json_data: Dict[str, Any]):
       # Handle deye known exceptions
       exception_str = str(e)
       if utils_class:
-        exception_str = utils_class.get_tail(exception_str.strip('"'), ':')
+        exception_str = utils_class.get_tail(exception_str.strip('"'), ":")
       return get_error_result(exception_str, traceback.format_exc())
     else:
       # Handle all other exceptions
       return get_error_result(str(e), traceback.format_exc())
 
-def get_error_result(message: str, callstack: str = '') -> Dict[str, Any]:
+def get_error_result(message: str, callstack: str = "") -> Dict[str, Any]:
   constants = dependency_provider.constants
   if not constants:
     return {"error": f"Error: {message} (constants module not available)"}
 
   result = {
-    constants.result_error_field: f'Error: {message}',
+    constants.result_error_field: f"Error: {message}",
   }
 
   if callstack and constants.print_call_stack_on_exception:
-    result[constants.result_callstack_field] = f'<pre>{callstack}</pre>'
+    result[constants.result_callstack_field] = f"<pre>{callstack}</pre>"
 
   return result
 

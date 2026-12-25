@@ -15,7 +15,7 @@ class DeyeStorageConfig:
     self._stop_signal = EnvVar("STOP_SIGNAL", "", "Signal name for grace shutdown")
     self._shutdown_delay = EnvVar("SHUTDOWN_DELAY_SEC", "15", "Grace shutdown delay, seconds")
     self._storage_save_interval = EnvVar("STORAGE_SAVE_INTERVAL_MIN", "5", "Auto save interval, minutes")
-    self._server_host = '0.0.0.0'
+    self._server_host = "0.0.0.0"
 
     self._all_vars: List[EnvVar] = [
       EnvVars.DEYE_LOG_NAME,

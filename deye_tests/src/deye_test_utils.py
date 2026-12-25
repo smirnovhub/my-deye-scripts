@@ -53,25 +53,25 @@ class GitHubGroupTestResult(unittest.TextTestResult):
     DeyeTestUtils.log_github_group_end(log)
 
 class DeyeTestUtils:
-  storage_server_host = '127.0.0.1'
+  storage_server_host = "127.0.0.1"
   storage_server_port = 5000
 
   @staticmethod
   def setup_test_environment(log_name: str) -> None:
-    os.environ[EnvUtils.IS_TEST_RUN] = 'true'
+    os.environ[EnvUtils.IS_TEST_RUN] = "true"
     os.environ[EnvUtils.DEYE_LOG_NAME] = log_name
 
     num = 1
     port = 7000
 
-    os.environ[EnvUtils.DEYE_MASTER_LOGGER_HOST] = '127.0.0.1'
+    os.environ[EnvUtils.DEYE_MASTER_LOGGER_HOST] = "127.0.0.1"
     os.environ[EnvUtils.DEYE_MASTER_LOGGER_SERIAL] = str(num)
     os.environ[EnvUtils.DEYE_MASTER_LOGGER_PORT] = str(port)
 
     for i in range(1, 4):
       num += 1
       port += 1
-      os.environ[EnvUtils.DEYE_SLAVE_LOGGER_HOST.format(i)] = '127.0.0.1'
+      os.environ[EnvUtils.DEYE_SLAVE_LOGGER_HOST.format(i)] = "127.0.0.1"
       os.environ[EnvUtils.DEYE_SLAVE_LOGGER_SERIAL.format(i)] = str(num)
       os.environ[EnvUtils.DEYE_SLAVE_LOGGER_PORT.format(i)] = str(port)
 

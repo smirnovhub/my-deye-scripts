@@ -31,9 +31,9 @@ class DeyeRegisterProcessor:
 
   def get_write_limit_desc(self, register: DeyeRegister) -> str:
     if isinstance(register.value, DeyeBaseEnum):
-      return ', '.join(str(enum_item) for enum_item in type(register.value) if enum_item.value >= 0)
+      return ", ".join(str(enum_item) for enum_item in type(register.value) if enum_item.value >= 0)
     else:
-      return f'from {register.min_value} to {register.max_value}'
+      return f"from {register.min_value} to {register.max_value}"
 
   def get_register_type(self, register: DeyeRegister) -> Type[Any]:
     if isinstance(register.value, (DeyeBaseEnum, datetime)):
@@ -45,9 +45,9 @@ class DeyeRegisterProcessor:
     try:
       for register in self.registers.read_only_registers:
         parser.add_argument(
-          self.get_arg_name(register, 'get'),
-          action = 'store_true',
-          help = self.get_arg_desc(register, 'get'),
+          self.get_arg_name(register, "get"),
+          action = "store_true",
+          help = self.get_arg_desc(register, "get"),
         )
 
       for register in self.registers.read_write_registers:
@@ -55,25 +55,25 @@ class DeyeRegisterProcessor:
           register.value) is not str else f'{self.get_arg_desc(register, "set")}'
 
         parser.add_argument(
-          self.get_arg_name(register, 'get'),
-          action = 'store_true',
-          help = self.get_arg_desc(register, 'get'),
+          self.get_arg_name(register, "get"),
+          action = "store_true",
+          help = self.get_arg_desc(register, "get"),
         )
 
         parser.add_argument(
-          self.get_arg_name(register, 'set'),
+          self.get_arg_name(register, "set"),
           metavar = register.suffix,
           type = self.get_register_type(register),
           help = set_help,
         )
 
     except Exception as e:
-      raise DeyeUtils.get_reraised_exception(e, 'Error while adding parameters') from e
+      raise DeyeUtils.get_reraised_exception(e, "Error while adding parameters") from e
 
   def check_parameters(self, parser: argparse.ArgumentParser, args: argparse.Namespace) -> bool:
     try:
       for register in self.registers.read_write_registers:
-        arg_name = f'set_{register.name}'
+        arg_name = f"set_{register.name}"
         if hasattr(args, arg_name):
           value = getattr(args, arg_name)
           if value is not None and type(value) is not str and (value < register.min_value
@@ -83,7 +83,7 @@ class DeyeRegisterProcessor:
 
       return True
     except Exception as e:
-      raise DeyeUtils.get_reraised_exception(e, 'Error while checking parameters') from e
+      raise DeyeUtils.get_reraised_exception(e, "Error while checking parameters") from e
 
   async def process_parameters(self, args: argparse.Namespace):
     if len(self.interactors) < 2 or not args.only_accumulated:
@@ -92,18 +92,18 @@ class DeyeRegisterProcessor:
           try:
             if register.can_read(interactor):
               register.read([interactor])
-              addr_list = ' ' + str(register.addresses) if args.print_addresses else ''
-              suffix = f' {register.suffix}'.rstrip()
+              addr_list = " " + str(register.addresses) if args.print_addresses else ""
+              suffix = f" {register.suffix}".rstrip()
 
               if isinstance(register.value, DeyeBaseEnum):
                 value = str(register.value)
               else:
                 value = register.pretty_value
 
-              print(f'{interactor.name}_{register.name}{addr_list} = {value}{suffix}')
+              print(f"{interactor.name}_{register.name}{addr_list} = {value}{suffix}")
           except Exception as e:
             raise DeyeUtils.get_reraised_exception(
-              e, f'Error while reading register {register.name} from {interactor.name}') from e
+              e, f"Error while reading register {register.name} from {interactor.name}") from e
 
     if len(self.interactors) > 1:
       base_interactors = cast(List[DeyeModbusInteractor], self.interactors)
@@ -111,26 +111,26 @@ class DeyeRegisterProcessor:
         try:
           if register.can_accumulate:
             register.read(base_interactors)
-            addr_list = ' ' + str(register.addresses) if args.print_addresses else ''
-            suffix = f' {register.suffix}'.rstrip()
+            addr_list = " " + str(register.addresses) if args.print_addresses else ""
+            suffix = f" {register.suffix}".rstrip()
 
             if isinstance(register.value, DeyeBaseEnum):
               value = str(register.value)
             else:
               value = register.pretty_value
 
-            print(f'all_{register.name}{addr_list} = {value}{suffix}')
+            print(f"all_{register.name}{addr_list} = {value}{suffix}")
         except Exception as e:
-          raise DeyeUtils.get_reraised_exception(e, f'Error while reading register {register.name}') from e
+          raise DeyeUtils.get_reraised_exception(e, f"Error while reading register {register.name}") from e
 
     for register in self.registers.read_write_registers:
       try:
-        arg_name = f'set_{register.name}'
+        arg_name = f"set_{register.name}"
         if hasattr(args, arg_name):
           value = getattr(args, arg_name)
           if value is not None:
             if self.master_interactor is None:
-              raise DeyeKnownException('You can write only to master inverter')
+              raise DeyeKnownException("You can write only to master inverter")
 
             await self._ensure_master_when_parallel_enabled()
 
@@ -142,17 +142,17 @@ class DeyeRegisterProcessor:
 
             await self.master_interactor.write_registers_to_inverter()
 
-            addr_list = ' ' + str(register.addresses) if args.print_addresses else ''
-            suffix = f' {register.suffix}'.rstrip()
+            addr_list = " " + str(register.addresses) if args.print_addresses else ""
+            suffix = f" {register.suffix}".rstrip()
 
             if isinstance(register.value, DeyeBaseEnum):
               value = str(register.value)
             else:
               value = register.pretty_value
 
-            print(f'{self.master_interactor.name}_{register.name}{addr_list} = {value}{suffix}')
+            print(f"{self.master_interactor.name}_{register.name}{addr_list} = {value}{suffix}")
       except Exception as e:
-        raise DeyeUtils.get_reraised_exception(e, f'Error while writing register {register.name}') from e
+        raise DeyeUtils.get_reraised_exception(e, f"Error while writing register {register.name}") from e
 
   def enqueue_registers(self, args: argparse.Namespace, loggers: List[DeyeLogger]):
     for logger in loggers:
@@ -168,7 +168,7 @@ class DeyeRegisterProcessor:
         if interactor.is_master:
           self.master_interactor = interactor
       except Exception as e:
-        raise DeyeUtils.get_reraised_exception(e, f'Error while creating DeyeModbusInteractor({logger.name})') from e
+        raise DeyeUtils.get_reraised_exception(e, f"Error while creating DeyeModbusInteractor({logger.name})") from e
 
     for interactor in self.interactors:
       for register in self.get_registers_to_process(args):
@@ -176,7 +176,7 @@ class DeyeRegisterProcessor:
           register.enqueue(interactor)
         except Exception as e:
           raise DeyeUtils.get_reraised_exception(
-            e, f'Error while enqueue register {register.name} to interactor {interactor.name}') from e
+            e, f"Error while enqueue register {register.name} to interactor {interactor.name}") from e
 
   def get_registers_to_process(self, args: argparse.Namespace) -> List[DeyeRegister]:
     result = []
@@ -193,7 +193,7 @@ class DeyeRegisterProcessor:
     all_registers = self.registers.all_registers
 
     for register in all_registers:
-      arg_name = f'get_{register.name}'
+      arg_name = f"get_{register.name}"
       value = getattr(args, arg_name)
       if value:
         result.append(register)
@@ -219,8 +219,8 @@ class DeyeRegisterProcessor:
         except Exception as e:
           raise DeyeUtils.get_reraised_exception(
             e,
-            f'{type(self).__name__}: error while processing enqueued '
-            f'registers {interactor.name}',
+            f"{type(self).__name__}: error while processing enqueued "
+            f"registers {interactor.name}",
           ) from e
 
       if not tasks:
@@ -245,7 +245,7 @@ class DeyeRegisterProcessor:
         raise TimeoutError(f"Some interactors timed out: {', '.join(unfinished)}")
       except Exception as e:
         # Propagation of errors occurred during register processing
-        raise DeyeUtils.get_reraised_exception(e, f'{type(self).__name__}: error while reading registers') from e
+        raise DeyeUtils.get_reraised_exception(e, f"{type(self).__name__}: error while reading registers") from e
 
       # Check results after gather is finished
       for task in tasks:
@@ -300,4 +300,4 @@ class DeyeRegisterProcessor:
       try:
         interactor.disconnect()
       except Exception as e:
-        raise DeyeUtils.get_reraised_exception(e, f'Error while disconnecting {interactor.name}') from e
+        raise DeyeUtils.get_reraised_exception(e, f"Error while disconnecting {interactor.name}") from e

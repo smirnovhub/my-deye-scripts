@@ -23,8 +23,8 @@ class DeyeWebUtils:
   _id_stack: List[int] = []
   _lock = threading.Lock()
 
-  _SPACES_REGEXP = re.compile(r'\s{2,}')
-  _APP_ID_FILE_NAME = os.path.join(tempfile.gettempdir(), 'deyeweb_appid.txt')
+  _SPACES_REGEXP = re.compile(r"\s{2,}")
+  _APP_ID_FILE_NAME = os.path.join(tempfile.gettempdir(), "deyeweb_appid.txt")
 
   @staticmethod
   def _generate_id() -> int:
@@ -34,18 +34,18 @@ class DeyeWebUtils:
   @staticmethod
   def get_comment(obj: Any, method: str, text: str) -> str:
     if not DeyeWebConstants.add_html_comments:
-      return ''
+      return ""
 
-    class_name = f'{obj.__class__.__name__}' if obj is not None else 'Unknown'
-    return f'<!-- {text} {class_name}: {method} -->'
+    class_name = f"{obj.__class__.__name__}" if obj is not None else "Unknown"
+    return f"<!-- {text} {class_name}: {method} -->"
 
   @staticmethod
   def begin_comment(obj: Any) -> str:
     if not DeyeWebConstants.add_html_comments:
-      return ''
+      return ""
 
     # Should be called from here and can't be nested!
-    method = 'Unknown'
+    method = "Unknown"
     frame = inspect.currentframe()
     if frame is not None and frame.f_back is not None:
       method = frame.f_back.f_code.co_name
@@ -55,15 +55,15 @@ class DeyeWebUtils:
     with DeyeWebUtils._lock:
       DeyeWebUtils._id_stack.append(id)
 
-    return DeyeWebUtils.get_comment(obj, method, f'{id} BEGIN')
+    return DeyeWebUtils.get_comment(obj, method, f"{id} BEGIN")
 
   @staticmethod
   def end_comment(obj: Any) -> str:
     if not DeyeWebConstants.add_html_comments:
-      return ''
+      return ""
 
     # Should be called from here and can't be nested!
-    method = 'Unknown'
+    method = "Unknown"
     frame = inspect.currentframe()
     if frame is not None and frame.f_back is not None:
       method = frame.f_back.f_code.co_name
@@ -74,7 +74,7 @@ class DeyeWebUtils:
 
       id = DeyeWebUtils._id_stack.pop()
 
-    return DeyeWebUtils.get_comment(obj, method, f'{id} END')
+    return DeyeWebUtils.get_comment(obj, method, f"{id} END")
 
   @staticmethod
   def short(string: str) -> str:
@@ -86,11 +86,11 @@ class DeyeWebUtils:
   @staticmethod
   def clean(string: str) -> str:
     if DeyeWebConstants.clean_html_code:
-      string = DeyeWebUtils._SPACES_REGEXP.sub(' ', string)
-      string = string.replace('> ', '>')
-      string = string.replace(' <', '<')
+      string = DeyeWebUtils._SPACES_REGEXP.sub(" ", string)
+      string = string.replace("> ", ">")
+      string = string.replace(" <", "<")
     elif DeyeWebConstants.add_html_comments:
-      string = string.replace('--><!--', '-->\n<!--')
+      string = string.replace("--><!--", "-->\n<!--")
     return string.strip()
 
   @staticmethod
@@ -109,7 +109,7 @@ class DeyeWebUtils:
         '1a2b3c4d'
     """
     # Compute CRC32
-    crc = zlib.crc32(string.encode('utf-8'))
+    crc = zlib.crc32(string.encode("utf-8"))
     # Convert to hex, remove '0x' and pad zeros
     return f"{crc:08x}"
 
@@ -128,7 +128,7 @@ class DeyeWebUtils:
   @staticmethod
   def get_session_id(json_data: Dict[str, Any]) -> str:
     session_id = DeyeWebUtils.get_json_field(json_data, DeyeWebConstants.json_session_id_field)
-    session_id = re.sub(r'[^a-zA-Z0-9-]+', '-', session_id).strip('-')
+    session_id = re.sub(r"[^a-zA-Z0-9-]+", "-", session_id).strip("-")
 
     if not session_id:
       raise ValueError(f"Field '{DeyeWebConstants.json_session_id_field}' is empty")

@@ -25,16 +25,16 @@ class TelebotBaseUsers:
   def __init__(self):
     self.registers = TelebotBaseUsers._registers
     self._admin_user_id = EnvUtils.get_telegram_admin_user_id()
-    self._validate_users(self.allowed_users, 'allowed users')
-    self._validate_users(self.blocked_users, 'blocked users')
+    self._validate_users(self.allowed_users, "allowed users")
+    self._validate_users(self.blocked_users, "blocked users")
 
   @property
   def allowed_users(self) -> List[TelebotUser]:
-    raise DeyeNotImplementedException('allowed_users')
+    raise DeyeNotImplementedException("allowed_users")
 
   @property
   def blocked_users(self) -> List[TelebotUser]:
-    raise DeyeNotImplementedException('blocked_users')
+    raise DeyeNotImplementedException("blocked_users")
 
   def is_user_allowed(self, user_id: int) -> bool:
     if user_id == self._admin_user_id:

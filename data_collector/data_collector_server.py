@@ -99,7 +99,7 @@ async def main():
 
   logger.info("Data collector server started.")
   config.print_config(logger)
-  logger.info('-------------------------------------')
+  logger.info("-------------------------------------")
   config.validate_or_exit(logger)
 
   try:
@@ -113,7 +113,7 @@ async def main():
     await HttpSessionSingletonAsync.close_session()
 
     logger.info("Data collector server stopped.")
-    logger.info('-------------------------------------')
+    logger.info("-------------------------------------")
 
     for handler in logging.getLogger().handlers:
       handler.flush()

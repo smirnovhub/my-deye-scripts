@@ -20,9 +20,9 @@ class DeyeWebBaseSection:
     page_id = DeyeWebUtils.short(DeyeWebConstants.page_template.format(self.section.id))
     color_id = DeyeWebUtils.short(DeyeWebConstants.tab_color_template.format(self.section.id))
 
-    default_open = ''
+    default_open = ""
     if self.section == DeyeWebConstants.default_open_tab:
-      default_open = f' {DeyeWebConstants.default_open_tab_id}'.rstrip()
+      default_open = f" {DeyeWebConstants.default_open_tab_id}".rstrip()
 
     title = self.title_corrections.get(self.section.name)
 
@@ -36,4 +36,4 @@ class DeyeWebBaseSection:
     """.strip()
 
   def build_tab_content(self) -> str:
-    raise NotImplementedError('build_tab_content() is not implemented')
+    raise NotImplementedError("build_tab_content() is not implemented")

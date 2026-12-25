@@ -977,12 +977,12 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     ):
       pass
 
-if __name__ == '__main__':
+if __name__ == "__main__":
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
   DeyeTestUtils.turn_on_remote_cache()
 
   if not DeyeLoggers().is_test_loggers:
-    log.error('ERROR: your loggers are not test loggers')
+    log.error("ERROR: your loggers are not test loggers")
     sys.exit(1)
 
   suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestDeyeCacheExtended)

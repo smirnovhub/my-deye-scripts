@@ -24,7 +24,7 @@ class DeyeWebReadRegistersCommandProcessor(DeyeWebBaseCommandProcessor):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      name = 'deyeweb',
+      name = "deyeweb",
       loggers = self.loggers.loggers,
       caching_time = 5,
       socket_timeout = 5,
@@ -53,7 +53,7 @@ class DeyeWebReadRegistersCommandProcessor(DeyeWebBaseCommandProcessor):
         if not register.can_accumulate and inverter == self.loggers.accumulated_registers_prefix:
           continue
 
-        id = DeyeWebUtils.short(f'{inverter}_{register.name}')
+        id = DeyeWebUtils.short(f"{inverter}_{register.name}")
         result[id] = DeyeWebUtils.clean(
           self.make_register_value(
             inverter = inverter,

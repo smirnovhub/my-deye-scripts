@@ -50,7 +50,7 @@ class EnvVar:
     return val
 
   def as_filtered_value(self) -> str:
-    return re.sub(r'[^a-zA-Z0-9-]+', '-', self.value).strip('-')
+    return re.sub(r"[^a-zA-Z0-9-]+", "-", self.value).strip("-")
 
   def as_int(self) -> int:
     return int(self.value)

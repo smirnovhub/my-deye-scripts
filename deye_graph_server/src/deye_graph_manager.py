@@ -9,7 +9,7 @@ import zipfile
 import matplotlib
 # Use Agg backend for non-interactive PNG generation
 # Should be BEFORE import matplotlib.pyplot as plt
-matplotlib.use('Agg')
+matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
@@ -94,8 +94,8 @@ class DeyeGraphManager:
             self._logger.info(f"Reading csv data from {path}")
             data_file = pd.read_csv(
               f,
-              parse_dates = ['timestamp'],
-              on_bad_lines = 'warn',
+              parse_dates = ["timestamp"],
+              on_bad_lines = "warn",
             )
 
             # Dynamically get all column names except 'unit'
@@ -124,8 +124,8 @@ class DeyeGraphManager:
 
       # Get list of physical units (master, slave1, slave2, etc.)
       # We exclude 'all' to handle it as a separate category
-      all_units = df['inverter'].unique()
-      physical_inverters = [inv for inv in all_units if inv != 'all']
+      all_units = df["inverter"].unique()
+      physical_inverters = [inv for inv in all_units if inv != "all"]
 
       # Temporary storage for register sets to calculate intersection later
       physical_params_map = {}
@@ -133,18 +133,18 @@ class DeyeGraphManager:
       # Process each physical inverter and collect all its available registers
       for inv in sorted(physical_inverters):
         # Filter dataframe for this specific unit
-        inv_df = df.loc[df['inverter'] == inv]
-        unit_params: List[str] = sorted(inv_df['register'].unique())
+        inv_df = df.loc[df["inverter"] == inv]
+        unit_params: List[str] = sorted(inv_df["register"].unique())
         physical_params_map[inv] = set(unit_params)
 
         # Append full data object with grouped graphs
         result.append(DeyeGraphInverterData(inverter = inv, groups = self._get_graph_data(inv_df)))
 
       # Handle 'all' (aggregated system data) separately if present
-      if 'all' in all_units:
-        all_inv_df = df.loc[df['inverter'] == 'all']
+      if "all" in all_units:
+        all_inv_df = df.loc[df["inverter"] == "all"]
         if isinstance(all_inv_df, pd.DataFrame):
-          result.append(DeyeGraphInverterData(inverter = 'all', groups = self._get_graph_data(all_inv_df)))
+          result.append(DeyeGraphInverterData(inverter = "all", groups = self._get_graph_data(all_inv_df)))
 
       # Calculate 'combined' graphs (intersection of ALL physical inverters)
       # This allows side-by-side comparison of shared metrics
@@ -161,7 +161,7 @@ class DeyeGraphManager:
 
         # If common registers exist, add a virtual 'combined' inverter entry
         if common_set:
-          cs_df = df.loc[df['register'].isin(common_set)].drop_duplicates(subset = ['register'])
+          cs_df = df.loc[df["register"].isin(common_set)].drop_duplicates(subset = ["register"])
           result.append(DeyeGraphInverterData(inverter = "combined", groups = self._get_graph_data(cs_df)))
 
       return DeyeGraphInverters(
@@ -176,10 +176,10 @@ class DeyeGraphManager:
 
   def _get_graph_data(self, df: pd.DataFrame) -> List[DeyeGraphGroupData]:
     # Ensure we use unique rows to avoid duplicate graph definitions
-    unique_df = df.drop_duplicates(subset = ['register'])
+    unique_df = df.drop_duplicates(subset = ["register"])
 
     # Group by the 'group' column
-    grouped = unique_df.groupby('group')
+    grouped = unique_df.groupby("group")
 
     group_results: List[DeyeGraphGroupData] = []
 
@@ -189,7 +189,7 @@ class DeyeGraphManager:
       for _, row in group_df.iterrows():
         # Original logic for name and description
         graphs_in_group.append(
-          DeyeGraphData(name = str(row['register']).replace(" ", "_").lower(), description = str(row['register'])))
+          DeyeGraphData(name = str(row["register"]).replace(" ", "_").lower(), description = str(row["register"])))
 
       group_results.append(DeyeGraphGroupData(group = str(group_name), graphs = graphs_in_group))
 
@@ -206,7 +206,7 @@ class DeyeGraphManager:
       return colors.pop(first_key)
 
     # Fallback color if the list runs out of elements
-    return 'gray'
+    return "gray"
 
   def _prepare_figure_object(
     self,
@@ -222,7 +222,7 @@ class DeyeGraphManager:
     inverter_colors: Dict[str, str] = {
       "master": "#4682B4", # Steel Blue
       "slave1": "#F58231", # Orange
-      "slave2": '#228B22', # Forest Green
+      "slave2": "#228B22", # Forest Green
       "slave3": "#FFE119", # Yellow
       "slave4": "#800000", # Maroon
       "slave5": "#469990", # Teal
@@ -242,7 +242,7 @@ class DeyeGraphManager:
     graph_line_width = 1.5
 
     # Find the actual register name in the CSV to keep original casing in title
-    available_params: List[str] = df['register'].unique().tolist()
+    available_params: List[str] = df["register"].unique().tolist()
     actual_graph_name = None
 
     for p in available_params:
@@ -271,10 +271,10 @@ class DeyeGraphManager:
       spine.set_zorder(10)
 
     # Get unit of measurement using the correctly cased register name
-    sample_data = df[df['register'] == actual_graph_name]
+    sample_data = df[df["register"] == actual_graph_name]
     unit_label = ""
-    if not sample_data.empty and 'unit' in df.columns:
-      unit_val = sample_data['unit'].iloc[0]
+    if not sample_data.empty and "unit" in df.columns:
+      unit_val = sample_data["unit"].iloc[0]
       if pd.notna(unit_val):
         unit_label = f", {unit_val.replace('deg', '°C')}"
 
@@ -282,9 +282,9 @@ class DeyeGraphManager:
 
     # Filter data to get precise time limits for the current plot context
     if inverter == "combined":
-      plot_df = df[(df['inverter'] != 'all') & (df['register'] == actual_graph_name)]
+      plot_df = df[(df["inverter"] != "all") & (df["register"] == actual_graph_name)]
     else:
-      plot_df = df[(df['inverter'] == inverter) & (df['register'] == actual_graph_name)]
+      plot_df = df[(df["inverter"] == inverter) & (df["register"] == actual_graph_name)]
 
     if plot_df.empty:
       raise RuntimeError(f"No plot data found for {inverter} and register {actual_graph_name}")
@@ -294,12 +294,12 @@ class DeyeGraphManager:
 
     plot_df = plot_df.copy()
     # Test if values can be converted to numbers
-    tested_numeric = pd.to_numeric(plot_df['value'], errors = 'coerce')
+    tested_numeric = pd.to_numeric(plot_df["value"], errors = "coerce")
 
     # If we successfully parsed numbers, apply numeric conversion to plot_df
     if not tested_numeric.dropna().empty:
-      plot_df['value'] = tested_numeric
-      plot_df = plot_df.dropna(subset = ['value'])
+      plot_df["value"] = tested_numeric
+      plot_df = plot_df.dropna(subset = ["value"])
       is_numeric_graph = True
 
     if plot_df.empty:
@@ -316,18 +316,18 @@ class DeyeGraphManager:
 
     if inverter == "combined":
       # Logic for comparing multiple physical inverters on one plot
-      physical_units = [inv for inv in df['inverter'].unique() if inv != 'all']
+      physical_units = [inv for inv in df["inverter"].unique() if inv != "all"]
       for unit in physical_units:
-        unit_data = plot_df[plot_df['inverter'] == unit]
+        unit_data = plot_df[plot_df["inverter"] == unit]
         if not unit_data.empty:
           with DebugTimerWithLog("Plot combined graph"):
             ax.plot(
-              unit_data['timestamp'],
-              unit_data['value'],
+              unit_data["timestamp"],
+              unit_data["value"],
               label = unit,
               linewidth = graph_line_width,
               color = self._get_color(unit, inverter_colors),
-              zorder = 5 if unit == 'master' else 3,
+              zorder = 5 if unit == "master" else 3,
             )
 
       ax.set_title(f"{graph_date} {fixed_actual_graph_name}{unit_label}", fontsize = 15, pad = 10)
@@ -335,8 +335,8 @@ class DeyeGraphManager:
       # Logic for a single inverter
       with DebugTimerWithLog("Plot regular graph"):
         ax.plot(
-          plot_df['timestamp'],
-          plot_df['value'],
+          plot_df["timestamp"],
+          plot_df["value"],
           label = inverter,
           color = self._get_color(inverter, inverter_colors),
           linewidth = graph_line_width,
@@ -345,8 +345,8 @@ class DeyeGraphManager:
       ax.set_title(f"{graph_date} {fixed_actual_graph_name}{unit_label}", fontsize = 15, pad = 10)
 
     # Configure X-axis time format and grid intervals based on actual plotted data range
-    time_min: datetime = plot_df['timestamp'].min()
-    time_max: datetime = plot_df['timestamp'].max()
+    time_min: datetime = plot_df["timestamp"].min()
+    time_max: datetime = plot_df["timestamp"].max()
     time_delta = (time_max - time_min).total_seconds()
 
     # Raise error if there is not enough data to form an interval
@@ -410,20 +410,20 @@ class DeyeGraphManager:
     # Apply minor ticks to the axis
     ax.set_xticks(final_minor_ticks, minor = True)
 
-    ax.xaxis.set_major_formatter(mdates.DateFormatter('%H:%M'))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
 
     # Generation time watermark
     gen_time = datetime.now().strftime("Generated: %Y-%m-%d %H:%M:%S")
-    ax.set_xlabel(gen_time, fontsize = 7, color = 'black', loc = 'right', labelpad = 15)
+    ax.set_xlabel(gen_time, fontsize = 7, color = "black", loc = "right", labelpad = 15)
 
     # Basic styling
-    ax.grid(True, which = 'major', linestyle = '--', alpha = 0.84)
-    ax.grid(True, which = 'minor', linestyle = ':', alpha = 0.6)
-    ax.legend(loc = 'upper left', fontsize = 10, framealpha = 0.8)
+    ax.grid(True, which = "major", linestyle = "--", alpha = 0.84)
+    ax.grid(True, which = "minor", linestyle = ":", alpha = 0.6)
+    ax.legend(loc = "upper left", fontsize = 10, framealpha = 0.8)
 
     # Applying tick parameters via axis object
-    ax.tick_params(axis = 'x', rotation = 90, labelsize = 9)
-    ax.tick_params(axis = 'y', rotation = 0, labelsize = 9)
+    ax.tick_params(axis = "x", rotation = 90, labelsize = 9)
+    ax.tick_params(axis = "y", rotation = 0, labelsize = 9)
 
     # Apply a fine-tuned horizontal offset (in points) to align X-axis labels perfectly
     offset = ScaledTranslation(1 / 72, 0, fig.dpi_scale_trans)
@@ -510,8 +510,8 @@ class DeyeGraphManager:
     df = self._read_data_frame(graph_date)
 
     # Set font type to 42 (TrueType) to enable text search and embedding
-    matplotlib.rcParams['pdf.fonttype'] = 42
-    matplotlib.rcParams['pdf.compression'] = 9
+    matplotlib.rcParams["pdf.fonttype"] = 42
+    matplotlib.rcParams["pdf.compression"] = 9
 
     metadata = {
       "Title": f"Deye Inverter Graph for {graph_date}",
@@ -553,7 +553,7 @@ class DeyeGraphManager:
       buf.close()
 
       with DebugTimerWithLog("Cleanup & GC"):
-        plt.close('all')
+        plt.close("all")
         gc.collect()
 
   def generate_full_report_pdf(self, graph_date: date) -> bytes:
@@ -565,8 +565,8 @@ class DeyeGraphManager:
     inverters_data = self.get_inverters_by_date(graph_date)
 
     # Set font type to 42 (TrueType) to enable text search and embedding
-    matplotlib.rcParams['pdf.fonttype'] = 42
-    matplotlib.rcParams['pdf.compression'] = 9
+    matplotlib.rcParams["pdf.fonttype"] = 42
+    matplotlib.rcParams["pdf.compression"] = 9
 
     metadata = {
       "Title": f"Deye Inverter Graphs for {graph_date}",
@@ -618,7 +618,7 @@ class DeyeGraphManager:
         buf.close()
 
       with DebugTimerWithLog("Cleanup & GC"):
-        plt.close('all')
+        plt.close("all")
         gc.collect()
 
   def _trim_by_register(
@@ -627,17 +627,17 @@ class DeyeGraphManager:
     threshold: float,
   ) -> pd.DataFrame:
     # Check if any values cross the configured threshold
-    condition = df['value'] >= threshold
+    condition = df["value"] >= threshold
     if not condition.any():
       return df
 
     # Physical limits of data in the current dataframe slice
-    file_min_t = df['timestamp'].min()
-    file_max_t = df['timestamp'].max()
+    file_min_t = df["timestamp"].min()
+    file_max_t = df["timestamp"].max()
 
     # Actual activity bounds
-    t_start = pd.Timestamp(df.loc[condition.idxmax(), 'timestamp']) # type: ignore
-    t_end = pd.Timestamp(df.loc[condition[::-1].idxmax(), 'timestamp']) # type: ignore
+    t_start = pd.Timestamp(df.loc[condition.idxmax(), "timestamp"]) # type: ignore
+    t_end = pd.Timestamp(df.loc[condition[::-1].idxmax(), "timestamp"]) # type: ignore
 
     # Define available rounding intervals in minutes
     trim_intervals = [15, 30, 60]
@@ -681,7 +681,7 @@ class DeyeGraphManager:
         break
 
     # Slice the cleaned data using clean timestamps
-    result_df = df[(df['timestamp'] >= t_start) & (df['timestamp'] <= t_end)]
+    result_df = df[(df["timestamp"] >= t_start) & (df["timestamp"] <= t_end)]
     return pd.DataFrame(result_df)
 
   def get_zipped_csv(self, graph_date: date) -> bytes:
@@ -719,8 +719,8 @@ class DeyeGraphManager:
       file_path = os.path.join(data_path, "thresholds.csv")
       with DeyeFileWithLock(file_path, "r") as f:
         df = pd.read_csv(f)
-      df['register'] = df['register'].str.lower().str.replace("_", " ").str.strip()
-      return dict(zip(df['register'], df['threshold']))
+      df["register"] = df["register"].str.lower().str.replace("_", " ").str.strip()
+      return dict(zip(df["register"], df["threshold"]))
     except Exception as e:
       self._logger.error(f"Error loading thresholds.csv: {e}")
       raise
@@ -736,7 +736,7 @@ class DeyeGraphManager:
       return text
 
     # Pattern matches ffi, ffl, ff, fi, fl, ft
-    pattern = r'(ffi|ffl|ff|fi|fl|ft)'
+    pattern = r"(ffi|ffl|ff|fi|fl|ft)"
 
     # Replace found ligatures with their mathtext equivalent
-    return re.sub(pattern, r'$\\mathrm{\1}$', text)
+    return re.sub(pattern, r"$\\mathrm{\1}$", text)

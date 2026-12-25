@@ -5,7 +5,7 @@ from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.deye_registers import DeyeRegisters
 
 class SlaveInfoRegisters(DeyeRegisters):
-  def __init__(self, prefix: str = ''):
+  def __init__(self, prefix: str = ""):
     super().__init__(prefix)
 
   @cached_property

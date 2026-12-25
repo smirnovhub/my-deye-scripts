@@ -129,13 +129,13 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
       # Just validate sizes
       data.check_bounds()
     except Exception as e:
-      self.error(f'read(): {e}')
+      self.error(f"read(): {e}")
 
     return data
 
   def write(self, interactor: DeyeModbusInteractor, value: Any) -> None:
     if not isinstance(value, TimeOfUseData):
-      self.error(f'write(): value should be of type {TimeOfUseData.__name__}')
+      self.error(f"write(): value should be of type {TimeOfUseData.__name__}")
 
     try:
       value.check_bounds()
@@ -143,7 +143,7 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
       value.check_soc(min_soc = self.min_soc)
       value.check_time()
     except Exception as e:
-      self.error(f'write(): {e}')
+      self.error(f"write(): {e}")
 
     # for chagres some strange bit2 is set:
     # bit0 - grid charge

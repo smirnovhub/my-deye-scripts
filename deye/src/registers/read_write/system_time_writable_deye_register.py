@@ -49,18 +49,18 @@ class SystemTimeWritableDeyeRegister(BaseDeyeRegister):
   def write(self, interactor: DeyeModbusInteractor, value: Any) -> None:
     val = str(value)
 
-    if not re.match(r'^\d{4}\-\d{2}\-\d{2}\s\d{2}\:\d{2}\:\d{2}$', val):
+    if not re.match(r"^\d{4}\-\d{2}\-\d{2}\s\d{2}\:\d{2}\:\d{2}$", val):
       self.error("write(): value doesn't match date/time format")
 
-    year, month, day, hour, minute, second = [int(x) for x in re.split(r'[\-\:\s]', val)]
+    year, month, day, hour, minute, second = [int(x) for x in re.split(r"[\-\:\s]", val)]
 
     if year < 2000:
-      self.error('write(): year should be >= 2000')
+      self.error("write(): year should be >= 2000")
 
     try:
       date = datetime(year, month, day, hour, minute, second)
     except ValueError as e:
-      self.error(f'write(): {e}')
+      self.error(f"write(): {e}")
 
     values = DeyeUtils.to_inv_time([year - 2000, month, day, hour, minute, second])
 

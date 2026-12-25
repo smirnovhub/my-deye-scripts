@@ -67,7 +67,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
         NotImplementedError: Always, if not implemented in subclass
     """
     raise NotImplementedError(
-      f'{self.__class__.__name__}: process_message() for command {self.command.command} is not implemented')
+      f"{self.__class__.__name__}: process_message() for command {self.command.command} is not implemented")
 
   async def has_updates(self, message: telebot.types.Message) -> bool:
     # Skip checking update on update command
@@ -78,7 +78,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
       if not await self._remote_update_checker.is_on_branch():
         await self.bot.send_message(
           message.chat.id,
-          'Update check skipped: the repository is not currently on a branch',
+          "Update check skipped: the repository is not currently on a branch",
         )
         return False
 
@@ -93,10 +93,10 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
       ):
         return True
     except Exception as e:
-      self.logger.exception('Error while checking for updates')
+      self.logger.exception("Error while checking for updates")
       await self.bot.send_message(
         message.chat.id,
-        f'Error while checking for updates: {e}',
+        f"Error while checking for updates: {e}",
       )
 
     return False
