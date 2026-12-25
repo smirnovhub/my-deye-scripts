@@ -18,10 +18,6 @@ EXCLUDE_DIRS = [
 ]
 
 IGNORE_CODES = [
-  "E125", # Continuation line with same indent as next logical line
-  "E127", # Continuation line over-indented for visual indent
-  "E129", # Visually indented line with same indent as next logical line
-  "E131", # Continuation line unaligned for hanging indent
   "E251", # Unexpected spaces around keyword / parameter equals
   "E261", # At least two spaces before inline comment
   "E266", # Too many leading '#' for block comment
