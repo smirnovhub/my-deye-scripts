@@ -8,38 +8,38 @@ class TelebotMenuItem(Enum):
   _description: str
   _system_type: DeyeSystemType
 
-  start = ('start', 'Start')
-  restart = ('restart', 'Restart bot', DeyeSystemType.none)
-  revert = ('revert', 'Revert bot', DeyeSystemType.none)
-  update = ('update', 'Update bot', DeyeSystemType.none)
-  cache = ('cache', 'Cache info', DeyeSystemType.none)
-  test = ('test', 'Run tests', DeyeSystemType.none)
+  start = ("start", "Start")
+  restart = ("restart", "Restart bot", DeyeSystemType.none)
+  revert = ("revert", "Revert bot", DeyeSystemType.none)
+  update = ("update", "Update bot", DeyeSystemType.none)
+  cache = ("cache", "Cache info", DeyeSystemType.none)
+  test = ("test", "Run tests", DeyeSystemType.none)
 
   # if you want to see all commands in Telegram menu,
   # remove system_type parameter or replace it to DeyeSystemType.any
-  deye_all_info = ('{0}_info', '{0} info', DeyeSystemType.multi_inverter)
-  deye_master_info = ('{0}_info', '{0} info', DeyeSystemType.single_inverter)
-  deye_slave_info = ('{0}_info', '{0} info', DeyeSystemType.none)
-  deye_all_today_stat = ('{0}_today_stat', '{0} today stat', DeyeSystemType.multi_inverter)
-  deye_master_today_stat = ('{0}_today_stat', '{0} today stat', DeyeSystemType.single_inverter)
-  deye_slave_today_stat = ('{0}_today_stat', '{0} today stat', DeyeSystemType.none)
-  deye_all_total_stat = ('{0}_total_stat', '{0} total stat', DeyeSystemType.multi_inverter)
-  deye_master_total_stat = ('{0}_total_stat', '{0} total stat', DeyeSystemType.single_inverter)
-  deye_slave_total_stat = ('{0}_total_stat', '{0} total stat', DeyeSystemType.none)
-  deye_all_settings = ('{0}_settings', '{0} settings', DeyeSystemType.none)
-  deye_master_settings = ('{0}_settings', '{0} settings')
-  deye_battery_forecast = ('forecast', 'Battery forecast')
-  deye_battery_forecast_by_percent = ('forecast_by_percent', 'Battery forecast by percent', DeyeSystemType.none)
-  deye_battery_forecast_by_time = ('forecast_by_time', 'Battery forecast by time', DeyeSystemType.none)
-  deye_sync_time = ('sync_time', 'Sync inverter time')
-  deye_time_of_use = ('time_of_use', 'Time of Use')
-  deye_battery_settings = ('battery_settings', 'Battery settings')
-  deye_graphs = ('graphs', 'Graphs')
-  docker = ('docker', 'Docker info')
+  deye_all_info = ("{0}_info", "{0} info", DeyeSystemType.multi_inverter)
+  deye_master_info = ("{0}_info", "{0} info", DeyeSystemType.single_inverter)
+  deye_slave_info = ("{0}_info", "{0} info", DeyeSystemType.none)
+  deye_all_today_stat = ("{0}_today_stat", "{0} today stat", DeyeSystemType.multi_inverter)
+  deye_master_today_stat = ("{0}_today_stat", "{0} today stat", DeyeSystemType.single_inverter)
+  deye_slave_today_stat = ("{0}_today_stat", "{0} today stat", DeyeSystemType.none)
+  deye_all_total_stat = ("{0}_total_stat", "{0} total stat", DeyeSystemType.multi_inverter)
+  deye_master_total_stat = ("{0}_total_stat", "{0} total stat", DeyeSystemType.single_inverter)
+  deye_slave_total_stat = ("{0}_total_stat", "{0} total stat", DeyeSystemType.none)
+  deye_all_settings = ("{0}_settings", "{0} settings", DeyeSystemType.none)
+  deye_master_settings = ("{0}_settings", "{0} settings")
+  deye_battery_forecast = ("forecast", "Battery forecast")
+  deye_battery_forecast_by_percent = ("forecast_by_percent", "Battery forecast by percent", DeyeSystemType.none)
+  deye_battery_forecast_by_time = ("forecast_by_time", "Battery forecast by time", DeyeSystemType.none)
+  deye_sync_time = ("sync_time", "Sync inverter time")
+  deye_time_of_use = ("time_of_use", "Time of Use")
+  deye_battery_settings = ("battery_settings", "Battery settings")
+  deye_graphs = ("graphs", "Graphs")
+  docker = ("docker", "Docker info")
 
-  deye_writable_registers = ('{0}', '{0}')
+  deye_writable_registers = ("{0}", "{0}")
 
-  unknown_command_echo = ('', '')
+  unknown_command_echo = ("", "")
 
   @property
   def command(self) -> str:
@@ -65,7 +65,7 @@ class TelebotMenuItem(Enum):
     return obj
 
   @classmethod
-  def all(cls) -> List['TelebotMenuItem']:
+  def all(cls) -> List["TelebotMenuItem"]:
     return list(cls)
 
   @classmethod

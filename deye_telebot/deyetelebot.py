@@ -29,7 +29,7 @@ from deye_telebot.src.test.testable_telebot import TestableTelebot
 
 async def main():
   dir_name = TelebotUtils.get_data_dir()
-  log_dir_name = os.path.join(dir_name, 'logs')
+  log_dir_name = os.path.join(dir_name, "logs")
 
   logger = LogUtils.setup_hourly_overwrite_file_logger(
     log_dir = log_dir_name,
@@ -75,7 +75,7 @@ async def main():
   except Exception:
     pass
 
-  logger.info('Telebot is starting...')
+  logger.info("Telebot is starting...")
 
   try:
     from deye_telebot.mytelebot import MyTelebot
@@ -109,7 +109,7 @@ async def main():
       sys.exit(0)
 
     await TelegramAsync.send_private_telegram_message(
-      f'{CommonUtils.clock_face_two_oclock_emoji} Telebot is starting...')
+      f"{CommonUtils.clock_face_two_oclock_emoji} Telebot is starting...")
 
     token = EnvUtils.get_telegram_bot_api_token()
     bot = AsyncTeleBot(token = token)
