@@ -15,7 +15,7 @@ from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigat
 
 RowDtoT = TypeVar("RowDtoT")
 
-class TelebotMenuDockerBasePage(TelebotNavigationPage, Generic[RowDtoT], ABC):
+class TelebotMenuDockerBasePage(TelebotNavigationPage, ABC, Generic[RowDtoT]):
   def __init__(
     self,
     ui_state: DockerUiState,

@@ -99,7 +99,7 @@ class EcoflowDeviceAggregatorAsync:
       power (int): Desired power in watts. Automatically clamped between
              0 and the device's max_power.
     """
-    power = int(round(max(0, min(power, device.max_power))))
+    power = round(max(0, min(power, device.max_power)))
 
     if self._verbose:
       self._logger.info(f'{self._name}: setting power {power} W for {device.name}...')

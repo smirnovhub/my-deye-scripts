@@ -25,9 +25,9 @@ class TelegramAsync:
         message_type = 'private',
         logger = logger,
       )
-    except Exception as e:
+    except Exception:
       # Caught a specific exception or generic error to prevent crash
-      logger.error(f'Failed to send private telegram message: {e}')
+      logger.exception('Failed to send private telegram message')
 
   @staticmethod
   async def send_public_telegram_message(
@@ -47,9 +47,9 @@ class TelegramAsync:
         message_type = 'public',
         logger = logger,
       )
-    except Exception as e:
+    except Exception:
       # Caught a specific exception or generic error to prevent crash
-      logger.error(f'Failed to send public telegram message: {e}')
+      logger.exception('Failed to send public telegram message')
 
   @staticmethod
   async def _send_telegram_message(

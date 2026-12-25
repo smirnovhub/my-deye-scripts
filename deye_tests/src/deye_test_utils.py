@@ -165,8 +165,8 @@ class DeyeTestUtils:
         forwarded_allow_ips = None,
         use_colors = False,
       )
-    except Exception as e:
-      logger.error(f"Failed to run storage server: {e}", exc_info = e)
+    except Exception:
+      logger.exception("Failed to run storage server")
       sys.exit(1)
 
   @staticmethod

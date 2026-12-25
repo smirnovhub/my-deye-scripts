@@ -224,7 +224,7 @@ class GitHelper:
         commits_dict[key] = commit_hash
 
     except Exception as e:
-      raise DeyeValueException(f'{e.__class__.__name__}: {str(e)}')
+      raise DeyeValueException(f'{e.__class__.__name__}: {e}')
 
     return commits_dict
 
@@ -265,9 +265,9 @@ class GitHelper:
 
       return result.stdout.strip()
     except GitException as e:
-      raise GitException(f'git {command_name} failed: {str(e)}')
+      raise GitException(f'git {command_name} failed: {e}')
     except Exception as e:
-      raise GitException(f'git {command_name} failed: {str(e)}')
+      raise GitException(f'git {command_name} failed: {e}')
 
   def _check_git_result_and_raise(
     self,

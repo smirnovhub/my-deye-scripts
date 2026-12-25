@@ -85,7 +85,6 @@ class DeyeGraphsInverterPage(TelebotNavigationPage):
 
     try:
       await progress.show(chat_id, "Generating full report")
-
       await navigator.stop(f"{self._title} full report")
 
       selected_date = self._provider.selected_date
@@ -100,7 +99,7 @@ class DeyeGraphsInverterPage(TelebotNavigationPage):
         document = data_file,
       )
     except Exception as e:
-      self._logger.error(f"Error: {e}", exc_info = e)
+      self._logger.exception("Error")
       await bot.send_message(
         chat_id = chat_id,
         text = f"Error: {e}",

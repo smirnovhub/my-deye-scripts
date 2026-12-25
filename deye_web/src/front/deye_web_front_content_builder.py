@@ -48,7 +48,7 @@ class DeyeWebFrontContentBuilder:
       result += self._build_tab_content(self._sections_holder.sections, self._style_manager)
       result += self._style_manager.generate_css()
     except Exception as e:
-      result += f'{str(e)}\n{traceback.format_exc()}'
+      result += f'{e}\n{traceback.format_exc()}'
 
     for command in DeyeWebRemoteCommand:
       style_id = DeyeWebConstants.styles_template.format(command.name)

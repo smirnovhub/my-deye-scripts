@@ -79,12 +79,12 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
             )
           except Exception as eee:
             self._logger.warning("%s: wrong cached register skipped: %s", self._name, eee)
-    except DeyeKnownException as e:
-      self._logger.error("%s: cache read error: %s", self._name, e, exc_info = True)
+    except DeyeKnownException:
+      self._logger.exception(f"{self._name}: cache read error")
       raise
-    except Exception as ee:
-      self._logger.error("%s: cache read error: %s", self._name, ee, exc_info = True)
-      raise DeyeCacheException(f"{self._name}: cache read error: {ee}") from ee
+    except Exception as e:
+      self._logger.exception(f"{self._name}: cache read error")
+      raise DeyeCacheException(f"{self._name}: cache read error: {e}") from e
 
     end_time = time.perf_counter()
     duration_ms = round((end_time - start_time) * 1000)
@@ -142,12 +142,12 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
 
         self._logger.info(f"{self._name} saved {DeyeUtils.get_quantity(registers_to_save)} registers "
                           f"to cache {DeyeUtils.get_values_as_str(registers_to_save)}")
-    except DeyeKnownException as e:
-      self._logger.error("%s: cache write error: %s", self._name, e, exc_info = True)
+    except DeyeKnownException:
+      self._logger.exception(f"{self._name}: cache write error")
       raise
-    except Exception as ee:
-      self._logger.error("%s: cache write error: %s", self._name, ee, exc_info = True)
-      raise DeyeCacheException(f"{self._name}: cache write error: {ee}") from ee
+    except Exception as e:
+      self._logger.exception(f"{self._name}: cache write error")
+      raise DeyeCacheException(f"{self._name}: cache write error: {e}") from e
 
     end_time = time.perf_counter()
     duration_ms = round((end_time - start_time) * 1000)
@@ -200,7 +200,7 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
 
         # Now iterating over dictionary items
         for addr, reg in registers_to_remove.items():
-          self._check_address_match(addr, registers_to_remove[addr].address)
+          self._check_address_match(addr, reg.address)
           cache_content["registers"][str(addr)] = {
             "ts_label": int(reg.read_ts * self._ts_multiplier),
             "data": [], # Just pass empty data. Register will be skipped on the next read cycle
@@ -214,12 +214,12 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
         )
 
         await self._save_json(json_string)
-    except DeyeKnownException as e:
-      self._logger.error("%s: cache remove error: %s", self._name, e, exc_info = True)
+    except DeyeKnownException:
+      self._logger.exception(f"{self._name}: cache remove error")
       raise
-    except Exception as ee:
-      self._logger.error("%s: cache remove error: %s", self._name, ee, exc_info = True)
-      raise DeyeCacheException(f"{self._name}: cache remove error: {ee}") from ee
+    except Exception as e:
+      self._logger.exception(f"{self._name}: cache remove error")
+      raise DeyeCacheException(f"{self._name}: cache remove error: {e}") from e
 
     end_time = time.perf_counter()
     duration_ms = round((end_time - start_time) * 1000)
@@ -230,12 +230,12 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
       async with self._exclusive_lock_context():
         await self._reset()
       self._logger.info(f'{self._name} cache reset successful')
-    except DeyeKnownException as e:
-      self._logger.error("%s: cache reset error: %s", self._name, e, exc_info = True)
+    except DeyeKnownException:
+      self._logger.error(f"{self._name}: cache reset error")
       raise
-    except Exception as ee:
-      self._logger.error("%s: cache reset error: %s", self._name, ee, exc_info = True)
-      raise DeyeCacheException(f"{self._name}: cache reset error: {ee}") from ee
+    except Exception as e:
+      self._logger.exception(f"{self._name}: cache reset error")
+      raise DeyeCacheException(f"{self._name}: cache reset error: {e}") from e
 
   def _check_address_match(self, key: int, address: int) -> None:
     """

@@ -194,17 +194,17 @@ class TelebotBaseTestModule:
         last_exception = e
         if total_retry_time - last_print_time > 1:
           last_print_time = total_retry_time
-          self._log.info(f"Call to '{class_name}{func_name}' failed: '{e}'. "
-                         f"Retrying attempt {retry_attempt}...")
+          self._log.error(f"Call to '{class_name}{func_name}' failed: '{e}'. "
+                          f"Retrying attempt {retry_attempt}...")
         retry_attempt += 1
         total_retry_time += retry_delay_sec
         if retry_delay_sec < 0.5:
           retry_delay_sec *= 2
-    else:
-      self._log.info(f"Retry timeout of {retry_timeout}s exceeded for {class_name}{func_name}")
-      if last_exception is not None:
-        raise last_exception
+
+    self._log.error(f"Retry timeout of {retry_timeout}s exceeded for {class_name}{func_name}")
+    if last_exception is not None:
+      raise last_exception
 
   def error(self, message: str):
-    self._log.info(message)
+    self._log.error(message)
     raise DeyeKnownException(message)

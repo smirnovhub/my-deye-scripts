@@ -45,7 +45,7 @@ class DeyeFileLock:
         DeyeFileLock.flock(file, nb_flags)
         # Lock acquired successfully
         return
-      except (OSError, IOError, PermissionError):
+      except OSError:
         # If the user explicitly asked for non-blocking WITHOUT retries
         if flags & DeyeFileLock.LOCK_NB:
           raise

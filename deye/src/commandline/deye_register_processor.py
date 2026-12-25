@@ -36,9 +36,7 @@ class DeyeRegisterProcessor:
       return f'from {register.min_value} to {register.max_value}'
 
   def get_register_type(self, register: DeyeRegister) -> Type[Any]:
-    if isinstance(register.value, DeyeBaseEnum):
-      return str
-    elif isinstance(register.value, datetime):
+    if isinstance(register.value, (DeyeBaseEnum, datetime)):
       return str
     else:
       return type(register.value)

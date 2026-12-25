@@ -60,7 +60,7 @@ class SystemTimeWritableDeyeRegister(BaseDeyeRegister):
     try:
       date = datetime(year, month, day, hour, minute, second)
     except ValueError as e:
-      self.error(f'write(): {str(e)}')
+      self.error(f'write(): {e}')
 
     values = DeyeUtils.to_inv_time([year - 2000, month, day, hour, minute, second])
 

@@ -104,14 +104,6 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
         minute = int(time_value[-2:]),
       ))
 
-    powers: List[int] = []
-    for power in powers_data:
-      powers.append(power)
-
-    socs: List[int] = []
-    for soc in socs_data:
-      socs.append(soc)
-
     weeks = [
       TimeOfUseWeek(
         enabled = bool(week_data & (1 << 0)),
@@ -128,8 +120,8 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
     data = TimeOfUseData(
       charges = TimeOfUseCharges(charges),
       times = TimeOfUseTimes(times),
-      powers = TimeOfUsePowers(powers),
-      socs = TimeOfUseSocs(socs),
+      powers = TimeOfUsePowers(powers_data),
+      socs = TimeOfUseSocs(socs_data),
       weeks = TimeOfUseWeeks(weeks),
     )
 
@@ -137,7 +129,7 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
       # Just validate sizes
       data.check_bounds()
     except Exception as e:
-      self.error(f'read(): {str(e)}')
+      self.error(f'read(): {e}')
 
     return data
 
@@ -151,7 +143,7 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
       value.check_soc(min_soc = self.min_soc)
       value.check_time()
     except Exception as e:
-      self.error(f'write(): {str(e)}')
+      self.error(f'write(): {e}')
 
     # for chagres some strange bit2 is set:
     # bit0 - grid charge

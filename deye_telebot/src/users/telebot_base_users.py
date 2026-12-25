@@ -59,5 +59,5 @@ class TelebotBaseUsers:
     if duplicates:
       log = logging.getLogger()
       msg = f"ERROR: duplicated user IDs detected in {text}: {duplicates}"
-      log.info(msg)
+      log.error(msg)
       raise ValueError(msg)

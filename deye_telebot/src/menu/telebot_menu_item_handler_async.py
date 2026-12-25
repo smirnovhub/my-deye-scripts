@@ -93,11 +93,11 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
       ):
         return True
     except Exception as e:
+      self.logger.exception('Error while checking for updates')
       await self.bot.send_message(
         message.chat.id,
         f'Error while checking for updates: {e}',
       )
-      self.logger.info(f'Error while checking for updates: {e}')
 
     return False
 

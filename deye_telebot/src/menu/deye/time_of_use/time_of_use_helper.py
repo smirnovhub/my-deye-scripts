@@ -59,8 +59,8 @@ class TimeOfUseHelper:
     tou_data = tou_register.value
 
     if not isinstance(tou_data, TimeOfUseData):
-      raise ValueError(f"Register value type should be {TimeOfUseData.__name__}, but "
-                       f"{type(tou_register.value).__name__} received")
+      raise TypeError(f"Register value type should be {TimeOfUseData.__name__}, but "
+                      f"{type(tou_register.value).__name__} received")
 
     return tou_data
 

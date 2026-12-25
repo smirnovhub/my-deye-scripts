@@ -30,8 +30,8 @@ DATA_DIR = f"data/{config.LOG_NAME}"
 try:
   # Ensure data dir exists
   os.makedirs(DATA_DIR, exist_ok = True)
-except Exception as e:
-  logging.exception(f"Failed to create data directory '{DATA_DIR}': {e}")
+except Exception:
+  logging.exception(f"Failed to create data directory '{DATA_DIR}'")
   raise
 
 # Path for the persistent storage file
@@ -113,7 +113,7 @@ async def lifespan_handler(app: FastAPI):
   # immediately, schedules a background sleep to keep serving requests during the grace window, and then sends
   # SIGTERM so Uvicorn performs its normal shutdown and final persistence pass.
   def on_stop_signal() -> None:
-    logger.info(f"{STOP_SIGNAL} received, delaying shutdown for {config.SHUTDOWN_DELAY.total_seconds():.0f}s...")
+    logger.warning(f"{STOP_SIGNAL} received, delaying shutdown for {config.SHUTDOWN_DELAY.total_seconds():.0f}s...")
 
     # Unregister handler so repeated STOP_SIGNAL signals do not schedule extra tasks
     if stop_signal is not None:
@@ -176,6 +176,7 @@ async def global_exception_handler(request: Request, exc: Exception):
     error_message = f"KeyError: {error_message}"
 
   logger.error(f"Exception at {request.url.path}: {error_message}", exc_info = exc)
+
   return JSONResponse(
     status_code = status.HTTP_500_INTERNAL_SERVER_ERROR,
     content = {

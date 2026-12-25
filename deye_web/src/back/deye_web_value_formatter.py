@@ -43,7 +43,7 @@ class DeyeWebValueFormatter:
   @staticmethod
   def get_corrected_value(register: DeyeRegister) -> float:
     if not isinstance(register.value, float) and not isinstance(register.value, int):
-      raise ValueError(f"Type of register value '{register.name}' should be float or int")
+      raise TypeError(f"Type of register value '{register.name}' should be float or int")
 
     correction = DeyeWebValueFormatter._register_value_corrections.get(register.name, 0.0)
     return register.value + correction

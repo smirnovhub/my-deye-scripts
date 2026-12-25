@@ -5,6 +5,8 @@ from mashumaro.config import BaseConfig
 from mashumaro.mixins.json import DataClassJSONMixin
 from mashumaro.types import SerializationStrategy
 
+EPOCH_MIN = datetime.min.replace(tzinfo = timezone.utc) # noqa: UP017
+
 class MyDateTimeStrategy(SerializationStrategy):
   # Serializing datetime to your specific string format
   def serialize(self, value: datetime) -> str:
@@ -16,7 +18,7 @@ class MyDateTimeStrategy(SerializationStrategy):
 
 @dataclass
 class OutageGridState(DataClassJSONMixin):
-  date: datetime = datetime.min.replace(tzinfo = timezone.utc)
+  date: datetime = EPOCH_MIN
   state: str = "Unknown"
 
   class Config(BaseConfig):

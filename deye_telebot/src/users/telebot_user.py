@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 
 from deye.src.registers.deye_register import DeyeRegister
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
@@ -11,10 +11,10 @@ class TelebotUser:
     self,
     name: str,
     id: int,
-    allowed_menu_items: List[TelebotMenuItem] = [],
-    disabled_menu_items: List[TelebotMenuItem] = [],
-    allowed_writable_registers: List[DeyeRegister] = [],
-    disabled_writable_registers: List[DeyeRegister] = [],
+    allowed_menu_items: Optional[List[TelebotMenuItem]] = None,
+    disabled_menu_items: Optional[List[TelebotMenuItem]] = None,
+    allowed_writable_registers: Optional[List[DeyeRegister]] = None,
+    disabled_writable_registers: Optional[List[DeyeRegister]] = None,
   ):
     """
     Initialize a TelebotUser instance
@@ -30,13 +30,13 @@ class TelebotUser:
     self._name = name
     self._id = id
     # Empty - means all allowed
-    self._allowed_menu_items = allowed_menu_items
+    self._allowed_menu_items = allowed_menu_items or []
     # Empty - means none disabled (all allowed)
-    self._disabled_menu_items = disabled_menu_items
+    self._disabled_menu_items = disabled_menu_items or []
     # Empty - means all allowed
-    self._allowed_writable_registers = allowed_writable_registers
+    self._allowed_writable_registers = allowed_writable_registers or []
     # Empty - means none disabled (all allowed)
-    self._disabled_writable_registers = disabled_writable_registers
+    self._disabled_writable_registers = disabled_writable_registers or []
 
   @property
   def name(self) -> str:

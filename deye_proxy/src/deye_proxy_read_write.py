@@ -86,7 +86,7 @@ class SolarmanReadWriteProxy:
             try:
               destination.shutdown(socket.SHUT_WR)
             except Exception:
-              pass
+              self._logger.exception("Destination shutdown error")
             break
 
           destination.sendall(data)
@@ -200,12 +200,12 @@ class SolarmanReadWriteProxy:
             if logger_sock:
               logger_sock.shutdown(socket.SHUT_RDWR)
           except Exception:
-            pass
+            self._logger.exception("Logger socket shutdown error")
 
           try:
             client_sock.shutdown(socket.SHUT_RDWR)
           except Exception:
-            pass
+            self._logger.exception("Client socket shutdown error")
 
           c2l.join(timeout = 1.5)
           l2c.join(timeout = 1.5)

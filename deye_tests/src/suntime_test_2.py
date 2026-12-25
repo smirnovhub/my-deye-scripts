@@ -39,7 +39,7 @@ def verify_suntime_calculations(file_path: str):
       lat = float(meta_match.group(3))
       lon = float(meta_match.group(4))
 
-      target_date = datetime.strptime(ref_date_str, "%Y-%m-%d").replace(tzinfo = timezone.utc)
+      target_date = datetime.strptime(ref_date_str, "%Y-%m-%d").replace(tzinfo = timezone.utc) # noqa: UP017
 
       expected_exception = None
       expected_sunrise = None

@@ -51,7 +51,7 @@ class DeyeWebDependencyProvider:
         self._front_builder_instance = DeyeWebFrontContentBuilder()
         return self._front_builder_instance
       except Exception as e:
-        self._front_builder_error = f"{str(e)}\n{traceback.format_exc()}"
+        self._front_builder_error = f"{e}\n{traceback.format_exc()}"
         return None
 
   @property
@@ -67,7 +67,7 @@ class DeyeWebDependencyProvider:
         self._back_params_processor_instance = DeyeWebParamsProcessor()
         return self._back_params_processor_instance
       except Exception as e:
-        self._back_params_processor_error = f"{str(e)}\n{traceback.format_exc()}"
+        self._back_params_processor_error = f"{e}\n{traceback.format_exc()}"
         return None
 
   @property
@@ -83,7 +83,7 @@ class DeyeWebDependencyProvider:
         self._constants_class = DeyeWebConstants
         return self._constants_class
       except Exception as e:
-        self._constants_error = f"{str(e)}\n{traceback.format_exc()}"
+        self._constants_error = f"{e}\n{traceback.format_exc()}"
         return None
 
   @property
@@ -99,7 +99,7 @@ class DeyeWebDependencyProvider:
         self._utils_class = DeyeWebUtils
         return self._utils_class
       except Exception as e:
-        self._utils_error = f"{str(e)}\n{traceback.format_exc()}"
+        self._utils_error = f"{e}\n{traceback.format_exc()}"
         return None
 
   @property
@@ -115,7 +115,7 @@ class DeyeWebDependencyProvider:
         self._known_exception_class = DeyeKnownException
         return self._known_exception_class
       except Exception as e:
-        self._known_exception_error = f"{str(e)}\n{traceback.format_exc()}"
+        self._known_exception_error = f"{e}\n{traceback.format_exc()}"
         return None
 
   def get_all_errors(self) -> Dict[str, str]:

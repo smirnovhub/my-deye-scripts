@@ -1,5 +1,4 @@
 import telebot
-import traceback
 
 from telebot.async_telebot import AsyncTeleBot
 
@@ -148,8 +147,8 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
       )
 
     except Exception as e:
+      self.logger.exception("Time sync error")
       await self.bot.send_message(
         chat_id,
         str(e),
       )
-      self.logger.error(traceback.format_exc())

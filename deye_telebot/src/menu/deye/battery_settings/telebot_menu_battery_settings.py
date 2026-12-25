@@ -76,7 +76,7 @@ class TelebotMenuBatterySettings(TelebotMenuItemHandlerAsync):
     navigator.register_page(main_page)
     navigator.register_page(edit_page)
 
-    for page_type in batt_data.values.keys():
+    for page_type in batt_data.values:
       navigator.register_page(BatterySettingsSocsPage(
         page_type = page_type,
         batt_data = batt_data,

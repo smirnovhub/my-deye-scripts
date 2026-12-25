@@ -135,7 +135,7 @@ class DataCollector:
         return holder
 
       load_powers: List[int] = []
-      for _, registers in holder.all_registers.items():
+      for registers in holder.all_registers.values():
         if registers.prefix != self._loggers.accumulated_registers_prefix:
           load_powers.append(registers.load_power_register.value)
 
@@ -158,18 +158,17 @@ class DataCollector:
       logger.warning(f'Load power ratio is wrong: {load_power_ratio:.5f}. '
                      f'Attempt {attempt}/{retry_attempts}. '
                      f'Retrying in {retry_delay_sec} seconds...')
-    else:
-      # Executed only if all attempts are exhausted
-      logger.warning(f'Load power ratio is still wrong ({best_ratio:.5f}) '
-                     f'after {retry_attempts} attempts.')
+    # Executed only if all attempts are exhausted
+    logger.warning(f'Load power ratio is still wrong ({best_ratio:.5f}) '
+                   f'after {retry_attempts} attempts.')
 
-      if best_holder:
-        return best_holder
+    if best_holder:
+      return best_holder
 
-      if last_exception:
-        raise last_exception
+    if last_exception:
+      raise last_exception
 
-      raise RuntimeError("Can't read deye registers.")
+    raise RuntimeError("Can't read deye registers.")
 
   def _get_ratio(self, values: List[int]) -> float:
     if not values:

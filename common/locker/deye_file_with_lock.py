@@ -81,7 +81,7 @@ class DeyeFileWithLock:
         return
       except BlockingIOError:
         if not warning_printed:
-          self._logger.info(f"{self._lock_name} lock is busy, waiting up to {timeout} seconds...")
+          self._logger.warning(f"{self._lock_name} lock is busy, waiting up to {timeout} seconds...")
           warning_printed = True
 
         if time.time() - start_time >= timeout:

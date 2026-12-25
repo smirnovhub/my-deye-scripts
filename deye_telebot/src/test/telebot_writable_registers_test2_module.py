@@ -113,7 +113,7 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
           register.address,
           register.quantity,
       ) or not self._bot.is_messages_contains_regex(rf'.*{register.description}.+changed from.+to.+'):
-        self._log.info(f'Checking {register.name} - FAILED')
+        self._log.error(f'Checking {register.name} - FAILED')
         self.error(f"No changes after writing '{register.name}'")
       else:
         self._log.info(f'Checking {register.name} - OK')

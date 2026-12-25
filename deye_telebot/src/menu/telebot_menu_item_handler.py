@@ -81,10 +81,7 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
       await self.bot.send_message(message.chat.id, f'User {message.from_user.id} is not authorized')
       return False
 
-    if not await self._is_item_allowed(message.from_user.id, message.chat.id):
-      return False
-
-    return True
+    return await self._is_item_allowed(message.from_user.id, message.chat.id)
 
   async def _is_item_allowed(self, user_id: int, chat_id: int) -> bool:
     """

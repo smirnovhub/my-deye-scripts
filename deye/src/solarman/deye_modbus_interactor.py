@@ -20,8 +20,8 @@ class DeyeModbusInteractor:
     self._logger = logger
     self._loggers = DeyeLoggers()
     self._log = logging.getLogger()
-    self._registers: Dict[int, DeyeRegisterCacheData] = dict()
-    self._registers_to_write: Dict[int, DeyeRegisterCacheData] = dict()
+    self._registers: Dict[int, DeyeRegisterCacheData] = {}
+    self._registers_to_write: Dict[int, DeyeRegisterCacheData] = {}
     self._verbose = bool(kwargs.get('verbose', False))
     self._default_caching_time = max(0, int(kwargs.get('caching_time', 3)))
     self._max_register_count = 120

@@ -134,7 +134,7 @@ class DeyeGraphManager:
       for inv in sorted(physical_inverters):
         # Filter dataframe for this specific unit
         inv_df = df.loc[df['inverter'] == inv]
-        unit_params: List[str] = sorted(list(inv_df['register'].unique()))
+        unit_params: List[str] = sorted(inv_df['register'].unique())
         physical_params_map[inv] = set(unit_params)
 
         # Append full data object with grouped graphs
@@ -394,7 +394,7 @@ class DeyeGraphManager:
     skipped_major_ticks = [t for t in std_ticks if t not in label_ticks]
 
     # Final major ticks (with labels)
-    final_major_ticks = sorted(list(set(label_ticks + [left_limit, right_limit])))
+    final_major_ticks = sorted(set(label_ticks + [left_limit, right_limit]))
     ax.set_xticks(final_major_ticks)
 
     # Combine standard minor ticks with the ones we just skipped

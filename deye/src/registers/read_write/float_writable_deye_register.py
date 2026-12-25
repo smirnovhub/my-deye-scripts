@@ -39,7 +39,7 @@ class FloatWritableDeyeRegister(FloatDeyeRegister):
     if value < self.min_value or value > self.max_value:
       self.error(f'write(): value should be from {self.min_value} to {self.max_value}')
 
-    value = int(round(value * self.scale))
+    value = round(value * self.scale)
 
     interactor.write_register(self.address, [value])
 

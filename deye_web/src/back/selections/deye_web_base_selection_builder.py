@@ -88,14 +88,14 @@ class DeyeWebBaseSelectionBuilder:
     suffix = formatter.get_suffix(register.suffix)
     color = formatter.get_color(registers, register)
 
-    cnt = 0
+    total_selections = len(selections)
 
-    for val in selections:
+    for idx, val in enumerate(selections):
       val += correction
       val_color = color if equal(value, val) else DeyeWebColor.gray
       register_field_id = DeyeWebUtils.short(
         DeyeWebConstants.selection_content_field_template.format(registers.prefix, register.name))
-      field_id = DeyeWebUtils.short(f'{register.name}_{cnt}')
+      field_id = DeyeWebUtils.short(f'{register.name}_{idx}')
       command = DeyeWebRemoteCommand.write_register.name
       confirm = str(self.confirm).lower()
 
@@ -130,9 +130,8 @@ class DeyeWebBaseSelectionBuilder:
           </td>
         """
 
-      cnt += 1
-
-      if cnt < len(selections) and (cnt % row_count) == 0:
+      next_idx = idx + 1
+      if next_idx < total_selections and (next_idx % row_count) == 0:
         result += "</tr>\n<tr>\n"
 
     result += f"""

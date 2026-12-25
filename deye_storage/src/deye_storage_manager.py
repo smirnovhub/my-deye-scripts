@@ -146,8 +146,8 @@ class DeyeStorageManager:
       with open(filename, "w", encoding = "utf-8") as f:
         json.dump(self._storage, f, ensure_ascii = False, indent = 2)
       self._logger.info(f"Successfully saved {len(self._storage)} keys to {filename}")
-    except Exception as e:
-      self._logger.error(f"Failed to save storage to {filename}: {e}")
+    except Exception:
+      self._logger.exception(f"Failed to save storage to {filename}")
 
   def load_from_file(self, filename: str) -> None:
     # Storage restoring logic
@@ -158,12 +158,12 @@ class DeyeStorageManager:
           loaded_data = json.load(f)
 
           if not isinstance(loaded_data, dict):
-            raise ValueError("Invalid storage format")
+            raise TypeError("Invalid storage format")
 
           self._storage.update(loaded_data)
           self._logger.info(f"Restored {len(loaded_data)} keys from {filename}")
-      except Exception as e:
-        self._logger.error(f"Failed to load storage from {filename}: {e}")
+      except Exception:
+        self._logger.exception(f"Failed to load storage from {filename}")
     else:
       self._logger.warning(f"File {filename} doesn't exist.")
 
@@ -274,7 +274,7 @@ class DeyeStorageManager:
       "last_update_by": request_client.host if request_client else "unknown",
     }
 
-  def _clean_num(self, v: Union[float, int]) -> Union[float, int]:
+  def _clean_num(self, v: float) -> Union[float, int]:
     """
     Normalizes a float value by rounding and type conversion.
 

@@ -60,7 +60,7 @@ async def main_test_logic(
 
       digits = round(math.log10(register.scale)) if isinstance(register, FloatDeyeRegister) else 2
 
-      if isinstance(register.value, int) or isinstance(register.value, float):
+      if isinstance(register.value, (int, float)):
         total_value += round(float(random_value.value) / divider, digits)
 
       total_value = round(total_value, digits)

@@ -20,12 +20,12 @@ from umodbus.functions import WriteMultipleRegisters
 
 from deye.src.solarman.server.mock_data_logger import MockDatalogger
 
-_WIN_PLATFORM = True if platform.system() == "Windows" else False
+WIN_PLATFORM = platform.system() == "Windows"
 
 socketserver.TCPServer.allow_reuse_address = True
 socketserver.TCPServer.allow_reuse_port = True # type: ignore
 
-class SolarmanBaseServer():
+class SolarmanBaseServer:
   """
   Asynchronous TCP server simulating a Solarman Modbus-like device.
 
@@ -92,7 +92,7 @@ class SolarmanBaseServer():
       port = self._port,
       family = socket.AF_INET,
       reuse_address = True,
-      reuse_port = False if _WIN_PLATFORM else True,
+      reuse_port = not WIN_PLATFORM,
     )
 
     self._log.info(f"Solarman server {self.name} started at {self._address}:{self._port}")
@@ -204,7 +204,8 @@ class SolarmanBaseServer():
       writer.write(b"")
       await writer.drain()
       writer.close()
-    except Exception:
+    except Exception as e:
+      self._log.exception(e)
       pass
 
   async def function_response_from_request(

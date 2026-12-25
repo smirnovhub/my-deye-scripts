@@ -46,7 +46,7 @@ class DeyeTestHelper:
   @staticmethod
   def get_random_by_register_type(
     register: DeyeRegister,
-    randoms: List[DeyeRegisterRandomValue] = [],
+    randoms: Optional[List[DeyeRegisterRandomValue]] = None,
   ) -> Optional[DeyeRegisterRandomValue]:
     """
     Generate a random value for a given Deye register, suitable for testing or simulation.
@@ -80,14 +80,16 @@ class DeyeTestHelper:
                 * `values`: a list of integer register values ready to be written
             - None if the register type cannot be written (e.g., SystemTimeDiffDeyeRegister).
     """
+    rnd = randoms or []
+
     if isinstance(register.value, DeyeBaseEnum):
       return DeyeTestHelper._handle_enum_register(register)
 
     elif isinstance(register, TotalEnergyCostRegister):
-      return DeyeTestHelper._handle_total_energy_cost_register(register, randoms)
+      return DeyeTestHelper._handle_total_energy_cost_register(register, rnd)
 
     elif isinstance(register, TodayEnergyCostRegister):
-      return DeyeTestHelper._handle_today_energy_cost_register(register, randoms)
+      return DeyeTestHelper._handle_today_energy_cost_register(register, rnd)
 
     elif isinstance(register, LongFloatDeyeRegister):
       return DeyeTestHelper._handle_long_float_register(register)
@@ -105,7 +107,7 @@ class DeyeTestHelper:
       return DeyeTestHelper._handle_time_of_use_int_register(register)
 
     elif isinstance(register, SystemTimeDiffDeyeRegister):
-      return DeyeTestHelper._handle_system_time_diff_writable_register(register, randoms)
+      return DeyeTestHelper._handle_system_time_diff_writable_register(register, rnd)
 
     elif isinstance(register, SignedIntDeyeRegister):
       return DeyeTestHelper._handle_signed_int_register(register)
@@ -117,7 +119,7 @@ class DeyeTestHelper:
       return DeyeTestHelper._handle_system_time_writable_register(register)
 
     elif isinstance(register, SumDeyeRegister):
-      return DeyeTestHelper._handle_sum_register(register, randoms)
+      return DeyeTestHelper._handle_sum_register(register, rnd)
 
     return None
 
@@ -189,7 +191,7 @@ class DeyeTestHelper:
       return None
 
     date = datetime.strptime(rnd.value, DeyeUtils.time_format_str)
-    value = int(round((date - DeyeUtils.get_current_time()).total_seconds()))
+    value = round((date - DeyeUtils.get_current_time()).total_seconds())
     return DeyeRegisterRandomValue(register, value, rnd.values)
 
   @staticmethod
@@ -357,7 +359,7 @@ class DeyeTestHelper:
       while loop.time() - start_time < timeout:
         try:
           # Try to open a connection to the specific logger's address and port
-          reader, writer = await asyncio.wait_for(
+          _, writer = await asyncio.wait_for(
             asyncio.open_connection(
               deye_logger.address,
               deye_logger.port,

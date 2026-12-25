@@ -87,7 +87,7 @@ async def main():
       error_text = "\n".join(f"{name}: {err}" for name, err in all_errors.items())
       send_error_and_exit(f"Params processor module not available: {error_text}")
   except Exception as e:
-    logger.error(traceback.format_exc())
+    logger.exception("Backend error")
     known_exception_class = dependency_provider.known_exception
     utils_class = dependency_provider.utils
 

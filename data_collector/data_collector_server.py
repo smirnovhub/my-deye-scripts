@@ -34,8 +34,8 @@ logger = LogUtils.setup_hourly_overwrite_file_logger(
 
 try:
   collector = DataCollector(config)
-except Exception as e:
-  logger.error(f"Failed to initialize DataCollector: {e}", exc_info = True)
+except Exception:
+  logger.exception("Failed to initialize DataCollector")
   raise
 
 last_success = datetime.now()
