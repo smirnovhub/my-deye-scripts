@@ -7,10 +7,10 @@ modules_dir = Path(__file__).resolve().parent
 
 # List of common modules
 modules = [
-  'pysolarmanv5',
-  'pyTelegramBotAPI',
-  'suntime',
-  'uModbus',
+  "pysolarmanv5",
+  "pyTelegramBotAPI",
+  "suntime",
+  "uModbus",
 ]
 
 def _append_path(path: Path) -> None:
