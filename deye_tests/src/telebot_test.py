@@ -7,7 +7,7 @@ import threading
 
 from queue import Queue
 from pathlib import Path
-from typing import List
+from typing import List, TextIO
 
 current_path = Path(__file__).resolve().parent
 parent_path = current_path.parent.parent
@@ -75,10 +75,10 @@ output_lines: List[str] = []
 output_queue: Queue[str] = Queue()
 
 # Read process output in a background thread to prevent blocking
-def read_output(pipe, q):
+def read_output(pipe: TextIO, queue: Queue[str]) -> None:
   try:
     for line in iter(pipe.readline, ""):
-      q.put(line)
+      queue.put(line)
   finally:
     pipe.close()
 
