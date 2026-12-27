@@ -23,8 +23,8 @@ class DeyeWebUtils:
   _id_stack: List[int] = []
   _lock = threading.Lock()
 
-  _SPACES_REGEXP = re.compile(r"\s{2,}")
-  _APP_ID_FILE_NAME = os.path.join(tempfile.gettempdir(), "deyeweb_appid.txt")
+  SPACES_REGEXP = re.compile(r"\s{2,}")
+  APP_ID_FILE_NAME = os.path.join(tempfile.gettempdir(), "deyeweb_appid.txt")
 
   @staticmethod
   def _generate_id() -> int:
@@ -86,7 +86,7 @@ class DeyeWebUtils:
   @staticmethod
   def clean(string: str) -> str:
     if DeyeWebConstants.clean_html_code:
-      string = DeyeWebUtils._SPACES_REGEXP.sub(" ", string)
+      string = DeyeWebUtils.SPACES_REGEXP.sub(" ", string)
       string = string.replace("> ", ">")
       string = string.replace(" <", "<")
     elif DeyeWebConstants.add_html_comments:
@@ -218,13 +218,13 @@ class DeyeWebUtils:
 
   @staticmethod
   async def get_app_id() -> str:
-    async with DeyeFileWithLockAsync(DeyeWebUtils._APP_ID_FILE_NAME, "a+") as f:
+    async with DeyeFileWithLockAsync(DeyeWebUtils.APP_ID_FILE_NAME, "a+") as f:
       f.seek(0)
       app_id = str(f.read()).strip()
       if app_id:
         return app_id
 
-      app_id = str(secrets.randbits(32))
+      app_id = secrets.token_hex(8)
 
       f.seek(0)
       f.truncate(0)
