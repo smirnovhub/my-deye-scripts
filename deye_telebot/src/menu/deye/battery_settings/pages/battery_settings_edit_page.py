@@ -17,7 +17,6 @@ from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import CancelButtonNode
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
-from deye_telebot.src.telebot_utils import TelebotUtils
 
 class BatterySettingsEditPage(TelebotNavigationPage):
   def __init__(
@@ -119,24 +118,25 @@ class BatterySettingsEditPage(TelebotNavigationPage):
 
       registers = holder.master_registers
 
-      for register in self._batt_data.registers.values():
-        reg = registers.get_register_by_name(register.name)
+      for page, register_name in self._batt_data.register_names.items():
+        reg = registers.get_register_by_name(register_name)
         if reg is None:
-          raise ValueError(f"{register.description} not found")
+          raise ValueError(f"{register_name} not found")
 
-        if reg.value != register.value:
+        expected_value = self._batt_data.old_values[page]
+        if reg.value != expected_value:
           raise ValueError(f"{reg.description} was changed unexpectedly since last read")
 
       for page, value in self._batt_data.values.items():
-        register = self._batt_data.registers[page]
-        reg = registers.get_register_by_name(register.name)
+        register_name = self._batt_data.register_names[page]
+        reg = registers.get_register_by_name(register_name)
 
         if reg is None:
-          raise ValueError(f"{register.description} not found")
+          raise ValueError(f"{register_name} not found")
 
         if reg.value != value:
           await holder.write_register(
-            register,
+            reg,
             value,
             validate_after_write = True,
           )
@@ -145,9 +145,7 @@ class BatterySettingsEditPage(TelebotNavigationPage):
         title = f"{self._title} saved",
         values = self._batt_data.values,
       )
-      await navigator.stop(message)
 
-    except Exception as e:
-      await navigator.stop(f"{self._title} {TelebotUtils.escape_html(str(e))}")
+      await navigator.stop(message)
     finally:
       holder.disconnect()

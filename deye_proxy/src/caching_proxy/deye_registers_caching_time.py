@@ -3,7 +3,7 @@ from datetime import timedelta
 from dataclasses import dataclass
 
 from deye.src.registers.deye_registers import DeyeRegisters
-from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.config.deye_proxy_config_read_only import DeyeReadOnlyProxyConfig
 
 # Define register caching metadata class
 @dataclass
@@ -145,7 +145,7 @@ class DeyeRegistersCachingTimeHolder:
   """
   def __init__(
     self,
-    config: DeyeProxyConfig,
+    config: DeyeReadOnlyProxyConfig,
   ) -> None:
     self._config = config
     self._caching_times_by_address: Dict[int, int] = {}

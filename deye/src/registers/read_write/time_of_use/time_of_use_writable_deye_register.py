@@ -155,14 +155,14 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
 
     if value.charges.values:
       charges = [
-        (int(charge.grid_charge) << 0) | #
-        (int(charge.gen_charge) << 1) | #
-        (int(charge.bit2) << 2) | #
-        (int(charge.bit3) << 3) | #
-        (int(charge.bit4) << 4) | #
-        (int(charge.bit5) << 5) | #
-        (int(charge.bit6) << 6) | #
-        (int(charge.bit7) << 7) #
+        (int(charge.grid_charge) << 0) | # bit 0: grid charge
+        (int(charge.gen_charge) << 1) | # bit 1: generator charge
+        (int(charge.bit2) << 2) | # bit 2: reserved
+        (int(charge.bit3) << 3) | # bit 3: reserved
+        (int(charge.bit4) << 4) | # bit 4: reserved
+        (int(charge.bit5) << 5) | # bit 5: reserved
+        (int(charge.bit6) << 6) | # bit 6: reserved
+        (int(charge.bit7) << 7) # bit 7: reserved
         for charge in value.charges.values
       ]
 
@@ -179,14 +179,14 @@ class TimeOfUseWritableDeyeRegister(BaseDeyeRegister):
       interactor.write_register(self.soc_address, value.socs.values)
 
     if value.weeks.values:
-      weekly = ((int(value.week.enabled) << 0) | #
-                (int(value.week.monday) << 1) | #
-                (int(value.week.tuesday) << 2) | #
-                (int(value.week.wednesday) << 3) | #
-                (int(value.week.thursday) << 4) | #
-                (int(value.week.friday) << 5) | #
-                (int(value.week.saturday) << 6) | #
-                (int(value.week.sunday) << 7) #
+      weekly = ((int(value.week.enabled) << 0) | # bit 0: enabled
+                (int(value.week.monday) << 1) | # bit 1: monday
+                (int(value.week.tuesday) << 2) | # bit 2: tuesday
+                (int(value.week.wednesday) << 3) | # bit 3: wednesday
+                (int(value.week.thursday) << 4) | # bit 4: thursday
+                (int(value.week.friday) << 5) | # bit 5: friday
+                (int(value.week.saturday) << 6) | # bit 6: saturday
+                (int(value.week.sunday) << 7) # bit 7: sunday
                 )
 
       interactor.write_register(self.weekly_address, [weekly])

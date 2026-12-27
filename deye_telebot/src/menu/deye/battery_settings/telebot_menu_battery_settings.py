@@ -54,10 +54,15 @@ class TelebotMenuBatterySettings(TelebotMenuItemHandlerAsync):
         BatterySettingsPageType.low_batt_soc: registers.battery_low_batt_soc_register.value,
         BatterySettingsPageType.restart_soc: registers.battery_restart_soc_register.value,
       },
-      registers = {
-        BatterySettingsPageType.shutdown_soc: registers.battery_shutdown_soc_register,
-        BatterySettingsPageType.low_batt_soc: registers.battery_low_batt_soc_register,
-        BatterySettingsPageType.restart_soc: registers.battery_restart_soc_register,
+      old_values = {
+        BatterySettingsPageType.shutdown_soc: registers.battery_shutdown_soc_register.value,
+        BatterySettingsPageType.low_batt_soc: registers.battery_low_batt_soc_register.value,
+        BatterySettingsPageType.restart_soc: registers.battery_restart_soc_register.value,
+      },
+      register_names = {
+        BatterySettingsPageType.shutdown_soc: registers.battery_shutdown_soc_register.name,
+        BatterySettingsPageType.low_batt_soc: registers.battery_low_batt_soc_register.name,
+        BatterySettingsPageType.restart_soc: registers.battery_restart_soc_register.name,
       },
     )
 

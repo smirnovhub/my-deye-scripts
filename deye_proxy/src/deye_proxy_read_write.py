@@ -30,12 +30,12 @@ from typing import Tuple, Optional
 
 from common.utils.common_utils import CommonUtils
 from common.utils.log_utils import LogUtils
-from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.config.deye_proxy_config_read_write import DeyeReadWriteProxyConfig
 
 class SolarmanReadWriteProxy:
   def __init__(
     self,
-    config: DeyeProxyConfig,
+    config: DeyeReadWriteProxyConfig,
   ):
     self._config = config
 
@@ -254,6 +254,8 @@ class SolarmanReadWriteProxy:
     self._shutdown_event.set()
 
   def run(self) -> None:
+    self._config.validate_or_exit(self._logger)
+
     # Register the handlers for termination signals
     # SIGTERM is sent by 'docker stop'
     signal.signal(signal.SIGTERM, self._handle_exit)

@@ -10,13 +10,13 @@ from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheDa
 from deye_proxy.src.caching_proxy.deye_register_type_enum import DeyeRegisterType
 from deye_proxy.src.caching_proxy.deye_registers_caching_time import DeyeRegistersCachingTimeHolder
 from deye_proxy.src.caching_proxy.deye_virtual_registers import DeyeVirtualRegisterProvider
-from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.config.deye_proxy_config_read_only import DeyeReadOnlyProxyConfig
 
 class DeyeRegistersCache:
   def __init__(
     self,
     type: DeyeRegisterType,
-    config: DeyeProxyConfig,
+    config: DeyeReadOnlyProxyConfig,
     logger_client_lock: asyncio.Lock,
     logger: logging.Logger,
   ):
@@ -202,7 +202,6 @@ class DeyeRegistersCache:
     inactive_addresses = [
       addr for addr, item in self._registers_cache.items()
       if (now - item.last_access_ts) >= self._config.CACHE_PURGE_TIMEOUT
-      and not self._virtual_provider.is_virtual_register(addr)
     ]
 
     if inactive_addresses:

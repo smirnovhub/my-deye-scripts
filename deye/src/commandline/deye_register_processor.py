@@ -27,7 +27,11 @@ class DeyeRegisterProcessor:
     return f'--{action}-{register.name.replace("_", "-")}'
 
   def get_arg_desc(self, register: DeyeRegister, action: str) -> str:
-    return f'{action} {register.name.replace("_", " ")}' if not register.suffix else f'{action} {register.name.replace("_", " ")}, {register.suffix.replace("%", "%%")}'
+    base = f'{action} {register.name.replace("_", " ")}'
+    if not register.suffix:
+      return base
+
+    return f'{base}, {register.suffix.replace("%", "%%")}'
 
   def get_write_limit_desc(self, register: DeyeRegister) -> str:
     if isinstance(register.value, DeyeBaseEnum):

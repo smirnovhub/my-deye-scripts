@@ -39,6 +39,10 @@ jobs:
         run: |
           python -u deye_tests/src/codespell_test.py
 
+      - name: Run ruff checks
+        run: |
+          python -u deye_tests/src/ruff_test.py
+
       - name: Run flake8 checks
         run: |
           python -u deye_tests/src/flake8_test.py
@@ -46,10 +50,6 @@ jobs:
       - name: Run mypy checks
         run: |
           python -u deye_tests/src/mypy_test.py
-
-      - name: Run ruff checks
-        run: |
-          python -u deye_tests/src/ruff_test.py
 
       - name: Run pyright checks
         run: |

@@ -1,5 +1,4 @@
 import socket
-import struct
 import threading
 import socketserver
 import asyncio
@@ -12,11 +11,13 @@ from pysolarmanv5 import PySolarmanV5
 from pysolarmanv5 import V5FrameError
 from pysolarmanv5.pysolarmanv5 import CONTROL_CODE
 from umodbus.client.serial.redundancy_check import add_crc
-from umodbus.functions import create_function_from_request_pdu
+from umodbus.exceptions import IllegalFunctionError
 from umodbus.functions import ReadCoils
 from umodbus.functions import ReadHoldingRegisters
 from umodbus.functions import ReadInputRegisters
 from umodbus.functions import WriteMultipleRegisters
+from umodbus.functions import create_function_from_request_pdu
+from umodbus.utils import pack_exception_pdu
 
 from deye.src.solarman.server.mock_data_logger import MockDatalogger
 
@@ -206,7 +207,10 @@ class SolarmanBaseServer:
       writer.close()
     except Exception as e:
       self._log.exception(e)
-      pass
+
+  @staticmethod
+  def create_illegal_function_exception_pdu(func_code: int) -> bytes:
+    return pack_exception_pdu(func_code, IllegalFunctionError.error_code)
 
   async def function_response_from_request(
     self,
@@ -234,7 +238,6 @@ class SolarmanBaseServer:
     if len(req) < 4:
       return b""
 
-    res = b""
     func = create_function_from_request_pdu(req[2:-2])
 
     if isinstance(func, ReadCoils):
@@ -247,20 +250,19 @@ class SolarmanBaseServer:
       res = await self.on_write_multiple_registers(func, client_ip, client_port)
     else:
       # Handle standard unsupported functions with Modbus Exception 0x01
-      func_code = req[2]
-      res = struct.pack(">BB", func_code | 0x80, 0x01)
+      res = self.create_illegal_function_exception_pdu(req[2])
 
     slave_addr = req[1:2]
     return add_crc(slave_addr + res)
 
   async def on_read_coils(self, func: ReadCoils, client_ip: str, client_port: int) -> bytes:
-    return b""
+    return self.create_illegal_function_exception_pdu(func.function_code)
 
   async def on_read_holding_registers(self, func: ReadHoldingRegisters, client_ip: str, client_port: int) -> bytes:
-    return b""
+    return self.create_illegal_function_exception_pdu(func.function_code)
 
   async def on_read_input_registers(self, func: ReadInputRegisters, client_ip: str, client_port: int) -> bytes:
-    return b""
+    return self.create_illegal_function_exception_pdu(func.function_code)
 
   async def on_write_multiple_registers(self, func: WriteMultipleRegisters, client_ip: str, client_port: int) -> bytes:
-    return b""
+    return self.create_illegal_function_exception_pdu(func.function_code)

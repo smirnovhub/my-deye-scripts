@@ -35,12 +35,12 @@ from common.utils.log_utils import LogUtils
 from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
 from deye_proxy.src.caching_proxy.deye_register_type_enum import DeyeRegisterType
 from deye_proxy.src.caching_proxy.deye_registers_cache import DeyeRegistersCache
-from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.config.deye_proxy_config_read_only import DeyeReadOnlyProxyConfig
 
 class SolarmanReadOnlyProxy(SolarmanBaseServer):
   def __init__(
     self,
-    config: DeyeProxyConfig,
+    config: DeyeReadOnlyProxyConfig,
   ):
     self._logger = LogUtils.setup_hourly_overwrite_file_logger(
       name = "deye-proxy-read-only",
@@ -160,9 +160,11 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
     self._logger.warning(f"{client_ip}:{client_port} Trying to write registers starting at "
                          f"{func.starting_address} with values {func.values}, but this proxy is read-only")
 
-    return func.create_response_pdu()
+    return self.create_illegal_function_exception_pdu(func.function_code)
 
   async def run(self) -> None:
+    self._config.validate_or_exit(self._logger)
+
     ticker = AsyncTicker(
       period = timedelta(seconds = self._config.CACHE_UPDATE_INTERVAL),
       align_with_period = True,

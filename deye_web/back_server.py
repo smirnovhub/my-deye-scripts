@@ -86,7 +86,7 @@ async def handle_front_requests():
   builder = dependency_provider.front_builder
   if builder:
     try:
-      html = await builder.get_front_html()
+      html = await builder.get_front_html(logger)
       return HTMLResponse(
         content = html,
         headers = headers,
