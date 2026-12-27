@@ -31,7 +31,7 @@ async def main():
 
   if builder:
     try:
-      html = await builder.get_front_html()
+      html = await builder.get_front_html(logger)
       print(html)
     except Exception as e:
       logger.exception("Frontend error")

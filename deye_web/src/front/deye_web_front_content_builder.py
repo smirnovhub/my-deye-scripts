@@ -1,3 +1,4 @@
+import logging
 import traceback
 
 from typing import List
@@ -14,8 +15,8 @@ class DeyeWebFrontContentBuilder:
     self._sections_holder = DeyeWebSectionsHolder()
     self._style_manager = DeyeWebStyleManager()
 
-  async def get_front_html(self) -> str:
-    app_id = await DeyeWebUtils.get_app_id()
+  async def get_front_html(self, logger: logging.Logger) -> str:
+    app_id = await DeyeWebUtils.get_app_id(logger)
     app_id_script = f'<script>const DEYEWEB_APP_ID = "{app_id}";</script>'
 
     result = f"""

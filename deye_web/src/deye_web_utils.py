@@ -217,12 +217,13 @@ class DeyeWebUtils:
     return f"sendCommand('{command.name}', '{id}');"
 
   @staticmethod
-  async def get_app_id() -> str:
+  async def get_app_id(logger: logging.Logger) -> str:
     fname = os.path.join(tempfile.gettempdir(), DeyeWebUtils.APP_ID_FILE_NAME)
     async with DeyeFileWithLockAsync(fname, "a+") as f:
       f.seek(0)
       app_id = str(f.read()).strip()
       if app_id:
+        logger.info(f"Got existing App ID: {app_id}")
         return app_id
 
       app_id = secrets.token_hex(8)
@@ -232,7 +233,7 @@ class DeyeWebUtils:
       f.write(app_id)
       f.flush()
 
-    logging.getLogger().info(f"New unique App ID generated: {app_id}")
+    logger.info(f"New unique App ID generated: {app_id}")
     return app_id
 
   @staticmethod
