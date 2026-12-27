@@ -233,7 +233,7 @@ class DeyeWebUtils:
       f.write(app_id)
       f.flush()
 
-    logger.info(f"New unique App ID generated: {app_id}")
+    logger.info(f"Generate new unique App ID: {app_id}")
     return app_id
 
   @staticmethod
