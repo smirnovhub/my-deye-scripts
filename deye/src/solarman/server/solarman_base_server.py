@@ -207,7 +207,6 @@ class SolarmanBaseServer:
       writer.close()
     except Exception as e:
       self._log.exception(e)
-      pass
 
   @staticmethod
   def create_illegal_function_exception_pdu(func_code: int) -> bytes:
