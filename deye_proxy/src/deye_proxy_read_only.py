@@ -35,12 +35,12 @@ from common.utils.log_utils import LogUtils
 from deye.src.solarman.server.solarman_base_server import SolarmanBaseServer
 from deye_proxy.src.caching_proxy.deye_register_type_enum import DeyeRegisterType
 from deye_proxy.src.caching_proxy.deye_registers_cache import DeyeRegistersCache
-from deye_proxy.src.config.deye_proxy_config import DeyeProxyConfig
+from deye_proxy.src.config.deye_proxy_config_read_only import DeyeReadOnlyProxyConfig
 
 class SolarmanReadOnlyProxy(SolarmanBaseServer):
   def __init__(
     self,
-    config: DeyeProxyConfig,
+    config: DeyeReadOnlyProxyConfig,
   ):
     self._logger = LogUtils.setup_hourly_overwrite_file_logger(
       name = "deye-proxy-read-only",
@@ -163,6 +163,8 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
     return func.create_response_pdu()
 
   async def run(self) -> None:
+    self._config.validate_or_exit(self._logger)
+
     ticker = AsyncTicker(
       period = timedelta(seconds = self._config.CACHE_UPDATE_INTERVAL),
       align_with_period = True,
