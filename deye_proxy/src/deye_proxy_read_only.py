@@ -160,7 +160,7 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
     self._logger.warning(f"{client_ip}:{client_port} Trying to write registers starting at "
                          f"{func.starting_address} with values {func.values}, but this proxy is read-only")
 
-    return func.create_response_pdu()
+    return self.create_illegal_function_exception_pdu(func.function_code)
 
   async def run(self) -> None:
     self._config.validate_or_exit(self._logger)
