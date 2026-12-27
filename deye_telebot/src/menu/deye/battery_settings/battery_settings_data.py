@@ -2,13 +2,13 @@ from typing import Dict, Tuple
 
 from dataclasses import dataclass
 
-from deye.src.registers.deye_register import DeyeRegister
 from deye_telebot.src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
 
 @dataclass
 class BatterySettingsData:
   values: Dict[BatterySettingsPageType, int]
-  registers: Dict[BatterySettingsPageType, DeyeRegister]
+  old_values: Dict[BatterySettingsPageType, int]
+  register_names: Dict[BatterySettingsPageType, str]
 
   def get_bounds(self, page_type: BatterySettingsPageType) -> Tuple[int, int]:
     # Filter: only pages that exist in our values dictionary, in Enum order
