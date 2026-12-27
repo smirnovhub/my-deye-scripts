@@ -23,8 +23,8 @@ class DeyeWebUtils:
   _id_stack: List[int] = []
   _lock = threading.Lock()
 
+  APP_ID_FILE_NAME = "deyeweb_appid.txt"
   SPACES_REGEXP = re.compile(r"\s{2,}")
-  APP_ID_FILE_NAME = os.path.join(tempfile.gettempdir(), "deyeweb_appid.txt")
 
   @staticmethod
   def _generate_id() -> int:
@@ -218,7 +218,8 @@ class DeyeWebUtils:
 
   @staticmethod
   async def get_app_id() -> str:
-    async with DeyeFileWithLockAsync(DeyeWebUtils.APP_ID_FILE_NAME, "a+") as f:
+    fname = os.path.join(tempfile.gettempdir(), DeyeWebUtils.APP_ID_FILE_NAME)
+    async with DeyeFileWithLockAsync(fname, "a+") as f:
       f.seek(0)
       app_id = str(f.read()).strip()
       if app_id:
