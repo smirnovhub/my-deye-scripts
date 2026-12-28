@@ -18,10 +18,6 @@ class DeyeWebColor(Enum):
   light_red = (5, "#ffb3b3")
   red = (6, "#ff4d4d")
 
-  def __init__(self, color_id: int, hex_color: str) -> None:
-    self._id = color_id
-    self._color = hex_color
-
   @property
   def id(self) -> int:
     return self._id
@@ -29,3 +25,10 @@ class DeyeWebColor(Enum):
   @property
   def color(self) -> str:
     return self._color
+
+  def __new__(cls, color_id: int, hex_color: str):
+    obj = object.__new__(cls)
+    obj._color = hex_color
+    obj._id = color_id
+    obj._value_ = color_id
+    return obj
