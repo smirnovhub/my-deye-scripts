@@ -1,4 +1,3 @@
-import sys
 import logging
 
 from typing import List
@@ -52,12 +51,12 @@ class DeyeBaseProxyConfig:
   def _get_max_var_length(self) -> int:
     return max((len(var.name) for var in self._all_vars), default = 0)
 
-  def print_usage(self, logger: logging.Logger):
-    logger.info("Available environment variables:")
+  def print_usage(self):
+    print("Available environment variables:")
     len = self._get_max_var_length()
     for var in self._all_vars:
       default_str = f" (default: {var.default})" if var.default else ""
-      logger.info(f"  {var.name:<{len}} - {var.description}{default_str}")
+      print(f"  {var.name:<{len}} - {var.description}{default_str}")
 
   def print_config(self, logger: logging.Logger):
     len = self._get_max_var_length()
@@ -65,9 +64,7 @@ class DeyeBaseProxyConfig:
       val = "********" if "pass" in var.name.lower() else var.value
       logger.info(f"{var.name:<{len}} : {val}")
 
-  def validate_or_exit(self, logger: logging.Logger):
+  def validate(self):
     for var in self._all_vars:
       if not var.value:
-        self.print_usage(logger)
-        logger.error(f"  {var.name} can't be empty")
-        sys.exit(1)
+        raise RuntimeError(f"'{var.name}' can't be empty")
