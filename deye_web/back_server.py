@@ -1,3 +1,5 @@
+import asyncio
+import secrets
 import sys
 import logging
 import traceback
@@ -22,8 +24,10 @@ setup_modules()
 from common.utils.common_utils import CommonUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.log_utils import LogUtils
+from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
 from deye_web.src.backserver.backserver_config import BackServerConfig
 from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
+from deye_web.src.deye_web_utils import DeyeWebUtils
 
 config = BackServerConfig()
 
@@ -49,6 +53,9 @@ async def lifespan_handler(app: FastAPI):
   actual_ip = external_ip if external_ip else config.SERVER_HOST
 
   logger.info(f"Listening on: {actual_ip}:{config.SERVER_PORT}")
+
+  # Schedule background warm-up
+  asyncio.create_task(backend_warmup())
 
   # The application runs here
   yield
@@ -76,7 +83,7 @@ app.add_middleware(GZipMiddleware, minimum_size = 1024)
 dependency_provider = DeyeWebDependencyProvider()
 
 @app.get("/front", tags = ["Frontend Operations"])
-async def handle_front_requests():
+async def handle_front_requests() -> HTMLResponse:
   headers = {
     "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
     "Pragma": "no-cache",
@@ -111,7 +118,7 @@ async def handle_front_requests():
   )
 
 @app.post("/back", tags = ["Backend Operations"])
-async def handle_back_requests(json_data: Dict[str, Any]):
+async def handle_back_requests(json_data: Dict[str, Any]) -> Dict[str, Any]:
   processor = dependency_provider.back_params_processor
   if not processor:
     return get_error_result("Params processor module not available")
@@ -147,6 +154,28 @@ def get_error_result(message: str, callstack: str = "") -> Dict[str, Any]:
     result[constants.result_callstack_field] = f"<pre>{callstack}</pre>"
 
   return result
+
+async def backend_warmup() -> None:
+  logger.info("Starting backend warmup...")
+
+  await asyncio.sleep(1)
+
+  try:
+    payload = {
+      "command": DeyeWebRemoteCommand.read_registers.name,
+      "session_id": secrets.token_hex(16),
+      "app_id": await DeyeWebUtils.get_app_id(logger),
+    }
+
+    processor = dependency_provider.back_params_processor
+    if not processor:
+      logger.warning("Backend warmup failed: back_params_processor is not available")
+      return
+
+    result = await processor.get_params(json_data = payload, logger = logger)
+    logger.info(f"Backend warmup completed: {str(result)[:256]} (truncated)")
+  except Exception:
+    logger.exception("Backend warmup failed")
 
 if __name__ == "__main__":
   config.print_usage(logger)
