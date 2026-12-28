@@ -35,9 +35,10 @@ class EnvVar:
     return str(self._value_getter()) if self._value_getter else self._value
 
   def as_not_empty_value(self) -> str:
-    if not self.value:
+    val = self.value.strip()
+    if not val:
       raise RuntimeError(f"Environment variable '{self._name}' is not set")
-    return self.value
+    return val
 
   def as_not_empty_filtered_value(self) -> str:
     if not self.value:
@@ -53,7 +54,7 @@ class EnvVar:
     return re.sub(r"[^a-zA-Z0-9-]+", "-", self.value).strip("-")
 
   def as_int(self) -> int:
-    return int(self.value)
+    return int(self.as_not_empty_value())
 
   def as_float(self) -> float:
-    return float(self.value)
+    return float(self.as_not_empty_value())
