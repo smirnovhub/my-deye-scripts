@@ -168,7 +168,8 @@ async def frontend_warmup() -> None:
   try:
     builder = dependency_provider.front_builder
     if not builder:
-      logger.warning("Frontend warmup failed: front_builder is not available")
+      errors = dependency_provider.get_all_errors()
+      logger.error(f"Frontend warmup failed: front_builder is not available {errors}")
       return
 
     result = await builder.get_front_html(logger)
@@ -182,7 +183,8 @@ async def backend_warmup() -> None:
   try:
     constants = dependency_provider.constants
     if not constants:
-      logger.warning("Constants module not available")
+      errors = dependency_provider.get_all_errors()
+      logger.error(f"Backend warmup failed: constants module not available {errors}")
       return
 
     payload = {
@@ -195,7 +197,8 @@ async def backend_warmup() -> None:
 
     processor = dependency_provider.back_params_processor
     if not processor:
-      logger.warning("Backend warmup failed: back_params_processor is not available")
+      errors = dependency_provider.get_all_errors()
+      logger.error(f"Backend warmup failed: back_params_processor is not available {errors}")
       return
 
     result = await processor.get_params(json_data = payload, logger = logger)
