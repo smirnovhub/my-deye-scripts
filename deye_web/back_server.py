@@ -26,6 +26,7 @@ from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.log_utils import LogUtils
 from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
 from deye_web.src.backserver.backserver_config import BackServerConfig
+from deye_web.src.deye_web_constants import DeyeWebConstants
 from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
 from deye_web.src.deye_web_utils import DeyeWebUtils
 
@@ -175,14 +176,16 @@ async def frontend_warmup() -> None:
     logger.exception("Frontend warmup failed")
 
 async def backend_warmup() -> None:
-  logger.info("Starting frontend warmup...")
+  logger.info("Starting backend warmup...")
 
   try:
     payload = {
-      "command": DeyeWebRemoteCommand.read_registers.name,
-      "session_id": secrets.token_hex(16),
-      "app_id": await DeyeWebUtils.get_app_id(logger),
+      DeyeWebConstants.json_command_field: DeyeWebRemoteCommand.read_registers.name,
+      DeyeWebConstants.json_session_id_field: secrets.token_hex(16),
+      DeyeWebConstants.json_app_id_field: await DeyeWebUtils.get_app_id(logger),
     }
+
+    logger.info(f"Backend warmup payload: {payload}")
 
     processor = dependency_provider.back_params_processor
     if not processor:
