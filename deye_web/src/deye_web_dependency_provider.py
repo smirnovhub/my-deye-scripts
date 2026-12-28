@@ -4,11 +4,11 @@ import traceback
 from typing import Dict, Optional, TYPE_CHECKING, Any, Type
 
 if TYPE_CHECKING:
-  from deye_web.src.front.deye_web_front_content_builder import DeyeWebFrontContentBuilder
-  from deye_web.src.deye_web_utils import DeyeWebUtils
-  from deye_web.src.deye_web_constants import DeyeWebConstants
-  from deye_web.src.back.deye_web_params_processor import DeyeWebParamsProcessor
   from common.exceptions.deye_exceptions import DeyeKnownException
+  from deye_web.src.back.deye_web_params_processor import DeyeWebParamsProcessor
+  from deye_web.src.deye_web_constants import DeyeWebConstants
+  from deye_web.src.deye_web_utils import DeyeWebUtils
+  from deye_web.src.front.deye_web_front_content_builder import DeyeWebFrontContentBuilder
 
 class DeyeWebDependencyProvider:
   """
