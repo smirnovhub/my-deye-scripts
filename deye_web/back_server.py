@@ -190,7 +190,7 @@ async def backend_warmup() -> None:
     payload = {
       constants.json_command_field: DeyeWebRemoteCommand.read_registers.name,
       constants.json_session_id_field: secrets.token_hex(16),
-      constants.json_app_id_field: DeyeWebUtils.get_app_id(logger),
+      constants.json_app_id_field: await DeyeWebUtils.get_app_id(logger),
     }
 
     logger.info(f"Backend warmup payload: {payload}")
