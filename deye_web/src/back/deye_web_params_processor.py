@@ -40,6 +40,8 @@ class DeyeWebParamsProcessor:
       logger.error(f"App ID mismatch: expected {id}, but received {app_id}")
       raise ValueError("App ID mismatch")
 
+    logger.info(f"App ID match: {id} == {app_id}")
+
     command_value = DeyeWebUtils.get_json_field(json_data, DeyeWebConstants.json_command_field)
 
     try:
