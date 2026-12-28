@@ -217,12 +217,11 @@ class DeyeWebUtils:
   @staticmethod
   def get_app_id(logger: logging.Logger) -> str:
     if DeyeWebUtils._current_app_id:
-      logger.info(f"Got existing App ID: {app_id}")
+      logger.info(f"Got existing App ID: {DeyeWebUtils._current_app_id}")
       return DeyeWebUtils._current_app_id
 
-    app_id = secrets.token_hex(8)
-    logger.info(f"Generate new unique App ID: {app_id}")
-    DeyeWebUtils._current_app_id = app_id
+    DeyeWebUtils._current_app_id = secrets.token_hex(8)
+    logger.info(f"Generate new unique App ID: {DeyeWebUtils._current_app_id}")
     return DeyeWebUtils._current_app_id
 
   @staticmethod
