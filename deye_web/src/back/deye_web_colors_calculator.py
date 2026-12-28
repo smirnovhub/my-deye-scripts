@@ -61,6 +61,8 @@ class DeyeWebColorsCalculator:
     return result
 
   def save_colors(self, colors: Dict[str, DeyeWebColor]) -> None:
+    # Persist colors in a file because we also support a serverless
+    # mode where state needs to be preserved across requests.
     data_to_save = {k: v.name for k, v in colors.items()}
     with DeyeFileWithLock(self._fname, "w") as f:
       json.dump(
@@ -73,6 +75,8 @@ class DeyeWebColorsCalculator:
       f.flush()
 
   def load_colors(self) -> Dict[str, DeyeWebColor]:
+    # Load colors from a file because we also support a serverless
+    # mode where state needs to be persisted across requests
     with DeyeFileWithLock(self._fname, "r") as f:
       content = f.read()
 
@@ -84,5 +88,11 @@ class DeyeWebColorsCalculator:
     return self._restore_colors(saved_colors)
 
   def _restore_colors(self, obj: Dict[str, str]) -> Dict[str, DeyeWebColor]:
-    # Mapping string names back to Enum members
-    return {k: DeyeWebColor[v] for k, v in obj.items() if v in DeyeWebColor.__members__}
+    # Map stored member names back to Enum instances, skipping unknown keys.
+    restored: Dict[str, DeyeWebColor] = {}
+    for key, name in obj.items():
+      try:
+        restored[key] = DeyeWebColor[name]
+      except KeyError:
+        continue
+    return restored
