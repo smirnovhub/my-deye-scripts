@@ -55,7 +55,7 @@ async def lifespan_handler(app: FastAPI):
   logger.info(f"Listening on: {actual_ip}:{config.SERVER_PORT}")
 
   # Schedule background warm-up
-  asyncio.create_task(backend_warmup())
+  asyncio.create_task(server_warmup())
 
   # The application runs here
   yield
@@ -155,10 +155,27 @@ def get_error_result(message: str, callstack: str = "") -> Dict[str, Any]:
 
   return result
 
-async def backend_warmup() -> None:
-  logger.info("Starting backend warmup...")
-
+async def server_warmup() -> None:
   await asyncio.sleep(1)
+  await frontend_warmup()
+  await backend_warmup()
+
+async def frontend_warmup() -> None:
+  logger.info("Starting frontend warmup...")
+
+  try:
+    builder = dependency_provider.front_builder
+    if not builder:
+      logger.warning("Frontend warmup failed: front_builder is not available")
+      return
+
+    result = await builder.get_front_html(logger)
+    logger.info(f"Frontend warmup completed: {str(result)[:256]} (truncated)")
+  except Exception:
+    logger.exception("Frontend warmup failed")
+
+async def backend_warmup() -> None:
+  logger.info("Starting frontend warmup...")
 
   try:
     payload = {
