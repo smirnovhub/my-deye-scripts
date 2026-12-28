@@ -1,29 +1,27 @@
+import asyncio
 import gc
+import inspect
 import logging
 import os
-import re
-import signal
-import tempfile
-import threading
-import asyncio
-import zlib
 import random
-import inspect
+import re
 import secrets
+import signal
+import threading
+import zlib
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 from collections import Counter
 
 from common.locker.deye_file_lock import DeyeFileLock
-from common.locker.deye_file_with_lock_async import DeyeFileWithLockAsync
 from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
 from deye_web.src.deye_web_constants import DeyeWebConstants
 
 class DeyeWebUtils:
   _id_stack: List[int] = []
   _lock = threading.Lock()
+  _current_app_id: Optional[str] = None
 
-  APP_ID_FILE_NAME = "deyeweb_appid.txt"
   SPACES_REGEXP = re.compile(r"\s{2,}")
 
   @staticmethod
@@ -217,24 +215,15 @@ class DeyeWebUtils:
     return f"sendCommand('{command.name}', '{id}');"
 
   @staticmethod
-  async def get_app_id(logger: logging.Logger) -> str:
-    fname = os.path.join(tempfile.gettempdir(), DeyeWebUtils.APP_ID_FILE_NAME)
-    async with DeyeFileWithLockAsync(fname, "a+") as f:
-      f.seek(0)
-      app_id = str(f.read()).strip()
-      if app_id:
-        logger.info(f"Got existing App ID: {app_id}")
-        return app_id
+  def get_app_id(logger: logging.Logger) -> str:
+    if DeyeWebUtils._current_app_id:
+      logger.info(f"Got existing App ID: {app_id}")
+      return DeyeWebUtils._current_app_id
 
-      app_id = secrets.token_hex(8)
-
-      f.seek(0)
-      f.truncate(0)
-      f.write(app_id)
-      f.flush()
-
+    app_id = secrets.token_hex(8)
     logger.info(f"Generate new unique App ID: {app_id}")
-    return app_id
+    DeyeWebUtils._current_app_id = app_id
+    return DeyeWebUtils._current_app_id
 
   @staticmethod
   async def shutdown_with_delay(delay: int = 1) -> None:
