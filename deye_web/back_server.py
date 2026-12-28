@@ -26,7 +26,6 @@ from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.log_utils import LogUtils
 from deye_web.src.back.deye_web_remote_command import DeyeWebRemoteCommand
 from deye_web.src.backserver.backserver_config import BackServerConfig
-from deye_web.src.deye_web_constants import DeyeWebConstants
 from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
 from deye_web.src.deye_web_utils import DeyeWebUtils
 
@@ -145,7 +144,9 @@ async def handle_back_requests(json_data: Dict[str, Any]) -> Dict[str, Any]:
 def get_error_result(message: str, callstack: str = "") -> Dict[str, Any]:
   constants = dependency_provider.constants
   if not constants:
-    return {"error": f"Error: {message} (constants module not available)"}
+    return {
+      "error": f"Error: {message} (constants module not available)",
+    }
 
   result = {
     constants.result_error_field: f"Error: {message}",
@@ -179,10 +180,15 @@ async def backend_warmup() -> None:
   logger.info("Starting backend warmup...")
 
   try:
+    constants = dependency_provider.constants
+    if not constants:
+      logger.warning("Constants module not available")
+      return
+
     payload = {
-      DeyeWebConstants.json_command_field: DeyeWebRemoteCommand.read_registers.name,
-      DeyeWebConstants.json_session_id_field: secrets.token_hex(16),
-      DeyeWebConstants.json_app_id_field: await DeyeWebUtils.get_app_id(logger),
+      constants.json_command_field: DeyeWebRemoteCommand.read_registers.name,
+      constants.json_session_id_field: secrets.token_hex(16),
+      constants.json_app_id_field: await DeyeWebUtils.get_app_id(logger),
     }
 
     logger.info(f"Backend warmup payload: {payload}")
