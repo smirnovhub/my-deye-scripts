@@ -2,7 +2,7 @@ import asyncio
 import logging
 import telebot
 
-from typing import Any, Callable, List, Optional, Set, Never
+from typing import Any, Callable, List, Optional, Set, NoReturn
 
 from common.exceptions.deye_exceptions import DeyeKnownException
 from deye.src.loggers.deye_loggers import DeyeLoggers
@@ -205,6 +205,6 @@ class TelebotBaseTestModule:
     if last_exception is not None:
       raise last_exception
 
-  def error(self, message: str) -> Never:
+  def error(self, message: str) -> NoReturn:
     self._log.error(message)
     raise DeyeKnownException(message)

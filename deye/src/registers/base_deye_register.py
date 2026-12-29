@@ -1,6 +1,6 @@
 import math
 
-from typing import Any, List, Optional, Union, Never
+from typing import Any, List, Optional, Union, NoReturn
 from datetime import datetime, timedelta
 
 from common.exceptions.deye_exceptions import DeyeValueException
@@ -166,5 +166,5 @@ class BaseDeyeRegister(DeyeRegister):
       return self._writable_registers_caching_time
     return self._caching_time
 
-  def error(self, message: str) -> Never:
+  def error(self, message: str) -> NoReturn:
     raise DeyeValueException(f"{type(self).__name__}.{message}")
