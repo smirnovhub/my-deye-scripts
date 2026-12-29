@@ -18,7 +18,7 @@ class FloatDeyeRegister(BaseDeyeRegister):
     avg = DeyeRegisterAverageType.none,
     caching_time: Optional[timedelta] = None,
     quantity: int = 1,
-  ):
+  ) -> None:
     super().__init__(
       address = address,
       quantity = quantity,

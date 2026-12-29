@@ -11,7 +11,7 @@ from common.blackout.schedule.blackout_scheduled_event import BlackoutScheduledE
 class BlackoutSchedule(DataClassJSONMixin):
   events: List[BlackoutScheduledEvent]
 
-  def __post_init__(self):
+  def __post_init__(self) -> None:
     # Iterate through events and reset seconds and microseconds to zero
     for event in self.events:
       event.date = event.date.replace(second = 0, microsecond = 0)

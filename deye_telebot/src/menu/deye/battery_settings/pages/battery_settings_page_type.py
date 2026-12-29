@@ -21,7 +21,7 @@ class BatterySettingsPageType(Enum):
   def title(self) -> str:
     return self._title
 
-  def __new__(cls, name: str, title: str):
+  def __new__(cls, name: str, title: str) -> "BatterySettingsPageType":
     obj = object.__new__(cls)
     obj._name = name
     obj._title = title

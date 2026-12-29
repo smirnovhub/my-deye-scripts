@@ -17,7 +17,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
   def __init__(
     self,
     bot: AsyncTeleBot,
-  ):
+  ) -> None:
     """
     Initialize the TelebotMenuItemHandler with a bot instance
 

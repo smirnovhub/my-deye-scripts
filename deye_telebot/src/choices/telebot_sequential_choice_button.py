@@ -11,7 +11,7 @@ class SequentialChoiceButton(ButtonNode):
     add_cancel_button = False,
     max_children_per_row: int = 3,
     children: Optional[List["SequentialChoiceButton"]] = None,
-  ):
+  ) -> None:
     super().__init__(
       text = text,
       data = data,

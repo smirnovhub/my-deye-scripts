@@ -19,7 +19,7 @@ class DeyeGraphsGroupPage(TelebotNavigationPage):
     self,
     provider: DeyeGraphsDataProvider,
     title: str,
-  ):
+  ) -> None:
     super().__init__()
     self._provider = provider
     self._title = title

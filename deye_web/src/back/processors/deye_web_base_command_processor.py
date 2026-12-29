@@ -17,7 +17,7 @@ class DeyeWebBaseCommandProcessor(ABC):
   def __init__(
     self,
     commands: List[DeyeWebRemoteCommand],
-  ):
+  ) -> None:
     self.commands = commands
     self.loggers = DeyeLoggers()
     self.sections_holder = DeyeWebSectionsHolder()

@@ -10,7 +10,7 @@ from deye_web.src.deye_web_utils import DeyeWebUtils
 from deye_web.src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
 
 class DeyeWebForecastSection(DeyeWebBaseInfoSection):
-  def __init__(self, registers: DeyeRegisters):
+  def __init__(self, registers: DeyeRegisters) -> None:
     super().__init__(DeyeWebSection.forecast)
     self._registers: List[DeyeRegister] = [
       registers.battery_soc_register,

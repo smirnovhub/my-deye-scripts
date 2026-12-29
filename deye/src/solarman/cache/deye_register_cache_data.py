@@ -13,7 +13,7 @@ class DeyeRegisterCacheData:
     read_ts: float = 0,
     last_access_ts: float = 0,
     values: Optional[List[int]] = None,
-  ):
+  ) -> None:
     self._address = address
     self._quantity = quantity
     self._caching_time = caching_time

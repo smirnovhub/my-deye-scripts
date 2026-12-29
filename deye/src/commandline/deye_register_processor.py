@@ -18,7 +18,7 @@ from deye.src.solarman.deye_modbus_interactor_async import DeyeModbusInteractorA
 from deye.src.utils.deye_utils import DeyeUtils
 
 class DeyeRegisterProcessor:
-  def __init__(self):
+  def __init__(self) -> None:
     self.interactors: List[DeyeModbusInteractorAsync] = []
     self.master_interactor: Optional[DeyeModbusInteractorAsync] = None
     self.registers = DeyeRegisters()

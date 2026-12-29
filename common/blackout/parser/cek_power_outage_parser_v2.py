@@ -9,7 +9,7 @@ from common.blackout.outage.power_outage_data import PowerOutageGroupData
 from common.blackout.outage.power_outage_data import PowerProviderRule
 
 class CekPowerOutageParserV2:
-  def __init__(self):
+  def __init__(self) -> None:
     self._group_patterns = [
       re.compile(r"(?<![\d.])(?P<group>\d{1,2}\.\d)(?![\d.])(?!\s*\)?\s*год(?:ин[аи]?)?\b)", re.IGNORECASE),
       re.compile(r"(?<![\d.])(?P<group>\d{1,2})(?!(?:\d|\.\d))\s+(?:черг|груп)[аи]", re.IGNORECASE),

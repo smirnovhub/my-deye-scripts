@@ -56,7 +56,12 @@ class TelebotMenuItem(Enum):
   def is_acceptable(self, system_type: DeyeSystemType) -> bool:
     return self.system_type in (DeyeSystemType.any, system_type)
 
-  def __new__(cls, command: str, description: str, system_type: DeyeSystemType = DeyeSystemType.any):
+  def __new__(
+    cls,
+    command: str,
+    description: str,
+    system_type: DeyeSystemType = DeyeSystemType.any,
+  ) -> "TelebotMenuItem":
     obj = object.__new__(cls)
     obj._value_ = cls._next_value()
     obj._command = command

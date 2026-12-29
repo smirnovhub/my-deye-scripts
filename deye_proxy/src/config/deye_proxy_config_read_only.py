@@ -3,7 +3,7 @@ from common.utils.env_var import EnvVar
 from deye_proxy.src.config.deye_proxy_config_base import DeyeBaseProxyConfig
 
 class DeyeReadOnlyProxyConfig(DeyeBaseProxyConfig):
-  def __init__(self):
+  def __init__(self) -> None:
     super().__init__()
 
     self._logger_serial = EnvVar("LOGGER_SERIAL", "",

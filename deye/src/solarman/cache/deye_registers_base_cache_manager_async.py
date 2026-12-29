@@ -22,7 +22,7 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
     self,
     name: str,
     serial: int,
-  ):
+  ) -> None:
     self._name = re.sub(r"[^a-zA-Z0-9-]+", "-", name).strip("-")
     self._serial = abs(serial)
     self._logger = logging.getLogger()

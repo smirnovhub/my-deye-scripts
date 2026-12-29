@@ -51,7 +51,7 @@ class SolarmanBaseServer:
     serial: int,
     port: int = 8899,
     logger: Optional[logging.Logger] = None,
-  ):
+  ) -> None:
     self._name = name
     self._address = address
     self._serial = serial

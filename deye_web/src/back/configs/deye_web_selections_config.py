@@ -5,7 +5,7 @@ from deye_web.src.deye_web_constants import DeyeWebConstants
 
 @singleton
 class DeyeWebSelectionsConfig:
-  def __init__(self):
+  def __init__(self) -> None:
     registers = DeyeWebConstants.registers
     currents: List[float] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80]
 

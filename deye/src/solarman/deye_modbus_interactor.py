@@ -13,7 +13,7 @@ class DeyeModbusInteractor:
     self,
     logger: DeyeLogger,
     **kwargs,
-  ):
+  ) -> None:
     if type(self) is DeyeModbusInteractor:
       raise TypeError("DeyeModbusInteractor cannot be instantiated directly")
 

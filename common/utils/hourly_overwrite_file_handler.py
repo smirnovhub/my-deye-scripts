@@ -9,7 +9,7 @@ class HourlyOverwriteFileHandler(logging.Handler):
     directory: str,
     log_file_template: str,
     encoding: str = "utf-8",
-  ):
+  ) -> None:
     super().__init__()
     self._rotator = HourlyLogRotator(
       directory = directory,

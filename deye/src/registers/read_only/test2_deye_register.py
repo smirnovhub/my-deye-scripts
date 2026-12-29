@@ -14,7 +14,7 @@ class Test2DeyeRegister(BaseDeyeRegister):
     suffix: str,
     group: DeyeRegisterGroup,
     caching_time: Optional[timedelta] = None,
-  ):
+  ) -> None:
     super().__init__(
       address = address,
       quantity = quantity,

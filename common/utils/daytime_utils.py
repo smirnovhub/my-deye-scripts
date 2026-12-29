@@ -11,7 +11,7 @@ class DayTimeUtils:
   Uses the Sun class (assumed to provide get_sunrise_time() and get_sunset_time())
   and GpsCoordinates for the observer's location.
   """
-  def __init__(self, latitude: float, longitude: float):
+  def __init__(self, latitude: float, longitude: float) -> None:
     self._sun = Sun(latitude, longitude)
 
   @property

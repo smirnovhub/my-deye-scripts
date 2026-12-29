@@ -20,7 +20,7 @@ class DeyeRegistersHolderAsync(DeyeRegistersHolder):
     loggers: List[DeyeLogger],
     register_creator: Optional[Callable[[str], DeyeRegisters]] = None,
     **kwargs,
-  ):
+  ) -> None:
     super().__init__(
       loggers = loggers,
       **kwargs,

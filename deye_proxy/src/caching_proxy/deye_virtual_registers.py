@@ -12,7 +12,7 @@ class BaseDeyeVirtualRegister(ABC):
     self,
     start_address: int,
     quantity: int,
-  ):
+  ) -> None:
     self._start_address = start_address
     self._quantity = quantity
 
@@ -38,7 +38,7 @@ class DeyeSystemTimeVirtualRegister(BaseDeyeVirtualRegister):
     self,
     start_address: int,
     quantity: int,
-  ):
+  ) -> None:
     super().__init__(start_address, quantity)
 
   @property
@@ -62,7 +62,7 @@ class DeyeSerialNumberVirtualRegister(BaseDeyeVirtualRegister):
     start_address: int,
     quantity: int,
     serial_number: str,
-  ):
+  ) -> None:
     super().__init__(start_address, quantity)
 
     sn = serial_number.ljust(quantity * 2, " ")[:quantity * 2]

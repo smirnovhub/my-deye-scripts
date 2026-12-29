@@ -8,7 +8,7 @@ class TimeOfUseDataHolder:
   def __init__(
     self,
     tou_data: TimeOfUseData,
-  ):
+  ) -> None:
     self._tou_data = tou_data
     self._tou_original_data = copy.deepcopy(tou_data)
     self.clipped_power_indices: set[int] = set()

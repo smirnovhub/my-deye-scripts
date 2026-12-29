@@ -9,7 +9,7 @@ class ButtonNode:
     data: str = "",
     key: str = "",
     style = ButtonStyle.default,
-  ):
+  ) -> None:
     self._text = text
     self._data = data
     self._style = style
@@ -51,7 +51,7 @@ class BackButtonNode(ButtonNode):
     data: str = "",
     key: str = "",
     style = ButtonStyle.default,
-  ):
+  ) -> None:
     super().__init__(
       text = "Back",
       data = data,
@@ -65,7 +65,7 @@ class CancelButtonNode(ButtonNode):
     data: str = "",
     key: str = "",
     style = ButtonStyle.default,
-  ):
+  ) -> None:
     super().__init__(
       text = "Cancel",
       data = data,
@@ -81,7 +81,7 @@ class SwitchButtonNode(ButtonNode):
     data: str = "",
     key: str = "",
     style = ButtonStyle.default,
-  ):
+  ) -> None:
     self._enabled = enabled
     super().__init__(
       text = text,
@@ -97,5 +97,5 @@ class SwitchButtonNode(ButtonNode):
 class BreakButtonNode(ButtonNode):
   row_break_str = "!break!"
 
-  def __init__(self):
+  def __init__(self) -> None:
     super().__init__(text = BreakButtonNode.row_break_str)

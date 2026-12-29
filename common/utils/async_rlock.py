@@ -7,7 +7,7 @@ class AsyncRLock:
   Asynchronous reentrant lock for asyncio.
   Allows the same task to acquire the lock multiple times recursively.
   """
-  def __init__(self):
+  def __init__(self) -> None:
     self._lock = asyncio.Lock()
     self._owner: Optional[asyncio.Task] = None
     self._count: int = 0
@@ -34,9 +34,9 @@ class AsyncRLock:
       self._owner = None
       self._lock.release()
 
-  async def __aenter__(self):
+  async def __aenter__(self) -> "AsyncRLock":
     await self.acquire()
     return self
 
-  async def __aexit__(self, exc_type, exc_val, exc_tb):
+  async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
     self.release()

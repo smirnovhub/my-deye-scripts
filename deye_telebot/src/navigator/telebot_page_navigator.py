@@ -59,7 +59,7 @@ class TelebotPageNavigator:
     self,
     bot: AsyncTeleBot,
     auto_update_period: Optional[timedelta] = None,
-  ):
+  ) -> None:
     """
     Initializes the navigator and registers global handlers if not already done.
     """

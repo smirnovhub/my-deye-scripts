@@ -11,7 +11,7 @@ from deye_web.src.front.deye_web_sections_holder import DeyeWebSectionsHolder
 from deye_web.src.front.deye_web_style_manager import DeyeWebStyleManager
 
 class DeyeWebFrontContentBuilder:
-  def __init__(self):
+  def __init__(self) -> None:
     self._sections_holder = DeyeWebSectionsHolder()
     self._style_manager = DeyeWebStyleManager()
 

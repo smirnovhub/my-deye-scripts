@@ -27,7 +27,7 @@ class DeyeFileWithLock:
     mode: str,
     encoding: str = "utf-8",
     timeout: int = 15,
-  ):
+  ) -> None:
     self._sfile: Optional[IO[Any]] = None
     self._path: str = path
     self._mode: str = mode
@@ -40,7 +40,7 @@ class DeyeFileWithLock:
     # Initialize file opening and locking when entering the context
     return self.open_file(self._path, self._mode, self._timeout)
 
-  def __exit__(self, exc_type, exc_val, exc_tb):
+  def __exit__(self, exc_type, exc_val, exc_tb) -> None:
     # Ensure the file is closed and lock is released when exiting the context
     self.close_file()
 

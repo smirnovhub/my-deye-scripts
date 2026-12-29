@@ -11,7 +11,7 @@ from deye_web.src.deye_web_utils import DeyeWebUtils
 from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
 
 class DeyeWebBaseInfoSection(DeyeWebRegistersSection):
-  def __init__(self, section: DeyeWebSection, only_master: bool = False):
+  def __init__(self, section: DeyeWebSection, only_master: bool = False) -> None:
     super().__init__(section, only_master)
     js = EnvUtils.get_deye_web_register_description_replacements_json()
 

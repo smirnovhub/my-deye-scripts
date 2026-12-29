@@ -14,7 +14,7 @@ class SolarmanDemoServer(SolarmanBaseServer):
     address: str,
     serial: int,
     port: int = 8899,
-  ):
+  ) -> None:
     super().__init__(name, address, serial, port)
     self.registers_data: Dict[int, int] = {}
     self.registers = DeyeRegisters()

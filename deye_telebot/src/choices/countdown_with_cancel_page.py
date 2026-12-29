@@ -18,7 +18,7 @@ class CountdownWithCancelPage(TelebotNavigationPage):
     text: Union[str, telebot.types.InputRichMessage],
     seconds: int,
     result_future: asyncio.Future[bool],
-  ):
+  ) -> None:
     super().__init__()
     self._chat_id = chat_id
     self._text = text

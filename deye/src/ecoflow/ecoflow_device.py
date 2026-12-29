@@ -10,7 +10,7 @@ class EcoflowDevice:
     device_type: str,
     max_power: int,
     max_real_power: int,
-  ):
+  ) -> None:
     self._name = name
     self._serial = serial
     self._device_type = device_type

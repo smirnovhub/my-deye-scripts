@@ -21,7 +21,7 @@ class GraphGenerator:
     self,
     config: GraphGeneratorConfig,
     logger: logging.Logger,
-  ):
+  ) -> None:
     self._logger = logger
     self._period = config.PERIOD
     self._format = config.DEYE_GRAPHS_FORMAT

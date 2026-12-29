@@ -19,7 +19,7 @@ class DeyeRegistersCache:
     config: DeyeReadOnlyProxyConfig,
     logger_client_lock: asyncio.Lock,
     logger: logging.Logger,
-  ):
+  ) -> None:
     self._register_type = type
     self._log = logger
     self._config = config

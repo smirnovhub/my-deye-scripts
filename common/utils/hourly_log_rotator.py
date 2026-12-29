@@ -21,7 +21,7 @@ class HourlyLogRotator:
     log_file_template: str,
     header = "",
     encoding: str = "utf-8",
-  ):
+  ) -> None:
     self._directory = directory
     self._log_file_template = log_file_template
     self._header = header

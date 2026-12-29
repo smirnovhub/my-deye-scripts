@@ -13,7 +13,7 @@ class DeyeRegistersHolder(ABC):
     self,
     loggers: List[DeyeLogger],
     **kwargs,
-  ):
+  ) -> None:
     self._registers: Dict[str, DeyeRegisters] = {}
     self._loggers = loggers
     self._log = logging.getLogger()

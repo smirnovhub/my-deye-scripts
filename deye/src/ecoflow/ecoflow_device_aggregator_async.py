@@ -31,7 +31,7 @@ class EcoflowDeviceAggregatorAsync:
     secret_key: str,
     equal_power_threshold_watt: int,
     **kwargs,
-  ):
+  ) -> None:
     self._devices = EcoflowDevices()
     self._interactor = EcoflowPowerStreamInteractorAsync(
       access_key = access_key,

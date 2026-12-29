@@ -20,7 +20,7 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
     logger: DeyeLogger,
     wait_bg_tasks: bool = False,
     **kwargs,
-  ):
+  ) -> None:
     super().__init__(
       logger = logger,
       **kwargs,

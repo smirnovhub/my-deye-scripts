@@ -18,7 +18,7 @@ class LongFloatSplittedDeyeRegister(LongFloatDeyeRegister):
     group: DeyeRegisterGroup,
     avg = DeyeRegisterAverageType.none,
     caching_time: Optional[timedelta] = None,
-  ):
+  ) -> None:
     super().__init__(
       address = address,
       description = description,

@@ -10,7 +10,7 @@ class EnvVar:
     default: str,
     description: str,
     value_getter: Optional[Callable[[], Union[str, int, float]]] = None,
-  ):
+  ) -> None:
     self._name = name
     self._default = default
     self._description = description

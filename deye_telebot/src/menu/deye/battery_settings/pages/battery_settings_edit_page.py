@@ -24,7 +24,7 @@ class BatterySettingsEditPage(TelebotNavigationPage):
     self,
     batt_data: BatterySettingsData,
     title: str,
-  ):
+  ) -> None:
     super().__init__()
     self._loggers = DeyeLoggers()
     self._batt_data = batt_data

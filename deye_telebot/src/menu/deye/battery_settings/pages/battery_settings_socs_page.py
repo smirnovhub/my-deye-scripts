@@ -17,7 +17,7 @@ class BatterySettingsSocsPage(TelebotNavigationPage):
     self,
     page_type: BatterySettingsPageType,
     batt_data: BatterySettingsData,
-  ):
+  ) -> None:
     super().__init__()
     self._page_type = page_type
     self._batt_data = batt_data

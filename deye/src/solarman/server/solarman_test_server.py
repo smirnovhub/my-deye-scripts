@@ -17,7 +17,7 @@ class SolarmanTestServer(SolarmanBaseServer):
     address: str,
     serial: int,
     port: int = 8899,
-  ):
+  ) -> None:
     super().__init__(
       name = name,
       address = address,

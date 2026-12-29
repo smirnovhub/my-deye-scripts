@@ -19,7 +19,7 @@ class TimeOfUseSocsPage(TelebotNavigationPage):
     self,
     tou_data_holder: TimeOfUseDataHolder,
     minimum_soc: int,
-  ):
+  ) -> None:
     super().__init__()
     self._tou_data_holder = tou_data_holder
     self._time_of_use_line_index = -1

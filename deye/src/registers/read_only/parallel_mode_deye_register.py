@@ -24,7 +24,7 @@ class ParallelModeDeyeRegister(BaseDeyeRegister):
     suffix: str,
     group: DeyeRegisterGroup,
     avg = DeyeRegisterAverageType.none,
-  ):
+  ) -> None:
     super().__init__(
       address = address,
       quantity = 1,

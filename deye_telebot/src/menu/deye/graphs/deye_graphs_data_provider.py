@@ -14,7 +14,7 @@ from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from deye_telebot.src.telebot_utils import TelebotUtils
 
 class DeyeGraphsDataProvider:
-  def __init__(self):
+  def __init__(self) -> None:
     self._server_url = EnvUtils.get_remote_graph_server_url()
     self._dates: List[date] = []
     self._inverters: List[DeyeGraphInverterData] = []

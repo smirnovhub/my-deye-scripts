@@ -31,7 +31,7 @@ class DeyeWebSection(Enum):
   def id(self) -> str:
     return self._id
 
-  def __new__(cls, title: str):
+  def __new__(cls, title: str) -> "DeyeWebSection":
     obj = object.__new__(cls)
     obj._title = title
     obj._id = title.replace(" ", "_").lower()

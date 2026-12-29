@@ -10,7 +10,7 @@ class TelebotFakeMessage(Message):
   This class is useful when you want to simulate or modify an incoming message,
   for example to change its text or sender, while preserving all the original fields.
   """
-  def __init__(self, message: Message, text: str, from_user: User):
+  def __init__(self, message: Message, text: str, from_user: User) -> None:
     """
     Initialize a fake message based on an existing one.
 

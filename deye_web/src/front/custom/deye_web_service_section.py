@@ -6,7 +6,7 @@ from deye_web.src.deye_web_utils import DeyeWebUtils
 from deye_web.src.front.deye_web_base_section import DeyeWebBaseSection
 
 class DeyeWebServiceSection(DeyeWebBaseSection):
-  def __init__(self):
+  def __init__(self) -> None:
     super().__init__(DeyeWebSection.service)
 
   def build_tab_content(self) -> str:

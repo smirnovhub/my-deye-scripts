@@ -17,7 +17,7 @@ from deye_telebot.src.users.telebot_users import TelebotUsers
 
 class TelebotLoggingMiddleware(BaseMiddleware):
   """Middleware to log incoming messages and callback queries."""
-  def __init__(self, handler: "TelebotLoggingHandler"):
+  def __init__(self, handler: "TelebotLoggingHandler") -> None:
     super().__init__()
     self.update_types = ["message", "callback_query"]
     self._handler = handler
@@ -46,7 +46,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
   KNOWN_USERS_MESSAGES_PATH = "logs/known_users"
   UNKNOWN_USERS_MESSAGES_PATH = "logs/unknown_users"
 
-  def __init__(self, bot: AsyncTeleBot):
+  def __init__(self, bot: AsyncTeleBot) -> None:
     self._bot = bot
     data_dir = TelebotUtils.get_data_dir()
     self._known_users_messages_path = os.path.join(data_dir, self.KNOWN_USERS_MESSAGES_PATH)

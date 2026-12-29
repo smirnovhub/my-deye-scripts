@@ -36,7 +36,7 @@ class SolarmanReadWriteProxy:
   def __init__(
     self,
     config: DeyeReadWriteProxyConfig,
-  ):
+  ) -> None:
     self._config = config
 
     self._logger = LogUtils.setup_hourly_overwrite_file_logger(

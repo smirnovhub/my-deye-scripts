@@ -15,7 +15,7 @@ class TelebotUser:
     disabled_menu_items: Optional[List[TelebotMenuItem]] = None,
     allowed_writable_registers: Optional[List[DeyeRegister]] = None,
     disabled_writable_registers: Optional[List[DeyeRegister]] = None,
-  ):
+  ) -> None:
     """
     Initialize a TelebotUser instance
 

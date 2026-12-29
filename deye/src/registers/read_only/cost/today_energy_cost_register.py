@@ -15,7 +15,7 @@ class TodayEnergyCostRegister(BaseEnergyCostRegister):
     suffix: str,
     group: DeyeRegisterGroup,
     avg = DeyeRegisterAverageType.none,
-  ):
+  ) -> None:
     super().__init__(
       energy_register = energy_register,
       energy_costs = energy_costs,

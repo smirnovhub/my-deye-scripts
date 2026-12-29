@@ -48,7 +48,7 @@ class DockerContainersHelper:
     re.IGNORECASE,
   )
 
-  def __init__(self, logger: Logger):
+  def __init__(self, logger: Logger) -> None:
     self._logger = logger
 
   async def get_containers(self) -> List[DockerContainerDto]:

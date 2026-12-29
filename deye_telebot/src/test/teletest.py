@@ -44,7 +44,7 @@ class TeleTest:
     self,
     bot: TestableTelebot,
     logger: logging.Logger,
-  ):
+  ) -> None:
     self._bot = bot
     self._log = logger
     self._loggers = DeyeLoggers()

@@ -20,7 +20,7 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
     command: TelebotMenuItem,
     register_creator: Callable[[str], DeyeRegisters],
     title: str = TelebotConstants.default_title,
-  ):
+  ) -> None:
     super().__init__(bot)
     self._name = name
     self._command = command

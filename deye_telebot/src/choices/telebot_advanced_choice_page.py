@@ -24,7 +24,7 @@ class AdvancedChoicePage(TelebotNavigationPage):
     max_lines_per_page: int = 5,
     add_cancel_button: bool = True,
     edit_message_with_user_selection: bool = False,
-  ):
+  ) -> None:
     super().__init__()
     self._text = text
     self._options = options

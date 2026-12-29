@@ -34,14 +34,12 @@ IGNORE_CODES = [
   "UP035", # `typing.Dict` is deprecated, use `dict` instead
   "UP041", # Replace aliased errors with `TimeoutError`
   "UP045", # Use `X | None` for type annotations
+  "PYI034", # methods in classes usually return `self` at runtime
 ]
 
 EXTENDED_CODES = [
   "Q", # Enforce consistent quote style in strings and docstrings
-  "ANN201", # Missing return type annotation for public function
-  "ANN202", # Missing return type annotation for public function
-  "ANN205", # Missing return type annotation for staticmethod
-  "ANN206", # Missing return type annotation for classmethod
+  "ANN2", # Require return type annotations for functions and methods
 ]
 
 def main() -> None:

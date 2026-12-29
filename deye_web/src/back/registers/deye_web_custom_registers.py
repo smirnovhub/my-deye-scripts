@@ -9,7 +9,7 @@ class DeyeWebCustomRegisters(DeyeRegisters):
     self,
     register_names: List[str],
     prefix: str = "",
-  ):
+  ) -> None:
     super().__init__(prefix)
     self._register_names = register_names
 

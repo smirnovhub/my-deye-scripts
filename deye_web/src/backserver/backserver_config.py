@@ -6,7 +6,7 @@ from common.utils.env_var import EnvVar
 from common.utils.env_vars import EnvVars
 
 class BackServerConfig:
-  def __init__(self):
+  def __init__(self) -> None:
     self._server_host = "0.0.0.0"
 
     self._all_vars: List[EnvVar] = [

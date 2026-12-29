@@ -7,7 +7,7 @@ from deye_web.src.deye_web_utils import DeyeWebUtils
 
 @singleton
 class DeyeWebStyleManager:
-  def __init__(self):
+  def __init__(self) -> None:
     self._styles: Dict[str, str] = {}
     self._lock = threading.Lock()
 

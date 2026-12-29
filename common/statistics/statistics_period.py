@@ -25,7 +25,12 @@ class StatisticsPeriod(Enum):
   def get_date_suffix(self, today: date) -> str:
     return today.strftime(self._date_format)
 
-  def __new__(cls, description: str, date_format: str, save_interval: timedelta):
+  def __new__(
+    cls,
+    description: str,
+    date_format: str,
+    save_interval: timedelta,
+  ) -> "StatisticsPeriod":
     obj = object.__new__(cls)
     obj._value_ = cls._next_value()
     obj._date_format = date_format

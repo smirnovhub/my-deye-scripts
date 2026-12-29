@@ -6,7 +6,7 @@ from deye_web.src.deye_web_section import DeyeWebSection
 from deye_web.src.front.selections.deye_web_base_select_section import DeyeWebBaseSelectSection
 
 class DeyeWebTimeOfUseSocSection(DeyeWebBaseSelectSection):
-  def __init__(self, registers: DeyeRegisters):
+  def __init__(self, registers: DeyeRegisters) -> None:
     super().__init__(DeyeWebSection.time_of_use_soc)
     self._registers: List[DeyeRegister] = [
       registers.time_of_use_soc_register,

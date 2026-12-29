@@ -11,7 +11,7 @@ class DeyeWebBatteryPowerFormatter(DeyeWebThresholdFormatter):
     self,
     threshold1: float,
     threshold2: float,
-  ):
+  ) -> None:
     registers = DeyeWebConstants.registers
     super().__init__(
       threshold1 = threshold1,

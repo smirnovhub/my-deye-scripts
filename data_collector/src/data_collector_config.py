@@ -7,7 +7,7 @@ from common.utils.env_var import EnvVar
 from common.utils.env_vars import EnvVars
 
 class DataCollectorConfig:
-  def __init__(self):
+  def __init__(self) -> None:
     self._data_collecting_interval_sec = EnvVar("DATA_COLLECTING_INTERVAL_SEC", "180", "Data collecting interval, sec")
     self._data_retention_days = EnvVar("DATA_RETENTION_DAYS", "30", "Data retention time, days")
     self._connection_lost_notify_after_minutes = EnvVar("CONN_LOST_NOTIFY_AFTER_MINUTES", "15",

@@ -9,7 +9,7 @@ from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSectio
 from deye_web.src.front.selections.deye_web_base_select_section import DeyeWebBaseSelectSection
 
 class DeyeWebSectionsHolderBase(ABC):
-  def __init__(self):
+  def __init__(self) -> None:
     self._settings_menu_position = 4
     self._registers_sections: List[DeyeWebRegistersSection] = []
     self._writable_sections: List[DeyeWebRegistersSection] = []

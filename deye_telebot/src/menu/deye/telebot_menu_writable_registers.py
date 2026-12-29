@@ -25,7 +25,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     bot: AsyncTeleBot,
-  ):
+  ) -> None:
     super().__init__(bot = bot)
 
   @property

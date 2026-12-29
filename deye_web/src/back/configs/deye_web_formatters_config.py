@@ -13,7 +13,7 @@ from deye_web.src.deye_web_constants import DeyeWebConstants
 
 @singleton
 class DeyeWebFormattersConfig:
-  def __init__(self):
+  def __init__(self) -> None:
     self.base_formatter = DeyeWebBaseFormatter()
     registers = DeyeWebConstants.registers
 

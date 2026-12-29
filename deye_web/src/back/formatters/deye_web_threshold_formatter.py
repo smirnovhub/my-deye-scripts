@@ -17,7 +17,7 @@ class DeyeWebThresholdFormatter(DeyeWebBaseFormatter):
     colors: List[DeyeWebColor],
     will_affect_tab_color: bool = True,
     used_registers: Optional[List[str]] = None,
-  ):
+  ) -> None:
     super().__init__(
       will_affect_tab_color = will_affect_tab_color,
       used_registers = used_registers,

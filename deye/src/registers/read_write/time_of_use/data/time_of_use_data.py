@@ -41,6 +41,6 @@ class TimeOfUseData:
   def check_time(self) -> None:
     self.times.check_time()
 
-  def __str__(self):
+  def __str__(self) -> str:
     # Compact JSON in a single line
     return json.dumps(asdict(self), ensure_ascii = False)

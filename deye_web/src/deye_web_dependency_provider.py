@@ -15,7 +15,7 @@ class DeyeWebDependencyProvider:
   Lazy loader for dependencies that may fail to import at runtime.
   Thread-safe and stores import/initialization errors.
   """
-  def __init__(self):
+  def __init__(self) -> None:
     self._lock = threading.Lock()
 
     # Front builder

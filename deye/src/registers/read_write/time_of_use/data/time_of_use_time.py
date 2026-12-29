@@ -14,12 +14,12 @@ class TimeOfUseTime:
   hour: int
   minute: int
 
-  def __eq__(self, other: object):
+  def __eq__(self, other: object) -> bool:
     if not isinstance(other, TimeOfUseTime):
       raise TypeError(f"Cannot compare TimeOfUseTime with {type(other).__name__}")
     return (self.hour, self.minute) == (other.hour, other.minute)
 
-  def __lt__(self, other: object):
+  def __lt__(self, other: object) -> bool:
     if not isinstance(other, TimeOfUseTime):
       raise TypeError(f"Cannot compare TimeOfUseTime with {type(other).__name__}")
     return (self.hour, self.minute) < (other.hour, other.minute)

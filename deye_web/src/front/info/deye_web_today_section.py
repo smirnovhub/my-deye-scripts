@@ -6,7 +6,7 @@ from deye_web.src.deye_web_section import DeyeWebSection
 from deye_web.src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
 
 class DeyeWebTodaySection(DeyeWebBaseInfoSection):
-  def __init__(self, registers: DeyeRegisters):
+  def __init__(self, registers: DeyeRegisters) -> None:
     super().__init__(DeyeWebSection.today)
     self._registers: List[DeyeRegister] = [
       registers.today_pv_production_register,

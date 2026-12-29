@@ -23,7 +23,7 @@ class DebugTimer:
         datefmt = DeyeUtils.time_format_str,
       )
   """
-  def __init__(self, title: str):
+  def __init__(self, title: str) -> None:
     """
     Initialize the timer with a descriptive title.
 
@@ -32,11 +32,11 @@ class DebugTimer:
     """
     self._title = title
 
-  def __enter__(self):
+  def __enter__(self) -> "DebugTimer":
     self._start = time.perf_counter()
     return self
 
-  def __exit__(self, *args):
+  def __exit__(self, *args) -> None:
     elapsed = time.perf_counter() - self._start
     self.print_message(f"Elapsed {self._title}: {elapsed:.3f} sec")
 
@@ -54,7 +54,7 @@ class DebugTimerWithLog(DebugTimer):
       with DebugTimerWithLog("processing"):
           process_items()
   """
-  def __init__(self, title: str):
+  def __init__(self, title: str) -> None:
     """
     Initialize the timer with a title and a logger instance.
 

@@ -4,7 +4,7 @@ from pysolarmanv5 import PySolarmanV5
 from pysolarmanv5.pysolarmanv5 import CONTROL_CODE
 
 class MockDatalogger(PySolarmanV5):
-  def __init__(self, address, serial, **kwargs):
+  def __init__(self, address, serial, **kwargs) -> None:
     super().__init__(address, serial, **kwargs)
 
   def _socket_setup(self, *args, **kwargs) -> None:

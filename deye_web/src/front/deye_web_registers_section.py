@@ -6,7 +6,7 @@ from deye_web.src.deye_web_section import DeyeWebSection
 from deye_web.src.front.deye_web_base_section import DeyeWebBaseSection
 
 class DeyeWebRegistersSection(DeyeWebBaseSection):
-  def __init__(self, section: DeyeWebSection, only_master: bool = False):
+  def __init__(self, section: DeyeWebSection, only_master: bool = False) -> None:
     super().__init__(section)
     self.loggers = DeyeLoggers()
     self.only_master: bool = only_master

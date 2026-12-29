@@ -12,7 +12,7 @@ class DeyeWebGridPowerFormatter(DeyeWebThresholdFormatter):
     self,
     threshold1: float,
     threshold2: float,
-  ):
+  ) -> None:
     super().__init__(
       threshold1,
       threshold2,

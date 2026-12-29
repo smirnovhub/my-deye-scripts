@@ -7,7 +7,7 @@ from common.utils.env_var import EnvVar
 from common.utils.env_vars import EnvVars
 
 class GraphGeneratorConfig:
-  def __init__(self):
+  def __init__(self) -> None:
     self._graphs_generate_period_minutes = EnvVar("PERIOD", "10", "Graphs generate period, minutes")
     self._graphs_generate_delay_sec = EnvVar("DELAY", "30", "Graphs generate delay, sec")
 

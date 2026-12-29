@@ -23,7 +23,7 @@ class BaseDeyeRegister(DeyeRegister):
     group: DeyeRegisterGroup,
     avg = DeyeRegisterAverageType.none,
     caching_time: Optional[timedelta] = None,
-  ):
+  ) -> None:
     self._address = address
     self._quantity = quantity
     self._scale: int = 1

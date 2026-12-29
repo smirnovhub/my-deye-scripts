@@ -9,7 +9,7 @@ from deye_web.src.deye_web_section import DeyeWebSection
 from deye_web.src.deye_web_utils import DeyeWebUtils
 
 class DeyeWebInstallIosProfileCommandProcessor(DeyeWebBaseCommandProcessor):
-  def __init__(self):
+  def __init__(self) -> None:
     super().__init__([DeyeWebRemoteCommand.install_ios_profile])
 
   async def get_command_result(

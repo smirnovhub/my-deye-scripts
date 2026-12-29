@@ -8,7 +8,7 @@ from deye.src.ecoflow.ecoflow_device import EcoflowDevice
 
 @singleton
 class EcoflowDevices:
-  def __init__(self):
+  def __init__(self) -> None:
     devices: List[EcoflowDevice] = []
 
     # Iterate to find all configured devices

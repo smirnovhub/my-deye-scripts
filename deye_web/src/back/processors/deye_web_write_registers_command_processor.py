@@ -9,7 +9,7 @@ from deye_web.src.deye_web_constants import DeyeWebConstants
 from deye_web.src.deye_web_utils import DeyeWebUtils
 
 class DeyeWebWriteRegistersCommandProcessor(DeyeWebBaseCommandProcessor):
-  def __init__(self):
+  def __init__(self) -> None:
     super().__init__([DeyeWebRemoteCommand.write_register])
 
   async def get_command_result(

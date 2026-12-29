@@ -11,7 +11,7 @@ class CellAlign(Enum):
   def value(self) -> str:
     return self._align_value
 
-  def __new__(cls, value: str):
+  def __new__(cls, value: str) -> "CellAlign":
     obj = object.__new__(cls)
     obj._align_value = value
     obj._value_ = value

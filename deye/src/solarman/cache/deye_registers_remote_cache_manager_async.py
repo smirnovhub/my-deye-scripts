@@ -16,7 +16,7 @@ class DeyeRegistersRemoteCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
     name: str,
     serial: int,
     remote_cache_server: str,
-  ):
+  ) -> None:
     super().__init__(
       name = name,
       serial = serial,

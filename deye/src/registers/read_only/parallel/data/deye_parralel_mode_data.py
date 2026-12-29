@@ -20,7 +20,7 @@ class DeyeParallelModeData:
         return o.name
       return super().default(o)
 
-  def __str__(self):
+  def __str__(self) -> str:
     # Compact JSON in a single line
     return json.dumps(
       asdict(self),

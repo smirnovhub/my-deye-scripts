@@ -21,7 +21,7 @@ class TimeOfUseMinutesPage(TelebotNavigationPage):
     tou_data_holder: TimeOfUseDataHolder,
     page_type: TimeOfUsePageType,
     prev_page_type: TimeOfUsePageType,
-  ):
+  ) -> None:
     super().__init__()
     self._title = title
     self._tou_data_holder = tou_data_holder

@@ -41,7 +41,7 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
   def __init__(
     self,
     config: DeyeReadOnlyProxyConfig,
-  ):
+  ) -> None:
     self._logger = LogUtils.setup_hourly_overwrite_file_logger(
       name = "deye-proxy-read-only",
       log_dir = f"data/{config.LOG_NAME}",

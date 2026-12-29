@@ -22,7 +22,7 @@ class UserChoicePage(TelebotNavigationPage):
     max_per_row: int = 5,
     accept_wrong_choice_from_user_input: bool = False,
     wrong_choice_text: str = "No such option",
-  ):
+  ) -> None:
     super().__init__()
     self._text = text
     self._options = options
