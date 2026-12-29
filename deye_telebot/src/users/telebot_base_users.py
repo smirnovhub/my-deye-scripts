@@ -8,10 +8,10 @@ from deye.src.registers.deye_registers import DeyeRegisters
 from deye_telebot.src.users.telebot_user import TelebotUser
 
 class TelebotBaseUsers:
-  _instance: Optional["TelebotBaseUsers"] = None
+  _instance = None
   _registers = DeyeRegisters()
 
-  def __new__(cls, *args, **kwargs) -> "TelebotBaseUsers":
+  def __new__(cls, *args, **kwargs): # noqa: ANN204
     if cls._instance is None:
       if EnvUtils.is_tests_on():
         from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
