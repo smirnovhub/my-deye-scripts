@@ -48,7 +48,7 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
       log_file_template = "deye-proxy-ro-{0}.log",
     )
 
-    if not config.LOG_LEVEL in logging._nameToLevel:
+    if config.LOG_LEVEL not in logging._nameToLevel:
       raise RuntimeError(f"Wrong log level: '{config.LOG_LEVEL}'")
 
     log_level = logging._nameToLevel[config.LOG_LEVEL]

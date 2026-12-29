@@ -58,7 +58,7 @@ class SolarmanReadWriteProxy:
     # Stop flag: A thread-safe way to manage the program's lifecycle
     self._shutdown_event = threading.Event()
 
-    if not config.LOG_LEVEL in logging._nameToLevel:
+    if config.LOG_LEVEL not in logging._nameToLevel:
       raise RuntimeError(f"Wrong log level: '{config.LOG_LEVEL}'")
 
     log_level = logging._nameToLevel[config.LOG_LEVEL]
