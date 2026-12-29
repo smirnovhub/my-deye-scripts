@@ -36,7 +36,7 @@ class HttpSessionSingletonAsync:
     return cls._session
 
   @classmethod
-  async def close_session(cls):
+  async def close_session(cls) -> None:
     async with cls._lock:
       if cls._session and not cls._session.closed:
         logging.getLogger().info("Closing shared aiohttp session...")

@@ -38,7 +38,7 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
   def description(self) -> str:
     return "writable registers test 2"
 
-  async def run_tests(self, servers: List[SolarmanTestServer]):
+  async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
     user = TelebotTestUsers().test_user1
 
     registers = DeyeRegisters()
@@ -107,7 +107,7 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
 
     self._log.info("Seems all writable registers processed correctly")
 
-  def _check_results(self, server: SolarmanTestServer, registers: List[DeyeRegister]):
+  def _check_results(self, server: SolarmanTestServer, registers: List[DeyeRegister]) -> None:
     for register in registers:
       if not server.is_registers_written(
           register.address,

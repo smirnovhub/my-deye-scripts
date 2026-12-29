@@ -57,7 +57,7 @@ class UserChoicePage(TelebotNavigationPage):
       if (i + 1) % self._max_per_row == 0 or (i + 1) == len(self._options):
         self.register_button(BreakButtonNode())
 
-  async def _handle_selection(self, navigator: TelebotPageNavigator, button: ButtonNode):
+  async def _handle_selection(self, navigator: TelebotPageNavigator, button: ButtonNode) -> None:
     if not self._result_future.done():
       self._result_future.set_result(button)
     await navigator.stop()

@@ -7,5 +7,5 @@ class DeyeSystemWorkMode(DeyeBaseEnum):
   zero_export_to_ct = 2
 
   @property
-  def pretty(self):
+  def pretty(self) -> str:
     return super().pretty.replace("Ct", "CT")

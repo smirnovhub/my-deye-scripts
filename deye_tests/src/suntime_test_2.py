@@ -13,7 +13,7 @@ setup_modules()
 
 from suntime import Sun, SunTimeException
 
-def verify_suntime_calculations(file_path: str):
+def verify_suntime_calculations(file_path: str) -> None:
   test_file = current_path / file_path
 
   print("Suntime calculation tests: verifies sunrise/sunset "

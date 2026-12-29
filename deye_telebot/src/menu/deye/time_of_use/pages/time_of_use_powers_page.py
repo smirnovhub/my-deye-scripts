@@ -10,6 +10,7 @@ from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
 from deye_telebot.src.navigator.buttons.telebot_buttons import BackButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.navigator.telebot_navigation_page import ButtonHandler
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
@@ -130,7 +131,7 @@ class TimeOfUsePowersPage(TelebotNavigationPage):
 
     await navigator.navigate(TimeOfUsePageType.edit)
 
-  def _create_power_handler(self, power: int):
+  def _create_power_handler(self, power: int) -> ButtonHandler:
     async def handler(navigator: TelebotPageNavigator) -> None:
       await self._set_power_and_go_back(navigator, power)
 

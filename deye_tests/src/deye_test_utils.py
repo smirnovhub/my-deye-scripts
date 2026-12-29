@@ -14,6 +14,7 @@ import multiprocessing
 import unittest
 
 from pathlib import Path
+from collections.abc import Generator
 from typing import AsyncGenerator, AsyncIterator, List, Tuple, Any
 from contextlib import asynccontextmanager, contextmanager, redirect_stdout
 
@@ -85,7 +86,7 @@ class DeyeTestUtils:
 
   @staticmethod
   @contextmanager
-  def storage_server(log: logging.Logger):
+  def storage_server(log: logging.Logger) -> Generator[None, None, None]:
     # Start the server process
     DeyeTestUtils.log_github_group_start("Initialize")
     try:

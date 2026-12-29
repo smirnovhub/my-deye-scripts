@@ -49,7 +49,7 @@ class TeleTest:
     self._log = logger
     self._loggers = DeyeLoggers()
 
-  async def run_tests(self):
+  async def run_tests(self) -> None:
     if not self._loggers.is_test_loggers:
       raise ValueError("Your loggers are not test loggers")
 
@@ -114,7 +114,7 @@ class TeleTest:
         except FileNotFoundError:
           continue
 
-  def _clear_data(self, servers: List[SolarmanTestServer], log: logging.Logger):
+  def _clear_data(self, servers: List[SolarmanTestServer], log: logging.Logger) -> None:
     self._bot.clear_messages()
     for server in servers:
       server.clear_registers()

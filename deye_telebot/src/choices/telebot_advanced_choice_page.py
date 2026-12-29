@@ -120,14 +120,14 @@ class AdvancedChoicePage(TelebotNavigationPage):
     self._current_page_index = (self._current_page_index - 1) % self._total_pages
     await navigator.update()
 
-  async def _handle_selection(self, navigator: TelebotPageNavigator, button: ButtonNode):
+  async def _handle_selection(self, navigator: TelebotPageNavigator, button: ButtonNode) -> None:
     if not self._result_future.done():
       self._result_future.set_result(button)
 
     final_text = f"{self._text} {button.text}" if self._edit_message_with_user_selection else self._text
     await navigator.stop(final_text)
 
-  async def _handle_cancel(self, navigator: TelebotPageNavigator):
+  async def _handle_cancel(self, navigator: TelebotPageNavigator) -> None:
     await navigator.stop(f"{self._text} cancel")
 
   async def on_stop(self) -> None:

@@ -2,7 +2,7 @@ import asyncio
 import logging
 import telebot
 
-from typing import Any, Callable, List, Optional, Set
+from typing import Any, Callable, List, Optional, Set, NoReturn
 
 from common.exceptions.deye_exceptions import DeyeKnownException
 from deye.src.loggers.deye_loggers import DeyeLoggers
@@ -28,7 +28,7 @@ class TelebotBaseTestModule:
   def description(self) -> str:
     raise NotImplementedError(f"{self.__class__.__name__}: description() is not implemented")
 
-  async def run_tests(self, servers: List[SolarmanTestServer]):
+  async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
     raise NotImplementedError(f"{self.__class__.__name__}: run_tests() is not implemented")
 
   def get_master_server(self, servers: List[SolarmanTestServer]) -> SolarmanTestServer:
@@ -66,7 +66,7 @@ class TelebotBaseTestModule:
 
     return sorted(commands)
 
-  async def send_text(self, user: TelebotUser, text: str):
+  async def send_text(self, user: TelebotUser, text: str) -> None:
     message = TelebotFakeTestMessage.make(
       text = text,
       user_id = user.id,
@@ -76,7 +76,7 @@ class TelebotBaseTestModule:
     # Run message processing in the background without blocking
     asyncio.create_task(self._bot.process_new_messages([message]))
 
-  async def send_button_click(self, user: TelebotUser, data: str):
+  async def send_button_click(self, user: TelebotUser, data: str) -> None:
     message = TelebotFakeTestMessage.make(
       text = data,
       user_id = user.id,
@@ -98,8 +98,8 @@ class TelebotBaseTestModule:
     # Run message processing in the background without blocking
     asyncio.create_task(self._bot.process_new_callback_query([query]))
 
-  async def wait_for_text(self, text: str):
-    def check_message():
+  async def wait_for_text(self, text: str) -> None:
+    def check_message() -> None:
       if not self._bot.is_messages_contains(text):
         raise DeyeKnownException(f"Waiting for message '{text}'...")
 
@@ -108,8 +108,8 @@ class TelebotBaseTestModule:
     self._log.info(f"Received message '{text}'")
     self._bot.clear_messages()
 
-  async def wait_for_text_regex(self, text: str):
-    def check_message():
+  async def wait_for_text_regex(self, text: str) -> None:
+    def check_message() -> None:
       if not self._bot.is_messages_contains_regex(text):
         raise DeyeKnownException(f"Waiting for message '{text}'...")
 
@@ -146,8 +146,8 @@ class TelebotBaseTestModule:
 
     return result
 
-  async def wait_for_server_changes(self, server: SolarmanTestServer, register: DeyeRegister):
-    def check_server():
+  async def wait_for_server_changes(self, server: SolarmanTestServer, register: DeyeRegister) -> None:
+    def check_server() -> None:
       if not server.is_registers_written(register.address, register.quantity):
         raise DeyeKnownException(f"Waiting for register '{register.name}' change on server side...")
 
@@ -205,6 +205,6 @@ class TelebotBaseTestModule:
     if last_exception is not None:
       raise last_exception
 
-  def error(self, message: str):
+  def error(self, message: str) -> NoReturn:
     self._log.error(message)
     raise DeyeKnownException(message)

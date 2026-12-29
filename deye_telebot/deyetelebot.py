@@ -27,7 +27,7 @@ from common.utils.telegram_send_message_async import TelegramAsync
 from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.test.testable_telebot import TestableTelebot
 
-async def main():
+async def main() -> None:
   dir_name = TelebotUtils.get_data_dir()
   log_dir_name = os.path.join(dir_name, "logs")
 
@@ -36,7 +36,7 @@ async def main():
     log_file_template = "telebot-{0}.log",
   )
 
-  async def graceful_shutdown():
+  async def graceful_shutdown() -> None:
     # Log signal receipt
     logger.info("Telebot is going down...")
 
@@ -73,7 +73,7 @@ async def main():
     for sig in (signal.SIGINT, signal.SIGTERM):
       loop.add_signal_handler(sig, handle_exit)
   except Exception:
-    pass
+    logger.exception("An error on add_signal_handler()")
 
   logger.info("Telebot is starting...")
 

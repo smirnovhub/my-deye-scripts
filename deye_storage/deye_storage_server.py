@@ -6,12 +6,12 @@ import logging
 import uvicorn
 
 from pathlib import Path
-from typing import Dict, Any, Optional
 from datetime import timedelta
-
+from typing import Dict, Any, Optional
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from fastapi.responses import JSONResponse
-from fastapi import FastAPI, Request, status
+from fastapi import FastAPI, Request, Response, status
 from fastapi.middleware.gzip import GZipMiddleware
 
 current_path = Path(__file__).resolve().parent
@@ -80,7 +80,7 @@ async def delayed_sigterm(delay: timedelta) -> None:
 
 # Define the lifespan context manager
 @asynccontextmanager
-async def lifespan_handler(app: FastAPI):
+async def lifespan_handler(app: FastAPI) -> AsyncGenerator[None, None]:
   """
   Manage the lifespan of the FastAPI application.
 
@@ -166,7 +166,7 @@ app = FastAPI(
 app.add_middleware(GZipMiddleware, minimum_size = 1024)
 
 @app.exception_handler(Exception)
-async def global_exception_handler(request: Request, exc: Exception):
+async def global_exception_handler(request: Request, exc: Exception) -> Response:
   # Log the path and stack trace once for the entire application
   original_exc = CommonUtils.get_original_error(exc)
   # Extract clean message
@@ -186,7 +186,7 @@ async def global_exception_handler(request: Request, exc: Exception):
   )
 
 @app.get("/ping", tags = ["Server Health Operations"])
-def ping():
+def ping() -> Dict[str, Any]:
   """
   Health check endpoint that verifies the service is running
   """
@@ -197,14 +197,14 @@ def ping():
 # ===================================
 
 @app.get("/cache/{key}", tags = ["Cache Read Operations"])
-async def get_cache_by_key(key: str):
+async def get_cache_by_key(key: str) -> Dict[str, Any]:
   """
   Returns cached data for the specified key
   """
   return cache_manager.get(key)
 
 @app.post("/cache/{key}", tags = ["Cache Update Operations"])
-async def update_cache_by_key(key: str, json_data: Dict[str, Any], request: Request):
+async def update_cache_by_key(key: str, json_data: Dict[str, Any], request: Request) -> Dict[str, Any]:
   """
   Updates the storage data for the specified key using a recursive deep merge.
   Works with any nested JSON structure
@@ -219,21 +219,21 @@ async def update_cache_by_key(key: str, json_data: Dict[str, Any], request: Requ
   )
 
 @app.delete("/cache/{key}", tags = ["Cache Remove Operations"])
-async def remove_cache_by_key(key: str):
+async def remove_cache_by_key(key: str) -> Dict[str, Any]:
   """
   Remove the cache data for the specific key
   """
   return cache_manager.remove(key = key)
 
 @app.delete("/cache", tags = ["Cache Remove Operations"])
-async def remove_all_cache():
+async def remove_all_cache() -> Dict[str, Any]:
   """
   Remove all cached data for all keys
   """
   return cache_manager.clear()
 
 @app.options("/cache", tags = ["Cache Statistics Operations"])
-async def get_cache_stat():
+async def get_cache_stat() -> Dict[str, Any]:
   return cache_manager.get_stat()
 
 # =====================================
@@ -241,14 +241,14 @@ async def get_cache_stat():
 # =====================================
 
 @app.get("/storage/{key}", tags = ["Storage Read Operations"])
-async def get_storage_by_key(key: str):
+async def get_storage_by_key(key: str) -> Dict[str, Any]:
   """
   Returns stored data for the specified key
   """
   return storage_manager.get(key)
 
 @app.post("/storage/{key}", tags = ["Storage Update Operations"])
-async def update_storage_by_key(key: str, json_data: Dict[str, Any], request: Request):
+async def update_storage_by_key(key: str, json_data: Dict[str, Any], request: Request) -> Dict[str, Any]:
   """
   Updates the storage data for the specified key using a recursive deep merge.
   Works with any nested JSON structure
@@ -263,14 +263,14 @@ async def update_storage_by_key(key: str, json_data: Dict[str, Any], request: Re
   )
 
 @app.delete("/storage/{key}", tags = ["Storage Remove Operations"])
-async def remove_storage_by_key(key: str):
+async def remove_storage_by_key(key: str) -> Dict[str, Any]:
   """
   Remove the storage data for the specific key
   """
   return storage_manager.remove(key = key)
 
 @app.options("/storage", tags = ["Storage Statistics Operations"])
-async def get_storage_stat():
+async def get_storage_stat() -> Dict[str, Any]:
   return storage_manager.get_stat()
 
 # =====================================
@@ -278,21 +278,21 @@ async def get_storage_stat():
 # =====================================
 
 @app.get("/average/{key}", tags = ["Average Operations"])
-async def get_average(key: str):
+async def get_average(key: str) -> Dict[str, Any]:
   """
   Get the current calculated average and both totals for the specified key.
   """
   return average_manager.get_average(key)
 
 @app.delete("/average/{key}", tags = ["Average Operations"])
-async def remove_average(key: str):
+async def remove_average(key: str) -> Dict[str, Any]:
   """
   Remove the calculated average for the specified key.
   """
   return average_manager.remove(key = key)
 
 @app.post("/average/{key}/{count1}/{count2}", tags = ["Average Operations"])
-async def update_average(key: str, count1: float, count2: float, request: Request):
+async def update_average(key: str, count1: float, count2: float, request: Request) -> Dict[str, Any]:
   """
   Update totals using path parameters: /average/my_key/10.5/20
   Returns the calculated weighted average: count1 / (count1 + count2)

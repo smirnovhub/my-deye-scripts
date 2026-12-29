@@ -103,7 +103,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
     register: DeyeRegister,
     chat_id: int,
     result: bool,
-  ):
+  ) -> None:
     if not result:
       await self.bot.send_message(chat_id, "Time sync cancelled")
       return

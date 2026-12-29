@@ -68,20 +68,20 @@ class DataCollectorConfig:
   def _get_max_var_length(self) -> int:
     return max((len(var.name) for var in self._all_vars), default = 0)
 
-  def print_usage(self, logger: logging.Logger):
+  def print_usage(self, logger: logging.Logger) -> None:
     logger.info("Available environment variables:")
     len = self._get_max_var_length()
     for var in self._all_vars:
       default_str = f" (default: {var.default})" if var.default else ""
       logger.info(f"  {var.name:<{len}} - {var.description}{default_str}")
 
-  def print_config(self, logger: logging.Logger):
+  def print_config(self, logger: logging.Logger) -> None:
     len = self._get_max_var_length()
     for var in self._all_vars:
       val = "********" if "pass" in var.name.lower() else var.value
       logger.info(f"{var.name:<{len}} : {val}")
 
-  def validate_or_exit(self, logger: logging.Logger):
+  def validate_or_exit(self, logger: logging.Logger) -> None:
     for var in self._all_vars:
       if not var.value:
         self.print_usage(logger)

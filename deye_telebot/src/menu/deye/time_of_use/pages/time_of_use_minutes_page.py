@@ -10,6 +10,7 @@ from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
 from deye_telebot.src.navigator.buttons.telebot_buttons import BackButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.navigator.telebot_navigation_page import ButtonHandler
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
@@ -96,7 +97,7 @@ class TimeOfUseMinutesPage(TelebotNavigationPage):
       time_of_use_line_index = self._time_of_use_line_index,
     )
 
-  def _create_minute_handler(self, minute: int):
+  def _create_minute_handler(self, minute: int) -> ButtonHandler:
     async def handler(navigator: TelebotPageNavigator) -> None:
       await self._set_minute_and_go_back(navigator, minute)
 

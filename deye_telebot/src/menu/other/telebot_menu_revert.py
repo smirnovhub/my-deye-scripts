@@ -96,7 +96,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
       edit_message_with_user_selection = True,
     )
 
-  async def _do_revert(self, chat_id: int, commit_hash: str):
+  async def _do_revert(self, chat_id: int, commit_hash: str) -> None:
     try:
       await self._git_helper.stash_clear()
 

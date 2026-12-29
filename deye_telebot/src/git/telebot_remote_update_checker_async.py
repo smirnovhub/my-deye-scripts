@@ -25,7 +25,7 @@ class TelebotRemoteUpdateCheckerAsync:
     self._git_helper = GitHelperAsync()
     self._logger = logging.getLogger()
 
-  async def is_on_branch(self):
+  async def is_on_branch(self) -> bool:
     if EnvUtils.is_tests_on():
       return True
 
@@ -96,7 +96,7 @@ class TelebotRemoteUpdateCheckerAsync:
     """
     return TelebotRemoteUpdateCheckerAsync._last_remote_update_ask_time
 
-  async def _save_last_remote_update_ask_time(self, time: float):
+  async def _save_last_remote_update_ask_time(self, time: float) -> None:
     """
     Save the timestamp of the last remote update check.
 

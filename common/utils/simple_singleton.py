@@ -1,12 +1,12 @@
 import threading
 
-from typing import Dict, Type
+from typing import Any, Dict, Type
 
-def singleton(cls):
+def singleton(cls): # noqa: ANN201
   lock = threading.Lock()
   instances: Dict[Type, object] = {}
 
-  def get_instance(*args, **kwargs):
+  def get_instance(*args, **kwargs) -> Any:
     if cls not in instances:
       # Only one thread can enter this block at a time
       with lock:

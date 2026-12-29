@@ -30,7 +30,7 @@ graph_generator = GraphGenerator(
   logger = logger,
 )
 
-async def run_ticker(ticker: AsyncTicker):
+async def run_ticker(ticker: AsyncTicker) -> None:
   """Wrapper to run the AsyncTicker and handle CancelledError"""
   try:
     async for _ in ticker:
@@ -46,7 +46,7 @@ async def run_ticker(ticker: AsyncTicker):
   finally:
     logger.info("Ticker task finished")
 
-async def main():
+async def main() -> None:
   ticker = AsyncTicker(
     period = timedelta(minutes = config.PERIOD),
     run_delay = timedelta(seconds = config.DELAY),
@@ -58,7 +58,7 @@ async def main():
   # Stop event flag
   stop_event = asyncio.Event()
 
-  def _signal_handler(sig_num, frame):
+  def _signal_handler(sig_num, frame) -> None:
     logger.info(f"Signal {sig_num} received, shutting down...")
     stop_event.set()
     ticker.stop()

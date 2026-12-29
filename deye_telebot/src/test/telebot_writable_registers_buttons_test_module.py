@@ -42,14 +42,14 @@ class TelebotWritableRegistersButtonsTestModule(TelebotBaseTestModule):
   def description(self) -> str:
     return "writable registers buttons test"
 
-  async def run_tests(self, servers: List[SolarmanTestServer]):
+  async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
     if not self._loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
     user = TelebotTestUsers().test_user1
     registers = DeyeRegisters()
 
-    def throw(reg: DeyeRegister, cmd: str, text: str):
+    def throw(reg: DeyeRegister, cmd: str, text: str) -> None:
       self.error(f"Wrong command button '{cmd}' for register '{reg.name}'. {text}")
 
     for register in registers.all_registers:

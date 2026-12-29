@@ -59,7 +59,7 @@ async def read_and_check(
   expected_value: int,
   should_read_server: bool,
   delay_before: float = 0.0,
-):
+) -> None:
   """
   Perform a read of the register with cache control and verify results.
 
@@ -99,7 +99,7 @@ async def main_test_read_logic(
   server: SolarmanTestServer,
   logger: DeyeLogger,
   log: logging.Logger,
-):
+) -> None:
   # ---- MAIN TEST READ LOGIC ----
   randoms: List[DeyeRegisterRandomValue] = []
 
@@ -187,7 +187,7 @@ async def main_test_write_logic(
   server: SolarmanTestServer,
   logger: DeyeLogger,
   log: logging.Logger,
-):
+) -> None:
   # ---- MAIN TEST WRITE LOGIC ----
   randoms: List[DeyeRegisterRandomValue] = []
 

@@ -129,7 +129,7 @@ def main() -> None:
 
   rotator = HourlyLogRotator(directory, template)
 
-  def shutdown(signum, frame):
+  def shutdown(signum, frame) -> None:
     rotator.close()
     sys.exit(0)
 

@@ -41,7 +41,7 @@ except Exception:
 last_success = datetime.now()
 last_notification = datetime.now()
 
-async def run_ticker(ticker: AsyncTicker):
+async def run_ticker(ticker: AsyncTicker) -> None:
   """Wrapper to run the AsyncTicker and handle CancelledError"""
   global last_success, last_notification
 
@@ -75,7 +75,7 @@ async def run_ticker(ticker: AsyncTicker):
   finally:
     logger.info("Ticker task finished")
 
-async def main():
+async def main() -> None:
   ticker = AsyncTicker(
     period = timedelta(seconds = config.DATA_COLLECTING_INTERVAL_SEC),
     align_with_period = True,
@@ -88,7 +88,7 @@ async def main():
   # Stop event flag
   stop_event = asyncio.Event()
 
-  def _signal_handler(sig_num, frame):
+  def _signal_handler(sig_num, frame) -> None:
     logger.info(f"Signal {sig_num} received, shutting down...")
     stop_event.set()
     ticker.stop()

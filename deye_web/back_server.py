@@ -5,8 +5,9 @@ import logging
 import traceback
 import uvicorn
 
-from typing import Dict, Any
 from pathlib import Path
+from typing import Dict, Any
+from collections.abc import AsyncGenerator
 
 from fastapi import FastAPI, status
 from fastapi.responses import HTMLResponse
@@ -38,7 +39,7 @@ logger = LogUtils.setup_hourly_overwrite_file_logger(
 
 # Define the lifespan context manager
 @asynccontextmanager
-async def lifespan_handler(app: FastAPI):
+async def lifespan_handler(app: FastAPI) -> AsyncGenerator[None, None]:
   """
   Manage the lifespan of the FastAPI application.
 

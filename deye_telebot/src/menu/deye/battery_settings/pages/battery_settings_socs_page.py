@@ -8,6 +8,7 @@ from deye_telebot.src.menu.deye.battery_settings.pages.battery_settings_page_typ
 from deye_telebot.src.navigator.buttons.telebot_buttons import BackButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.navigator.telebot_navigation_page import ButtonHandler
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
@@ -72,7 +73,7 @@ class BatterySettingsSocsPage(TelebotNavigationPage):
   async def _handle_back(self, navigator: TelebotPageNavigator) -> None:
     await navigator.navigate(BatterySettingsPageType.edit)
 
-  def _create_soc_handler(self, soc: int):
+  def _create_soc_handler(self, soc: int) -> ButtonHandler:
     async def handler(navigator: TelebotPageNavigator) -> None:
       await self._set_soc_and_go_back(navigator, soc)
 

@@ -40,7 +40,7 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
   def description(self) -> str:
     return "writable registers test 3"
 
-  async def run_tests(self, servers: List[SolarmanTestServer]):
+  async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
     user = TelebotTestUsers().test_user1
 
     registers = DeyeRegisters()

@@ -45,7 +45,7 @@ class DeyeRegisterProcessor:
     else:
       return type(register.value)
 
-  def add_command_line_parameters(self, parser: argparse.ArgumentParser):
+  def add_command_line_parameters(self, parser: argparse.ArgumentParser) -> None:
     try:
       for register in self.registers.read_only_registers:
         parser.add_argument(
@@ -89,7 +89,7 @@ class DeyeRegisterProcessor:
     except Exception as e:
       raise DeyeUtils.get_reraised_exception(e, "Error while checking parameters") from e
 
-  async def process_parameters(self, args: argparse.Namespace):
+  async def process_parameters(self, args: argparse.Namespace) -> None:
     if len(self.interactors) < 2 or not args.only_accumulated:
       for interactor in self.interactors:
         for register in self.get_registers_to_process(args):
@@ -158,7 +158,7 @@ class DeyeRegisterProcessor:
       except Exception as e:
         raise DeyeUtils.get_reraised_exception(e, f"Error while writing register {register.name}") from e
 
-  def enqueue_registers(self, args: argparse.Namespace, loggers: List[DeyeLogger]):
+  def enqueue_registers(self, args: argparse.Namespace, loggers: List[DeyeLogger]) -> None:
     for logger in loggers:
       try:
         interactor = DeyeModbusInteractorAsync(
@@ -207,7 +207,7 @@ class DeyeRegisterProcessor:
 
     return result
 
-  async def process_registers(self):
+  async def process_registers(self) -> None:
     tasks: List[asyncio.Task[None]] = []
 
     try:
@@ -299,7 +299,7 @@ class DeyeRegisterProcessor:
       raise DeyeValueException(f"{type(self).__name__}: parallel mode is enabled, "
                                f"but master inverter is in mode '{register.value.mode.name}'")
 
-  def disconnect(self):
+  def disconnect(self) -> None:
     for interactor in self.interactors:
       try:
         interactor.disconnect()

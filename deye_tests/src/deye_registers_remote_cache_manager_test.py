@@ -43,7 +43,7 @@ logging.basicConfig(
 log = logging.getLogger()
 
 class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
-  async def asyncSetUp(self):
+  async def asyncSetUp(self) -> None:
     # The base endpoint for the cache server
     self.cache_manager = DeyeRegistersRemoteCacheManagerAsync(
       test_inverter_name,
@@ -69,17 +69,17 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
 
     self.reg_100_json = {self.reg_100.address: self.reg_100}
 
-  async def asyncTearDown(self):
+  async def asyncTearDown(self) -> None:
     await HttpSessionSingletonAsync.close_session()
 
-  async def test_endpoint_construction(self):
+  async def test_endpoint_construction(self) -> None:
     """
     LOGIC: Verify that the manager correctly appends the inverter name to the URL.
     """
     expected_url = f"{CACHE_URL}/{test_inverter_name}-{test_inverter_serial}"
     self.assertEqual(self.cache_manager._inverter_cache_endpoint, expected_url)
 
-  async def test_remote_save_and_retrieve_integrity(self):
+  async def test_remote_save_and_retrieve_integrity(self) -> None:
     """
     LOGIC: Ensure data sent via POST is retrievable via GET and maintains integrity.
     """
@@ -97,7 +97,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     self.assertEqual(results[self.reg_100.address].values, self.reg_100.values)
     self.assertEqual(results[self.reg_100.address].address, self.reg_100.address)
 
-  async def test_remote_404_as_empty_cache(self):
+  async def test_remote_404_as_empty_cache(self) -> None:
     """
     EDGE CASE: Verify that HTTP 404 from server is handled as "no data"
     rather than a crash, returning an empty dictionary.
@@ -113,7 +113,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
 
     self.assertEqual(results, {})
 
-  async def test_remote_ttl_enforcement_mixed_data(self):
+  async def test_remote_ttl_enforcement_mixed_data(self) -> None:
     """
     BASE LOGIC: Verify that only expired registers are filtered out,
     while valid ones remain in the result.
@@ -182,7 +182,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     self.assertEqual(res_after[long_ttl_reg1.address].values, long_ttl_reg1.values)
     self.assertEqual(res_after[long_ttl_reg2.address].values, long_ttl_reg2.values)
 
-  async def test_remote_server_side_merge(self):
+  async def test_remote_server_side_merge(self) -> None:
     """
     LOGIC: Verify that multiple saves result in merged data on the server.
     Since _read_json is empty, we rely entirely on server's dict.update().
@@ -222,7 +222,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     self.assertEqual(results[reg1.address].values, reg1.values)
     self.assertEqual(results[reg2.address].values, reg2.values)
 
-  async def test_remote_stale_data_not_overwriting_new_on_server(self):
+  async def test_remote_stale_data_not_overwriting_new_on_server(self) -> None:
     """
     LOGIC: Verify that older data (by read_ts) does not overwrite newer data on the server.
     This relies on the server-side deep_merge logic using 'reg_ts'.
@@ -259,7 +259,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
 
     self.assertEqual(results[address].values, [999])
 
-  async def test_remote_equal_timestamp_not_overwriting(self):
+  async def test_remote_equal_timestamp_not_overwriting(self) -> None:
     """
     LOGIC: Verify that data with the same timestamp is ignored by the server
     to prevent redundant writes.
@@ -295,7 +295,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
 
     self.assertEqual(results[address].values, [10])
 
-  async def test_remote_mixed_freshness_in_batch(self):
+  async def test_remote_mixed_freshness_in_batch(self) -> None:
     """
     LOGIC: Verify that in a batch update, fresh registers are updated
     while stale ones in the same dictionary are ignored.

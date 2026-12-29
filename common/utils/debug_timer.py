@@ -40,7 +40,7 @@ class DebugTimer:
     elapsed = time.perf_counter() - self._start
     self.print_message(f"Elapsed {self._title}: {elapsed:.3f} sec")
 
-  def print_message(self, message: str):
+  def print_message(self, message: str) -> None:
     print(message)
 
 class DebugTimerWithLog(DebugTimer):
@@ -64,5 +64,5 @@ class DebugTimerWithLog(DebugTimer):
     super().__init__(title)
     self._log = logging.getLogger()
 
-  def print_message(self, message: str):
+  def print_message(self, message: str) -> None:
     self._log.info(message)

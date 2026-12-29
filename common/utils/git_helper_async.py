@@ -272,7 +272,7 @@ class GitHelperAsync:
     returncode: Optional[int],
     stdout: str,
     stderr: str,
-  ):
+  ) -> None:
     # Handle the case where the process didn't return a code (safety check)
     if returncode is None:
       raise GitException("Process did not exit correctly (no return code)")

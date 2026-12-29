@@ -1,6 +1,7 @@
 import os
 
 from typing import IO, Any, Optional
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from common.exceptions.lock_exceptions import DeyeLockNotHeldException
@@ -37,17 +38,17 @@ class DeyeRegistersLocalCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
     self._logger.info(f"Local cache file name: {self._cache_filename}")
 
   @asynccontextmanager
-  async def _shared_lock_context(self):
+  async def _shared_lock_context(self) -> AsyncGenerator[None, None]:
     async with self._lock_internal("r", DeyeFileLock.LOCK_SH):
       yield
 
   @asynccontextmanager
-  async def _exclusive_lock_context(self):
+  async def _exclusive_lock_context(self) -> AsyncGenerator[None, None]:
     async with self._lock_internal("a+", DeyeFileLock.LOCK_EX):
       yield
 
   @asynccontextmanager
-  async def _lock_internal(self, mode: str, lock_type: int):
+  async def _lock_internal(self, mode: str, lock_type: int) -> AsyncGenerator[None, None]:
     f = open(self._cache_filename, mode, encoding = "utf-8")
     try:
       await DeyeFileLock.flock_async(f, lock_type)

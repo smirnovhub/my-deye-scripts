@@ -9,6 +9,7 @@ from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGr
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import CancelButtonNode
+from deye_telebot.src.navigator.telebot_navigation_page import ButtonHandler
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
@@ -77,7 +78,7 @@ class DeyeGraphsMainPage(TelebotNavigationPage):
   async def _handle_cancel(self, navigator: TelebotPageNavigator) -> None:
     await navigator.stop(f"{self._title} cancel")
 
-  def _create_navigation_handler(self, target_page: Enum, graph_date: date):
+  def _create_navigation_handler(self, target_page: Enum, graph_date: date) -> ButtonHandler:
     async def handler(navigator: TelebotPageNavigator) -> None:
       self._provider.set_selected_date(graph_date)
       await self._provider.load_graph_inverters(graph_date)

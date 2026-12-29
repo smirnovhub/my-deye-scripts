@@ -335,7 +335,7 @@ class EcoflowPowerStreamInteractorAsync:
 
     return power
 
-  async def set_power(self, device: EcoflowDevice, power: int):
+  async def set_power(self, device: EcoflowDevice, power: int) -> None:
     """
     Set a new permanent power limit for a device.
 
@@ -379,7 +379,7 @@ class EcoflowPowerStreamInteractorAsync:
     if self._verbose:
       self._logger.info(f"{self._name}: set_power() result {js}")
 
-  def _check_error(self, js: Dict[str, Any], device_name: str):
+  def _check_error(self, js: Dict[str, Any], device_name: str) -> None:
     """
     Validate API response for errors and raise exception if needed.
 

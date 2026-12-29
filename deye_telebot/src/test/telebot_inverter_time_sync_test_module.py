@@ -42,7 +42,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
   def description(self) -> str:
     return "inverter time sync test"
 
-  async def run_tests(self, servers: List[SolarmanTestServer]):
+  async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
     user = TelebotTestUsers().test_user1
 
     if not self._loggers.is_test_loggers:

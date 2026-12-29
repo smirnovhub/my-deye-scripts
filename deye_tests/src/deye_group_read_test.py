@@ -25,7 +25,7 @@ from deye_tests.src.deye_test_utils import DeyeTestUtils
 async def main_test_logic(
   servers: List[SolarmanTestServer],
   log: logging.Logger,
-):
+) -> None:
   loggers = DeyeLoggers()
   registers = DeyeRegisters()
 
@@ -99,7 +99,7 @@ async def main_test_logic(
 
     return output
 
-  def check_results(server: SolarmanTestServer, output: str, random_values: Dict[str, Any]):
+  def check_results(server: SolarmanTestServer, output: str, random_values: Dict[str, Any]) -> None:
     for register in registers.all_registers:
       if register.address <= 0:
         log.info(f"Skipped register '{register.name}' with address {register.address}")
@@ -142,7 +142,7 @@ async def main_test_logic(
 
     log.info("All registers and values found. Test is ok")
 
-async def main():
+async def main() -> None:
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
 
   logging.basicConfig(

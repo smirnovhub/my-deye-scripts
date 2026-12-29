@@ -63,7 +63,7 @@ class MyTelebot:
     self._logger = logger
     self._admin_user_id = EnvUtils.get_telegram_admin_user_id()
 
-  async def initialize(self):
+  async def initialize(self) -> None:
     TelebotAsyncStepManager.setup(self._bot)
 
     # Launch the monitoring task in the background loop
@@ -72,7 +72,7 @@ class MyTelebot:
     data_dir = TelebotUtils.get_data_dir()
     DeyeUtils.ensure_dir_exists(data_dir)
 
-    async def print_commands(scope: telebot.types.BotCommandScope):
+    async def print_commands(scope: telebot.types.BotCommandScope) -> None:
       commands = await self._bot.get_my_commands(scope = scope, language_code = None)
       self._logger.info(f"{scope.type} commands:")
       for cmd in commands:
@@ -217,7 +217,7 @@ class MyTelebot:
       TelebotMenuWritableRegisters(bot),
     ]
 
-  async def run_tests(self):
+  async def run_tests(self) -> None:
     if not isinstance(self._bot, TestableTelebot):
       raise TypeError(f"Can't run tests because telebot is not {TestableTelebot.__name__}")
 

@@ -44,7 +44,7 @@ class CountdownWithCancelPage(TelebotNavigationPage):
   def create_buttons(self) -> None:
     self.register_button(CancelButtonNode(), self._handle_cancel)
 
-  async def _handle_cancel(self, navigator: TelebotPageNavigator):
+  async def _handle_cancel(self, navigator: TelebotPageNavigator) -> None:
     if not self._result_future.done():
       self._result_future.set_result(False)
     await navigator.stop(delete_message = True)

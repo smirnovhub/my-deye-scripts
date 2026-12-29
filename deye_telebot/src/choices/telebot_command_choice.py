@@ -91,7 +91,7 @@ class CommandChoice:
     message: telebot.types.Message,
     bot: AsyncTeleBot,
     message_id: int,
-  ):
+  ) -> None:
     """
     Handles the user's response after an advanced choice message is sent.
     - Removes the inline keyboard from the original message.

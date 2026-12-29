@@ -52,7 +52,7 @@ class TelebotBaseUsers:
       return False
     return any(user.id == user_id for user in self.blocked_users)
 
-  def _validate_users(self, users: List[TelebotUser], text: str):
+  def _validate_users(self, users: List[TelebotUser], text: str) -> None:
     """Validate that all users in the list have unique IDs."""
     ids = [user.id for user in users]
     duplicates = {i for i in ids if ids.count(i) > 1}

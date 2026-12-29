@@ -7,6 +7,7 @@ from deye_telebot.src.menu.deye.time_of_use.time_of_use_data_holder import TimeO
 from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
+from deye_telebot.src.navigator.telebot_navigation_page import ButtonHandler
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
@@ -67,7 +68,7 @@ class TimeOfUseScheduleButtons:
   def is_data_correct(self) -> bool:
     return self._is_data_correct
 
-  def _create_toggle_grid_handler(self, line_index: int):
+  def _create_toggle_grid_handler(self, line_index: int) -> ButtonHandler:
     # The handler now accepts both navigator and button_node
     async def handler(navigator: TelebotPageNavigator) -> None:
       value = self._tou_data.charges.values[line_index].grid_charge
@@ -76,7 +77,7 @@ class TimeOfUseScheduleButtons:
 
     return handler
 
-  async def _toggle_all_grid(self, navigator: TelebotPageNavigator):
+  async def _toggle_all_grid(self, navigator: TelebotPageNavigator) -> None:
     # Determine target state: if any is disabled, enable all. Otherwise, disable all.
     charges = self._tou_data.charges.values
     target_state = any(not c.grid_charge for c in charges)
@@ -86,7 +87,7 @@ class TimeOfUseScheduleButtons:
 
     await navigator.update()
 
-  def _create_toggle_gen_handler(self, line_index: int):
+  def _create_toggle_gen_handler(self, line_index: int) -> ButtonHandler:
     # The handler now accepts both navigator and button_node
     async def handler(navigator: TelebotPageNavigator) -> None:
       value = self._tou_data.charges.values[line_index].gen_charge
@@ -95,7 +96,7 @@ class TimeOfUseScheduleButtons:
 
     return handler
 
-  async def _toggle_all_gen(self, navigator: TelebotPageNavigator):
+  async def _toggle_all_gen(self, navigator: TelebotPageNavigator) -> None:
     # Determine target state: if any is disabled, enable all. Otherwise, disable all.
     charges = self._tou_data.charges.values
     target_state = any(not c.gen_charge for c in charges)
@@ -105,7 +106,7 @@ class TimeOfUseScheduleButtons:
 
     await navigator.update()
 
-  def _create_navigation_handler(self, target_page: Enum, line_index: int = -1):
+  def _create_navigation_handler(self, target_page: Enum, line_index: int = -1) -> ButtonHandler:
     async def handler(navigator: TelebotPageNavigator) -> None:
       await navigator.navigate(target_page, time_of_use_line_index = line_index)
 

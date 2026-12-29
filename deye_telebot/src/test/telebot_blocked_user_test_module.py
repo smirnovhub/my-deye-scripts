@@ -33,7 +33,7 @@ class TelebotBlockedUserTestModule(TelebotBaseTestModule):
   def description(self) -> str:
     return "blocked user test"
 
-  async def run_tests(self, servers: List[SolarmanTestServer]):
+  async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
     if not self._loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
