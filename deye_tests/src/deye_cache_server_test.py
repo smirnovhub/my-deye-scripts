@@ -6,7 +6,7 @@ import aiohttp
 import unittest
 
 from pathlib import Path
-from typing import Any, Union
+from typing import Any, Optional, Tuple, Union
 
 current_path = Path(__file__).resolve().parent
 parent_path = current_path.parent.parent
@@ -229,7 +229,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     num_updates = 20
     updates = [{"update_id": i} for i in range(num_updates)]
 
-    async def send_post(data):
+    async def send_post(data) -> int:
       # Use the shared session pool instead of creating a new session
       async with self.session.post(f"{CACHE_URL}/{key}", json = data) as resp:
         return resp.status
@@ -730,7 +730,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
 
     updates = [{f"field_{i}": i} for i in range(STRESS_REQUESTS)]
 
-    async def send_post(data):
+    async def send_post(data) -> int:
       # Use the shared session pool instead of creating a new session per request
       async with self.session.post(f"{CACHE_URL}/{key}", json = data) as resp:
         return resp.status
@@ -774,7 +774,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       num_requests,
     )
 
-    async def send_update(i: int):
+    async def send_update(i: int) -> Tuple[int, Optional[int], str]:
       payload = {
         "updates": {
           f"update_{i}": {
@@ -891,7 +891,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       num_requests,
     )
 
-    async def send_increment(i: int):
+    async def send_increment(i: int) -> Tuple[int, Optional[int], str]:
       try:
         async with self.session.post(
             f"{BASE_URL}/average/{key}/1/2",

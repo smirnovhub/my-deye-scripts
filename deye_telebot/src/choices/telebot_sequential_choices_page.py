@@ -54,7 +54,7 @@ class SequentialChoicePage(TelebotNavigationPage):
     if self._current_node.add_cancel_button:
       self.register_button(CancelButtonNode(), self._handle_cancel)
 
-  async def _handle_step(self, navigator: TelebotPageNavigator, node: ButtonNode):
+  async def _handle_step(self, navigator: TelebotPageNavigator, node: ButtonNode) -> None:
     if not isinstance(node, SequentialChoiceButton):
       raise TypeError("Button type should be SequentialChoiceButton")
 

@@ -58,7 +58,7 @@ async def main() -> None:
   # Stop event flag
   stop_event = asyncio.Event()
 
-  def _signal_handler(sig_num, frame):
+  def _signal_handler(sig_num, frame) -> None:
     logger.info(f"Signal {sig_num} received, shutting down...")
     stop_event.set()
     ticker.stop()

@@ -13,7 +13,7 @@ import types
 from telebot.async_telebot import AsyncTeleBot
 
 from contextlib import asynccontextmanager
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Callable
 from typing import Any, Dict, List, Optional, Sequence
 
 from common.utils.common_utils import CommonUtils
@@ -235,7 +235,7 @@ class TelebotUtils:
       return "Wrong json response"
 
   @staticmethod
-  def make_callback_query_filter(prefix: str):
+  def make_callback_query_filter(prefix: str) -> Callable[[telebot.types.CallbackQuery], bool]:
     """
     Creates a callback query filter function for use with TeleBot's
     `callback_query_handler`.
@@ -252,8 +252,8 @@ class TelebotUtils:
         A filter function compatible with `callback_query_handler(func=...)`
         that returns True when the callback data starts with the given prefix.
     """
-    def filter_func(call):
-      return isinstance(call, telebot.types.CallbackQuery) and call.data and call.data.startswith(prefix)
+    def filter_func(call: Any) -> bool:
+      return bool(isinstance(call, telebot.types.CallbackQuery) and call.data and call.data.startswith(prefix))
 
     return filter_func
 
@@ -369,7 +369,7 @@ class TelebotUtils:
     return html.escape(text)
 
   @staticmethod
-  async def stop_bot():
+  async def stop_bot() -> None:
     """
     Gracefully stops the running TeleBot instance and terminates the process.
     """

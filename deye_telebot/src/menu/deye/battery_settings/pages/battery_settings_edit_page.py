@@ -15,6 +15,7 @@ from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import CancelButtonNode
+from deye_telebot.src.navigator.telebot_navigation_page import ButtonHandler
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
@@ -97,7 +98,7 @@ class BatterySettingsEditPage(TelebotNavigationPage):
         values = self._batt_data_original_values,
       ))
 
-  def _create_navigation_handler(self, target_page: Enum):
+  def _create_navigation_handler(self, target_page: Enum) -> ButtonHandler:
     async def handler(navigator: TelebotPageNavigator) -> None:
       await navigator.navigate(target_page)
 

@@ -49,7 +49,7 @@ class TelebotWritableRegistersButtonsTestModule(TelebotBaseTestModule):
     user = TelebotTestUsers().test_user1
     registers = DeyeRegisters()
 
-    def throw(reg: DeyeRegister, cmd: str, text: str):
+    def throw(reg: DeyeRegister, cmd: str, text: str) -> None:
       self.error(f"Wrong command button '{cmd}' for register '{reg.name}'. {text}")
 
     for register in registers.all_registers:

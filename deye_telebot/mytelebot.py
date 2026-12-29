@@ -72,7 +72,7 @@ class MyTelebot:
     data_dir = TelebotUtils.get_data_dir()
     DeyeUtils.ensure_dir_exists(data_dir)
 
-    async def print_commands(scope: telebot.types.BotCommandScope):
+    async def print_commands(scope: telebot.types.BotCommandScope) -> None:
       commands = await self._bot.get_my_commands(scope = scope, language_code = None)
       self._logger.info(f"{scope.type} commands:")
       for cmd in commands:

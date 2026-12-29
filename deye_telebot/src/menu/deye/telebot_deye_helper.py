@@ -1,7 +1,7 @@
 import json
 import telebot
 
-from typing import Dict, List, Optional, Set, Union
+from typing import Any, Dict, List, Optional, Set, Union
 
 from common.utils.env_utils import EnvUtils
 from deye.src.loggers.deye_loggers import DeyeLoggers
@@ -346,9 +346,9 @@ class TelebotDeyeHelper:
     return str
 
   @staticmethod
-  def get_object_as_str(obj, indent: int = 2) -> str:
+  def get_object_as_str(obj: Any, indent: int = 2) -> str:
     """Return a pretty-printed string representation of any Python object."""
-    def to_serializable(o, _seen: Optional[Set[int]] = None):
+    def to_serializable(o: Any, _seen: Optional[Set[int]] = None) -> Any:
       if _seen is None:
         _seen = set()
 

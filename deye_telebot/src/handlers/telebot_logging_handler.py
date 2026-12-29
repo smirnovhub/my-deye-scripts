@@ -90,7 +90,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
     user: Optional[telebot.types.User],
     event_type: str,
     content: str,
-  ):
+  ) -> None:
     if user is None:
       return
 
@@ -135,7 +135,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
     user_name: str,
     type: str,
     message: str,
-  ):
+  ) -> None:
     file_name = os.path.join(file_path, f"{user_id}.txt")
     with open(file_name, "a+", encoding = "utf-8") as f:
       try:
@@ -156,7 +156,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
     file_path: str,
     trim_size: int,
     user_id: int,
-  ):
+  ) -> None:
     file_name = os.path.join(file_path, f"{user_id}.txt")
     if not os.path.exists(file_name):
       return

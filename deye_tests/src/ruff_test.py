@@ -39,6 +39,9 @@ IGNORE_CODES = [
 EXTENDED_CODES = [
   "Q", # Enforce consistent quote style in strings and docstrings
   "ANN201", # Missing return type annotation for public function
+  "ANN202", # Missing return type annotation for public function
+  "ANN205", # Missing return type annotation for staticmethod
+  "ANN206", # Missing return type annotation for classmethod
 ]
 
 def main() -> None:

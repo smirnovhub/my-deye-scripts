@@ -14,6 +14,7 @@ from deye_telebot.src.navigator.buttons.telebot_buttons import BackButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import CancelButtonNode
+from deye_telebot.src.navigator.telebot_navigation_page import ButtonHandler
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 from deye_telebot.src.telebot_progress_message import TelebotProgressMessage
@@ -142,7 +143,7 @@ class DeyeGraphsInverterPage(TelebotNavigationPage):
   async def _handle_cancel(self, navigator: TelebotPageNavigator) -> None:
     await navigator.stop(f"{self._title} cancel")
 
-  def _create_navigation_handler(self, inverter: str):
+  def _create_navigation_handler(self, inverter: str) -> ButtonHandler:
     async def handler(navigator: TelebotPageNavigator) -> None:
       self._provider.set_selected_inverter(inverter)
       await navigator.navigate(DeyeGraphsPageType.group)

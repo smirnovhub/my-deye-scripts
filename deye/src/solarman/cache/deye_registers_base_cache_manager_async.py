@@ -4,6 +4,7 @@ import time
 import logging
 
 from typing import Any, Dict, Optional
+from collections.abc import AsyncGenerator
 
 from abc import ABC, abstractmethod
 from contextlib import asynccontextmanager
@@ -266,11 +267,11 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
     pass
 
   @asynccontextmanager
-  async def _shared_lock_context(self):
+  async def _shared_lock_context(self) -> AsyncGenerator[None, None]:
     yield
 
   @asynccontextmanager
-  async def _exclusive_lock_context(self):
+  async def _exclusive_lock_context(self) -> AsyncGenerator[None, None]:
     yield
 
   @abstractmethod

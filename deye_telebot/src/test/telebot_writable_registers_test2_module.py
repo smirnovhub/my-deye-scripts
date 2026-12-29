@@ -107,7 +107,7 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
 
     self._log.info("Seems all writable registers processed correctly")
 
-  def _check_results(self, server: SolarmanTestServer, registers: List[DeyeRegister]):
+  def _check_results(self, server: SolarmanTestServer, registers: List[DeyeRegister]) -> None:
     for register in registers:
       if not server.is_registers_written(
           register.address,

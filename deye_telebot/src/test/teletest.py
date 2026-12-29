@@ -114,7 +114,7 @@ class TeleTest:
         except FileNotFoundError:
           continue
 
-  def _clear_data(self, servers: List[SolarmanTestServer], log: logging.Logger):
+  def _clear_data(self, servers: List[SolarmanTestServer], log: logging.Logger) -> None:
     self._bot.clear_messages()
     for server in servers:
       server.clear_registers()

@@ -96,7 +96,7 @@ class TelebotRemoteUpdateCheckerAsync:
     """
     return TelebotRemoteUpdateCheckerAsync._last_remote_update_ask_time
 
-  async def _save_last_remote_update_ask_time(self, time: float):
+  async def _save_last_remote_update_ask_time(self, time: float) -> None:
     """
     Save the timestamp of the last remote update check.
 

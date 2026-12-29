@@ -99,7 +99,7 @@ async def main_test_logic(
 
     return output
 
-  def check_results(server: SolarmanTestServer, output: str, random_values: Dict[str, Any]):
+  def check_results(server: SolarmanTestServer, output: str, random_values: Dict[str, Any]) -> None:
     for register in registers.all_registers:
       if register.address <= 0:
         log.info(f"Skipped register '{register.name}' with address {register.address}")

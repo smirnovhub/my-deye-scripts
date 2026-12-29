@@ -99,7 +99,7 @@ class TelebotBaseTestModule:
     asyncio.create_task(self._bot.process_new_callback_query([query]))
 
   async def wait_for_text(self, text: str) -> None:
-    def check_message():
+    def check_message() -> None:
       if not self._bot.is_messages_contains(text):
         raise DeyeKnownException(f"Waiting for message '{text}'...")
 
@@ -109,7 +109,7 @@ class TelebotBaseTestModule:
     self._bot.clear_messages()
 
   async def wait_for_text_regex(self, text: str) -> None:
-    def check_message():
+    def check_message() -> None:
       if not self._bot.is_messages_contains_regex(text):
         raise DeyeKnownException(f"Waiting for message '{text}'...")
 
@@ -147,7 +147,7 @@ class TelebotBaseTestModule:
     return result
 
   async def wait_for_server_changes(self, server: SolarmanTestServer, register: DeyeRegister) -> None:
-    def check_server():
+    def check_server() -> None:
       if not server.is_registers_written(register.address, register.quantity):
         raise DeyeKnownException(f"Waiting for register '{register.name}' change on server side...")
 

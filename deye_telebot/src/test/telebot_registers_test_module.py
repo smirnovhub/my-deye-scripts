@@ -91,7 +91,7 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
 
     return holder
 
-  def _check_results(self, holder: DeyeRegistersHolderAsync):
+  def _check_results(self, holder: DeyeRegistersHolderAsync) -> None:
     pattern = f"{self._title}: {self._name}|{self._name} settings:"
     if not self._bot.is_messages_contains_regex(pattern):
       raise DeyeKnownException(f"Messages don't contain expected title '{pattern}'")

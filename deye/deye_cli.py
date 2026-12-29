@@ -6,7 +6,7 @@ import traceback
 
 from pathlib import Path
 from time import perf_counter
-from typing import List, Optional
+from typing import Callable, List, NoReturn, Optional
 
 current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
@@ -23,7 +23,7 @@ from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.utils.deye_utils import DeyeUtils
 
 class DeyeArgumentParser(argparse.ArgumentParser):
-  def error(self, message) -> None:
+  def error(self, message) -> NoReturn:
     sys.stderr.write(f"{os.path.basename(__file__)}: error: {message}\n")
     sys.exit(2)
 
@@ -40,12 +40,12 @@ async def main(args_list: Optional[List[str]] = None) -> None:
 
   inverters_str = ",".join(inverters_list)
 
-  def int_range(min_value, max_value):
-    def checker(x):
-      x = int(x)
-      if x < min_value or x > max_value:
+  def int_range(min_value: int, max_value: int) -> Callable[[str], int]:
+    def checker(x: str) -> int:
+      val = int(x)
+      if val < min_value or val > max_value:
         raise argparse.ArgumentTypeError(f"value must be between {min_value} and {max_value}")
-      return x
+      return val
 
     return checker
 

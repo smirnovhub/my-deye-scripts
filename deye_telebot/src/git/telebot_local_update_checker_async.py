@@ -99,7 +99,7 @@ class TelebotLocalUpdateCheckerAsync:
     hash = await self._git_helper.get_last_commit_hash()
     await self._save_last_commit_hash(hash)
 
-  async def _ask_for_restart(self, bot: AsyncTeleBot, chat_id: int):
+  async def _ask_for_restart(self, bot: AsyncTeleBot, chat_id: int) -> None:
     """
     Prompt the user with a countdown and restart the bot automatically.
 
@@ -146,7 +146,7 @@ class TelebotLocalUpdateCheckerAsync:
     """
     return TelebotLocalUpdateCheckerAsync._last_local_update_ask_time
 
-  async def _save_last_local_update_ask_time(self, time: float):
+  async def _save_last_local_update_ask_time(self, time: float) -> None:
     """
     Save the timestamp of the last local update check.
 
@@ -164,7 +164,7 @@ class TelebotLocalUpdateCheckerAsync:
     """
     return TelebotLocalUpdateCheckerAsync._last_commit_hash
 
-  async def _save_last_commit_hash(self, hash: str):
+  async def _save_last_commit_hash(self, hash: str) -> None:
     """
     Save the given commit hash.
 

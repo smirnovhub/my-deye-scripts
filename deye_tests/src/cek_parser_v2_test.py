@@ -1,4 +1,5 @@
 import sys
+from typing import Tuple
 import unittest
 
 from pathlib import Path
@@ -113,7 +114,7 @@ class TestCekPowerOutageParserV2(unittest.TestCase):
             "1.1 черга: 01:00 - 04:00")
     event = self.parser.parse(text)
 
-    def sort_key(g: PowerOutageGroupData):
+    def sort_key(g: PowerOutageGroupData) -> Tuple[int, Tuple[int, ...], str]:
       parts = g.group.split(".")
       if all(p.isdigit() for p in parts):
         return (0, tuple(int(p) for p in parts), g.group)

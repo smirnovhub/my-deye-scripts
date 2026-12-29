@@ -7,7 +7,7 @@ class MockDatalogger(PySolarmanV5):
   def __init__(self, address, serial, **kwargs):
     super().__init__(address, serial, **kwargs)
 
-  def _socket_setup(self, *args, **kwargs):
+  def _socket_setup(self, *args, **kwargs) -> None:
     pass
 
   def v5_frame_response_encoder(self, modbus_frame) -> bytes:

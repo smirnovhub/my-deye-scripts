@@ -116,7 +116,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     chat_id: int,
     test_name: str,
     tests_scripts: List[str],
-  ):
+  ) -> None:
     if not test_name:
       await self.bot.send_message(chat_id, "Test name is empty")
       return

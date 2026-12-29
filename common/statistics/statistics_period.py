@@ -34,7 +34,7 @@ class StatisticsPeriod(Enum):
     return obj
 
   @classmethod
-  def _next_value(cls):
+  def _next_value(cls) -> int:
     # Collect all existing _value_ attributes of current enum members
     existing = [m._value_ for m in cls.__members__.values()]
     # Return the next integer value: one higher than the current maximum,

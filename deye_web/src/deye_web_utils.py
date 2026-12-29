@@ -251,7 +251,7 @@ class DeyeWebUtils:
     Args:
         delay (int): Time in seconds to wait before termination.
     """
-    async def delayed_kill():
+    async def delayed_kill() -> None:
       await asyncio.sleep(delay)
       signal.raise_signal(signal.SIGTERM)
       await asyncio.sleep(15)

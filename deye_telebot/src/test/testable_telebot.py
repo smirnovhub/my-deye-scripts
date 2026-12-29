@@ -115,7 +115,8 @@ class TestableTelebot(AsyncTeleBot):
     await super().process_new_messages(new_messages)
 
   # Just for logging
-  async def process_new_callback_query(self, new_callback_queries: List[telebot.types.CallbackQuery], *args, **kwargs) -> None:
+  async def process_new_callback_query(self, new_callback_queries: List[telebot.types.CallbackQuery], *args,
+                                       **kwargs) -> None:
     for callback_query in new_callback_queries:
       self._log.info(f"[process_new_callback_query] {self.get_args(*args, data = callback_query.data, **kwargs)}")
     await super().process_new_callback_query(new_callback_queries)
@@ -192,7 +193,7 @@ class TestableTelebot(AsyncTeleBot):
     """
     parts = []
 
-    def fmt(value):
+    def fmt(value) -> str:
       """Format a value for logging."""
       s = TelebotDeyeHelper.get_object_as_str(value)
       # Replace literal "\n" with actual newline

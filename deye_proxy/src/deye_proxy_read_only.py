@@ -175,7 +175,7 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
 
     ticker_task = asyncio.create_task(self._run_ticker(ticker, stop_event))
 
-    def signal_handler(sig_num, frame):
+    def signal_handler(sig_num, frame) -> None:
       self._logger.info(f"Signal {sig_num} received, shutting down...")
       stop_event.set()
       ticker.stop()

@@ -38,7 +38,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
     commands = [cmd.command for cmd in self.get_commands()]
 
     @self.bot.message_handler(commands = commands)
-    async def handle(message: telebot.types.Message):
+    async def handle(message: telebot.types.Message) -> None:
       await self._handle_async(message)
 
   async def _handle_async(self, message: telebot.types.Message) -> None:
