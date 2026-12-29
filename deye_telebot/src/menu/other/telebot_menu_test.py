@@ -101,7 +101,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     chat_id: int,
     test_name: str,
     tests_scripts: List[str],
-  ):
+  ) -> None:
     if not await self.acquire_lock(chat_id):
       return
 
@@ -179,7 +179,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     finally:
       self.remove_logs(tests_scripts)
 
-  def remove_logs(self, scripts: List[str]):
+  def remove_logs(self, scripts: List[str]) -> None:
     for script in scripts:
       log_file = os.path.join(self.logs_path, os.path.basename(script).replace(".py", ".log"))
       try:
@@ -285,7 +285,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     except Exception:
       pass
 
-  async def send_results(self, scripts: List[str], chat_id: int, message: str):
+  async def send_results(self, scripts: List[str], chat_id: int, message: str) -> None:
     """
     Collects all available log files related to the provided scripts,
     combines them into a single ZIP archive, sends it to the specified Telegram chat,

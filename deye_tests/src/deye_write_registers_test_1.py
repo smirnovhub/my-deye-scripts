@@ -25,7 +25,7 @@ async def main_test_logic(
   server: SolarmanTestServer,
   logger: DeyeLogger,
   log: logging.Logger,
-):
+) -> None:
   registers = DeyeRegisters()
 
   for register in registers.all_registers:
@@ -111,7 +111,7 @@ async def main_test_logic(
 
   log.info("All registers have been written and read correctly. Test is ok")
 
-async def main():
+async def main() -> None:
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
 
   logging.basicConfig(

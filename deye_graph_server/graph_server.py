@@ -4,7 +4,9 @@ import logging
 import uvicorn
 
 from pathlib import Path
+from typing import Any, Dict
 from datetime import datetime
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from fastapi.responses import JSONResponse
 from fastapi import FastAPI, Request, Response, status
@@ -31,7 +33,7 @@ logger = LogUtils.setup_hourly_overwrite_file_logger(
 
 # Define the lifespan context manager
 @asynccontextmanager
-async def lifespan_handler(app: FastAPI):
+async def lifespan_handler(app: FastAPI) -> AsyncGenerator[None, None]:
   """
   Manage the lifespan of the FastAPI application.
 
@@ -73,7 +75,7 @@ gzip.DEFAULT_EXCLUDED_CONTENT_TYPES = (
 ) # type: ignore
 
 @app.exception_handler(Exception)
-async def global_exception_handler(request: Request, exc: Exception):
+async def global_exception_handler(request: Request, exc: Exception) -> Response:
   # Log the path and stack trace once for the entire application
   original_exc = CommonUtils.get_original_error(exc)
   # Extract clean message
@@ -97,24 +99,24 @@ graph_manager = DeyeGraphManager(
 )
 
 @app.get("/ping", tags = ["Server Health Operations"])
-def ping():
+def ping() -> Dict[str, Any]:
   """
   Health check endpoint that verifies the service is running
   """
   return {"status": "success"}
 
 @app.get("/graphs", tags = ["Graphs Operations"])
-def get_graphs():
+def get_graphs() -> Dict[str, Any]:
   dates = graph_manager.get_available_dates()
   return {"dates": sorted([d.isoformat() for d in dates], reverse = True)}
 
 @app.get("/graphs/{graph_date}", tags = ["Graphs Operations"])
-async def get_graphs_by_date(graph_date: str):
+async def get_graphs_by_date(graph_date: str) -> Dict[str, Any]:
   target_date = datetime.strptime(graph_date, "%Y-%m-%d").date()
   return graph_manager.get_inverters_by_date(target_date).to_dict()
 
 @app.get("/graphs/png/{graph_date}/{inverter}/{graph_name}", tags = ["Graphs Operations"])
-async def get_graphs_png(graph_date: str, inverter: str, graph_name: str):
+async def get_graphs_png(graph_date: str, inverter: str, graph_name: str) -> Response:
   target_date = datetime.strptime(graph_date, "%Y-%m-%d").date()
 
   loop = asyncio.get_running_loop()
@@ -139,7 +141,7 @@ async def get_graphs_png(graph_date: str, inverter: str, graph_name: str):
   )
 
 @app.get("/graphs/svg/{graph_date}/{inverter}/{graph_name}", tags = ["Graphs Operations"])
-async def get_graphs_svg(graph_date: str, inverter: str, graph_name: str):
+async def get_graphs_svg(graph_date: str, inverter: str, graph_name: str) -> Response:
   target_date = datetime.strptime(graph_date, "%Y-%m-%d").date()
 
   loop = asyncio.get_running_loop()
@@ -164,7 +166,7 @@ async def get_graphs_svg(graph_date: str, inverter: str, graph_name: str):
   )
 
 @app.get("/graphs/pdf/{graph_date}/{inverter}/{graph_name}", tags = ["Graphs Operations"])
-async def get_graphs_pdf(graph_date: str, inverter: str, graph_name: str):
+async def get_graphs_pdf(graph_date: str, inverter: str, graph_name: str) -> Response:
   target_date = datetime.strptime(graph_date, "%Y-%m-%d").date()
 
   loop = asyncio.get_running_loop()
@@ -189,7 +191,7 @@ async def get_graphs_pdf(graph_date: str, inverter: str, graph_name: str):
   )
 
 @app.get("/graphs/pdf/{graph_date}", tags = ["Graphs Operations"])
-async def get_full_report_pdf(graph_date: str):
+async def get_full_report_pdf(graph_date: str) -> Response:
   target_date = datetime.strptime(graph_date, "%Y-%m-%d").date()
 
   loop = asyncio.get_running_loop()
@@ -207,7 +209,7 @@ async def get_full_report_pdf(graph_date: str):
   )
 
 @app.get("/graphs/csv/{graph_date}", tags = ["Graphs Operations"])
-async def get_graphs_csv(graph_date: str):
+async def get_graphs_csv(graph_date: str) -> Response:
   target_date = datetime.strptime(graph_date, "%Y-%m-%d").date()
 
   loop = asyncio.get_running_loop()

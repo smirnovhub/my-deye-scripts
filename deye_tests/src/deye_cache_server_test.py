@@ -42,7 +42,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
   session: aiohttp.ClientSession
   config: DeyeStorageConfig
 
-  async def asyncSetUp(self):
+  async def asyncSetUp(self) -> None:
     """
     Global cleanup and session initialization.
     """
@@ -56,7 +56,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       log.error(f"Error: Server not found at {BASE_URL}")
       sys.exit(1)
 
-  async def asyncTearDown(self):
+  async def asyncTearDown(self) -> None:
     """
     Reset cache after each test and close the session properly.
     """
@@ -67,14 +67,14 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       pass
     await self.session.close()
 
-  async def test_ping(self):
+  async def test_ping(self) -> None:
     """Test health check endpoint."""
     async with self.session.get(PING_URL) as response:
       self.assertEqual(response.status, 200)
       data = await response.json()
       self.assertEqual(data, {"status": "success"})
 
-  async def test_complex_nested_merge(self):
+  async def test_complex_nested_merge(self) -> None:
     """
     Test deep merging with multi-level nested dictionaries.
     """
@@ -97,7 +97,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     self.assertEqual(res_json["settings"]["limits"]["min_temp"], 10)
     self.assertEqual(res_json["settings"]["active"], True)
 
-  async def test_different_data_types(self):
+  async def test_different_data_types(self) -> None:
     """
     Test that various JSON types (lists, strings, nulls) are handled correctly.
     """
@@ -121,7 +121,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     for k, v in payload.items():
       self.assertEqual(res_json[k], v, f"Value mismatch for key: {k}")
 
-  async def test_delete_specific_key(self):
+  async def test_delete_specific_key(self) -> None:
     """Test DELETE /cache/{key} method."""
     key = "to_be_deleted"
     async with self.session.post(f"{CACHE_URL}/{key}", json = {"data": 1}) as resp:
@@ -136,7 +136,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     async with self.session.get(f"{CACHE_URL}/{key}") as resp:
       self.assertEqual(resp.status, 404)
 
-  async def test_global_delete(self):
+  async def test_global_delete(self) -> None:
     """Test global cache reset (DELETE /cache)."""
     async with self.session.post(f"{CACHE_URL}/k1", json = {"v": 1}) as resp:
       self.assertEqual(resp.status, 200)
@@ -153,7 +153,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     self.assertEqual(stats_json["keys_used"], 0)
     self.assertEqual(stats_json["bytes_used"], 0)
 
-  async def test_max_keys_limit(self):
+  async def test_max_keys_limit(self) -> None:
     """
     Test that server returns 403 when trying to exceed MAX_KEYS_COUNT.
     """
@@ -170,7 +170,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       res_json = await res.json()
       self.assertIn("Maximum number of keys exceeded", res_json["detail"])
 
-  async def test_json_size_limit_per_reqeust(self):
+  async def test_json_size_limit_per_reqeust(self) -> None:
     """
     Test that each json request cannot exceed MAX_JSON_SIZE.
     """
@@ -187,7 +187,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       detail = res_json.get("detail", "")
       self.assertIn("JSON body size exceeded", detail)
 
-  async def test_storage_size_limit_per_key_cumulative(self):
+  async def test_storage_size_limit_per_key_cumulative(self) -> None:
     """
     SECURITY: Test that the cumulative storage for a single key
     cannot exceed MAX_JSON_STORAGE_SIZE through multiple updates.
@@ -216,7 +216,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
           detail = res_json.get("detail", "")
           self.assertIn("JSON storage size exceeded", detail)
 
-  async def test_concurrent_updates(self):
+  async def test_concurrent_updates(self) -> None:
     """
     STRESS/RACE CONDITION TEST:
     Simulate multiple concurrent clients updating the same key.
@@ -244,7 +244,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     for i in range(num_updates):
       self.assertIn("update_id", res)
 
-  async def test_data_type_conflict_overwrite(self):
+  async def test_data_type_conflict_overwrite(self) -> None:
     """
     EDGE CASE:
     Verify behavior when a dictionary field is overwritten by a non-dictionary value.
@@ -270,7 +270,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       res_json2 = await res2.json()
       self.assertEqual(res_json2["data"]["new_nested"], 2)
 
-  async def test_malformed_json_and_empty_payload(self):
+  async def test_malformed_json_and_empty_payload(self) -> None:
     """
     SECURITY/ROBUSTNESS:
     Verify server behavior with empty bodies or invalid content types.
@@ -280,7 +280,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     async with self.session.post(f"{CACHE_URL}/{key}", headers = {"Content-Type": "application/json"}) as response:
       self.assertEqual(response.status, 422)
 
-  async def test_deep_merge_array_handling(self):
+  async def test_deep_merge_array_handling(self) -> None:
     """
     LOGIC TEST:
     Verify how deep_merge handles lists (should overwrite, not extend).
@@ -296,7 +296,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       res_json = await res.json()
       self.assertEqual(res_json["list"], [3, 4])
 
-  async def test_extreme_nesting_depth(self):
+  async def test_extreme_nesting_depth(self) -> None:
     """
     PERFORMANCE/STABILITY:
     Test very deep JSON nesting (20+ levels).
@@ -315,7 +315,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
         val = val[f"L{i}"]
       self.assertEqual(val, "bottom")
 
-  async def test_type_swapping_in_nesting(self):
+  async def test_type_swapping_in_nesting(self) -> None:
     """
     ROBUSTNESS:
     Tests what happens when a deep nested dict is suddenly replaced by a primitive.
@@ -340,7 +340,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       self.assertIsInstance(res_json["a"]["b"], dict)
       self.assertTrue(res_json["a"]["b"]["new_dict"])
 
-  async def test_large_number_of_keys_rapidly(self):
+  async def test_large_number_of_keys_rapidly(self) -> None:
     """
     STRESS:
     Rapidly create many keys and then perform a global reset.
@@ -362,7 +362,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       self.assertEqual(stat_after["keys_used"], 0)
       self.assertEqual(stat_after["bytes_used"], 0)
 
-  async def test_invalid_endpoints(self):
+  async def test_invalid_endpoints(self) -> None:
     """
     ROBUSTNESS:
     Test requests to non-existent paths.
@@ -373,7 +373,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     async with self.session.get(f"{BASE_URL}/caches") as resp:
       self.assertEqual(resp.status, 404)
 
-  async def test_invalid_http_methods(self):
+  async def test_invalid_http_methods(self) -> None:
     """
     ROBUSTNESS:
     Test using wrong HTTP methods for valid endpoints.
@@ -387,7 +387,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     async with self.session.put(f"{CACHE_URL}/some_key", json = {"a": 1}) as resp:
       self.assertEqual(resp.status, 405)
 
-  async def test_url_encoding_and_special_chars(self):
+  async def test_url_encoding_and_special_chars(self) -> None:
     """
     EDGE CASE:
     Test keys with special characters and URL encoding.
@@ -403,7 +403,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       data = await resp_get.json()
       self.assertEqual(data["data"], "test")
 
-  async def test_malformed_url_traversal(self):
+  async def test_malformed_url_traversal(self) -> None:
     """
     SECURITY:
     Test for directory traversal attempts in the URL key.
@@ -412,7 +412,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     async with self.session.post(f"{CACHE_URL}/{key}", json = {"hack": "attempt"}) as resp:
       self.assertEqual(resp.status, 404)
 
-  async def test_docs_and_openapi_exposure(self):
+  async def test_docs_and_openapi_exposure(self) -> None:
     """
     SECURITY:
     Check if FastAPI default documentation is enabled.
@@ -422,7 +422,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
         status = "ENABLED" if resp.status == 200 else "DISABLED"
         log.info(f"FastAPI auto-doc {path} is {status}")
 
-  async def test_case_sensitivity(self):
+  async def test_case_sensitivity(self) -> None:
     """
     EDGE CASE:
     Verify if paths are case-sensitive.
@@ -437,7 +437,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     async with self.session.get(f"{BASE_URL}/PING") as resp:
       self.assertEqual(resp.status, 404)
 
-  async def test_path_parameter_abuse(self):
+  async def test_path_parameter_abuse(self) -> None:
     """
     SECURITY:
     Test sending forbidden characters or path segments within the key parameter.
@@ -446,7 +446,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     async with self.session.get(f"{CACHE_URL}/{key_with_slash}") as resp:
       self.assertEqual(resp.status, 404)
 
-  async def test_trailing_slashes(self):
+  async def test_trailing_slashes(self) -> None:
     """
     ROBUSTNESS:
     Check behavior with trailing slashes.
@@ -457,7 +457,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     async with self.session.get(f"{CACHE_URL}/somekey/") as resp:
       self.assertEqual(resp.status, 404)
 
-  async def test_proxy_headers_spoofing(self):
+  async def test_proxy_headers_spoofing(self) -> None:
     """
     SECURITY:
     Test how the server handles typical proxy headers.
@@ -479,7 +479,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       res_with_proxy = await resp.json()
       self.assertEqual(res_with_proxy.get("last_update_by"), ip)
 
-  async def test_deep_null_merging_logic(self):
+  async def test_deep_null_merging_logic(self) -> None:
     """
     LOGIC/STABILITY:
     Verify how the server handles 'null' during a deep merge.
@@ -510,7 +510,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       final_res = await res.json()
       self.assertEqual(final_res["metrics"]["temp"]["sub_temp"], 20)
 
-  async def test_stale_data_ignored_by_timestamp(self):
+  async def test_stale_data_ignored_by_timestamp(self) -> None:
     """
     LOGIC TEST:
     Verify that incoming data is ignored if its 'ts_label' is older than or equal to cached.
@@ -538,7 +538,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       res_equal = await res_equal_obj.json()
       self.assertEqual(res_equal["data"]["value"], 100)
 
-  async def test_mixed_timestamp_update(self):
+  async def test_mixed_timestamp_update(self) -> None:
     """
     LOGIC TEST:
     Verify that in a single request, only stale nested objects are ignored.
@@ -558,7 +558,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       self.assertEqual(res["sensor_a"]["val"], 15)
       self.assertEqual(res["sensor_b"]["val"], 20)
 
-  async def test_timestamp_with_different_types(self):
+  async def test_timestamp_with_different_types(self) -> None:
     """
     EDGE CASE:
     Verify timestamp logic only triggers when both fields are numbers.
@@ -577,7 +577,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       self.assertEqual(res["obj"]["val"], 2)
       self.assertEqual(res["obj"]["ts_label"], "100")
 
-  async def test_update_and_get_average_int(self):
+  async def test_update_and_get_average_int(self) -> None:
     """
     LOGIC TEST:
     Verify update_average calculation using path parameters.
@@ -607,7 +607,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       self.assertEqual(data_get["count1"], c1 + c3)
       self.assertEqual(data_get["count2"], c2 + c4)
 
-  async def test_update_average_small_floats(self):
+  async def test_update_average_small_floats(self) -> None:
     """
     LOGIC TEST: Small floats (1-10 range).
     """
@@ -621,7 +621,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       self.assertEqual(data["average"], c1 / (c1 + c2))
       self.assertEqual(data["total"], c1 + c2)
 
-  async def test_update_average_large_floats(self):
+  async def test_update_average_large_floats(self) -> None:
     """
     LOGIC TEST: Large floats (>100 range).
     """
@@ -635,7 +635,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       self.assertEqual(data["average"], c1 / (c1 + c2))
       self.assertEqual(data["total"], c1 + c2)
 
-  async def test_update_average_mixed_accumulation(self):
+  async def test_update_average_mixed_accumulation(self) -> None:
     """
     LOGIC TEST: Mixed ranges with accumulation.
     """
@@ -659,7 +659,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     self.assertEqual(data["total"], expected_total)
     self.assertEqual(data["average"], expected_avg)
 
-  async def test_average_with_float_artifact(self):
+  async def test_average_with_float_artifact(self) -> None:
     """
     EDGE CASE: Verify handling of tiny float artifacts.
     """
@@ -682,7 +682,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     self.assertEqual(data["total"], expected_total)
     self.assertAlmostEqual(data["average"], expected_avg)
 
-  async def test_average_with_sum_to_integer_artifact(self):
+  async def test_average_with_sum_to_integer_artifact(self) -> None:
     """
     EDGE CASE: When sums slightly exceed an integer.
     """
@@ -694,7 +694,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       data = await res.json()
       self.assertTrue(float(data["total"]).is_integer())
 
-  async def test_average_delete(self):
+  async def test_average_delete(self) -> None:
     """
     LOGIC TEST: Verify average entry removal.
     """
@@ -708,7 +708,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     async with self.session.get(f"{BASE_URL}/average/{key}") as res_get:
       self.assertEqual(res_get.status, 404)
 
-  async def test_average_division_by_zero_path(self):
+  async def test_average_division_by_zero_path(self) -> None:
     """
     EDGE CASE: Verify zero values in path parameters.
     """
@@ -718,7 +718,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       data = await res.json()
       self.assertEqual(data["average"], 0.0)
 
-  async def test_massive_concurrent_stress_and_integrity(self):
+  async def test_massive_concurrent_stress_and_integrity(self) -> None:
     """
     STRESS/INTEGRITY TEST:
     Simulate massive concurrent async requests (1000 requests) updating a single key
@@ -747,7 +747,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
         self.assertIn(f"field_{i}", res_json)
         self.assertEqual(res_json[f"field_{i}"], i)
 
-  async def test_stress_concurrent_deep_merge_integrity(self):
+  async def test_stress_concurrent_deep_merge_integrity(self) -> None:
     """
     STRESS / DATA INTEGRITY:
 
@@ -862,7 +862,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
       num_requests,
     )
 
-  async def test_stress_concurrent_average_integrity(self):
+  async def test_stress_concurrent_average_integrity(self) -> None:
     """
     STRESS / LOST UPDATE DETECTION:
 

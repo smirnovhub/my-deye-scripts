@@ -16,7 +16,7 @@ from common.utils.env_utils import EnvUtils
 from common.utils.log_utils import LogUtils
 from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
 
-async def main():
+async def main() -> None:
   log_name = EnvUtils.get_log_name()
   data_dir = f"data/{log_name}"
 

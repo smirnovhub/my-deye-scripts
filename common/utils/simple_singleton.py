@@ -2,7 +2,7 @@ import threading
 
 from typing import Dict, Type
 
-def singleton(cls):
+def singleton(cls): # noqa: ANN201
   lock = threading.Lock()
   instances: Dict[Type, object] = {}
 

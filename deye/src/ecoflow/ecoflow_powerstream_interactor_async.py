@@ -335,7 +335,7 @@ class EcoflowPowerStreamInteractorAsync:
 
     return power
 
-  async def set_power(self, device: EcoflowDevice, power: int):
+  async def set_power(self, device: EcoflowDevice, power: int) -> None:
     """
     Set a new permanent power limit for a device.
 

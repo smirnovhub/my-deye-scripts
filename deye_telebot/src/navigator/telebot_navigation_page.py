@@ -97,7 +97,7 @@ class TelebotNavigationPage(ABC):
     self,
     navigator: TelebotPageNavigator,
     button_id: str,
-  ):
+  ) -> None:
     """
     Finds the button by ID and triggers the click event.
 

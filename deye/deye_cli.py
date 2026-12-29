@@ -23,7 +23,7 @@ from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.utils.deye_utils import DeyeUtils
 
 class DeyeArgumentParser(argparse.ArgumentParser):
-  def error(self, message):
+  def error(self, message) -> None:
     sys.stderr.write(f"{os.path.basename(__file__)}: error: {message}\n")
     sys.exit(2)
 

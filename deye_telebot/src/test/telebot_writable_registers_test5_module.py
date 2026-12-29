@@ -51,7 +51,7 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
   def description(self) -> str:
     return "writable registers test 5"
 
-  async def run_tests(self, servers: List[SolarmanTestServer]):
+  async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
     if not self._loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
@@ -64,7 +64,7 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
 
     self._log.info("Seems all writable registers with out-of-range values processed correctly")
 
-  async def test_registers(self, server: SolarmanTestServer, shift: float):
+  async def test_registers(self, server: SolarmanTestServer, shift: float) -> None:
     for register in self._registers.all_registers:
       if not register.can_write:
         continue

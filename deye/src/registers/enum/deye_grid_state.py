@@ -6,5 +6,5 @@ class DeyeGridState(DeyeBaseEnum):
   on_grid = 1
 
   @property
-  def pretty(self):
+  def pretty(self) -> str:
     return self.name.replace("_", "-").title()

@@ -10,7 +10,7 @@ class MockDatalogger(PySolarmanV5):
   def _socket_setup(self, *args, **kwargs):
     pass
 
-  def v5_frame_response_encoder(self, modbus_frame):
+  def v5_frame_response_encoder(self, modbus_frame) -> bytes:
     """
     Take a modbus RTU frame and encode it as a V5 data logging stick response frame
 

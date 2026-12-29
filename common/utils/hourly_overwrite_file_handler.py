@@ -22,7 +22,7 @@ class HourlyOverwriteFileHandler(logging.Handler):
     with self._lock:
       self._rotator.open_initial_stream()
 
-  def emit(self, record: logging.LogRecord):
+  def emit(self, record: logging.LogRecord) -> None:
     try:
       with self._lock:
         self._rotator.rollover_if_needed()
@@ -31,7 +31,7 @@ class HourlyOverwriteFileHandler(logging.Handler):
     except Exception:
       self.handleError(record)
 
-  def close(self):
+  def close(self) -> None:
     with self._lock:
       self._rotator.close()
     super().close()

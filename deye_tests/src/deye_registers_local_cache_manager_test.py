@@ -31,7 +31,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
   def get_safe_file_name(self, string: str) -> str:
     return re.sub(r"[^a-zA-Z0-9-]+", "-", string).strip("-")
 
-  def setUp(self):
+  def setUp(self) -> None:
     # Create a truly isolated temporary directory for this test run
     self.temp_dir = tempfile.TemporaryDirectory()
 
@@ -58,17 +58,17 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
       read_ts = time.time(),
     )
 
-  def tearDown(self):
+  def tearDown(self) -> None:
     self.patcher.stop()
     self.temp_dir.cleanup()
 
-  async def test_initialization(self):
+  async def test_initialization(self) -> None:
     """
     Verify that LocalCacheManager correctly triggers directory and file creation during init.
     """
     self.assertTrue(os.path.exists(self.expected_file_path), "Cache file should be created on init")
 
-  async def test_save_and_retrieve(self):
+  async def test_save_and_retrieve(self) -> None:
     """
     Verify the full cycle from save_to_cache to get_cached_registers.
     This tests the inheritance flow: Base calls child's _save_json, then Base calls child's _get_json.
@@ -86,7 +86,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     self.assertEqual(results[100].values, [42])
     self.assertEqual(results[100].address, 100)
 
-  async def test_remote_ttl_enforcement_mixed_data(self):
+  async def test_remote_ttl_enforcement_mixed_data(self) -> None:
     """
     BASE LOGIC: Verify that only expired registers are filtered out,
     while valid ones remain in the result.
@@ -155,7 +155,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     self.assertEqual(res_after[long_ttl_reg1.address].values, long_ttl_reg1.values)
     self.assertEqual(res_after[long_ttl_reg2.address].values, long_ttl_reg2.values)
 
-  async def test_read_modify_write(self):
+  async def test_read_modify_write(self) -> None:
     """
     Verify the 'merge' behavior in save_to_cache.
     When saving a new register, the existing ones shouldn't disappear.
@@ -187,7 +187,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     self.assertEqual(results[100].values, [42])
     self.assertEqual(results[200].values, [84])
 
-  async def test_malformed_json_exception(self):
+  async def test_malformed_json_exception(self) -> None:
     """
     If the file is corrupted, the base class must raise DeyeCacheException.
     """
@@ -203,7 +203,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
 
     self.assertIn("json parse error", str(cm.exception))
 
-  async def test_reset(self):
+  async def test_reset(self) -> None:
     """
     Verify reset_cache() effectively clears data.
     """
@@ -217,7 +217,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
 
     self.assertEqual(len(results), 0)
 
-  async def test_save_to_cache_permission_error_preserves_old_data(self):
+  async def test_save_to_cache_permission_error_preserves_old_data(self) -> None:
     """
     Test that old cache data is preserved when a permission error occurs during save.
     """
@@ -260,7 +260,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
 
     self.assertEqual(res[100].values, [111])
 
-  async def test_empty_register_data(self):
+  async def test_empty_register_data(self) -> None:
     # Passing [] should raise
     with self.assertRaises(DeyeCacheException):
       DeyeRegisterCacheData(
@@ -271,7 +271,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
         read_ts = time.time(),
       )
 
-  async def test_none_register_data_retrieval(self):
+  async def test_none_register_data_retrieval(self) -> None:
     """
     EDGE CASE: Verify handling of empty data lists.
     The class defaults empty values to [0] * quantity.
@@ -296,7 +296,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     # Expecting the default zeros based on quantity
     self.assertEqual(results[100].values, [0] * quantity)
 
-  async def test_permission_denied_handling(self):
+  async def test_permission_denied_handling(self) -> None:
     """
     SECURITY/ROBUSTNESS: Handle cases where the cache file is read-only.
     """
@@ -312,7 +312,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     finally:
       os.chmod(self.expected_file_path, 0o666)
 
-  async def test_concurrent_merging(self):
+  async def test_concurrent_merging(self) -> None:
     """
     CONCURRENCY: Two managers updating different registers in the same file.
     """
@@ -354,7 +354,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
 
     self.assertEqual(len(results), 2, "Should contain data from both managers")
 
-  async def test_dangerous_inverter_names(self):
+  async def test_dangerous_inverter_names(self) -> None:
     """
     SECURITY: Ensure that names like '../../etc/passwd' don't cause issues.
     (Actually, your code uses os.path.join, so it might create a file there).

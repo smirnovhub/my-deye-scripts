@@ -21,7 +21,7 @@ from deye_tests.src.deye_test_utils import DeyeTestUtils
 async def main_test_logic(
   servers: List[SolarmanTestServer],
   log: logging.Logger,
-):
+) -> None:
   loggers = DeyeLoggers()
 
   for server in servers:
@@ -66,7 +66,7 @@ async def main_test_logic(
 
   log.info("All accumulated registers types matched. Test is ok")
 
-async def main():
+async def main() -> None:
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
 
   logging.basicConfig(

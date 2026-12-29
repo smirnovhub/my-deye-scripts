@@ -42,7 +42,7 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
   def description(self) -> str:
     return "allowed commands test"
 
-  async def run_tests(self, servers: List[SolarmanTestServer]):
+  async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
     if not self._loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 

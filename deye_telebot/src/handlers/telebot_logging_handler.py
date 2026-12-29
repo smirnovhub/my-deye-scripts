@@ -22,7 +22,7 @@ class TelebotLoggingMiddleware(BaseMiddleware):
     self.update_types = ["message", "callback_query"]
     self._handler = handler
 
-  async def pre_process(self, message, data):
+  async def pre_process(self, message, data) -> None:
     start_time = time.perf_counter()
 
     try:
@@ -39,7 +39,7 @@ class TelebotLoggingMiddleware(BaseMiddleware):
     # Output to console or system log
     logging.info(f"Log write took {elapsed_ms:.3f}s")
 
-  async def post_process(self, message, data, exception = None):
+  async def post_process(self, message, data, exception = None) -> None:
     pass
 
 class TelebotLoggingHandler(TelebotBaseHandler):

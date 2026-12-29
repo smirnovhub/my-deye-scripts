@@ -49,7 +49,7 @@ class TeleTest:
     self._log = logger
     self._loggers = DeyeLoggers()
 
-  async def run_tests(self):
+  async def run_tests(self) -> None:
     if not self._loggers.is_test_loggers:
       raise ValueError("Your loggers are not test loggers")
 

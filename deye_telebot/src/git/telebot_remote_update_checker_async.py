@@ -25,7 +25,7 @@ class TelebotRemoteUpdateCheckerAsync:
     self._git_helper = GitHelperAsync()
     self._logger = logging.getLogger()
 
-  async def is_on_branch(self):
+  async def is_on_branch(self) -> bool:
     if EnvUtils.is_tests_on():
       return True
 

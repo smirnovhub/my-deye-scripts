@@ -102,7 +102,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     registers: DeyeRegisters,
     register_name: str,
     next_step_callback,
-  ):
+  ) -> None:
     if not await self.is_authorized(message):
       return
 
@@ -175,7 +175,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     message_id: int,
     registers: DeyeRegisters,
     register_name: str,
-  ):
+  ) -> None:
     if not await self.is_authorized(message):
       return
 
@@ -237,7 +237,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     self,
     register: DeyeRegister,
     message: telebot.types.Message,
-  ):
+  ) -> None:
     if message.text is None:
       raise DeyeValueException("Message text is empty")
 
@@ -347,7 +347,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     message: telebot.types.Message,
     old_value: Any,
     old_pretty_value: str,
-  ):
+  ) -> None:
     suffix = f" {register.suffix}".rstrip()
     text = (f"<b>{register.description}</b> changed from {old_pretty_value} "
             f"to {register.pretty_value}{suffix}")

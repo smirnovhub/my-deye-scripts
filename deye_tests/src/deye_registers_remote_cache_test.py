@@ -21,7 +21,7 @@ from deye_tests.src.deye_registers_cache_test_base import main_test_read_logic
 from deye_tests.src.deye_registers_cache_test_base import main_test_write_logic
 from deye_tests.src.deye_test_utils import DeyeTestUtils
 
-async def main():
+async def main() -> None:
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
   DeyeTestUtils.turn_on_remote_cache()
 

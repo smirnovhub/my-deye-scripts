@@ -48,7 +48,7 @@ class TestableTelebot(AsyncTeleBot):
     self._messages: List[MessageTestData] = []
     self._log = logging.getLogger()
 
-  def clear_messages(self):
+  def clear_messages(self) -> None:
     self._messages.clear()
 
   def is_messages_empty(self) -> bool:
@@ -109,13 +109,13 @@ class TestableTelebot(AsyncTeleBot):
     return True
 
   # Just for logging
-  async def process_new_messages(self, new_messages: List[telebot.types.Message], *args, **kwargs):
+  async def process_new_messages(self, new_messages: List[telebot.types.Message], *args, **kwargs) -> None:
     for message in new_messages:
       self._log.info(f"[process_new_messages] {self.get_args(*args, json = message.json, **kwargs)}")
     await super().process_new_messages(new_messages)
 
   # Just for logging
-  async def process_new_callback_query(self, new_callback_queries: List[telebot.types.CallbackQuery], *args, **kwargs):
+  async def process_new_callback_query(self, new_callback_queries: List[telebot.types.CallbackQuery], *args, **kwargs) -> None:
     for callback_query in new_callback_queries:
       self._log.info(f"[process_new_callback_query] {self.get_args(*args, data = callback_query.data, **kwargs)}")
     await super().process_new_callback_query(new_callback_queries)
@@ -178,10 +178,10 @@ class TestableTelebot(AsyncTeleBot):
     self._log.info(f"[get_updates] {self.get_args(*args, **kwargs)}")
     return []
 
-  async def infinity_polling(self, *args, **kwargs):
+  async def infinity_polling(self, *args, **kwargs) -> None:
     self._log.info(f"[infinity_polling] {self.get_args(*args, **kwargs)}")
 
-  async def polling(self, *args, **kwargs):
+  async def polling(self, *args, **kwargs) -> None:
     self._log.info(f"[polling] {self.get_args(*args, **kwargs)}")
 
   def get_args(self, *args, **kwargs) -> str:

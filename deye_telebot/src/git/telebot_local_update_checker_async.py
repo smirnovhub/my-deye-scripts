@@ -92,7 +92,7 @@ class TelebotLocalUpdateCheckerAsync:
 
     return False
 
-  async def update_last_commit_hash(self):
+  async def update_last_commit_hash(self) -> None:
     """
     Update the saved commit hash file with the current HEAD commit hash.
     """

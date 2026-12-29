@@ -29,7 +29,7 @@ from deye_web.src.deye_web_dependency_provider import DeyeWebDependencyProvider
 #   format = '[%(asctime)s.%(msecs)03d] [%(levelname)s] %(message)s',
 #   datefmt = DeyeUtils.time_format_str,
 # )
-async def main():
+async def main() -> None:
   log_name = EnvUtils.get_log_name()
   data_dir = f"data/{log_name}"
 

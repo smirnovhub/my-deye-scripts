@@ -31,7 +31,7 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
   def description(self) -> str:
     return f"{self._command.command.format(self._name).replace('_', ' ')} test"
 
-  async def run_tests(self, servers: List[SolarmanTestServer]):
+  async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
     if not self._loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 

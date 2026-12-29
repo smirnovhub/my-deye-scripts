@@ -40,7 +40,7 @@ for logger in loggers.loggers:
 # Stop flag: A thread-safe way to manage the program's lifecycle
 stop_event = threading.Event()
 
-def handle_exit(sig, frame):
+def handle_exit(sig, frame) -> None:
   """
   Signal handler function.
   Triggered when Docker sends SIGTERM or when you press Ctrl+C (SIGINT).

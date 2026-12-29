@@ -25,7 +25,7 @@ async def main_test_logic(
   servers: List[SolarmanTestServer],
   loggers: List[DeyeLogger],
   log: logging.Logger,
-):
+) -> None:
   for server in servers:
     server.set_sequential_mode(True)
 
@@ -64,7 +64,7 @@ async def main_test_logic(
 
   log.info("All register values matched. Test is ok")
 
-async def main():
+async def main() -> None:
   DeyeTestUtils.setup_test_environment(log_name = Path(__file__).stem)
 
   logging.basicConfig(
