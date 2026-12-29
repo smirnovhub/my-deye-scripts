@@ -5,7 +5,7 @@ from mashumaro.config import BaseConfig
 from mashumaro.mixins.json import DataClassJSONMixin
 from mashumaro.types import SerializationStrategy
 
-EPOCH_MIN = datetime(1970, 1, 1, tzinfo = timezone.utc)
+EPOCH_MIN = datetime(1970, 1, 1, tzinfo = timezone.utc) # noqa: UP017
 
 class MyDateTimeStrategy(SerializationStrategy):
   # Serializing datetime to your specific string format
