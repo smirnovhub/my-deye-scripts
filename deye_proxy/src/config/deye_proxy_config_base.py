@@ -51,20 +51,20 @@ class DeyeBaseProxyConfig:
   def _get_max_var_length(self) -> int:
     return max((len(var.name) for var in self._all_vars), default = 0)
 
-  def print_usage(self):
+  def print_usage(self) -> None:
     print("Available environment variables:")
     len = self._get_max_var_length()
     for var in self._all_vars:
       default_str = f" (default: {var.default})" if var.default else ""
       print(f"  {var.name:<{len}} - {var.description}{default_str}")
 
-  def print_config(self, logger: logging.Logger):
+  def print_config(self, logger: logging.Logger) -> None:
     len = self._get_max_var_length()
     for var in self._all_vars:
       val = "********" if "pass" in var.name.lower() else var.value
       logger.info(f"{var.name:<{len}} : {val}")
 
-  def validate(self):
+  def validate(self) -> None:
     for var in self._all_vars:
       if not var.value:
         raise RuntimeError(f"'{var.name}' can't be empty")

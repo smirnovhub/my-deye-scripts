@@ -48,11 +48,11 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
       log_file_template = "deye-proxy-ro-{0}.log",
     )
 
-    self._log_level = logging.INFO
-    if config.LOG_LEVEL in logging._nameToLevel:
-      self._log_level = logging._nameToLevel[config.LOG_LEVEL]
+    if not config.LOG_LEVEL in logging._nameToLevel:
+      raise RuntimeError(f"Wrong log level: '{config.LOG_LEVEL}'")
 
-    self._logger.setLevel(self._log_level)
+    log_level = logging._nameToLevel[config.LOG_LEVEL]
+    self._logger.setLevel(log_level)
 
     super().__init__(
       name = self.__class__.__name__,

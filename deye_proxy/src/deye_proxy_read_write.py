@@ -58,9 +58,11 @@ class SolarmanReadWriteProxy:
     # Stop flag: A thread-safe way to manage the program's lifecycle
     self._shutdown_event = threading.Event()
 
-    self._log_level = logging.INFO
-    if self._config.LOG_LEVEL in logging._nameToLevel:
-      self._log_level = logging._nameToLevel[self._config.LOG_LEVEL]
+    if not config.LOG_LEVEL in logging._nameToLevel:
+      raise RuntimeError(f"Wrong log level: '{config.LOG_LEVEL}'")
+
+    log_level = logging._nameToLevel[config.LOG_LEVEL]
+    self._logger.setLevel(log_level)
 
   def _forward_data(
     self,
