@@ -12,7 +12,7 @@ from deye_telebot.src.telebot_fake_message import TelebotFakeMessage
 from deye_telebot.src.telebot_utils import TelebotUtils
 
 class TelebotRunCommandFromButtonHandler(TelebotBaseHandler):
-  def __init__(self, bot: AsyncTeleBot):
+  def __init__(self, bot: AsyncTeleBot) -> None:
     self.bot = bot
 
   def register_handlers(self) -> None:

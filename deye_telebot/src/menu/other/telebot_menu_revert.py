@@ -19,7 +19,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     bot: AsyncTeleBot,
-  ):
+  ) -> None:
     super().__init__(bot)
     self._git_helper = GitHelperAsync()
 

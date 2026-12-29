@@ -14,7 +14,7 @@ from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 
 class StatisticsHelper:
-  def __init__(self, logger: Logger):
+  def __init__(self, logger: Logger) -> None:
     self._logger = logger
     self._loggers = DeyeLoggers()
 

@@ -44,7 +44,7 @@ class TelebotAsyncStepManager:
       cls._callbacks[chat_id] = (callback, args)
 
   class _StepMiddleware(BaseMiddleware):
-    def __init__(self):
+    def __init__(self) -> None:
       super().__init__()
       self.update_types = ["message"]
 

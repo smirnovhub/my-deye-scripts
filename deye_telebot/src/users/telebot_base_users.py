@@ -8,10 +8,10 @@ from deye.src.registers.deye_registers import DeyeRegisters
 from deye_telebot.src.users.telebot_user import TelebotUser
 
 class TelebotBaseUsers:
-  _instance = None
+  _instance: Optional["TelebotBaseUsers"] = None
   _registers = DeyeRegisters()
 
-  def __new__(cls, *args, **kwargs):
+  def __new__(cls, *args, **kwargs) -> "TelebotBaseUsers":
     if cls._instance is None:
       if EnvUtils.is_tests_on():
         from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
@@ -22,7 +22,7 @@ class TelebotBaseUsers:
 
     return cls._instance
 
-  def __init__(self):
+  def __init__(self) -> None:
     self.registers = TelebotBaseUsers._registers
     self._admin_user_id = EnvUtils.get_telegram_admin_user_id()
     self._validate_users(self.allowed_users, "allowed users")

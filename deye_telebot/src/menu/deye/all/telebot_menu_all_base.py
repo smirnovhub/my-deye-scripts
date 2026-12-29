@@ -22,7 +22,7 @@ class TelebotMenuAllBase(TelebotMenuItemHandlerAsync):
     master_command: TelebotMenuItem,
     slave_command: TelebotMenuItem,
     title: str = TelebotConstants.default_title,
-  ):
+  ) -> None:
     super().__init__(bot)
     self.registers_class = registers_class
     self.all_command = all_command

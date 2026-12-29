@@ -8,7 +8,7 @@ class TelebotAuthHelper:
   A helper class for handling user permissions and access control
   for menu items and writable registers in a Telebot-based system.
   """
-  def __init__(self):
+  def __init__(self) -> None:
     self._users = TelebotUsers()
     self._admin_user_id = EnvUtils.get_telegram_admin_user_id()
 

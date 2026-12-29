@@ -22,7 +22,7 @@ class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
     bot: AsyncTeleBot,
     command: TelebotMenuItem,
     order_type: BatteryForecastOrderType,
-  ):
+  ) -> None:
     super().__init__(bot)
     self.cmd = command
     self.order_type = order_type

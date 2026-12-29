@@ -17,7 +17,7 @@ class TelebotBaseTestModule:
   def __init__(
     self,
     bot: TestableTelebot,
-  ):
+  ) -> None:
     self._bot = bot
     self._log = logging.getLogger()
     self._loggers = DeyeLoggers()

@@ -7,7 +7,7 @@ from deye_web.src.back.selections.deye_web_base_selection_builder import DeyeWeb
 from deye_web.src.deye_web_constants import DeyeWebConstants
 
 class DeyeWebGridConnectVoltageLowSelectionBuilder(DeyeWebBaseSelectionBuilder):
-  def __init__(self):
+  def __init__(self) -> None:
     super().__init__(confirm = True)
 
   def build_selections_html(

@@ -16,7 +16,7 @@ class DeyeWebBaseFormatter:
     self,
     will_affect_tab_color: bool = True,
     used_registers: Optional[List[str]] = None,
-  ):
+  ) -> None:
     self.loggers = DeyeLoggers()
     self.graphs_config = DeyeWebGraphsConfig()
     self.style_manager = DeyeWebStyleManager()

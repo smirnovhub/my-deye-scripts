@@ -15,7 +15,7 @@ class TimeOfUseIntWritableDeyeRegister(IntWritableDeyeRegister):
     suffix: str,
     group: DeyeRegisterGroup,
     avg = DeyeRegisterAverageType.none,
-  ):
+  ) -> None:
     super().__init__(
       address = address,
       min_value = min_value,

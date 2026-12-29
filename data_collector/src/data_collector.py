@@ -18,7 +18,7 @@ from deye.src.registers.enum.deye_grid_state import DeyeGridState
 from deye.src.utils.deye_csv_utils import DeyeCsvUtils
 
 class DataCollector:
-  def __init__(self, config: DataCollectorConfig):
+  def __init__(self, config: DataCollectorConfig) -> None:
     self._loggers = DeyeLoggers()
     self._data_path = f"data/{config.DEYE_DATA_COLLECTOR_DIR}"
     self._data_retention_days = config.DATA_RETENTION_DAYS

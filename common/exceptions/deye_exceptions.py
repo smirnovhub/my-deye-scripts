@@ -2,7 +2,7 @@ import traceback
 
 class DeyeException(Exception):
   """Base class for all exceptions in the Deye apps"""
-  def __init__(self, message: str = "", stacktrace: str = ""):
+  def __init__(self, message: str = "", stacktrace: str = "") -> None:
     """
     Initialize the exception with an optional message and stacktrace.
 

@@ -21,7 +21,7 @@ class TelebotRemoteUpdateCheckerAsync:
   """
   _last_remote_update_ask_time: float = 0
 
-  def __init__(self):
+  def __init__(self) -> None:
     self._git_helper = GitHelperAsync()
     self._logger = logging.getLogger()
 

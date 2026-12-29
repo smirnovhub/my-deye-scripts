@@ -14,7 +14,7 @@ class AsyncRateLimiter:
     delay: timedelta,
     name: str = "rate_limiter",
     verbose: bool = False,
-  ):
+  ) -> None:
     """
     Initialize the rate limiter.
 
@@ -29,7 +29,7 @@ class AsyncRateLimiter:
     self._last_event_time = 0.0
     self._logger = logging.getLogger()
 
-  async def __aenter__(self) -> None:
+  async def __aenter__(self) -> "AsyncRateLimiter":
     elapsed = time.monotonic() - self._last_event_time
 
     if elapsed < self._delay:
@@ -40,5 +40,7 @@ class AsyncRateLimiter:
 
       await asyncio.sleep(remaining_sleep)
 
-  async def __aexit__(self, exc_type, exc_val, exc_tb):
+    return self
+
+  async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
     self._last_event_time = time.monotonic()

@@ -36,7 +36,7 @@ class DeyeGraphManager:
     self,
     config: DeyeGraphServerConfig,
     logger: logging.Logger,
-  ):
+  ) -> None:
     self._config = config
     self._logger = logger
     self._data_path = f"data/{config.DEYE_DATA_COLLECTOR_DIR}"

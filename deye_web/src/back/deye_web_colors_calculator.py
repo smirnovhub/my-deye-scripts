@@ -16,7 +16,7 @@ class DeyeWebColorsCalculator:
     self,
     sections_holder: DeyeWebSectionsHolder,
     session_id: str,
-  ):
+  ) -> None:
     self._sections_holder = sections_holder
     self._fname = os.path.join(tempfile.gettempdir(), f"deye_web_colors_{session_id}.json")
 

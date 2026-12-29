@@ -42,7 +42,7 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
   def __init__(
     self,
     bot: TestableTelebot,
-  ):
+  ) -> None:
     super().__init__(bot)
     self._registers = DeyeRegisters()
     self._user = TelebotTestUsers().test_user1

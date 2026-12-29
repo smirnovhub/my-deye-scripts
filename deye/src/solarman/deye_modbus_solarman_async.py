@@ -11,7 +11,7 @@ class DeyeModbusSolarmanAsync:
     self,
     logger: DeyeLogger,
     **kwargs,
-  ):
+  ) -> None:
     self._logger = logger
     self._kwargs = kwargs
     self._log = logging.getLogger()

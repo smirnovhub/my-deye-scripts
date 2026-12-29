@@ -9,7 +9,7 @@ from deye_web.src.deye_web_utils import DeyeWebUtils
 from deye_web.src.front.deye_web_style_manager import DeyeWebStyleManager
 
 class DeyeWebBaseSection:
-  def __init__(self, section: DeyeWebSection):
+  def __init__(self, section: DeyeWebSection) -> None:
     self.section: DeyeWebSection = section
     self.style_manager = DeyeWebStyleManager()
     js = EnvUtils.get_deye_web_section_title_corrections_json()

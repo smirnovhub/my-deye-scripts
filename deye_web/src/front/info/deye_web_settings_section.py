@@ -9,7 +9,7 @@ from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSectio
 from deye_web.src.front.info.deye_web_base_info_section import DeyeWebBaseInfoSection
 
 class DeyeWebSettingsSection(DeyeWebBaseInfoSection):
-  def __init__(self, registers: DeyeRegisters):
+  def __init__(self, registers: DeyeRegisters) -> None:
     super().__init__(
       DeyeWebSection.settings,
       only_master = True,

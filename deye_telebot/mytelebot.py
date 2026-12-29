@@ -54,7 +54,7 @@ class MyTelebot:
     self,
     bot: AsyncTeleBot,
     logger: logging.Logger,
-  ):
+  ) -> None:
     self._bot = bot
     self._users = TelebotUsers()
     self._loggers = DeyeLoggers()

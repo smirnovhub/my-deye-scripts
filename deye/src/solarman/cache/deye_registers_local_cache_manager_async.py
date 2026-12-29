@@ -18,7 +18,7 @@ class DeyeRegistersLocalCacheManagerAsync(DeyeRegistersBaseCacheManagerAsync):
     self,
     name: str,
     serial: int,
-  ):
+  ) -> None:
     super().__init__(
       name = name,
       serial = serial,

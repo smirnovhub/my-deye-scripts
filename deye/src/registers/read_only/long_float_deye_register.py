@@ -18,7 +18,7 @@ class LongFloatDeyeRegister(FloatDeyeRegister):
     avg = DeyeRegisterAverageType.none,
     caching_time: Optional[timedelta] = None,
     quantity: int = 2,
-  ):
+  ) -> None:
     super().__init__(
       address = address,
       description = description,

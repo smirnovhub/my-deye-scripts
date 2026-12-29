@@ -17,7 +17,7 @@ class BatterySettingsMainPage(TelebotNavigationPage):
     self,
     batt_data: BatterySettingsData,
     title: str,
-  ):
+  ) -> None:
     super().__init__()
     self._batt_data_original_values = copy.deepcopy(batt_data.values)
     self._title = title

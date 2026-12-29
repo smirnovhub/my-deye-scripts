@@ -26,7 +26,7 @@ class DeyeWebColor(Enum):
   def color(self) -> str:
     return self._color
 
-  def __new__(cls, color_id: int, hex_color: str):
+  def __new__(cls, color_id: int, hex_color: str) -> "DeyeWebColor":
     obj = object.__new__(cls)
     obj._color = hex_color
     obj._id = color_id

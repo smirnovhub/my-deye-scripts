@@ -8,7 +8,7 @@ from common.exceptions.deye_exceptions import DeyeValueException
 from common.exceptions.git_exceptions import GitException
 
 class GitHelperAsync:
-  def __init__(self):
+  def __init__(self) -> None:
     self._current_dir = os.path.dirname(__file__)
     self._local_repo_mark = "git.dmitry"
 

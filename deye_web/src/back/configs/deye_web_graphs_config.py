@@ -6,7 +6,7 @@ from deye_web.src.deye_web_constants import DeyeWebConstants
 
 @singleton
 class DeyeWebGraphsConfig:
-  def __init__(self):
+  def __init__(self) -> None:
     self._graphs_base_url = EnvUtils.get_deye_web_graphs_base_url()
     self._graphs_format = EnvUtils.get_deye_graphs_format()
 

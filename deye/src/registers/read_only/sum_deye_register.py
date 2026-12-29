@@ -14,7 +14,7 @@ class SumDeyeRegister(BaseDeyeRegister):
     suffix: str,
     group: DeyeRegisterGroup,
     avg = DeyeRegisterAverageType.none,
-  ):
+  ) -> None:
     super().__init__(
       address = 0,
       quantity = 0,

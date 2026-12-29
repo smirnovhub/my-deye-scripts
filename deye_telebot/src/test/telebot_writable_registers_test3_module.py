@@ -33,7 +33,7 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
   def __init__(
     self,
     bot: TestableTelebot,
-  ):
+  ) -> None:
     super().__init__(bot)
 
   @property

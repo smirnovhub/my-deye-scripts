@@ -19,7 +19,7 @@ class SystemTimeWritableDeyeRegister(BaseDeyeRegister):
     group: DeyeRegisterGroup,
     avg = DeyeRegisterAverageType.none,
     caching_time: Optional[timedelta] = None,
-  ):
+  ) -> None:
     super().__init__(
       address = address,
       quantity = 3,

@@ -15,7 +15,7 @@ class BaseEnergyCostRegister(FloatDeyeRegister):
     suffix: str,
     group: DeyeRegisterGroup,
     avg = DeyeRegisterAverageType.none,
-  ):
+  ) -> None:
     super().__init__(
       address = 0,
       description = description,

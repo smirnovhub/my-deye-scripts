@@ -21,7 +21,7 @@ class SequentialChoicePage(TelebotNavigationPage):
     root: SequentialChoiceButton,
     chat_id: int,
     result_future: asyncio.Future[List[SequentialChoiceButton]],
-  ):
+  ) -> None:
     super().__init__()
     self._text = text
     self._current_node = root

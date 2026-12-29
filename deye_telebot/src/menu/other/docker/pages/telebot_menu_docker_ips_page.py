@@ -15,7 +15,7 @@ class TelebotMenuDockerIPsPage(TelebotMenuDockerBasePage[PrintableContainerNetwo
   def __init__(
     self,
     ui_state: DockerUiState,
-  ):
+  ) -> None:
     super().__init__(ui_state)
 
   @property

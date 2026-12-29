@@ -15,7 +15,7 @@ class DeyeRegisterGroup(Enum):
   def title(self) -> str:
     return self._title
 
-  def __new__(cls, title: str):
+  def __new__(cls, title: str) -> "DeyeRegisterGroup":
     obj = object.__new__(cls)
     obj._title = title
     obj._value_ = title

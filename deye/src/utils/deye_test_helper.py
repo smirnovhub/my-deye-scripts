@@ -28,7 +28,7 @@ class DeyeRegisterRandomValue:
     register: DeyeRegister,
     value: Any,
     values: List[int],
-  ):
+  ) -> None:
     self.register = register
     self.value = value
     self.values = values

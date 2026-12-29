@@ -19,7 +19,7 @@ class TelebotMenuDockerBasePage(TelebotNavigationPage, ABC, Generic[RowDtoT]):
   def __init__(
     self,
     ui_state: DockerUiState,
-  ):
+  ) -> None:
     super().__init__()
     self._ui_state = ui_state
     self._rows: List[RowDtoT] = []

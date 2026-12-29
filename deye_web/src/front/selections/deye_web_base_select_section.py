@@ -7,7 +7,7 @@ from deye_web.src.deye_web_utils import DeyeWebUtils
 from deye_web.src.front.deye_web_registers_section import DeyeWebRegistersSection
 
 class DeyeWebBaseSelectSection(DeyeWebRegistersSection):
-  def __init__(self, section: DeyeWebSection):
+  def __init__(self, section: DeyeWebSection) -> None:
     super().__init__(section)
 
   def build_registers(self, registers: List[DeyeRegister]) -> str:

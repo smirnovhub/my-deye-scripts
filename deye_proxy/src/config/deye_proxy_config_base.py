@@ -6,7 +6,7 @@ from common.utils.env_var import EnvVar
 from common.utils.env_vars import EnvVars
 
 class DeyeBaseProxyConfig:
-  def __init__(self):
+  def __init__(self) -> None:
     self._logger_host = EnvVar("LOGGER_HOST", "", "IP/Hostname of the inverter logger (mandatory)")
     self._logger_port = EnvVar("LOGGER_PORT", "8899", "Target port on the logger")
     self._proxy_port = EnvVar("PROXY_PORT", "8899", "Local port to listen on")

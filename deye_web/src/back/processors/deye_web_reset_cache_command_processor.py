@@ -11,7 +11,7 @@ from deye_web.src.deye_web_section import DeyeWebSection
 from deye_web.src.deye_web_utils import DeyeWebUtils
 
 class DeyeWebResetCacheCommandProcessor(DeyeWebBaseCommandProcessor):
-  def __init__(self):
+  def __init__(self) -> None:
     super().__init__([DeyeWebRemoteCommand.reset_cache])
 
   async def get_command_result(

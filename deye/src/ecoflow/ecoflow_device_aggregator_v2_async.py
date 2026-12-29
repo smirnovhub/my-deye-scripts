@@ -42,7 +42,7 @@ class EcoflowDeviceAggregatorV2Async:
     equal_power_threshold_watt: int,
     delay_between_requests: Optional[timedelta] = None,
     **kwargs,
-  ):
+  ) -> None:
     self._devices = EcoflowDevices()
     self._interactor = EcoflowPowerStreamInteractorAsync(
       access_key = access_key,

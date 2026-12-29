@@ -7,7 +7,7 @@ from deye_web.src.deye_web_constants import DeyeWebConstants
 
 @singleton
 class DeyeWebSelectionsBuilderConfig:
-  def __init__(self):
+  def __init__(self) -> None:
     self.base_builder = DeyeWebBaseSelectionBuilder()
     registers = DeyeWebConstants.registers
 

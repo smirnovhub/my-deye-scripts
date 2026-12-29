@@ -37,7 +37,7 @@ class EcoflowPowerStreamInteractorAsync:
     secret_key: str,
     delay_between_requests: Optional[timedelta] = None,
     **kwargs,
-  ):
+  ) -> None:
     self._access_key = access_key
     self._secret_key = secret_key
     self._name = kwargs.get("name", "ecoflow")

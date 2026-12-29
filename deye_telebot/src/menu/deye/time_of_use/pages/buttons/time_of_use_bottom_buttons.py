@@ -15,7 +15,7 @@ class TimeOfUseBottomButtons:
     self,
     tou_data_holder: TimeOfUseDataHolder,
     ask_data: TimeOfUseAskData,
-  ):
+  ) -> None:
     super().__init__()
     self._tou_data_holder = tou_data_holder
     self._ask_data = ask_data

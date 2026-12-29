@@ -8,7 +8,7 @@ class TelebotMenuAllInfo(TelebotMenuAllBase):
   def __init__(
     self,
     bot: AsyncTeleBot,
-  ):
+  ) -> None:
     super().__init__(
       bot = bot,
       registers_class = AccumulatedInfoRegisters,

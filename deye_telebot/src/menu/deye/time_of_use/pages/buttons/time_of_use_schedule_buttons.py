@@ -15,7 +15,7 @@ class TimeOfUseScheduleButtons:
   def __init__(
     self,
     tou_data_holder: TimeOfUseDataHolder,
-  ):
+  ) -> None:
     super().__init__()
     self._tou_data_holder = tou_data_holder
     self._tou_data = tou_data_holder.tou_data

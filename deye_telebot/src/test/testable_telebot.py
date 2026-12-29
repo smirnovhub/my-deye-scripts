@@ -43,7 +43,7 @@ class TestableTelebot(AsyncTeleBot):
   - Intended solely for testing and development; does not communicate with Telegram.
   - `TelebotFakeTestMessage` is used to simulate `Message` objects returned by `send_message`.
   """
-  def __init__(self, token: str):
+  def __init__(self, token: str) -> None:
     super().__init__(token)
     self._messages: List[MessageTestData] = []
     self._log = logging.getLogger()

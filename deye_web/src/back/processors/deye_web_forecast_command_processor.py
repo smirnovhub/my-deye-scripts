@@ -14,7 +14,7 @@ from deye_web.src.deye_web_section import DeyeWebSection
 from deye_web.src.deye_web_utils import DeyeWebUtils
 
 class DeyeWebForecastCommandProcessor(DeyeWebBaseCommandProcessor):
-  def __init__(self):
+  def __init__(self) -> None:
     super().__init__([
       DeyeWebRemoteCommand.get_forecast_by_percent,
       DeyeWebRemoteCommand.get_forecast_by_time,

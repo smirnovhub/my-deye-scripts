@@ -28,7 +28,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     bot: AsyncTeleBot,
-  ):
+  ) -> None:
     super().__init__(bot)
     self.progress = TelebotProgressMessage(bot)
     lockfile = os.path.join(DeyeFileLock.lock_path, "teletest.lock")

@@ -7,7 +7,7 @@ from common.utils.env_var import EnvVar
 from common.utils.env_vars import EnvVars
 
 class DeyeStorageConfig:
-  def __init__(self):
+  def __init__(self) -> None:
     self._max_keys_count = EnvVar("MAX_KEYS_COUNT", "32", "Maximum number of top-level keys in storage")
     self._max_json_size = EnvVar("MAX_JSON_SIZE", str(32 * 1024), "Maximum JSON size in bytes for incoming POST body")
     self._max_json_storage_size = EnvVar("MAX_JSON_STORAGE_SIZE", str(256 * 1024),

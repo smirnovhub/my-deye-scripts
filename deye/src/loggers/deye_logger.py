@@ -1,5 +1,5 @@
 class DeyeLogger:
-  def __init__(self, name: str, address: str, serial: int, port: int = 8899):
+  def __init__(self, name: str, address: str, serial: int, port: int = 8899) -> None:
     self._name = name.lower()
     self._address = address
     self._serial = serial

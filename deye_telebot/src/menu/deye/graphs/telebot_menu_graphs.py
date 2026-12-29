@@ -16,7 +16,7 @@ class TelebotMenuGraphs(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     bot: AsyncTeleBot,
-  ):
+  ) -> None:
     super().__init__(bot)
     self._provider = DeyeGraphsDataProvider()
 

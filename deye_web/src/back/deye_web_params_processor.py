@@ -14,7 +14,7 @@ from deye_web.src.deye_web_constants import DeyeWebConstants
 from deye_web.src.deye_web_utils import DeyeWebUtils
 
 class DeyeWebParamsProcessor:
-  def __init__(self):
+  def __init__(self) -> None:
     self._processors: List[DeyeWebBaseCommandProcessor] = [
       DeyeWebReadRegistersCommandProcessor(),
       DeyeWebWriteRegistersCommandProcessor(),

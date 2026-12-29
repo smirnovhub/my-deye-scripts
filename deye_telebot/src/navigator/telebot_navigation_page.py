@@ -24,7 +24,7 @@ class TelebotNavigationPage(ABC):
   # Global session key to invalidate and disable inline buttons created during previous bot runs
   _global_session_key = secrets.randbits(32)
 
-  def __init__(self):
+  def __init__(self) -> None:
     """
     Initializes the page and its internal button handler storage.
     """

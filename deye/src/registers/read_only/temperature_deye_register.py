@@ -13,7 +13,7 @@ class TemperatureDeyeRegister(FloatDeyeRegister):
     suffix: str,
     group: DeyeRegisterGroup,
     avg = DeyeRegisterAverageType.none,
-  ):
+  ) -> None:
     super().__init__(
       address = address,
       description = description,

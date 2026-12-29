@@ -8,7 +8,7 @@ class TelebotMenuBatteryForecast(TelebotMenuBatteryForecastBase):
   def __init__(
     self,
     bot: AsyncTeleBot,
-  ):
+  ) -> None:
     super().__init__(
       bot,
       command = TelebotMenuItem.deye_battery_forecast,

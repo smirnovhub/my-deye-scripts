@@ -15,7 +15,7 @@ class DeyeStorageManager:
     self,
     config: DeyeStorageConfig,
     logger: logging.Logger,
-  ):
+  ) -> None:
     self._config = config
     self._logger = logger
     # In-memory storage for any JSON data

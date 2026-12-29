@@ -4,6 +4,7 @@ import logging
 
 from typing import Optional
 from datetime import timedelta
+from collections.abc import AsyncGenerator
 
 class AsyncTicker:
   def __init__(
@@ -11,7 +12,7 @@ class AsyncTicker:
     period: timedelta,
     run_delay: Optional[timedelta] = None,
     align_with_period: bool = False,
-  ):
+  ) -> None:
     self._period = period
     self._run_delay = run_delay
     self._align_with_period = align_with_period
@@ -25,7 +26,7 @@ class AsyncTicker:
     """
     self._stop_event.set()
 
-  async def __aiter__(self):
+  async def __aiter__(self) -> AsyncGenerator[None, None]:
     """
     Async generator ticking every self._period seconds in real time.
     Each tick aligns to the next wall-clock boundary and accounts for the duration of yield.

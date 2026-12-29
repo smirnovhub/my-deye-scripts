@@ -34,7 +34,7 @@ from deye.src.registers.read_write.time_of_use.time_of_use_int_writable_deye_reg
 from deye.src.registers.read_write.time_of_use.time_of_use_writable_deye_register import TimeOfUseWritableDeyeRegister
 
 class DeyeSun6kSg03Lp1Registers(DeyeBaseRegisters):
-  def __init__(self, prefix: str = ""):
+  def __init__(self, prefix: str = "") -> None:
     super().__init__(prefix)
     self._energy_cost = DeyeEnergyCost()
 
