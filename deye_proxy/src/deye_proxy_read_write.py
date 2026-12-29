@@ -58,9 +58,11 @@ class SolarmanReadWriteProxy:
     # Stop flag: A thread-safe way to manage the program's lifecycle
     self._shutdown_event = threading.Event()
 
-    self._log_level = logging.INFO
-    if self._config.LOG_LEVEL in logging._nameToLevel:
-      self._log_level = logging._nameToLevel[self._config.LOG_LEVEL]
+    if config.LOG_LEVEL not in logging._nameToLevel:
+      raise RuntimeError(f"Wrong log level: '{config.LOG_LEVEL}'")
+
+    log_level = logging._nameToLevel[config.LOG_LEVEL]
+    self._logger.setLevel(log_level)
 
   def _forward_data(
     self,
@@ -254,7 +256,7 @@ class SolarmanReadWriteProxy:
     self._shutdown_event.set()
 
   def run(self) -> None:
-    self._config.validate_or_exit(self._logger)
+    self._config.validate()
 
     # Register the handlers for termination signals
     # SIGTERM is sent by 'docker stop'
@@ -284,22 +286,14 @@ class SolarmanReadWriteProxy:
       server.close()
       sys.exit(1)
 
+    self._logger.info("------- Deye Read-Write Proxy started -------")
+    self._config.print_config(self._logger)
+    self._logger.info("----------------------------------")
+
     external_ip = CommonUtils.get_external_ip(self._config.LOGGER_HOST, self._config.LOGGER_PORT)
     actual_ip = external_ip if external_ip else self._config.PROXY_HOST
 
-    log_level_name = logging._levelToName[self._log_level]
-
-    self._logger.info("------- Deye Read-Write Proxy started -------")
-    self._logger.info(f"Target logger       : {self._config.LOGGER_HOST}:{self._config.LOGGER_PORT}")
-    self._logger.info(f"Listening on        : {actual_ip}:{self._config.PROXY_PORT}")
-    self._logger.info(f"Max connections     : {self._config.MAX_CONCURRENT_CONNECTIONS}")
-    self._logger.info(f"Client wait timeout : {self._config.CLIENT_WAIT_TIMEOUT}s")
-    self._logger.info(f"Connect timeout     : {self._config.CONNECT_TIMEOUT:g}s")
-    self._logger.info(f"Client idle timeout : {self._config.CLIENT_IDLE_TIMEOUT:g}s")
-    self._logger.info(f"Logger idle timeout : {self._config.LOGGER_IDLE_TIMEOUT:g}s")
-    self._logger.info(f"Session timeout     : {self._config.SESSION_TIMEOUT:g}s")
-    self._logger.info(f"Log level           : {log_level_name}")
-    self._logger.info("----------------------------------")
+    self._logger.info(f"Listening on: {actual_ip}:{self._config.PROXY_PORT}")
 
     server.settimeout(1.0)
 

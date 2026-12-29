@@ -36,6 +36,11 @@ IGNORE_CODES = [
   "UP045", # Use `X | None` for type annotations
 ]
 
+EXTENDED_CODES = [
+  "Q", # Enforce consistent quote style in strings and docstrings
+  # "ANN201", # Missing return type annotation for public function
+]
+
 def main() -> None:
   result = DeyeTestUtils.run_dir_checks(
     repo_root = repo_root,
@@ -43,7 +48,7 @@ def main() -> None:
     base_cmd = [
       "ruff",
       "check",
-      "--extend-select=Q",
+      f"--extend-select={','.join(EXTENDED_CODES)}",
       f"--ignore={','.join(IGNORE_CODES)}",
       "--extend-exclude=*.tmp.py",
     ],

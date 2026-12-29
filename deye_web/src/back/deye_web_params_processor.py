@@ -37,8 +37,9 @@ class DeyeWebParamsProcessor:
     # Prevent requests from being processed by the wrong or mismatched backend instance
     id = await DeyeWebUtils.get_app_id(logger)
     if app_id != id:
-      logger.error(f"App ID mismatch: expected {id}, but received {app_id}")
-      raise ValueError("App ID mismatch")
+      raise ValueError(f"App ID mismatch: expected {id}, but received {app_id}")
+
+    logger.info(f"App ID match: {id} == {app_id}")
 
     command_value = DeyeWebUtils.get_json_field(json_data, DeyeWebConstants.json_command_field)
 

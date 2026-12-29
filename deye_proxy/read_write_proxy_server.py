@@ -10,5 +10,10 @@ from deye_proxy.src.deye_proxy_read_write import SolarmanReadWriteProxy
 
 if __name__ == "__main__":
   config = DeyeReadWriteProxyConfig()
-  proxy = SolarmanReadWriteProxy(config)
-  proxy.run()
+
+  try:
+    proxy = SolarmanReadWriteProxy(config)
+    proxy.run()
+  except Exception as e:
+    config.print_usage()
+    print(f"\n{e}")

@@ -19,7 +19,12 @@ if __name__ == "__main__":
   # asyncio.run() can bind them to a different loop and fail with RuntimeError
   async def run_proxy() -> None:
     config = DeyeReadOnlyProxyConfig()
-    proxy = SolarmanReadOnlyProxy(config)
-    await proxy.run()
+
+    try:
+      proxy = SolarmanReadOnlyProxy(config)
+      await proxy.run()
+    except Exception as e:
+      config.print_usage()
+      print(f"\n{e}")
 
   asyncio.run(run_proxy())

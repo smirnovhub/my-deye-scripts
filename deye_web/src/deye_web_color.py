@@ -1,41 +1,34 @@
 from enum import Enum
 
 class DeyeWebColor(Enum):
-  # Order matters, because id is increasing
-  gray = "#dddddd"
-
-  light_green = "#c1ffd1"
-  green = "#20db50"
-
-  light_yellow = "#fff0b3"
-  yellow = "#ffcc00"
-
-  light_red = "#ffb3b3"
-  red = "#ff4d4d"
-
   # Needed to pass mypy checks
-  _color: str
   _id: int
+  _color: str
 
-  @property
-  def color(self) -> str:
-    return self._color
+  # The id field defines the color sequence:
+  # light green -> green -> light yellow -> yellow etc.
+  gray = (0, "#dddddd")
+
+  light_green = (1, "#c1ffd1")
+  green = (2, "#20db50")
+
+  light_yellow = (3, "#fff0b3")
+  yellow = (4, "#ffcc00")
+
+  light_red = (5, "#ffb3b3")
+  red = (6, "#ff4d4d")
 
   @property
   def id(self) -> int:
     return self._id
 
-  def __new__(cls, color: str):
-    obj = object.__new__(cls)
-    obj._color = color
-    obj._id = cls._next_value()
-    obj._value_ = obj._id
-    return obj
+  @property
+  def color(self) -> str:
+    return self._color
 
-  @classmethod
-  def _next_value(cls) -> int:
-    # Collect all existing _value_ attributes of current enum members
-    existing = [m._value_ for m in cls.__members__.values()]
-    # Return the next integer value: one higher than the current maximum,
-    # or 1 if there are no existing members yet
-    return max(existing, default = -1) + 1
+  def __new__(cls, color_id: int, hex_color: str):
+    obj = object.__new__(cls)
+    obj._color = hex_color
+    obj._id = color_id
+    obj._value_ = color_id
+    return obj

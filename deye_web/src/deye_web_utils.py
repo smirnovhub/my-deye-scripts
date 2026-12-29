@@ -218,6 +218,8 @@ class DeyeWebUtils:
 
   @staticmethod
   async def get_app_id(logger: logging.Logger) -> str:
+    # Persist the app ID in a file because we also support a
+    # serverless mode where it needs to be preserved across requests
     fname = os.path.join(tempfile.gettempdir(), DeyeWebUtils.APP_ID_FILE_NAME)
     async with DeyeFileWithLockAsync(fname, "a+") as f:
       f.seek(0)

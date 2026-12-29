@@ -48,11 +48,11 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
       log_file_template = "deye-proxy-ro-{0}.log",
     )
 
-    self._log_level = logging.INFO
-    if config.LOG_LEVEL in logging._nameToLevel:
-      self._log_level = logging._nameToLevel[config.LOG_LEVEL]
+    if config.LOG_LEVEL not in logging._nameToLevel:
+      raise RuntimeError(f"Wrong log level: '{config.LOG_LEVEL}'")
 
-    self._logger.setLevel(self._log_level)
+    log_level = logging._nameToLevel[config.LOG_LEVEL]
+    self._logger.setLevel(log_level)
 
     super().__init__(
       name = self.__class__.__name__,
@@ -163,7 +163,7 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
     return self.create_illegal_function_exception_pdu(func.function_code)
 
   async def run(self) -> None:
-    self._config.validate_or_exit(self._logger)
+    self._config.validate()
 
     ticker = AsyncTicker(
       period = timedelta(seconds = self._config.CACHE_UPDATE_INTERVAL),
@@ -184,20 +184,14 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
     signal.signal(signal.SIGINT, signal_handler)
     signal.signal(signal.SIGTERM, signal_handler)
 
+    self._logger.info("------- Deye Read-Only Caching Proxy started -------")
+    self._config.print_config(self._logger)
+    self._logger.info("-----------------------------------------------------------")
+
     external_ip = CommonUtils.get_external_ip(self._config.LOGGER_HOST, self._config.LOGGER_PORT)
     actual_ip = external_ip if external_ip else self._config.PROXY_HOST
 
-    log_level_name = logging._levelToName[self._log_level]
-
-    self._logger.info("------- Deye Read-Only Caching Proxy started -------")
-    self._logger.info(f"Target logger         : {self._config.LOGGER_HOST}:{self._config.LOGGER_PORT}")
-    self._logger.info(f"Logger real serial    : {self._config.LOGGER_SERIAL}")
-    self._logger.info(f"Logger fake serial    : {self._config.LOGGER_FAKE_SERIAL}")
-    self._logger.info(f"Listening on          : {actual_ip}:{self._config.PROXY_PORT}")
-    self._logger.info(f"Cache update interval : {self._config.CACHE_UPDATE_INTERVAL}s")
-    self._logger.info(f"Cache purge timeout   : {self._config.CACHE_PURGE_TIMEOUT}s")
-    self._logger.info(f"Log level             : {log_level_name}")
-    self._logger.info("-----------------------------------------------------------")
+    self._logger.info(f"Listening on: {actual_ip}:{self._config.PROXY_PORT}")
 
     try:
       # Main loop is waiting for stop event
