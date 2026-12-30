@@ -56,12 +56,6 @@ class TelebotMenuMasterBase(TelebotMenuItemHandlerAsync):
 
     try:
       await holder.read_registers()
-    except Exception as e:
-      await self.bot.send_message(
-        message.chat.id,
-        str(e),
-      )
-      return
     finally:
       holder.disconnect()
 
