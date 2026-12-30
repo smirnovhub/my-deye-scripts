@@ -73,7 +73,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
       raise TypeError(f"Message type should be {telebot.types.Message.__name__}")
 
     if call.data is None:
-      return None
+      return
 
     button = TelebotUtils.get_inline_button_by_data(call.message, call.data)
     button_text = button.text if button is not None else "Unknown"
