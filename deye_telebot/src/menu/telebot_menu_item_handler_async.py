@@ -70,6 +70,12 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
       f"{self.__class__.__name__}: process_message() for command {self.command.command} is not implemented")
 
   async def has_updates(self, message: telebot.types.Message) -> bool:
+    if message.from_user is None:
+      return False
+
+    if not self.users.is_user_admin(message.from_user.id):
+      return False
+
     # Skip checking update on update command
     if message.text and message.text.startswith(f"/{TelebotMenuItem.update.command}"):
       return False

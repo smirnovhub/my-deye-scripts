@@ -29,6 +29,10 @@ class TelebotBaseUsers:
     self._validate_users(self.blocked_users, "blocked users")
 
   @property
+  def admin_user_id(self) -> int:
+    return self._admin_user_id
+
+  @property
   def allowed_users(self) -> List[TelebotUser]:
     raise DeyeNotImplementedException("allowed_users")
 
@@ -36,8 +40,11 @@ class TelebotBaseUsers:
   def blocked_users(self) -> List[TelebotUser]:
     raise DeyeNotImplementedException("blocked_users")
 
+  def is_user_admin(self, user_id: int) -> bool:
+    return user_id == self._admin_user_id
+
   def is_user_allowed(self, user_id: int) -> bool:
-    if user_id == self._admin_user_id:
+    if self.is_user_admin(user_id):
       return True
     return any(user.id == user_id for user in self.allowed_users)
 
@@ -48,7 +55,7 @@ class TelebotBaseUsers:
     return None
 
   def is_user_blocked(self, user_id: int) -> bool:
-    if user_id == self._admin_user_id:
+    if self.is_user_admin(user_id):
       return False
     return any(user.id == user_id for user in self.blocked_users)
 

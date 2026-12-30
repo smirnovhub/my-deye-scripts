@@ -1,4 +1,3 @@
-from common.utils.env_utils import EnvUtils
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.users.telebot_user import TelebotUser
 from deye_telebot.src.users.telebot_users import TelebotUsers
@@ -10,7 +9,6 @@ class TelebotAuthHelper:
   """
   def __init__(self) -> None:
     self._users = TelebotUsers()
-    self._admin_user_id = EnvUtils.get_telegram_admin_user_id()
 
   def is_menu_item_allowed(self, user_id: int, item: TelebotMenuItem) -> bool:
     """
@@ -23,7 +21,7 @@ class TelebotAuthHelper:
     Returns:
         bool: True if the menu item is allowed, False otherwise.
     """
-    if user_id == self._admin_user_id:
+    if self._users.is_user_admin(user_id):
       return True
 
     if self._users.is_user_blocked(user_id):
@@ -46,7 +44,7 @@ class TelebotAuthHelper:
     Returns:
         bool: True if the menu item is allowed, False otherwise.
     """
-    if user.id == self._admin_user_id:
+    if self._users.is_user_admin(user.id):
       return True
 
     if self._users.is_user_blocked(user.id):
@@ -74,7 +72,7 @@ class TelebotAuthHelper:
     Returns:
         bool: True if the user is allowed to write to the register, False otherwise.
     """
-    if user_id == self._admin_user_id:
+    if self._users.is_user_admin(user_id):
       return True
 
     if self._users.is_user_blocked(user_id):

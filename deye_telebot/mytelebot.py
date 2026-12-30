@@ -62,7 +62,6 @@ class MyTelebot:
     self._auth_helper = TelebotAuthHelper()
     self._update_checker = TelebotLocalUpdateCheckerAsync()
     self._logger = logger
-    self._admin_user_id = EnvUtils.get_telegram_admin_user_id()
 
   async def initialize(self) -> None:
     TelebotAsyncStepManager.setup(self._bot)
@@ -123,13 +122,13 @@ class MyTelebot:
     try:
       await self._bot.set_my_commands(
         admin_commands,
-        scope = telebot.types.BotCommandScopeChat(chat_id = self._admin_user_id),
+        scope = telebot.types.BotCommandScopeChat(chat_id = self._users.admin_user_id),
       )
     except Exception:
-      self._logger.exception(f"An exception occurred while setting commands for user {self._admin_user_id}")
+      self._logger.exception(f"An exception occurred while setting commands for user {self._users.admin_user_id}")
 
     for user in self._users.allowed_users:
-      if user.id == self._admin_user_id:
+      if self._users.is_user_admin(user.id):
         # We already set commands for admin user
         continue
 
@@ -159,7 +158,7 @@ class MyTelebot:
         self._logger.exception(f"An exception occurred while setting commands for user {user.id}")
 
     for user in self._users.blocked_users:
-      if user.id == self._admin_user_id:
+      if self._users.is_user_admin(user.id):
         # We can't block admin user
         continue
 
@@ -255,7 +254,7 @@ class MyTelebot:
     return f"<b>{title}:</b>\n" + "\n".join(lines) + "\n"
 
   async def _send_user_list(self) -> None:
-    admins = [user for user in self._users.allowed_users if user.id == self._admin_user_id]
+    admins = [user for user in self._users.allowed_users if self._users.is_user_admin(user.id)]
 
     sections = [
       self._format_user_section("Admin users", admins),
