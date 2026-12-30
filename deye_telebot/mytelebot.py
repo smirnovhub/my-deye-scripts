@@ -47,6 +47,7 @@ from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
 from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.test.teletest import TeleTest
 from deye_telebot.src.test.testable_telebot import TestableTelebot
+from deye_telebot.src.users.telebot_user import TelebotUser
 from deye_telebot.src.users.telebot_users import TelebotUsers
 
 class MyTelebot:
@@ -72,16 +73,10 @@ class MyTelebot:
     data_dir = TelebotUtils.get_data_dir()
     DeyeUtils.ensure_dir_exists(data_dir)
 
-    async def print_commands(scope: telebot.types.BotCommandScope) -> None:
-      commands = await self._bot.get_my_commands(scope = scope, language_code = None)
-      self._logger.info(f"{scope.type} commands:")
-      for cmd in commands:
-        self._logger.info(f"  /{cmd.command} - {cmd.description}")
-
-    await print_commands(telebot.types.BotCommandScopeDefault())
-    await print_commands(telebot.types.BotCommandScopeAllPrivateChats())
-    await print_commands(telebot.types.BotCommandScopeAllGroupChats())
-    await print_commands(telebot.types.BotCommandScopeAllChatAdministrators())
+    await self._print_commands(telebot.types.BotCommandScopeDefault())
+    await self._print_commands(telebot.types.BotCommandScopeAllPrivateChats())
+    await self._print_commands(telebot.types.BotCommandScopeAllGroupChats())
+    await self._print_commands(telebot.types.BotCommandScopeAllChatAdministrators())
 
     try:
       # Save the current commit hash when the bot starts
@@ -126,8 +121,10 @@ class MyTelebot:
         admin_commands.extend(cmds)
 
     try:
-      await self._bot.set_my_commands(admin_commands,
-                                      scope = telebot.types.BotCommandScopeChat(chat_id = self._admin_user_id))
+      await self._bot.set_my_commands(
+        admin_commands,
+        scope = telebot.types.BotCommandScopeChat(chat_id = self._admin_user_id),
+      )
     except Exception:
       self._logger.exception(f"An exception occurred while setting commands for user {self._admin_user_id}")
 
@@ -154,8 +151,10 @@ class MyTelebot:
       # authorized_commands = default_commands
 
       try:
-        await self._bot.set_my_commands(authorized_commands,
-                                        scope = telebot.types.BotCommandScopeChat(chat_id = user.id))
+        await self._bot.set_my_commands(
+          authorized_commands,
+          scope = telebot.types.BotCommandScopeChat(chat_id = user.id),
+        )
       except Exception:
         self._logger.exception(f"An exception occurred while setting commands for user {user.id}")
 
@@ -168,6 +167,11 @@ class MyTelebot:
         await self._bot.set_my_commands([], scope = telebot.types.BotCommandScopeChat(chat_id = user.id))
       except Exception:
         self._logger.exception(f"An exception occurred while setting command for blocked user {user.id}")
+
+    try:
+      await self._send_user_list()
+    except Exception:
+      self._logger.exception("An exception occurred while sending user list")
 
   def get_common_handlers(self, bot: AsyncTeleBot) -> List[TelebotBaseHandler]:
     return [
@@ -227,3 +231,41 @@ class MyTelebot:
     )
 
     await teletest.run_tests()
+
+  async def _print_commands(self, scope: telebot.types.BotCommandScope) -> None:
+    commands = await self._bot.get_my_commands(scope = scope, language_code = None)
+    self._logger.info(f"{scope.type} commands:")
+    for cmd in commands:
+      self._logger.info(f"  /{cmd.command} - {cmd.description}")
+
+  def _format_user_section(
+    self,
+    title: str,
+    users: List[TelebotUser],
+  ) -> str:
+    if not users:
+      return f"<b>{title}:</b>\n    no users\n"
+
+    lines: List[str] = []
+
+    for user in users:
+      entry = f"    {user.id} ({user.name})"
+      lines.append(entry)
+
+    return f"<b>{title}:</b>\n" + "\n".join(lines) + "\n"
+
+  async def _send_user_list(self) -> None:
+    admins = [user for user in self._users.allowed_users if user.id == self._admin_user_id]
+
+    sections = [
+      self._format_user_section("Admin users", admins),
+      self._format_user_section("Allowed users", self._users.allowed_users),
+      self._format_user_section("Blocked users", self._users.blocked_users),
+    ]
+
+    chat_id = EnvUtils.get_telegram_private_chat_id()
+    await self._bot.send_message(
+      chat_id = chat_id,
+      text = "".join(sections),
+      parse_mode = "HTML",
+    )
