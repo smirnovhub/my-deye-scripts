@@ -14,6 +14,22 @@ def async_retry(
   exceptions: Tuple[Type[Exception], ...] = (Exception, ),
   logger: Optional[logging.Logger] = None,
 ) -> Callable[[Callable[P, Awaitable[R]]], Callable[P, Awaitable[R]]]:
+  """
+  Retry an asynchronous callable with geometric backoff on matching exceptions.
+
+  Args:
+    retries: Maximum number of retry attempts after the initial call.
+    delay: Initial backoff delay in seconds before the first retry.
+    multiplier: Factor used to scale the delay after each retry.
+    exceptions: Tuple of exception types that trigger a retry.
+    logger: Optional logger instance; defaults to the wrapped function's module logger.
+
+  Returns:
+    A decorator preserving the signature and return type of the wrapped coroutine function.
+
+  Raises:
+    ValueError: If retries, delay, or multiplier falls outside its allowed range.
+  """
   if not 0 <= retries <= 10:
     raise ValueError("retries must be between 0 and 10")
 
