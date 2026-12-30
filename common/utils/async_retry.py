@@ -30,14 +30,14 @@ def async_retry(
   Raises:
     ValueError: If retries, delay, or multiplier falls outside its allowed range.
   """
-  if not 0 <= retries <= 10:
-    raise ValueError("retries must be between 0 and 10")
+  if retries < 0:
+    raise ValueError("retries must be >= 0")
 
-  if not 0 <= delay <= 15:
-    raise ValueError("delay must be between 0 and 15")
+  if delay < 0:
+    raise ValueError("delay must be >= 0")
 
-  if not 1 <= multiplier <= 2:
-    raise ValueError("multiplier must be between 1 and 2")
+  if multiplier < 1:
+    raise ValueError("multiplier must be >= 1")
 
   def decorator(func: Callable[P, Awaitable[R]]) -> Callable[P, Awaitable[R]]:
     @functools.wraps(func)
