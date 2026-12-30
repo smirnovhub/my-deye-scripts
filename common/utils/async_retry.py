@@ -2,7 +2,8 @@ import asyncio
 import functools
 import logging
 
-from typing import Awaitable, Callable, Optional, ParamSpec, Tuple, Type, TypeVar
+from typing import Awaitable, Callable, Optional
+from typing import ParamSpec, Tuple, Type, TypeVar
 
 P = ParamSpec("P")
 R = TypeVar("R")
