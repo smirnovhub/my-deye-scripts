@@ -73,6 +73,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
     if message.from_user is None:
       return False
 
+    # Skip checking update for non-admin users
     if not self.users.is_user_admin(message.from_user.id):
       return False
 
