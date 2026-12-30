@@ -39,6 +39,7 @@ IGNORE_CODES = [
 
 EXTENDED_CODES = [
   "Q", # Enforce consistent quote style in strings and docstrings
+  "ANN0", # Require type annotations for function arguments, *args, and **kwargs
   "ANN2", # Require return type annotations for functions and methods
 ]
 
