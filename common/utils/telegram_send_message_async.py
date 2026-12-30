@@ -74,6 +74,8 @@ class TelegramAsync:
         logger.error(f"Failed to send {message_type} telegram message, "
                      f"chat_id = {chat_id}, status {response.status}: {text}")
 
+    logger.info(f"Sent {message_type} telegram message: {message}")
+
   @staticmethod
   def _get_api_url(token: str) -> str:
     api_url = "https://api.telegram.org/bot{0}/sendMessage"
