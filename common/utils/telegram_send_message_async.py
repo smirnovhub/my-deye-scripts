@@ -3,6 +3,7 @@ import logging
 from http import HTTPStatus
 from typing import Optional
 
+from common.utils.async_retry import async_retry
 from common.utils.env_utils import EnvUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
@@ -52,6 +53,7 @@ class TelegramAsync:
       logger.exception("Failed to send public telegram message")
 
   @staticmethod
+  @async_retry(retries = 3, delay = 1, multiplier = 2)
   async def _send_telegram_message(
     message: str,
     token: str,
