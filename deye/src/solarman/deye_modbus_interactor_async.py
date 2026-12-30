@@ -2,7 +2,7 @@ import random
 import time
 import asyncio
 
-from typing import Dict
+from typing import Any, Dict
 
 from deye.src.loggers.deye_logger import DeyeLogger
 from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
@@ -19,7 +19,7 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
     self,
     logger: DeyeLogger,
     wait_bg_tasks: bool = False,
-    **kwargs,
+    **kwargs: Any,
   ) -> None:
     super().__init__(
       logger = logger,

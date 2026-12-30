@@ -26,6 +26,7 @@ import socket
 import signal
 import threading
 
+from types import FrameType
 from typing import Tuple, Optional
 
 from common.utils.common_utils import CommonUtils
@@ -246,12 +247,12 @@ class SolarmanReadWriteProxy:
       finally:
         self._logger_lock.release()
 
-  def _handle_exit(self, sig, frame) -> None:
+  def _handle_exit(self, signum: int, frame: Optional[FrameType]) -> None:
     """
     Signal handler function.
     Triggered when Docker sends SIGTERM or when you press Ctrl+C (SIGINT).
     """
-    self._logger.info(f"Received signal {sig}. Shutting down gracefully...")
+    self._logger.info(f"Received signal {signum}. Shutting down gracefully...")
     # This wakes up the .wait() method in the loop below immediately
     self._shutdown_event.set()
 

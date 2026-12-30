@@ -1,6 +1,6 @@
 import logging
 
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 from datetime import datetime, timedelta
 
 from deye.src.loggers.deye_logger import DeyeLogger
@@ -12,7 +12,7 @@ class DeyeModbusInteractor:
   def __init__(
     self,
     logger: DeyeLogger,
-    **kwargs,
+    **kwargs: Any,
   ) -> None:
     if type(self) is DeyeModbusInteractor:
       raise TypeError("DeyeModbusInteractor cannot be instantiated directly")

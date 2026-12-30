@@ -1,6 +1,6 @@
 import logging
 
-from typing import Dict, List
+from typing import Any, Dict, List
 from abc import ABC, abstractmethod
 
 from deye.src.loggers.deye_logger import DeyeLogger
@@ -12,7 +12,7 @@ class DeyeRegistersHolder(ABC):
   def __init__(
     self,
     loggers: List[DeyeLogger],
-    **kwargs,
+    **kwargs: Any,
   ) -> None:
     self._registers: Dict[str, DeyeRegisters] = {}
     self._loggers = loggers

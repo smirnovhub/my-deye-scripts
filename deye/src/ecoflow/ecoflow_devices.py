@@ -27,12 +27,12 @@ class EcoflowDevices:
       # Append the devices if validation passes
       devices.append(EcoflowDevice(**device_dict))
 
-    self.__devices = devices
+    self._devices = devices
 
   @property
   def devices(self) -> List[EcoflowDevice]:
-    return self.__devices.copy()
+    return self._devices.copy()
 
   @property
   def devices_count(self) -> int:
-    return len(self.__devices)
+    return len(self._devices)

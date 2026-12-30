@@ -48,7 +48,10 @@ class TelebotAsyncStepManager:
       super().__init__()
       self.update_types = ["message"]
 
-    async def pre_process(self, message: telebot.types.Message, data) -> Any:
+    async def pre_process(self, message: Any, data: Any) -> Any:
+      if not isinstance(message, telebot.types.Message):
+        return
+
       if not message.chat:
         return
 
@@ -66,5 +69,5 @@ class TelebotAsyncStepManager:
         # Block other handlers
         return CancelUpdate()
 
-    async def post_process(self, message, data, exception = None) -> None:
+    async def post_process(self, message: Any, data: Any, exception: Any) -> None:
       pass

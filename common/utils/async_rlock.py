@@ -1,6 +1,7 @@
 import asyncio
 
-from typing import Optional
+from types import TracebackType
+from typing import Optional, Type
 
 class AsyncRLock:
   """
@@ -38,5 +39,10 @@ class AsyncRLock:
     await self.acquire()
     return self
 
-  async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
+  async def __aexit__(
+    self,
+    exc_type: Optional[Type[BaseException]],
+    exc_val: Optional[BaseException],
+    exc_tb: Optional[TracebackType],
+  ) -> None:
     self.release()

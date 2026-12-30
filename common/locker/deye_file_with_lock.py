@@ -2,7 +2,8 @@ import os
 import time
 import logging
 
-from typing import IO, Any, Optional
+from types import TracebackType
+from typing import IO, Any, Optional, Type
 
 from common.exceptions.lock_exceptions import DeyeLockTimeoutException
 from common.locker.deye_file_lock import DeyeFileLock
@@ -40,7 +41,12 @@ class DeyeFileWithLock:
     # Initialize file opening and locking when entering the context
     return self.open_file(self._path, self._mode, self._timeout)
 
-  def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+  def __exit__(
+    self,
+    exc_type: Optional[Type[BaseException]],
+    exc_val: Optional[BaseException],
+    exc_tb: Optional[TracebackType],
+  ) -> None:
     # Ensure the file is closed and lock is released when exiting the context
     self.close_file()
 

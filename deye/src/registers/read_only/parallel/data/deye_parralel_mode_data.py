@@ -15,7 +15,7 @@ class DeyeParallelModeData:
   modbus_sn: int
 
   class EnumEncoder(json.JSONEncoder):
-    def default(self, o) -> Any:
+    def default(self, o: Any) -> Any:
       if isinstance(o, Enum):
         return o.name
       return super().default(o)

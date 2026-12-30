@@ -229,7 +229,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
     num_updates = 20
     updates = [{"update_id": i} for i in range(num_updates)]
 
-    async def send_post(data) -> int:
+    async def send_post(data: Any) -> int:
       # Use the shared session pool instead of creating a new session
       async with self.session.post(f"{CACHE_URL}/{key}", json = data) as resp:
         return resp.status
@@ -730,7 +730,7 @@ class TestDeyeCacheExtended(unittest.IsolatedAsyncioTestCase):
 
     updates = [{f"field_{i}": i} for i in range(STRESS_REQUESTS)]
 
-    async def send_post(data) -> int:
+    async def send_post(data: Any) -> int:
       # Use the shared session pool instead of creating a new session per request
       async with self.session.post(f"{CACHE_URL}/{key}", json = data) as resp:
         return resp.status

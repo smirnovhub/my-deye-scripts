@@ -15,7 +15,7 @@ class FloatDeyeRegister(BaseDeyeRegister):
     description: str,
     suffix: str,
     group: DeyeRegisterGroup,
-    avg = DeyeRegisterAverageType.none,
+    avg: DeyeRegisterAverageType = DeyeRegisterAverageType.none,
     caching_time: Optional[timedelta] = None,
     quantity: int = 1,
   ) -> None:

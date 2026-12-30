@@ -13,7 +13,7 @@ class SignedIntDeyeRegister(IntDeyeRegister):
     description: str,
     suffix: str,
     group: DeyeRegisterGroup,
-    avg = DeyeRegisterAverageType.none,
+    avg: DeyeRegisterAverageType = DeyeRegisterAverageType.none,
   ) -> None:
     super().__init__(
       address = address,

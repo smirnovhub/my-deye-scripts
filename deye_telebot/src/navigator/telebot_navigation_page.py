@@ -76,7 +76,7 @@ class TelebotNavigationPage(ABC):
     Can be overridden in subclasses to initialize state.
 
     Args:
-        **kwargs: Arbitrary keyword arguments passed during navigation.
+        **kwargs: Any: Arbitrary keyword arguments passed during navigation.
     """
     pass
 

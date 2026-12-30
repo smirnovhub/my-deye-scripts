@@ -1,16 +1,18 @@
 import struct
 
+from typing import Any
+
 from pysolarmanv5 import PySolarmanV5
 from pysolarmanv5.pysolarmanv5 import CONTROL_CODE
 
 class MockDatalogger(PySolarmanV5):
-  def __init__(self, address, serial, **kwargs) -> None:
+  def __init__(self, address: str, serial: int, **kwargs: Any) -> None:
     super().__init__(address, serial, **kwargs)
 
-  def _socket_setup(self, *args, **kwargs) -> None:
+  def _socket_setup(self, *args: Any, **kwargs: Any) -> None:
     pass
 
-  def v5_frame_response_encoder(self, modbus_frame) -> bytes:
+  def v5_frame_response_encoder(self, modbus_frame: bytes) -> bytes:
     """
     Take a modbus RTU frame and encode it as a V5 data logging stick response frame
 

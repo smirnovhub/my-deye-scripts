@@ -2,7 +2,8 @@ import os
 import asyncio
 import logging
 
-from typing import IO, Any, Optional
+from types import TracebackType
+from typing import IO, Any, Optional, Type
 
 from common.locker.deye_file_lock import DeyeFileLock
 
@@ -41,7 +42,12 @@ class DeyeFileWithLockAsync:
     # Initialize file opening and locking when entering the context
     return await self.open_file(self._path, self._mode, self._timeout)
 
-  async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
+  async def __aexit__(
+    self,
+    exc_type: Optional[Type[BaseException]],
+    exc_val: Optional[BaseException],
+    exc_tb: Optional[TracebackType],
+  ) -> None:
     # Ensure the file is closed and lock is released when exiting the context
     self.close_file()
 

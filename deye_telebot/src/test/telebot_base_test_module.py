@@ -158,10 +158,10 @@ class TelebotBaseTestModule:
   async def call_with_retry(
     self,
     func: Callable,
-    *args,
+    *args: Any,
     retry_delay_sec: Optional[float] = None,
     retry_timeout: Optional[int] = None,
-    **kwargs,
+    **kwargs: Any,
   ) -> Any:
     """
     Calls a function repeatedly until it succeeds or retries are exhausted.
