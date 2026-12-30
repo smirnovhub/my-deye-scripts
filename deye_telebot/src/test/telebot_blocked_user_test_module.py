@@ -3,7 +3,7 @@ from typing import List
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
 from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.users.telebot_users import TelebotUsers
+from deye_telebot.src.users.telebot_users_factory import TelebotUsersFactory
 
 class TelebotBlockedUserTestModule(TelebotBaseTestModule):
   """
@@ -37,7 +37,7 @@ class TelebotBlockedUserTestModule(TelebotBaseTestModule):
     if not self._loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
-    users = TelebotUsers().blocked_users
+    users = TelebotUsersFactory.create().blocked_users
 
     for user in users:
       for command in self.get_all_registered_commands():

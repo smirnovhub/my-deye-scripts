@@ -13,7 +13,7 @@ from common.locker.deye_file_lock import DeyeFileLock
 from deye.src.utils.deye_utils import DeyeUtils
 from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
 from deye_telebot.src.telebot_utils import TelebotUtils
-from deye_telebot.src.users.telebot_users import TelebotUsers
+from deye_telebot.src.users.telebot_users_factory import TelebotUsersFactory
 
 class TelebotLoggingMiddleware(BaseMiddleware):
   """Middleware to log incoming messages and callback queries."""
@@ -52,7 +52,7 @@ class TelebotLoggingHandler(TelebotBaseHandler):
     self._known_users_messages_path = os.path.join(data_dir, self.KNOWN_USERS_MESSAGES_PATH)
     self._unknown_users_messages_path = os.path.join(data_dir, self.UNKNOWN_USERS_MESSAGES_PATH)
     self._max_file_size = 1024 * 1024 * 1
-    self._users = TelebotUsers()
+    self._users = TelebotUsersFactory.create()
 
     DeyeUtils.ensure_dir_exists(self._known_users_messages_path)
     DeyeUtils.ensure_dir_exists(self._unknown_users_messages_path)

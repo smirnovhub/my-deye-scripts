@@ -48,7 +48,7 @@ from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.test.teletest import TeleTest
 from deye_telebot.src.test.testable_telebot import TestableTelebot
 from deye_telebot.src.users.telebot_user import TelebotUser
-from deye_telebot.src.users.telebot_users import TelebotUsers
+from deye_telebot.src.users.telebot_users_factory import TelebotUsersFactory
 
 class MyTelebot:
   def __init__(
@@ -57,7 +57,7 @@ class MyTelebot:
     logger: logging.Logger,
   ) -> None:
     self._bot = bot
-    self._users = TelebotUsers()
+    self._users = TelebotUsersFactory.create()
     self._loggers = DeyeLoggers()
     self._auth_helper = TelebotAuthHelper()
     self._update_checker = TelebotLocalUpdateCheckerAsync()

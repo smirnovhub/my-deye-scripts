@@ -11,7 +11,7 @@ from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
 from deye_telebot.src.users.telebot_user import TelebotUser
-from deye_telebot.src.users.telebot_users import TelebotUsers
+from deye_telebot.src.users.telebot_users_factory import TelebotUsersFactory
 
 class TelebotMenuItemHandler(TelebotBaseHandler):
   """
@@ -25,7 +25,7 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
         bot (AsyncTeleBot): The Telegram bot instance
     """
     self.bot = bot
-    self.users = TelebotUsers()
+    self.users = TelebotUsersFactory.create()
     self.loggers = DeyeLoggers()
     self.logger = logging.getLogger()
     self.auth_helper = TelebotAuthHelper()

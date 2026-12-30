@@ -1,6 +1,6 @@
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.users.telebot_user import TelebotUser
-from deye_telebot.src.users.telebot_users import TelebotUsers
+from deye_telebot.src.users.telebot_users_factory import TelebotUsersFactory
 
 class TelebotAuthHelper:
   """
@@ -8,7 +8,7 @@ class TelebotAuthHelper:
   for menu items and writable registers in a Telebot-based system.
   """
   def __init__(self) -> None:
-    self._users = TelebotUsers()
+    self._users = TelebotUsersFactory.create()
 
   def is_menu_item_allowed(self, user_id: int, item: TelebotMenuItem) -> bool:
     """
