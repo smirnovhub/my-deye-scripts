@@ -12,6 +12,7 @@ import types
 
 from telebot.async_telebot import AsyncTeleBot
 
+from datetime import timedelta
 from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator, Callable
 from typing import Any, Dict, List, Optional, Sequence
@@ -139,7 +140,12 @@ class TelebotUtils:
     asyncio.create_task(delayed_task())
 
   @staticmethod
-  async def remove_inline_buttons_with_delay(bot: AsyncTeleBot, chat_id: int, message_id: int, delay: float) -> None:
+  async def remove_inline_buttons_with_delay(
+    bot: AsyncTeleBot,
+    chat_id: int,
+    message_id: int,
+    delay: timedelta,
+  ) -> None:
     """
     Schedule removal of inline buttons from a message after a delay.
 
@@ -150,7 +156,7 @@ class TelebotUtils:
     """
     async def delayed_task() -> None:
       try:
-        await asyncio.sleep(delay)
+        await asyncio.sleep(delay.total_seconds())
         await TelebotUtils.remove_inline_buttons(bot, chat_id, message_id)
       except asyncio.CancelledError:
         raise

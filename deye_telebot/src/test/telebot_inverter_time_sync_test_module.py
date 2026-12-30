@@ -62,7 +62,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
 
     date_time = datetime.strptime(rnd.value, DeyeUtils.time_format_str)
     time_diff = date_time - DeyeUtils.get_current_time()
-    diff_seconds = int(abs(time_diff.total_seconds()))
+    diff_seconds = abs(time_diff.total_seconds())
 
     command = f"/{TelebotMenuItem.deye_sync_time.command}"
 
@@ -70,7 +70,7 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
 
     await self.send_text(user, command)
 
-    if diff_seconds > TelebotConstants.inverter_system_time_too_big_difference_sec:
+    if diff_seconds > TelebotConstants.inverter_system_time_too_big_difference.total_seconds():
       await self.wait_for_text_regex(f"The difference is about {diff_seconds} seconds"
                                      ".+Are you sure to sync inverter time")
 
@@ -102,11 +102,11 @@ class TelebotInverterTimeSyncTestModule(TelebotBaseTestModule):
 
     date_time = datetime.strptime(rnd.value, DeyeUtils.time_format_str)
     time_diff = date_time - DeyeUtils.get_current_time()
-    diff_seconds = int(abs(time_diff.total_seconds()))
+    diff_seconds = abs(time_diff.total_seconds())
 
     await self.send_button_click(user, command)
 
-    if diff_seconds > TelebotConstants.inverter_system_time_too_big_difference_sec:
+    if diff_seconds > TelebotConstants.inverter_system_time_too_big_difference.total_seconds():
       await self.wait_for_text_regex(f"The difference is about {diff_seconds} seconds"
                                      ".+Are you sure to sync inverter time")
 

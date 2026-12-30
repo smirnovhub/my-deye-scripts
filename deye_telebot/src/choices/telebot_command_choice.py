@@ -104,7 +104,7 @@ class CommandChoice:
       bot = bot,
       chat_id = message.chat.id,
       message_id = message_id,
-      delay = TelebotConstants.buttons_remove_delay_sec,
+      delay = TelebotConstants.buttons_remove_delay,
     )
 
     # if we received new command, process it

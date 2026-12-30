@@ -92,7 +92,7 @@ class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
     registers = holder.all_registers[slave_name]
 
     if abs(registers.inverter_system_time_diff_register.value
-           ) > TelebotConstants.inverter_system_time_need_sync_difference_sec:
+           ) > TelebotConstants.inverter_system_time_need_sync_difference.total_seconds():
       # add line break for keyboard
       choices[BreakButtonNode.row_break_str] = BreakButtonNode.row_break_str
       # add time sync command

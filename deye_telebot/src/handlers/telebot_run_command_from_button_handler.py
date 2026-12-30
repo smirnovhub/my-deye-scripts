@@ -44,7 +44,7 @@ class TelebotRunCommandFromButtonHandler(TelebotBaseHandler):
           bot = self.bot,
           chat_id = call.message.chat.id,
           message_id = call.message.message_id,
-          delay = TelebotConstants.buttons_remove_delay_sec,
+          delay = TelebotConstants.buttons_remove_delay,
         )
 
         TelebotAsyncStepManager.clear_step_handler_by_chat_id(call.message.chat.id)
