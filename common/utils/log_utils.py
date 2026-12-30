@@ -1,3 +1,4 @@
+import io
 import sys
 import logging
 
@@ -35,6 +36,10 @@ class LogUtils:
     logger.addHandler(file_handler)
 
     if log_to_console:
+      for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+          stream.reconfigure(encoding = "utf-8", errors = "replace")
+
       console = logging.StreamHandler(sys.stdout)
       console.setFormatter(formatter)
       logger.addHandler(console)
