@@ -1,21 +1,24 @@
 from typing import List, Optional
+from abc import ABC, abstractmethod
 
-from common.exceptions.deye_exceptions import DeyeNotImplementedException
 from deye.src.deye_system_type import DeyeSystemType
 from deye.src.loggers.deye_logger import DeyeLogger
 
-class DeyeBaseLoggers:
+class DeyeBaseLoggers(ABC):
   @property
+  @abstractmethod
   def master(self) -> DeyeLogger:
-    raise DeyeNotImplementedException("master")
+    pass
 
   @property
+  @abstractmethod
   def slaves(self) -> List[DeyeLogger]:
-    raise DeyeNotImplementedException("slaves")
+    pass
 
   @property
+  @abstractmethod
   def remote_cache_server(self) -> str:
-    raise DeyeNotImplementedException("remote_cache_server")
+    pass
 
   @property
   def loggers(self) -> List[DeyeLogger]:
