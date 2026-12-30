@@ -1,8 +1,6 @@
 import asyncio
-
 import telebot
 
-from typing import cast
 from telebot.async_telebot import AsyncTeleBot
 
 from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
@@ -28,14 +26,14 @@ class TelebotRunCommandFromButtonHandler(TelebotBaseHandler):
       # Run callback answering in the background to avoid blocking execution
       asyncio.create_task(self.bot.answer_callback_query(call.id))
 
-      if call.message is None:
-        return
+      if not isinstance(call.message, telebot.types.Message):
+        raise TypeError(f"Message type should be {telebot.types.Message.__name__}")
 
       if call.data:
         # If callback_data looks like a command (starts with '/'),
         # we create a fake Message object that contains this command.
         fake_message = TelebotFakeMessage(
-          cast(telebot.types.Message, call.message), # original message object
+          call.message, # original message object
           call.data, # command text (e.g. "/status")
           call.from_user, # user who clicked the button
         )

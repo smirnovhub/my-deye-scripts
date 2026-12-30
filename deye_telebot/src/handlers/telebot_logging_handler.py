@@ -6,7 +6,7 @@ import logging
 from telebot.async_telebot import AsyncTeleBot
 from telebot.asyncio_handler_backends import BaseMiddleware
 
-from typing import Any, Optional, cast
+from typing import Any, Optional
 from datetime import datetime
 
 from common.locker.deye_file_lock import DeyeFileLock
@@ -69,14 +69,13 @@ class TelebotLoggingHandler(TelebotBaseHandler):
     )
 
   def log_callback_event(self, call: telebot.types.CallbackQuery) -> None:
-    button = TelebotUtils.get_inline_button_by_data(
-      cast(
-        telebot.types.Message,
-        call.message,
-      ),
-      call.data,
-    ) if call.data else None
+    if not isinstance(call.message, telebot.types.Message):
+      raise TypeError(f"Message type should be {telebot.types.Message.__name__}")
 
+    if call.data is None:
+      return None
+
+    button = TelebotUtils.get_inline_button_by_data(call.message, call.data)
     button_text = button.text if button is not None else "Unknown"
 
     self._log_event(
