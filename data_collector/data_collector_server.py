@@ -6,6 +6,8 @@ import signal
 
 from pathlib import Path
 from datetime import datetime, timedelta
+from types import FrameType
+from typing import Optional
 
 current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
@@ -88,8 +90,8 @@ async def main() -> None:
   # Stop event flag
   stop_event = asyncio.Event()
 
-  def _signal_handler(sig_num, frame) -> None:
-    logger.info(f"Signal {sig_num} received, shutting down...")
+  def _signal_handler(signum: int, frame: Optional[FrameType]) -> None:
+    logger.info(f"Signal {signum} received, shutting down...")
     stop_event.set()
     ticker.stop()
 

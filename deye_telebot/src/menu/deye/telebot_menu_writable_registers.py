@@ -2,7 +2,7 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
-from typing import Any, List, Optional
+from typing import Any, Awaitable, Callable, List, Optional
 from datetime import datetime
 
 from common.exceptions.deye_exceptions import DeyeValueException
@@ -69,10 +69,10 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   ) -> None:
     register_name = register.name
 
-    async def step2(message, message_id: int, registers: DeyeRegisters) -> None:
+    async def step2(message: telebot.types.Message, message_id: int, registers: DeyeRegisters) -> None:
       await self.process_read_write_register_step2(message, message_id, registers, register_name)
 
-    async def handler(message) -> None:
+    async def handler(message: telebot.types.Message) -> None:
       await self.process_read_write_register_step1(message, registers, register_name, step2)
 
     self.bot.message_handler(commands = [register_name])(handler)
@@ -101,7 +101,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     message: telebot.types.Message,
     registers: DeyeRegisters,
     register_name: str,
-    next_step_callback,
+    next_step_callback: Callable[[telebot.types.Message, int, DeyeRegisters], Awaitable[None]],
   ) -> None:
     if not await self.is_authorized(message):
       return

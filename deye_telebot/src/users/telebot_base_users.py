@@ -1,6 +1,6 @@
 import logging
 
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from common.exceptions.deye_exceptions import DeyeNotImplementedException
 from common.utils.env_utils import EnvUtils
@@ -11,7 +11,7 @@ class TelebotBaseUsers:
   _instance = None
   _registers = DeyeRegisters()
 
-  def __new__(cls, *args, **kwargs): # noqa: ANN204
+  def __new__(cls, *args: Any, **kwargs: Any): # noqa: ANN204
     if cls._instance is None:
       if EnvUtils.is_tests_on():
         from deye_telebot.src.users.telebot_test_users import TelebotTestUsers

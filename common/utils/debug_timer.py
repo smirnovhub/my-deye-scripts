@@ -1,6 +1,9 @@
 import time
 import logging
 
+from types import TracebackType
+from typing import Optional, Type
+
 class DebugTimer:
   """
   Timer for measuring execution time of a code block.
@@ -36,7 +39,12 @@ class DebugTimer:
     self._start = time.perf_counter()
     return self
 
-  def __exit__(self, *args) -> None:
+  def __exit__(
+    self,
+    exc_type: Optional[Type[BaseException]],
+    exc_val: Optional[BaseException],
+    exc_tb: Optional[TracebackType],
+  ) -> None:
     elapsed = time.perf_counter() - self._start
     self.print_message(f"Elapsed {self._title}: {elapsed:.3f} sec")
 

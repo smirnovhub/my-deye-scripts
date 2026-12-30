@@ -27,7 +27,7 @@ class EcoflowPowerStreamInteractorAsync:
   Parameters:
     access_key (str): Ecoflow API access key.
     secret_key (str): Ecoflow API secret key.
-    **kwargs: Optional keyword arguments:
+    **kwargs: Any: Optional keyword arguments:
       - name (str): Name identifier for logging (default: 'ecoflow').
       - verbose (bool): Enable verbose logging (default: False).
   """
@@ -36,7 +36,7 @@ class EcoflowPowerStreamInteractorAsync:
     access_key: str,
     secret_key: str,
     delay_between_requests: Optional[timedelta] = None,
-    **kwargs,
+    **kwargs: Any,
   ) -> None:
     self._access_key = access_key
     self._secret_key = secret_key

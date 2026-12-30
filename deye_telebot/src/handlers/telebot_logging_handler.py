@@ -6,7 +6,7 @@ import logging
 from telebot.async_telebot import AsyncTeleBot
 from telebot.asyncio_handler_backends import BaseMiddleware
 
-from typing import Optional, cast
+from typing import Any, Optional, cast
 from datetime import datetime
 
 from common.locker.deye_file_lock import DeyeFileLock
@@ -22,7 +22,7 @@ class TelebotLoggingMiddleware(BaseMiddleware):
     self.update_types = ["message", "callback_query"]
     self._handler = handler
 
-  async def pre_process(self, message, data) -> None:
+  async def pre_process(self, message: Any, data: Any) -> None:
     start_time = time.perf_counter()
 
     try:
@@ -39,7 +39,7 @@ class TelebotLoggingMiddleware(BaseMiddleware):
     # Output to console or system log
     logging.info(f"Log write took {elapsed_ms:.3f}s")
 
-  async def post_process(self, message, data, exception = None) -> None:
+  async def post_process(self, message: Any, data: Any, exception: Any) -> None:
     pass
 
 class TelebotLoggingHandler(TelebotBaseHandler):

@@ -25,7 +25,7 @@ class CallbackCommandMiddleware(BaseMiddleware):
     self.update_types = ["callback_query"]
     self._navigator_cls = navigator_cls
 
-  async def pre_process(self, message, data) -> None:
+  async def pre_process(self, message: Any, data: Any) -> None:
     if not isinstance(message, telebot.types.CallbackQuery):
       raise TypeError(f"Message type should be {telebot.types.CallbackQuery.__name__}")
 
@@ -42,7 +42,7 @@ class CallbackCommandMiddleware(BaseMiddleware):
     if instance:
       await instance._on_command_button_clicked(button.callback_data)
 
-  async def post_process(self, message, data, exception) -> None:
+  async def post_process(self, message: Any, data: Any, exception: Any) -> None:
     pass
 
 class TelebotPageNavigator:
@@ -164,7 +164,7 @@ class TelebotPageNavigator:
   async def navigate(
     self,
     page_type: Enum,
-    **kwargs,
+    **kwargs: Any,
   ) -> None:
     async with self._async_lock:
       if not self._message or not self._chat_id:
@@ -278,7 +278,7 @@ class TelebotPageNavigator:
   async def send_message_with_remove_with_delay(
     self,
     text: str,
-    delay = 5,
+    delay: int = 5,
   ) -> None:
     if self._chat_id is None:
       raise RuntimeError("Navigation has not started yet")

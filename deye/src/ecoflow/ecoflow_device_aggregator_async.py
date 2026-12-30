@@ -1,6 +1,6 @@
 import logging
 
-from typing import Dict, List
+from typing import Any, Dict, List
 from datetime import datetime, timedelta
 
 from deye.src.ecoflow.ecoflow_device import EcoflowDevice
@@ -21,7 +21,7 @@ class EcoflowDeviceAggregatorAsync:
     equal_power_threshold_watt (int): The power deadband threshold in watts. When the power
         difference between devices is less than or equal to this value, the aggregator considers
         them equal and selects a device at random to balance the load evenly.
-    **kwargs: Optional keyword arguments passed to EcoflowPowerStreamInteractor:
+    **kwargs: Any: Optional keyword arguments passed to EcoflowPowerStreamInteractor:
       - name (str): Name identifier for logging (default: 'ecoflow').
       - verbose (bool): Enable verbose logging (default: False).
   """
@@ -30,7 +30,7 @@ class EcoflowDeviceAggregatorAsync:
     access_key: str,
     secret_key: str,
     equal_power_threshold_watt: int,
-    **kwargs,
+    **kwargs: Any,
   ) -> None:
     self._devices = EcoflowDevices()
     self._interactor = EcoflowPowerStreamInteractorAsync(

@@ -17,7 +17,7 @@ class SystemTimeWritableDeyeRegister(BaseDeyeRegister):
     description: str,
     suffix: str,
     group: DeyeRegisterGroup,
-    avg = DeyeRegisterAverageType.none,
+    avg: DeyeRegisterAverageType = DeyeRegisterAverageType.none,
     caching_time: Optional[timedelta] = None,
   ) -> None:
     super().__init__(

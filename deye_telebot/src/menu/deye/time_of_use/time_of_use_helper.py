@@ -32,7 +32,7 @@ class TimeOfUseHelper:
     # Variable to store reference to the created registers object
     tou_registers: Optional[TimeOfUseRegisters] = None
 
-    def create_registers(prefix) -> TimeOfUseRegisters:
+    def create_registers(prefix: str) -> TimeOfUseRegisters:
       nonlocal tou_registers
       tou_registers = TimeOfUseRegisters(prefix)
       return tou_registers
@@ -71,7 +71,7 @@ class TimeOfUseHelper:
     # Variable to store reference to the created registers object
     tou_registers: Optional[TimeOfUseRegisters] = None
 
-    def create_registers(prefix) -> TimeOfUseRegisters:
+    def create_registers(prefix: str) -> TimeOfUseRegisters:
       nonlocal tou_registers
       tou_registers = TimeOfUseRegisters(prefix)
       return tou_registers

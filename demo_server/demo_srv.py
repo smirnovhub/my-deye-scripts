@@ -4,6 +4,8 @@ import signal
 import threading
 
 from pathlib import Path
+from types import FrameType
+from typing import Optional
 
 current_path = Path(__file__).resolve().parent
 sys.path.append(str(current_path.parent))
@@ -40,12 +42,12 @@ for logger in loggers.loggers:
 # Stop flag: A thread-safe way to manage the program's lifecycle
 stop_event = threading.Event()
 
-def handle_exit(sig, frame) -> None:
+def handle_exit(signum: int, frame: Optional[FrameType]) -> None:
   """
   Signal handler function.
   Triggered when Docker sends SIGTERM or when you press Ctrl+C (SIGINT).
   """
-  log.info(f"Received signal {sig}. Shutting down gracefully...")
+  log.info(f"Received signal {signum}. Shutting down gracefully...")
   # This wakes up the .wait() method in the loop below immediately
   stop_event.set()
 

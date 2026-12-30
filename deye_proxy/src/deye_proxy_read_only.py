@@ -24,6 +24,8 @@ import logging
 import signal
 
 from datetime import timedelta
+from types import FrameType
+from typing import Optional
 
 from umodbus.functions import ReadHoldingRegisters
 from umodbus.functions import ReadInputRegisters
@@ -175,8 +177,8 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
 
     ticker_task = asyncio.create_task(self._run_ticker(ticker, stop_event))
 
-    def signal_handler(sig_num, frame) -> None:
-      self._logger.info(f"Signal {sig_num} received, shutting down...")
+    def signal_handler(signum: int, frame: Optional[FrameType]) -> None:
+      self._logger.info(f"Signal {signum} received, shutting down...")
       stop_event.set()
       ticker.stop()
 

@@ -207,7 +207,7 @@ class DeyeUtils:
   # If it does not exist, create it (including all intermediate directories)
   # and apply the specified permissions (mode)
   @staticmethod
-  def ensure_dir_exists(path, mode = 0o755) -> None:
+  def ensure_dir_exists(path: str, mode: int = 0o755) -> None:
     # Create all parent directories if they do not exist
     if not os.path.exists(path):
       os.makedirs(path, exist_ok = True)
@@ -217,7 +217,7 @@ class DeyeUtils:
   # If it does not exist, create an empty fil
   # and apply the specified permissions (mode)
   @staticmethod
-  def ensure_file_exists(path, mode = 0o644) -> None:
+  def ensure_file_exists(path: str, mode: int = 0o644) -> None:
     # Create the file itself if it does not exist
     if not os.path.exists(path):
       open(path, "w").close()
@@ -227,7 +227,7 @@ class DeyeUtils:
   # If the directory does not exist, create it with dir_mode
   # If the file does not exist, create it with file_mode
   @staticmethod
-  def ensure_dir_and_file_exists(path, dir_mode = 0o755, file_mode = 0o644) -> None:
+  def ensure_dir_and_file_exists(path: str, dir_mode: int = 0o755, file_mode: int = 0o644) -> None:
     dir_path = os.path.dirname(path)
     DeyeUtils.ensure_dir_exists(dir_path, dir_mode)
     DeyeUtils.ensure_file_exists(path, file_mode)

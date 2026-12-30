@@ -10,8 +10,8 @@ class LogUtils:
     log_file_template: str,
     log_level: int = logging.INFO,
     name: str = "",
-    clear_handlers = True,
-    log_to_console = True,
+    clear_handlers: bool = True,
+    log_to_console: bool = True,
   ) -> logging.Logger:
     logger = logging.getLogger(name)
 

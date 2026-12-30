@@ -5,6 +5,7 @@ import sys
 import pathlib
 import signal
 
+from types import FrameType
 from typing import IO, Any, Optional
 from datetime import datetime, date
 
@@ -19,7 +20,7 @@ class HourlyLogRotator:
     self,
     directory: str,
     log_file_template: str,
-    header = "",
+    header: str = "",
     encoding: str = "utf-8",
   ) -> None:
     self._directory = directory
@@ -129,7 +130,7 @@ def main() -> None:
 
   rotator = HourlyLogRotator(directory, template)
 
-  def shutdown(signum, frame) -> None:
+  def shutdown(signum: int, frame: Optional[FrameType]) -> None:
     rotator.close()
     sys.exit(0)
 

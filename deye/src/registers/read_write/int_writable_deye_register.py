@@ -14,7 +14,7 @@ class IntWritableDeyeRegister(IntDeyeRegister):
     description: str,
     suffix: str,
     group: DeyeRegisterGroup,
-    avg = DeyeRegisterAverageType.none,
+    avg: DeyeRegisterAverageType = DeyeRegisterAverageType.none,
     quantity: int = 1,
   ) -> None:
     super().__init__(

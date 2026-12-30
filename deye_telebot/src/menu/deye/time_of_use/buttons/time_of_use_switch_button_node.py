@@ -5,7 +5,7 @@ class TimeOfUseSwitchButtonNode(SwitchButtonNode):
   def __init__(
     self,
     enabled: bool,
-    text = "",
+    text: str = "",
     key: str = "",
   ) -> None:
     super().__init__(

@@ -1,6 +1,6 @@
 import logging
 
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from pysolarmanv5 import PySolarmanV5Async
 
@@ -10,7 +10,7 @@ class DeyeModbusSolarmanAsync:
   def __init__(
     self,
     logger: DeyeLogger,
-    **kwargs,
+    **kwargs: Any,
   ) -> None:
     self._logger = logger
     self._kwargs = kwargs
