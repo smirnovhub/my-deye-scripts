@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator
 from telebot.async_telebot import AsyncTeleBot
 
+from deye_telebot.src.choices.retry_choice import retry_choice
 from deye_telebot.src.git.telebot_local_update_checker_async import TelebotLocalUpdateCheckerAsync
 from deye_telebot.src.git.telebot_remote_update_checker_async import TelebotRemoteUpdateCheckerAsync
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
@@ -53,7 +54,11 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
       if await self.has_updates(message):
         return
 
-      await self.process_message(message)
+      @retry_choice(bot = self.bot, chat_id = message.chat.id)
+      async def process_with_retry():
+        await self.process_message(message)
+
+      await process_with_retry()
 
   @abstractmethod
   async def process_message(self, message: telebot.types.Message) -> None:
