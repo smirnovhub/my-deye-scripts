@@ -521,8 +521,7 @@ class TelebotPageNavigator:
   def _register_handlers(bot: AsyncTeleBot) -> None:
     bot.setup_middleware(CallbackCommandMiddleware(TelebotPageNavigator))
 
-    @bot.callback_query_handler(
-      func = TelebotUtils.make_callback_query_filter(TelebotPageNavigator._navigator_data_prefix))
+    @bot.callback_query_handler(func = TelebotUtils.make_prefix_filter(TelebotPageNavigator._navigator_data_prefix))
     async def _global_nav_handler(call: telebot.types.CallbackQuery) -> None:
       if not call.data or not call.message:
         return

@@ -2,6 +2,7 @@ import asyncio
 import logging
 import telebot
 
+from abc import ABC, abstractmethod
 from typing import Any, Callable, List, Optional, Set, NoReturn
 
 from common.exceptions.deye_exceptions import DeyeKnownException
@@ -13,7 +14,7 @@ from deye_telebot.src.test.telebot_fake_test_message import TelebotFakeTestMessa
 from deye_telebot.src.test.testable_telebot import TestableTelebot
 from deye_telebot.src.users.telebot_user import TelebotUser
 
-class TelebotBaseTestModule:
+class TelebotBaseTestModule(ABC):
   def __init__(
     self,
     bot: TestableTelebot,
@@ -25,11 +26,13 @@ class TelebotBaseTestModule:
     self._retry_timeout = DeyeTestHelper.get_test_retry_timeout()
 
   @property
+  @abstractmethod
   def description(self) -> str:
-    raise NotImplementedError(f"{self.__class__.__name__}: description() is not implemented")
+    pass
 
+  @abstractmethod
   async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
-    raise NotImplementedError(f"{self.__class__.__name__}: run_tests() is not implemented")
+    pass
 
   def get_master_server(self, servers: List[SolarmanTestServer]) -> SolarmanTestServer:
     master_server: Optional[SolarmanTestServer] = None

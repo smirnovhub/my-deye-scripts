@@ -32,6 +32,9 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   def command(self) -> TelebotMenuItem:
     return TelebotMenuItem.deye_writable_registers
 
+  async def process_message(self, message: telebot.types.Message) -> None:
+    raise NotImplementedError("Method is not implemented")
+
   def get_commands(self) -> List[telebot.types.BotCommand]:
     commands = []
     registers = DeyeRegisters()

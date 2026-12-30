@@ -1,5 +1,6 @@
 import telebot
 
+from abc import ABC, abstractmethod
 from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator
 from telebot.async_telebot import AsyncTeleBot
@@ -10,7 +11,7 @@ from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler import TelebotMenuItemHandler
 from deye_telebot.src.telebot_utils import TelebotUtils
 
-class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
+class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
   """
   Base class for handling Telebot menu item commands and user authorization
   """
@@ -54,6 +55,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
 
       await self.process_message(message)
 
+  @abstractmethod
   async def process_message(self, message: telebot.types.Message) -> None:
     """
     Process the incoming message for this command
@@ -62,12 +64,8 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
 
     Args:
         message (telebot.types.Message): The incoming message
-
-    Raises:
-        NotImplementedError: Always, if not implemented in subclass
     """
-    raise NotImplementedError(
-      f"{self.__class__.__name__}: process_message() for command {self.command.command} is not implemented")
+    pass
 
   async def has_updates(self, message: telebot.types.Message) -> bool:
     if message.from_user is None:
