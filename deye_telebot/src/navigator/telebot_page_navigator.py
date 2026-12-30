@@ -100,6 +100,7 @@ class TelebotPageNavigator:
     self,
     page: "TelebotNavigationPage",
     chat_id: int,
+    initial_message: Optional[telebot.types.Message] = None,
   ) -> telebot.types.Message:
     # Retrieve and stop the previous navigator for this chat before registering the new one
     async with TelebotPageNavigator._start_lock:
@@ -135,19 +136,31 @@ class TelebotPageNavigator:
       self._markup = keyboard
       page_text = self._get_page_text(page)
 
-      if isinstance(page_text, telebot.types.InputRichMessage):
-        self._message = await self._bot.send_rich_message(
-          chat_id = self._chat_id,
-          rich_message = page_text,
-          reply_markup = keyboard,
-        )
+      if initial_message is not None:
+        self._message = initial_message
+        try:
+          if isinstance(page_text, telebot.types.InputRichMessage):
+            await self._bot.edit_message_text(
+              chat_id = self._chat_id,
+              message_id = self._message.message_id,
+              rich_message = page_text,
+              reply_markup = keyboard,
+            )
+          else:
+            await self._bot.edit_message_text(
+              text = page_text,
+              chat_id = self._chat_id,
+              message_id = self._message.message_id,
+              reply_markup = keyboard,
+              parse_mode = "HTML",
+            )
+        except Exception as e:
+          # Message may be non-editable (e.g. media/old/deleted), fallback to sending a new one
+          if "message is not modified" not in str(e).lower():
+            self._logger.warning(f"Failed to reuse message {initial_message.message_id}, sending new: {e}")
+            self._message = await self._send_start_message(page_text, keyboard)
       else:
-        self._message = await self._bot.send_message(
-          chat_id = self._chat_id,
-          text = page_text,
-          reply_markup = keyboard,
-          parse_mode = "HTML",
-        )
+        self._message = await self._send_start_message(page_text, keyboard)
 
       TelebotAsyncStepManager.clear_step_handler_by_chat_id(self._chat_id)
       TelebotAsyncStepManager.register_next_step_handler(
@@ -160,6 +173,28 @@ class TelebotPageNavigator:
         self._start_auto_update_loop()
 
     return self._message
+
+  async def _send_start_message(
+    self,
+    page_text: Union[str, telebot.types.InputRichMessage],
+    keyboard: Any,
+  ) -> telebot.types.Message:
+    if self._chat_id is None:
+      raise RuntimeError("Navigation has not started yet")
+
+    if isinstance(page_text, telebot.types.InputRichMessage):
+      return await self._bot.send_rich_message(
+        chat_id = self._chat_id,
+        rich_message = page_text,
+        reply_markup = keyboard,
+      )
+
+    return await self._bot.send_message(
+      chat_id = self._chat_id,
+      text = page_text,
+      reply_markup = keyboard,
+      parse_mode = "HTML",
+    )
 
   async def navigate(
     self,

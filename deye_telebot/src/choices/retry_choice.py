@@ -1,5 +1,8 @@
+import asyncio
 import html
 import logging
+import time
+import telebot
 import functools
 
 from typing import Any, Awaitable, Callable, List, Type
@@ -16,6 +19,7 @@ def retry_choice(
   bot: Any,
   chat_id: int,
   retry_text: str = "Retry",
+  retry_delay: float = 1.5,
   exceptions: Tuple[Type[Exception], ...] = (Exception, ),
   logger: Optional[logging.Logger] = None,
 ) -> Callable[[Callable[P, Awaitable[R]]], Callable[P, Awaitable[Optional[R]]]]:
@@ -37,8 +41,17 @@ def retry_choice(
     async def wrapper(*args: P.args, **kwargs: P.kwargs) -> Optional[R]:
       log = logger or logging.getLogger(func.__module__)
       attempt = 0
+      prompt_message: Optional[telebot.types.Message] = None
+      retry_clicked_at: Optional[float] = None
 
       while True:
+        if retry_clicked_at is not None and retry_delay > 0:
+          # Wait until at least retry_delay seconds have passed since the retry click
+          remaining = retry_delay - (time.monotonic() - retry_clicked_at)
+          if remaining > 0:
+            await asyncio.sleep(remaining)
+          retry_clicked_at = None
+
         try:
           return await func(*args, **kwargs)
         except exceptions as exc:
@@ -53,11 +66,12 @@ def retry_choice(
             CancelButtonNode(),
           ]
 
-          button = await UserChoices.ask_choice(
+          button, prompt_message = await UserChoices.ask_choice_with_message(
             bot = bot,
             chat_id = chat_id,
             text = html.escape(str(exc)),
             options = options,
+            initial_message = prompt_message,
           )
 
           # Return None instead of re-raising when the user declines to retry.
@@ -65,6 +79,8 @@ def retry_choice(
             log.info(f"Interactive retry cancelled for {func.__qualname__} "
                      f"in chat {chat_id} after {attempt} prompt(s) (choice: {button.text!r})")
             return None
+
+          retry_clicked_at = time.monotonic()
 
     return wrapper
 
