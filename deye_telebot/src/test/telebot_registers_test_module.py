@@ -92,7 +92,7 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
 
     return holder
 
-  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0)
+  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def _check_results(self, holder: DeyeRegistersHolderAsync) -> None:
     pattern = f"{self._title}: {self._name}|{self._name} settings:"
     if not self._bot.is_messages_contains_regex(pattern):

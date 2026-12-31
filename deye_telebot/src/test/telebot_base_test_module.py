@@ -99,7 +99,7 @@ class TelebotBaseTestModule(ABC):
     # Run message processing in the background without blocking
     asyncio.create_task(self._bot.process_new_callback_query([query]))
 
-  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0)
+  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_text(self, text: str) -> None:
     self._log.info(f"Waiting for message '{text}'...")
 
@@ -109,7 +109,7 @@ class TelebotBaseTestModule(ABC):
     self._log.info(f"Received message '{text}'")
     self._bot.clear_messages()
 
-  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0)
+  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_text_regex(self, text: str) -> None:
     self._log.info(f"Waiting for message '{text}'...")
 
@@ -119,7 +119,7 @@ class TelebotBaseTestModule(ABC):
     self._log.info(f"Received message '{text}'")
     self._bot.clear_messages()
 
-  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0)
+  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_text_regex_and_get_undo_data(self, text: str) -> str:
     self._log.info(f"Waiting for message with undo '{text}'...")
 
@@ -132,7 +132,7 @@ class TelebotBaseTestModule(ABC):
 
     return str(data)
 
-  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0)
+  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_text_regex_and_get_buttons_data(self, text: str) -> List[str]:
     self._log.info(f"Waiting for message with buttons '{text}'...")
 
@@ -145,7 +145,7 @@ class TelebotBaseTestModule(ABC):
 
     return data
 
-  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0)
+  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_server_changes(self, server: SolarmanTestServer, register: DeyeRegister) -> None:
     self._log.info(f"Waiting for register '{register.name}' change on server side...")
 
