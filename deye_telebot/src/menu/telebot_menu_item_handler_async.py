@@ -55,7 +55,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
         return
 
       @retry_choice(bot = self.bot, chat_id = message.chat.id)
-      async def process_with_retry():
+      async def process_with_retry() -> None:
         await self.process_message(message)
 
       await process_with_retry()
