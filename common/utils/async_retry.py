@@ -13,6 +13,7 @@ def async_retry(
   delay: float = 1.0,
   multiplier: float = 2.0,
   exceptions: Tuple[Type[Exception], ...] = (Exception, ),
+  log_exception: bool = True,
   logger: Optional[logging.Logger] = None,
 ) -> Callable[[Callable[P, Awaitable[R]]], Callable[P, Awaitable[R]]]:
   """
@@ -53,6 +54,10 @@ def async_retry(
         except exceptions as exc:
           if attempt == attempts:
             raise
+
+          if log_exception:
+            log.exception(f"Async retry caught exception in {func.__qualname__} "
+                          f"on attempt {attempt}/{attempts}")
 
           # Log before sleeping so transient errors remain visible in telemetry.
           log.warning(f"Retry {attempt}/{retries} for {func.__qualname__} "

@@ -57,6 +57,9 @@ def retry_choice(
         except exceptions as exc:
           attempt += 1
 
+          log.exception(f"Interactive retry caught exception in {func.__qualname__} "
+                        f"for chat {chat_id} on attempt #{attempt}")
+
           # Log before prompting so interactive retries and failures remain visible in telemetry.
           log.warning(f"Interactive retry prompt #{attempt} for {func.__qualname__} "
                       f"in chat {chat_id} after error: {exc}")
