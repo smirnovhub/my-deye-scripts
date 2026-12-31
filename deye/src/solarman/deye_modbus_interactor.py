@@ -46,6 +46,9 @@ class DeyeModbusInteractor:
     quantity: int,
     caching_time: Optional[timedelta],
   ) -> None:
+    if caching_time is None:
+      caching_time = self._default_caching_time
+
     # Split very long registers into multiple chunks to enqueue each separately
     for i in range(0, quantity, self._max_register_length):
       chunk_addr = address + i
@@ -59,7 +62,7 @@ class DeyeModbusInteractor:
       self._registers[chunk_addr] = DeyeRegisterCacheData(
         address = chunk_addr,
         quantity = chunk_quantity,
-        caching_time = self._default_caching_time if caching_time is None else caching_time,
+        caching_time = caching_time,
       )
 
   def read_register(self, address: int, quantity: int) -> List[int]:
