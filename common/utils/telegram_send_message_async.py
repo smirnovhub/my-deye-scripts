@@ -78,22 +78,20 @@ class TelegramAsync:
       "parse_mode": "HTML",
     }
 
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+
     session = await HttpSessionSingletonAsync.get_session()
-    async with session.post(TelegramAsync._get_api_url(token), data = payload) as response:
-      if response.status != HTTPStatus.OK:
-        text = await response.text()
+    async with session.post(url, data = payload) as response:
+      text = await response.text()
 
-        error_message = (f"Failed to send {message_type} telegram message '{message}', "
-                         f"chat_id = {chat_id}, status {response.status}: {text}")
-
-        if response.status in TelegramAsync.NON_RETRYABLE_HTTP_STATUSES:
-          logger.error(error_message)
-        else:
-          raise RuntimeError(error_message)
-      else:
+      if response.status == HTTPStatus.OK:
         logger.info(f"Sent {message_type} telegram message: '{message}'")
+        return
 
-  @staticmethod
-  def _get_api_url(token: str) -> str:
-    api_url = "https://api.telegram.org/bot{0}/sendMessage"
-    return api_url.format(token)
+      error_message = (f"Failed to send {message_type} telegram message '{message}', "
+                       f"chat_id = {chat_id}, status {response.status}: {text}")
+
+      if response.status in TelegramAsync.NON_RETRYABLE_HTTP_STATUSES:
+        logger.error(error_message)
+      else:
+        raise RuntimeError(error_message)
