@@ -14,6 +14,7 @@ from deye_telebot.src.menu.deye.registers.forecast_registers import ForecastRegi
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.telebot_utils import TelebotUtils
 
 class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
   def __init__(
@@ -47,42 +48,50 @@ class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
       holder.disconnect()
 
     result = f"<b>Inverter: {self.loggers.accumulated_registers_prefix}</b>\n"
-    result += TelebotDeyeHelper.get_register_values(holder.accumulated_registers.all_registers)
 
-    if self.order_type == BatteryForecastOrderType.by_percent:
-      forecast = BatteryForecastUtils.get_forecast_by_percent(
-        battery_capacity = holder.master_registers.battery_capacity_register.value,
-        battery_soc = holder.master_registers.battery_soc_register.value,
-        battery_current = holder.accumulated_registers.battery_current_register.value,
+    try:
+      result += TelebotDeyeHelper.get_register_values(holder.accumulated_registers.all_registers)
+
+      if self.order_type == BatteryForecastOrderType.by_percent:
+        forecast = BatteryForecastUtils.get_forecast_by_percent(
+          battery_capacity = holder.master_registers.battery_capacity_register.value,
+          battery_soc = holder.master_registers.battery_soc_register.value,
+          battery_current = holder.accumulated_registers.battery_current_register.value,
+        )
+      else:
+        forecast = BatteryForecastUtils.get_forecast_by_time(
+          battery_capacity = holder.master_registers.battery_capacity_register.value,
+          battery_soc = holder.master_registers.battery_soc_register.value,
+          battery_current = holder.accumulated_registers.battery_current_register.value,
+        )
+
+      if forecast.type == BatteryForecastType.charge:
+        result += "<b>Charge forecast:</b>\n"
+      else:
+        result += "<b>Discharge forecast:</b>\n"
+
+      for item in forecast.items:
+        soc_date_str = DeyeUtils.format_end_date(item.date)
+        result += f"{item.soc}%: {soc_date_str}\n"
+
+      choices: Dict[str, str] = {}
+
+      if self.auth_helper.is_menu_item_allowed(message.from_user.id, TelebotMenuItem.deye_battery_forecast_by_percent):
+        choices["By percent"] = f"/{TelebotMenuItem.deye_battery_forecast_by_percent.command}"
+
+      if self.auth_helper.is_menu_item_allowed(message.from_user.id, TelebotMenuItem.deye_battery_forecast_by_time):
+        choices["By time"] = f"/{TelebotMenuItem.deye_battery_forecast_by_time.command}"
+
+      await CommandChoice.ask_command_choice(
+        self.bot,
+        message.chat.id,
+        result,
+        choices,
+        max_per_row = 2,
       )
-    else:
-      forecast = BatteryForecastUtils.get_forecast_by_time(
-        battery_capacity = holder.master_registers.battery_capacity_register.value,
-        battery_soc = holder.master_registers.battery_soc_register.value,
-        battery_current = holder.accumulated_registers.battery_current_register.value,
+    except Exception as e:
+      await self.bot.send_message(
+        message.chat.id,
+        f"{result}{TelebotUtils.escape_html(str(e))}",
+        parse_mode = "HTML",
       )
-
-    if forecast.type == BatteryForecastType.charge:
-      result += "<b>Charge forecast:</b>\n"
-    else:
-      result += "<b>Discharge forecast:</b>\n"
-
-    for item in forecast.items:
-      soc_date_str = DeyeUtils.format_end_date(item.date)
-      result += f"{item.soc}%: {soc_date_str}\n"
-
-    choices: Dict[str, str] = {}
-
-    if self.auth_helper.is_menu_item_allowed(message.from_user.id, TelebotMenuItem.deye_battery_forecast_by_percent):
-      choices["By percent"] = f"/{TelebotMenuItem.deye_battery_forecast_by_percent.command}"
-
-    if self.auth_helper.is_menu_item_allowed(message.from_user.id, TelebotMenuItem.deye_battery_forecast_by_time):
-      choices["By time"] = f"/{TelebotMenuItem.deye_battery_forecast_by_time.command}"
-
-    await CommandChoice.ask_command_choice(
-      self.bot,
-      message.chat.id,
-      result,
-      choices,
-      max_per_row = 2,
-    )
