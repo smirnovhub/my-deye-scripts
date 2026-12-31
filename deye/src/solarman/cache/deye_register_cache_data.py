@@ -1,5 +1,5 @@
 from typing import List, Optional
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from common.exceptions.deye_exceptions import DeyeCacheException
 
@@ -9,7 +9,7 @@ class DeyeRegisterCacheData:
     self,
     address: int,
     quantity: int,
-    caching_time: int,
+    caching_time: timedelta,
     read_ts: float = 0,
     last_access_ts: float = 0,
     values: Optional[List[int]] = None,
@@ -34,7 +34,7 @@ class DeyeRegisterCacheData:
     return self._quantity
 
   @property
-  def caching_time(self) -> int:
+  def caching_time(self) -> timedelta:
     return self._caching_time
 
   @property
@@ -57,5 +57,5 @@ class DeyeRegisterCacheData:
     return (f"Register(address: {self._address}, "
             f"quantity: {self._quantity}, "
             f"values: {self._values}, "
-            f"caching_time: {self._caching_time}s, "
+            f"caching_time: {self._caching_time}, "
             f"read_at: {ts_str})")

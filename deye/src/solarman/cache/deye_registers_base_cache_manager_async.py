@@ -3,6 +3,7 @@ import json
 import time
 import logging
 
+from datetime import timedelta
 from typing import Any, Dict, Optional
 from collections.abc import AsyncGenerator
 
@@ -62,7 +63,7 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
           cached_time = entry.get("ts_label", 0)
 
           # Check if the cached data is still valid by time duration
-          if (current_time - cached_time) > (reg.caching_time * self._ts_multiplier):
+          if (current_time - cached_time) > (reg.caching_time.total_seconds() * self._ts_multiplier):
             continue
 
           # Check if midnight was crossed since the last cache update
@@ -100,8 +101,7 @@ class DeyeRegistersBaseCacheManagerAsync(ABC):
     self,
     registers_to_save: Dict[int, DeyeRegisterCacheData],
   ) -> None:
-    registers_to_save = {addr: reg for addr, reg in registers_to_save.items() if reg.caching_time >= 0}
-
+    registers_to_save = {addr: reg for addr, reg in registers_to_save.items() if reg.caching_time >= timedelta(0)}
     if not registers_to_save:
       return
 

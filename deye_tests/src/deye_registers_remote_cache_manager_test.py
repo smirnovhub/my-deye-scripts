@@ -6,6 +6,7 @@ import logging
 import unittest
 
 from pathlib import Path
+from datetime import timedelta
 
 current_path = Path(__file__).resolve().parent
 parent_path = current_path.parent.parent
@@ -62,7 +63,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     self.reg_100 = DeyeRegisterCacheData(
       address = 100,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [123],
       read_ts = time.time(),
     )
@@ -125,7 +126,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     short_ttl_reg = DeyeRegisterCacheData(
       address = 500,
       quantity = 1,
-      caching_time = 1,
+      caching_time = timedelta(seconds = 1),
       values = [555],
       read_ts = time.time(),
     )
@@ -133,7 +134,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     long_ttl_reg1 = DeyeRegisterCacheData(
       address = 600,
       quantity = 3,
-      caching_time = 30,
+      caching_time = timedelta(seconds = 30),
       values = [666, 777, 100],
       read_ts = time.time(),
     )
@@ -141,7 +142,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     long_ttl_reg2 = DeyeRegisterCacheData(
       address = 700,
       quantity = 2,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [888, 999],
       read_ts = time.time(),
     )
@@ -191,7 +192,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     reg1 = DeyeRegisterCacheData(
       address = 101,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [563],
       read_ts = time.time(),
     )
@@ -202,7 +203,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     reg2 = DeyeRegisterCacheData(
       address = 102,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [154],
       read_ts = time.time(),
     )
@@ -234,7 +235,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     fresh_reg = DeyeRegisterCacheData(
       address = address,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [999], # Newer value
       read_ts = now,
     )
@@ -245,7 +246,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     stale_reg = DeyeRegisterCacheData(
       address = address,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [111], # Older value
       read_ts = now - 100, # 100 seconds in the past
     )
@@ -271,7 +272,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     reg_v1 = DeyeRegisterCacheData(
       address = address,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [10],
       read_ts = ts,
     )
@@ -281,7 +282,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
     reg_v2 = DeyeRegisterCacheData(
       address = address,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [20],
       read_ts = ts, # Exact same timestamp
     )
@@ -304,17 +305,19 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
 
     # Pre-populate server with initial data
     initial_map = {
-      401: DeyeRegisterCacheData(
+      401:
+      DeyeRegisterCacheData(
         address = 401,
         quantity = 1,
-        caching_time = 60,
+        caching_time = timedelta(seconds = 60),
         values = [1],
         read_ts = now,
       ),
-      402: DeyeRegisterCacheData(
+      402:
+      DeyeRegisterCacheData(
         address = 402,
         quantity = 1,
-        caching_time = 60,
+        caching_time = timedelta(seconds = 60),
         values = [2],
         read_ts = now,
       ),
@@ -327,7 +330,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
       DeyeRegisterCacheData(
         address = 401,
         quantity = 1,
-        caching_time = 60,
+        caching_time = timedelta(seconds = 60),
         values = [100],
         read_ts = now + 10, # Newer
       ),
@@ -335,7 +338,7 @@ class TestDeyeRegistersRemoteCacheManagerAsync(unittest.IsolatedAsyncioTestCase)
       DeyeRegisterCacheData(
         address = 402,
         quantity = 1,
-        caching_time = 60,
+        caching_time = timedelta(seconds = 60),
         values = [200],
         read_ts = now - 10, # Older
       ),

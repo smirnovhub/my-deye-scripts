@@ -23,7 +23,6 @@ import asyncio
 import logging
 import signal
 
-from datetime import timedelta
 from types import FrameType
 from typing import Optional
 
@@ -168,7 +167,7 @@ class SolarmanReadOnlyProxy(SolarmanBaseServer):
     self._config.validate()
 
     ticker = AsyncTicker(
-      period = timedelta(seconds = self._config.CACHE_UPDATE_INTERVAL),
+      period = self._config.CACHE_UPDATE_INTERVAL,
       align_with_period = True,
     )
 

@@ -2,6 +2,7 @@ import sys
 import logging
 
 from typing import List
+from datetime import timedelta
 
 from common.utils.env_var import EnvVar
 from common.utils.env_vars import EnvVars
@@ -37,12 +38,14 @@ class GraphGeneratorConfig:
     return EnvVars.DEYE_GRAPHS_FORMAT.value
 
   @property
-  def PERIOD(self) -> int:
-    return self._graphs_generate_period_minutes.as_int()
+  def PERIOD(self) -> timedelta:
+    value = self._graphs_generate_period_minutes.as_int()
+    return timedelta(minutes = value)
 
   @property
-  def DELAY(self) -> int:
-    return self._graphs_generate_delay_sec.as_int()
+  def DELAY(self) -> timedelta:
+    value = self._graphs_generate_delay_sec.as_int()
+    return timedelta(seconds = value)
 
   def _get_max_var_length(self) -> int:
     return max((len(var.name) for var in self._all_vars), default = 0)

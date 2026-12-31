@@ -5,7 +5,6 @@ import traceback
 import signal
 
 from pathlib import Path
-from datetime import timedelta
 from types import FrameType
 from typing import Optional
 
@@ -50,8 +49,8 @@ async def run_ticker(ticker: AsyncTicker) -> None:
 
 async def main() -> None:
   ticker = AsyncTicker(
-    period = timedelta(minutes = config.PERIOD),
-    run_delay = timedelta(seconds = config.DELAY),
+    period = config.PERIOD,
+    run_delay = config.DELAY,
     align_with_period = True,
   )
 

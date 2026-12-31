@@ -46,11 +46,9 @@ class DeyeRegistersCache:
     now = time.monotonic()
 
     for virtual_register in self._virtual_provider.virtual_registers:
-      caching_time = round(virtual_register.caching_time.total_seconds())
-
       # Skip update if cached data for this virtual register is still valid
       existing_start = self._registers_cache.get(virtual_register.start_address)
-      if existing_start is not None and (now - existing_start.read_ts) < existing_start.caching_time:
+      if existing_start is not None and (now - existing_start.read_ts) < existing_start.caching_time.total_seconds():
         continue
 
       values = virtual_register.generate_values()
@@ -68,7 +66,7 @@ class DeyeRegistersCache:
         self._registers_cache[address] = DeyeRegisterCacheData(
           address = address,
           quantity = 1,
-          caching_time = caching_time,
+          caching_time = virtual_register.caching_time,
           read_ts = now,
           last_access_ts = last_access,
           values = [val],
@@ -150,7 +148,7 @@ class DeyeRegistersCache:
           continue
 
         # Keep entry only if caching time has expired
-        if (now - data.read_ts) >= data.caching_time:
+        if (now - data.read_ts) >= data.caching_time.total_seconds():
           cache_snapshot[addr] = data
 
       if not cache_snapshot:
@@ -201,7 +199,7 @@ class DeyeRegistersCache:
     now = time.monotonic()
     inactive_addresses = [
       addr for addr, item in self._registers_cache.items()
-      if (now - item.last_access_ts) >= self._config.CACHE_PURGE_TIMEOUT
+      if (now - item.last_access_ts) >= self._config.CACHE_PURGE_TIMEOUT.total_seconds()
     ]
 
     if inactive_addresses:

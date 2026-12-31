@@ -148,24 +148,26 @@ class DeyeRegistersCachingTimeHolder:
     config: DeyeReadOnlyProxyConfig,
   ) -> None:
     self._config = config
-    self._caching_times_by_address: Dict[int, int] = {}
+    self._caching_times_by_address: Dict[int, timedelta] = {}
 
     registers = DeyeRegisters()
 
     # Populate caching time map from dynamic register definitions if provided
     for register in registers.all_registers:
       caching_time = register.caching_time
-      if caching_time:
-        seconds = round(caching_time.total_seconds())
+      if caching_time is not None:
         for address in register.addresses:
-          self._caching_times_by_address[address] = seconds
+          self._caching_times_by_address[address] = caching_time
 
     # Override or enrich with explicitly specified register caching rules
     for address, reg in EXPLICIT_DEYE_REGISTERS_CACHE.items():
-      self._caching_times_by_address[address] = round(reg.caching_time.total_seconds())
+      self._caching_times_by_address[address] = reg.caching_time
 
-  def get_caching_time(self, address: int) -> int:
+  def get_caching_time(self, address: int) -> timedelta:
     """
     Retrieve caching time in seconds for a specific register address using O(1) dictionary lookup.
     """
-    return self._caching_times_by_address.get(address, self._config.CACHE_UPDATE_INTERVAL - 1)
+    return self._caching_times_by_address.get(
+      address,
+      self._config.CACHE_UPDATE_INTERVAL - timedelta(seconds = 1),
+    )
