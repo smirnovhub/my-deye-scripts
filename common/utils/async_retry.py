@@ -61,7 +61,7 @@ def async_retry(
 
           # Log before sleeping so transient errors remain visible in telemetry.
           log.warning(f"Retry {attempt}/{retries} for {func.__qualname__} "
-                      f"after error: {exc}. Sleeping {delay_sec:.2f}s")
+                      f"after error: {exc}. Sleeping {delay_sec:.3f}s")
 
           await asyncio.sleep(delay_sec)
 

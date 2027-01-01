@@ -59,12 +59,6 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
 
     try:
       await holder.read_registers()
-    except Exception as e:
-      await self.bot.send_message(
-        message.chat.id,
-        str(e),
-      )
-      return
     finally:
       holder.disconnect()
 
@@ -108,47 +102,39 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
       await self.bot.send_message(chat_id, "Time sync cancelled")
       return
 
+    old_value = register.value
+    value = DeyeUtils.get_current_time().strftime(DeyeUtils.time_format_str)
+
+    # should be local to avoid issues with locks
+    holder = DeyeRegistersHolderAsync(
+      loggers = [self.loggers.master],
+      register_creator = None,
+      **TelebotDeyeHelper.holder_kwargs,
+    )
+
     try:
-      old_value = register.value
-      value = DeyeUtils.get_current_time().strftime(DeyeUtils.time_format_str)
-
-      # should be local to avoid issues with locks
-      holder = DeyeRegistersHolderAsync(
-        loggers = [self.loggers.master],
-        register_creator = None,
-        **TelebotDeyeHelper.holder_kwargs,
+      await holder.write_register(
+        register,
+        value,
+        validate_after_write = True,
       )
+    finally:
+      holder.disconnect()
 
-      try:
-        await holder.write_register(
-          register,
-          value,
-          validate_after_write = True,
-        )
-      finally:
-        holder.disconnect()
+    text = (f"<b>{register.description}</b> changed from {old_value} "
+            f"to {value} {register.suffix}")
 
-      text = (f"<b>{register.description}</b> changed from {old_value} "
-              f"to {value} {register.suffix}")
+    sent = await CommandChoice.ask_command_choice(
+      self.bot,
+      chat_id,
+      text,
+      {TelebotConstants.undo_button_name: f"/{register.name} {old_value}"},
+      max_per_row = 2,
+    )
 
-      sent = await CommandChoice.ask_command_choice(
-        self.bot,
-        chat_id,
-        text,
-        {TelebotConstants.undo_button_name: f"/{register.name} {old_value}"},
-        max_per_row = 2,
-      )
-
-      await TelebotUtils.remove_inline_buttons_with_delay(
-        bot = self.bot,
-        chat_id = chat_id,
-        message_id = sent.message_id,
-        delay = TelebotConstants.undo_button_remove_delay,
-      )
-
-    except Exception as e:
-      self.logger.exception("Time sync error")
-      await self.bot.send_message(
-        chat_id,
-        str(e),
-      )
+    await TelebotUtils.remove_inline_buttons_with_delay(
+      bot = self.bot,
+      chat_id = chat_id,
+      message_id = sent.message_id,
+      delay = TelebotConstants.undo_button_remove_delay,
+    )
