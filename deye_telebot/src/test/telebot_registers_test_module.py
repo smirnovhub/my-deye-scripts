@@ -1,6 +1,7 @@
 from typing import Callable, List
 
 from common.exceptions.deye_exceptions import DeyeKnownException
+from common.utils.async_retry import async_retry
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
@@ -48,7 +49,7 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
 
     holder = await self._init_registers(servers)
     await self.send_text(user, command)
-    await self.call_with_retry(self._check_results, holder)
+    await self._check_results(holder)
 
     self._log.info(f"Run command from button: {command}")
 
@@ -56,7 +57,7 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
 
     holder = await self._init_registers(servers)
     await self.send_button_click(user, command)
-    await self.call_with_retry(self._check_results, holder)
+    await self._check_results(holder)
 
   async def _init_registers(self, servers: List[SolarmanTestServer]) -> DeyeRegistersHolderAsync:
     for server in servers:
@@ -91,7 +92,8 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
 
     return holder
 
-  def _check_results(self, holder: DeyeRegistersHolderAsync) -> None:
+  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
+  async def _check_results(self, holder: DeyeRegistersHolderAsync) -> None:
     pattern = f"{self._title}: {self._name}|{self._name} settings:"
     if not self._bot.is_messages_contains_regex(pattern):
       raise DeyeKnownException(f"Messages don't contain expected title '{pattern}'")

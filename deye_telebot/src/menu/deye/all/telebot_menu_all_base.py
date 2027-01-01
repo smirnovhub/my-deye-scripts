@@ -55,12 +55,6 @@ class TelebotMenuAllBase(TelebotMenuItemHandlerAsync):
 
     try:
       await holder.read_registers()
-    except Exception as e:
-      await self.bot.send_message(
-        message.chat.id,
-        str(e),
-      )
-      return
     finally:
       holder.disconnect()
 
@@ -75,7 +69,7 @@ class TelebotMenuAllBase(TelebotMenuItemHandlerAsync):
 
     # add button for time sync if needed
     if abs(registers.inverter_system_time_diff_register.value
-           ) > TelebotConstants.inverter_system_time_need_sync_difference_sec:
+           ) > TelebotConstants.inverter_system_time_need_sync_difference.total_seconds():
       # add line break for keyboard
       choices[BreakButtonNode.row_break_str] = BreakButtonNode.row_break_str
       # add time sync command

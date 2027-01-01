@@ -2,6 +2,7 @@ import sys
 import logging
 
 from typing import List
+from datetime import timedelta
 
 from common.utils.env_var import EnvVar
 from common.utils.env_vars import EnvVars
@@ -38,32 +39,32 @@ class DataCollectorConfig:
     return EnvVars.DEYE_DATA_COLLECTOR_LOAD_POWER_RATIO.as_float()
 
   @property
-  def DATA_COLLECTING_INTERVAL_SEC(self) -> int:
+  def DATA_COLLECTING_INTERVAL(self) -> timedelta:
     value = self._data_collecting_interval_sec.as_int()
     if not (60 <= value <= 900):
       raise ValueError(f"{self._data_collecting_interval_sec.name} should be from 60 to 900 sec")
-    return value
+    return timedelta(seconds = value)
 
   @property
-  def DATA_RETENTION_DAYS(self) -> int:
+  def DATA_RETENTION_INTERVAL(self) -> timedelta:
     value = self._data_retention_days.as_int()
     if not (3 <= value <= 3650):
       raise ValueError(f"{self._data_retention_days.name} should be from 3 to 3650 days")
-    return value
+    return timedelta(days = value)
 
   @property
-  def CONN_LOST_NOTIFY_AFTER_MINUTES(self) -> int:
+  def CONN_LOST_NOTIFY_AFTER(self) -> timedelta:
     value = self._connection_lost_notify_after_minutes.as_int()
     if not (10 <= value <= 720):
       raise ValueError(f"{self._connection_lost_notify_after_minutes.name} should be from 10 to 720 minutes")
-    return value
+    return timedelta(minutes = value)
 
   @property
-  def CONN_LOST_NOTIFY_INTERVAL_MINUTES(self) -> int:
+  def CONN_LOST_NOTIFY_INTERVAL(self) -> timedelta:
     value = self._connection_lost_notify_interval_minutes.as_int()
     if not (10 <= value <= 720):
       raise ValueError(f"{self._connection_lost_notify_interval_minutes.name} should be from 10 to 720 minutes")
-    return value
+    return timedelta(minutes = value)
 
   def _get_max_var_length(self) -> int:
     return max((len(var.name) for var in self._all_vars), default = 0)

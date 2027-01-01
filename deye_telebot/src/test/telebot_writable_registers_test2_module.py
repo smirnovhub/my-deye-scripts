@@ -1,5 +1,6 @@
 from typing import List
 
+from common.utils.async_retry import async_retry
 from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
@@ -77,7 +78,7 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
 
       await self.send_text(user, command)
 
-    await self.call_with_retry(self._check_results, master_server, processed_registers)
+    await self._check_results(master_server, processed_registers)
 
     # Process enum registers
     for register in registers.all_registers:
@@ -107,7 +108,8 @@ class TelebotWritableRegistersTest2Module(TelebotBaseTestModule):
 
     self._log.info("Seems all writable registers processed correctly")
 
-  def _check_results(self, server: SolarmanTestServer, registers: List[DeyeRegister]) -> None:
+  @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
+  async def _check_results(self, server: SolarmanTestServer, registers: List[DeyeRegister]) -> None:
     for register in registers:
       if not server.is_registers_written(
           register.address,

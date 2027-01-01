@@ -36,13 +36,14 @@ class GraphGenerator:
       raise RuntimeError(f"Deye graph server {self._server_url} seems to be down")
 
     now = datetime.now()
+    now_minute = timedelta(minutes = now.minute)
 
     # Generate graphs for previous day at the start of the day
-    if now.hour == 0 and now.minute < self._period:
+    if now.hour == 0 and now_minute < self._period:
       graph_date = now.date() - timedelta(days = 1)
       self._logger.warning(f"Generating graphs for previous day {graph_date.isoformat()}...")
     else:
-      if now.hour == 0 and now.minute < self._period * 2:
+      if now.hour == 0 and now_minute < self._period * 2:
         self._logger.info("Removing old graphs...")
         self._remove_old_files()
 

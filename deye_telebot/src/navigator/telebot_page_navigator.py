@@ -21,11 +21,24 @@ if TYPE_CHECKING:
 class CallbackCommandMiddleware(BaseMiddleware):
   """Middleware to intercept command-like callback queries and route them to the active navigator instance."""
   def __init__(self, navigator_cls: Type["TelebotPageNavigator"]) -> None:
+    """
+    Initialize the middleware for the given navigator class
+
+    Args:
+        navigator_cls (Type[TelebotPageNavigator]): Navigator class holding active chat instances
+    """
     super().__init__()
     self.update_types = ["callback_query"]
     self._navigator_cls = navigator_cls
 
   async def pre_process(self, message: Any, data: Any) -> None:
+    """
+    Intercept command callback queries and notify the active navigator for the chat
+
+    Args:
+        message (Any): Incoming Telegram callback query
+        data (Any): Middleware context data dictionary
+    """
     if not isinstance(message, telebot.types.CallbackQuery):
       raise TypeError(f"Message type should be {telebot.types.CallbackQuery.__name__}")
 
@@ -43,6 +56,14 @@ class CallbackCommandMiddleware(BaseMiddleware):
       await instance._on_command_button_clicked(button.callback_data)
 
   async def post_process(self, message: Any, data: Any, exception: Any) -> None:
+    """
+    Handle post-processing after callback query execution
+
+    Args:
+        message (Any): Incoming Telegram callback query
+        data (Any): Middleware context data dictionary
+        exception (Any): Exception raised during processing, if any
+    """
     pass
 
 class TelebotPageNavigator:
@@ -62,6 +83,10 @@ class TelebotPageNavigator:
   ) -> None:
     """
     Initializes the navigator and registers global handlers if not already done.
+
+    Args:
+        bot (AsyncTeleBot): The Telegram bot instance
+        auto_update_period (Optional[timedelta]): Interval for periodic page auto-updates
     """
     self._bot = bot
     self._auto_update_period = auto_update_period
@@ -80,19 +105,37 @@ class TelebotPageNavigator:
       TelebotPageNavigator._handlers_registered = True
 
   def register_page(self, page: "TelebotNavigationPage") -> None:
+    """
+    Register a single navigation page by its page type
+
+    Args:
+        page (TelebotNavigationPage): Page instance to register
+    """
     if page.page_type in self._pages:
       raise RuntimeError(f"Page {page.page_type.name} already registered")
     self._pages[page.page_type] = page
 
   @property
   def bot(self) -> AsyncTeleBot:
+    """
+    Return the Telegram bot instance used by the navigator
+    """
     return self._bot
 
   @property
   def chat_id(self) -> Optional[int]:
+    """
+    Return the active Telegram chat ID for this session
+    """
     return self._chat_id
 
   def register_pages(self, pages: List["TelebotNavigationPage"]) -> None:
+    """
+    Register multiple navigation pages
+
+    Args:
+        pages (List[TelebotNavigationPage]): Page instances to register
+    """
     for page in pages:
       self.register_page(page)
 
@@ -100,7 +143,19 @@ class TelebotPageNavigator:
     self,
     page: "TelebotNavigationPage",
     chat_id: int,
+    initial_message: Optional[telebot.types.Message] = None,
   ) -> telebot.types.Message:
+    """
+    Start a navigation session in a chat and render the initial page
+
+    Args:
+        page (TelebotNavigationPage): Initial main page for the session
+        chat_id (int): Target Telegram chat ID
+        initial_message (Optional[telebot.types.Message]): Existing message to edit in place if possible
+
+    Returns:
+        telebot.types.Message: Active navigation message in Telegram
+    """
     # Retrieve and stop the previous navigator for this chat before registering the new one
     async with TelebotPageNavigator._start_lock:
       old_nav = TelebotPageNavigator._instances.get(chat_id)
@@ -135,19 +190,31 @@ class TelebotPageNavigator:
       self._markup = keyboard
       page_text = self._get_page_text(page)
 
-      if isinstance(page_text, telebot.types.InputRichMessage):
-        self._message = await self._bot.send_rich_message(
-          chat_id = self._chat_id,
-          rich_message = page_text,
-          reply_markup = keyboard,
-        )
+      if initial_message is not None:
+        self._message = initial_message
+        try:
+          if isinstance(page_text, telebot.types.InputRichMessage):
+            await self._bot.edit_message_text(
+              chat_id = self._chat_id,
+              message_id = self._message.message_id,
+              rich_message = page_text,
+              reply_markup = keyboard,
+            )
+          else:
+            await self._bot.edit_message_text(
+              text = page_text,
+              chat_id = self._chat_id,
+              message_id = self._message.message_id,
+              reply_markup = keyboard,
+              parse_mode = "HTML",
+            )
+        except Exception as e:
+          # Message may be non-editable (e.g. media/old/deleted), fallback to sending a new one
+          if "message is not modified" not in str(e).lower():
+            self._logger.warning(f"Failed to reuse message {initial_message.message_id}, sending new: {e}")
+            self._message = await self._send_start_message(page_text, keyboard)
       else:
-        self._message = await self._bot.send_message(
-          chat_id = self._chat_id,
-          text = page_text,
-          reply_markup = keyboard,
-          parse_mode = "HTML",
-        )
+        self._message = await self._send_start_message(page_text, keyboard)
 
       TelebotAsyncStepManager.clear_step_handler_by_chat_id(self._chat_id)
       TelebotAsyncStepManager.register_next_step_handler(
@@ -161,11 +228,50 @@ class TelebotPageNavigator:
 
     return self._message
 
+  async def _send_start_message(
+    self,
+    page_text: Union[str, telebot.types.InputRichMessage],
+    keyboard: Any,
+  ) -> telebot.types.Message:
+    """
+    Send the initial navigation message to the active chat
+
+    Args:
+        page_text (Union[str, telebot.types.InputRichMessage]): Rendered page content
+        keyboard (Any): Inline keyboard markup for the message
+
+    Returns:
+        telebot.types.Message: Sent Telegram message
+    """
+    if self._chat_id is None:
+      raise RuntimeError("Navigation has not started yet")
+
+    if isinstance(page_text, telebot.types.InputRichMessage):
+      return await self._bot.send_rich_message(
+        chat_id = self._chat_id,
+        rich_message = page_text,
+        reply_markup = keyboard,
+      )
+
+    return await self._bot.send_message(
+      chat_id = self._chat_id,
+      text = page_text,
+      reply_markup = keyboard,
+      parse_mode = "HTML",
+    )
+
   async def navigate(
     self,
     page_type: Enum,
     **kwargs: Any,
   ) -> None:
+    """
+    Switch to a registered page, run its navigation hook, and refresh the message
+
+    Args:
+        page_type (Enum): Target page identifier
+        **kwargs: Additional arguments forwarded to `page.on_navigate`
+    """
     async with self._async_lock:
       if not self._message or not self._chat_id:
         raise RuntimeError("Navigation has not started yet")
@@ -189,6 +295,9 @@ class TelebotPageNavigator:
         await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
   async def update(self) -> None:
+    """
+    Refresh the current page state, rebuild its keyboard, and edit the active message
+    """
     async with self._async_lock:
       if not self._message or not self._chat_id:
         raise RuntimeError("Navigation has not started yet")
@@ -244,6 +353,10 @@ class TelebotPageNavigator:
   ) -> None:
     """
     Schedules a delayed update or custom async action using the event loop.
+
+    Args:
+        delay (timedelta): Wait duration before executing the action
+        action (Callable[[], Awaitable[Any]]): Async callback to run after the delay
     """
     async def delayed_task_wrapper() -> None:
       try:
@@ -266,6 +379,15 @@ class TelebotPageNavigator:
     task.add_done_callback(on_done)
 
   async def send_message(self, text: str) -> telebot.types.Message:
+    """
+    Send an HTML-formatted message to the active navigation chat
+
+    Args:
+        text (str): Message body
+
+    Returns:
+        telebot.types.Message: Sent Telegram message
+    """
     if self._chat_id is None:
       raise RuntimeError("Navigation has not started yet")
 
@@ -280,6 +402,13 @@ class TelebotPageNavigator:
     text: str,
     delay: int = 5,
   ) -> None:
+    """
+    Send a temporary message to the active chat and delete it after a delay
+
+    Args:
+        text (str): Message body (truncated before sending)
+        delay (int): Deletion delay in seconds
+    """
     if self._chat_id is None:
       raise RuntimeError("Navigation has not started yet")
 
@@ -293,6 +422,12 @@ class TelebotPageNavigator:
     )
 
   def start_websocket_listener(self, uri: str) -> None:
+    """
+    Start a background WebSocket reconnect loop forwarding JSON updates to the active page
+
+    Args:
+        uri (str): WebSocket endpoint URI
+    """
     async def instance_listener_worker() -> None:
       while True:
         try:
@@ -321,6 +456,9 @@ class TelebotPageNavigator:
     task.add_done_callback(on_done)
 
   def _start_auto_update_loop(self) -> None:
+    """
+    Start a background task that periodically invokes `on_auto_update` on the active page
+    """
     async def auto_update_worker() -> None:
       if self._auto_update_period is None:
         return
@@ -354,6 +492,15 @@ class TelebotPageNavigator:
     task.add_done_callback(task_done)
 
   def _get_page_text(self, page: "TelebotNavigationPage") -> Union[str, telebot.types.InputRichMessage]:
+    """
+    Read page text safely, falling back to a default title or escaped error text
+
+    Args:
+        page (TelebotNavigationPage): Page to read content from
+
+    Returns:
+        Union[str, telebot.types.InputRichMessage]: Page content or error fallback
+    """
     try:
       return page.text if page.text else "Untitled"
     except Exception as e:
@@ -361,6 +508,15 @@ class TelebotPageNavigator:
       return TelebotUtils.escape_html(str(e))
 
   async def _resend(self, text: str) -> telebot.types.Message:
+    """
+    Append user input note to the current message and resend the navigation message
+
+    Args:
+        text (str): User input appended to the previous message before resending
+
+    Returns:
+        telebot.types.Message: Newly sent navigation message
+    """
     if not self._message or not self._chat_id or not self._current_page:
       raise RuntimeError("Navigation has not started yet")
 
@@ -413,6 +569,13 @@ class TelebotPageNavigator:
     text: Optional[Union[str, telebot.types.InputRichMessage]] = None,
     delete_message: bool = False,
   ) -> None:
+    """
+    Stop background tasks, close the active page, and finalize or delete the message
+
+    Args:
+        text (Optional[Union[str, telebot.types.InputRichMessage]]): Final text to replace the message with
+        delete_message (bool): Delete the navigation message instead of editing it
+    """
     tasks_to_cancel = list(self._tasks)
     self._tasks.clear()
 
@@ -485,6 +648,12 @@ class TelebotPageNavigator:
     self._pages.clear()
 
   async def _handle_callback(self, button_id: str) -> None:
+    """
+    Dispatch a button click to the current page under the navigator lock
+
+    Args:
+        button_id (str): Identifier of the clicked button
+    """
     async with self._async_lock:
       if not self._current_page:
         raise RuntimeError("No current page")
@@ -499,6 +668,12 @@ class TelebotPageNavigator:
         await self.send_message_with_remove_with_delay(TelebotUtils.escape_html(str(e)))
 
   async def _on_command_button_clicked(self, command: str) -> None:
+    """
+    Stop the navigation session when a command button is pressed
+
+    Args:
+        command (str): Command callback payload starting with '/'
+    """
     if not self._current_page:
       raise RuntimeError("Navigation has not started yet")
 
@@ -506,6 +681,12 @@ class TelebotPageNavigator:
     await self.stop(text)
 
   async def _handle_server_update(self, data: Dict[str, Any]) -> None:
+    """
+    Forward a WebSocket update to the active page under the navigator lock
+
+    Args:
+        data (Dict[str, Any]): Decoded JSON update payload
+    """
     async with self._async_lock:
       if not self._current_page:
         return
@@ -519,10 +700,15 @@ class TelebotPageNavigator:
 
   @staticmethod
   def _register_handlers(bot: AsyncTeleBot) -> None:
+    """
+    Register the callback middleware and global navigation callback handler on the bot
+
+    Args:
+        bot (AsyncTeleBot): Target Telegram bot instance
+    """
     bot.setup_middleware(CallbackCommandMiddleware(TelebotPageNavigator))
 
-    @bot.callback_query_handler(
-      func = TelebotUtils.make_callback_query_filter(TelebotPageNavigator._navigator_data_prefix))
+    @bot.callback_query_handler(func = TelebotUtils.make_prefix_filter(TelebotPageNavigator._navigator_data_prefix))
     async def _global_nav_handler(call: telebot.types.CallbackQuery) -> None:
       if not call.data or not call.message:
         return
@@ -542,6 +728,13 @@ class TelebotPageNavigator:
     message: telebot.types.Message,
     sent_message: telebot.types.Message,
   ) -> None:
+    """
+    Route follow-up messages to command forwarding or active page user-input handling
+
+    Args:
+        message (telebot.types.Message): Incoming user message
+        sent_message (telebot.types.Message): Navigation message bound to the step handler
+    """
     # Cache references locally to prevent race conditions during await points
     main_page = self._main_page
     current_page = self._current_page

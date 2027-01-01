@@ -11,7 +11,7 @@ from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
 from deye_telebot.src.users.telebot_user import TelebotUser
-from deye_telebot.src.users.telebot_users import TelebotUsers
+from deye_telebot.src.users.telebot_users_factory import TelebotUsersFactory
 
 class TelebotMenuItemHandler(TelebotBaseHandler):
   """
@@ -25,7 +25,7 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
         bot (AsyncTeleBot): The Telegram bot instance
     """
     self.bot = bot
-    self.users = TelebotUsers()
+    self.users = TelebotUsersFactory.create()
     self.loggers = DeyeLoggers()
     self.logger = logging.getLogger()
     self.auth_helper = TelebotAuthHelper()
@@ -44,7 +44,10 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
         List[telebot.types.BotCommand]: List of BotCommand objects for this handler
     """
     return [
-      telebot.types.BotCommand(command = self.command.command, description = self.command.description),
+      telebot.types.BotCommand(
+        command = self.command.command,
+        description = self.command.description,
+      ),
     ]
 
   def is_item_allowed_for_user(self, user: TelebotUser) -> bool:
@@ -64,8 +67,7 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
     Check if the user is authorized to execute this command
 
     Args:
-        user_id (int): Telegram user ID
-        chat_id (int): Telegram chat ID to send denial message if needed
+        message (telebot.types.Message): Incoming Telegram message to validate
 
     Returns:
         bool: True if authorized, False otherwise
@@ -74,11 +76,17 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
       return False
 
     if self.users.is_user_blocked(message.from_user.id):
-      await self.bot.send_message(message.chat.id, "Command is not allowed for this user")
+      await self.bot.send_message(
+        message.chat.id,
+        "Command is not allowed for this user",
+      )
       return False
 
     if not self.users.is_user_allowed(message.from_user.id):
-      await self.bot.send_message(message.chat.id, f"User {message.from_user.id} is not authorized")
+      await self.bot.send_message(
+        message.chat.id,
+        f"User {message.from_user.id} is not authorized",
+      )
       return False
 
     return await self._is_item_allowed(message.from_user.id, message.chat.id)
@@ -98,6 +106,9 @@ class TelebotMenuItemHandler(TelebotBaseHandler):
       return False
 
     if not self.auth_helper.is_menu_item_allowed(user_id, self.command):
-      await self.bot.send_message(chat_id, f"Command is not allowed for user {user_id}")
+      await self.bot.send_message(
+        chat_id,
+        f"Command is not allowed for user {user_id}",
+      )
       return False
     return True

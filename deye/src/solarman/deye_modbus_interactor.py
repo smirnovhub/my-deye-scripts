@@ -23,7 +23,7 @@ class DeyeModbusInteractor:
     self._registers: Dict[int, DeyeRegisterCacheData] = {}
     self._registers_to_write: Dict[int, DeyeRegisterCacheData] = {}
     self._verbose = bool(kwargs.get("verbose", False))
-    self._default_caching_time = max(0, int(kwargs.get("caching_time", 3)))
+    self._default_caching_time = timedelta(seconds = max(0, int(kwargs.get("caching_time", 3))))
     self._max_register_count = 120
     self._max_register_length = 10
     self._cache_hit_rate: DeyeRegisterCacheHitRate = DeyeRegisterCacheHitRate.zero()
@@ -46,10 +46,8 @@ class DeyeModbusInteractor:
     quantity: int,
     caching_time: Optional[timedelta],
   ) -> None:
-    cache_time = self._default_caching_time
-
-    if caching_time is not None:
-      cache_time = int(caching_time.total_seconds())
+    if caching_time is None:
+      caching_time = self._default_caching_time
 
     # Split very long registers into multiple chunks to enqueue each separately
     for i in range(0, quantity, self._max_register_length):
@@ -64,7 +62,7 @@ class DeyeModbusInteractor:
       self._registers[chunk_addr] = DeyeRegisterCacheData(
         address = chunk_addr,
         quantity = chunk_quantity,
-        caching_time = cache_time,
+        caching_time = caching_time,
       )
 
   def read_register(self, address: int, quantity: int) -> List[int]:

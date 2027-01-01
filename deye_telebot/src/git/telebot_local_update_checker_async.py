@@ -56,7 +56,7 @@ class TelebotLocalUpdateCheckerAsync:
 
     if not force:
       last_ask_time = await self._load_last_local_update_ask_time()
-      if time.time() - last_ask_time < TelebotConstants.git_repository_local_check_period_sec:
+      if time.time() - last_ask_time < TelebotConstants.git_repository_local_check_period.total_seconds():
         # Too soon since the last check; skip
         return False
 

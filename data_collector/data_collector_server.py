@@ -5,7 +5,7 @@ import traceback
 import signal
 
 from pathlib import Path
-from datetime import datetime, timedelta
+from datetime import datetime
 from types import FrameType
 from typing import Optional
 
@@ -40,12 +40,9 @@ except Exception:
   logger.exception("Failed to initialize DataCollector")
   raise
 
-last_success = datetime.now()
-last_notification = datetime.now()
-
 async def run_ticker(ticker: AsyncTicker) -> None:
-  """Wrapper to run the AsyncTicker and handle CancelledError"""
-  global last_success, last_notification
+  last_success = datetime.now()
+  last_notification = datetime.now()
 
   try:
     async for _ in ticker:
@@ -58,11 +55,11 @@ async def run_ticker(ticker: AsyncTicker) -> None:
 
         try:
           now = datetime.now()
-          last_success_delta = (now - last_success).total_seconds() / 60
-          last_notification_delta = (now - last_notification).total_seconds() / 60
+          last_success_delta = now - last_success
+          last_notification_delta = now - last_notification
 
-          if last_success_delta >= config.CONN_LOST_NOTIFY_AFTER_MINUTES and \
-              last_notification_delta >= config.CONN_LOST_NOTIFY_INTERVAL_MINUTES:
+          if last_success_delta >= config.CONN_LOST_NOTIFY_AFTER and \
+              last_notification_delta >= config.CONN_LOST_NOTIFY_INTERVAL:
             last_notification = now
             last_success_delta_str = DeyeUtils.format_timedelta(now - last_success)
             message = (f"{CommonUtils.large_red_circle_emoji} data collector: unable to retrieve "
@@ -79,7 +76,7 @@ async def run_ticker(ticker: AsyncTicker) -> None:
 
 async def main() -> None:
   ticker = AsyncTicker(
-    period = timedelta(seconds = config.DATA_COLLECTING_INTERVAL_SEC),
+    period = config.DATA_COLLECTING_INTERVAL,
     align_with_period = True,
   )
 

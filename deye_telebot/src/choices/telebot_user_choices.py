@@ -3,7 +3,7 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
-from typing import List, Union
+from typing import List, Optional, Tuple, Union
 
 from deye_telebot.src.choices.telebot_user_choices_page import UserChoicePage
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
@@ -30,7 +30,7 @@ class UserChoices:
     return button.text == yes_button.text
 
   @staticmethod
-  async def ask_choice(
+  async def ask_choice_with_message(
     bot: AsyncTeleBot,
     chat_id: int,
     text: Union[str, telebot.types.InputRichMessage],
@@ -38,7 +38,8 @@ class UserChoices:
     max_per_row: int = 5,
     accept_wrong_choice_from_user_input: bool = False,
     wrong_choice_text: str = "No such option",
-  ) -> ButtonNode:
+    initial_message: Optional[telebot.types.Message] = None,
+  ) -> Tuple[ButtonNode, telebot.types.Message]:
     navigator = TelebotPageNavigator(bot)
 
     future = asyncio.get_running_loop().create_future()
@@ -54,10 +55,35 @@ class UserChoices:
 
     navigator.register_page(page)
 
-    await navigator.start(
+    prompt_message = await navigator.start(
       page = page,
       chat_id = chat_id,
+      initial_message = initial_message,
     )
 
-    # Wait until the user completes the selection and the callback is triggered
-    return await future
+    button = await future
+    return (button, prompt_message)
+
+  @staticmethod
+  async def ask_choice(
+    bot: AsyncTeleBot,
+    chat_id: int,
+    text: Union[str, telebot.types.InputRichMessage],
+    options: List[ButtonNode],
+    max_per_row: int = 5,
+    accept_wrong_choice_from_user_input: bool = False,
+    wrong_choice_text: str = "No such option",
+    initial_message: Optional[telebot.types.Message] = None,
+  ) -> ButtonNode:
+    button, _ = await UserChoices.ask_choice_with_message(
+      bot = bot,
+      chat_id = chat_id,
+      text = text,
+      options = options,
+      max_per_row = max_per_row,
+      accept_wrong_choice_from_user_input = accept_wrong_choice_from_user_input,
+      wrong_choice_text = wrong_choice_text,
+      initial_message = initial_message,
+    )
+
+    return button

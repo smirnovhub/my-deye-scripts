@@ -7,6 +7,7 @@ import time
 import unittest
 
 from pathlib import Path
+from datetime import timedelta
 from unittest.mock import patch
 
 current_path = Path(__file__).resolve().parent
@@ -53,7 +54,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     self.reg_100 = DeyeRegisterCacheData(
       address = 100,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [42],
       read_ts = time.time(),
     )
@@ -98,7 +99,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     short_ttl_reg = DeyeRegisterCacheData(
       address = 500,
       quantity = 1,
-      caching_time = 1,
+      caching_time = timedelta(seconds = 1),
       values = [555],
       read_ts = time.time(),
     )
@@ -106,7 +107,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     long_ttl_reg1 = DeyeRegisterCacheData(
       address = 600,
       quantity = 2,
-      caching_time = 30,
+      caching_time = timedelta(seconds = 30),
       values = [666, 777],
       read_ts = time.time(),
     )
@@ -114,7 +115,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     long_ttl_reg2 = DeyeRegisterCacheData(
       address = 700,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [888],
       read_ts = time.time(),
     )
@@ -167,7 +168,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     reg_200 = DeyeRegisterCacheData(
       address = 200,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [84],
       read_ts = time.time(),
     )
@@ -225,7 +226,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     reg = DeyeRegisterCacheData(
       address = 100,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [111],
       read_ts = time.time(),
     )
@@ -243,7 +244,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
           DeyeRegisterCacheData(
             address = 100,
             quantity = 1,
-            caching_time = 60,
+            caching_time = timedelta(seconds = 60),
             values = [999],
             read_ts = time.time(),
           )
@@ -266,7 +267,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
       DeyeRegisterCacheData(
         address = 100,
         quantity = 3,
-        caching_time = 60,
+        caching_time = timedelta(seconds = 60),
         values = [],
         read_ts = time.time(),
       )
@@ -281,7 +282,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     empty_data_reg = DeyeRegisterCacheData(
       address = 100,
       quantity = quantity,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = None,
       read_ts = time.time(),
     )
@@ -326,7 +327,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     reg1 = DeyeRegisterCacheData(
       address = 101,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [1],
       read_ts = time.time(),
     )
@@ -334,7 +335,7 @@ class TestDeyeRegistersLocalCacheManagerAsync(unittest.IsolatedAsyncioTestCase):
     reg2 = DeyeRegisterCacheData(
       address = 102,
       quantity = 1,
-      caching_time = 60,
+      caching_time = timedelta(seconds = 60),
       values = [2],
       read_ts = time.time(),
     )

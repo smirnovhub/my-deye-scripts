@@ -2,7 +2,6 @@ import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
-from common.utils.env_utils import EnvUtils
 from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_graph_name_page import DeyeGraphsGraphNamePage
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_group_page import DeyeGraphsGroupPage
@@ -25,38 +24,11 @@ class TelebotMenuGraphs(TelebotMenuItemHandlerAsync):
     return TelebotMenuItem.deye_graphs
 
   async def process_message(self, message: telebot.types.Message) -> None:
-    server_url = EnvUtils.get_remote_graph_server_url()
-    if not server_url:
-      await self.bot.send_message(
-        message.chat.id,
-        f"Environment variable '{EnvUtils.REMOTE_GRAPH_SERVER_URL}' is empty",
-      )
-      return
+    await self._provider.check_graph_server_available()
 
-    try:
-      await self._provider.check_graph_server_available()
-    except Exception as e:
-      await self.bot.send_message(
-        message.chat.id,
-        f"Graph server {server_url} seems to be down: {e}",
-      )
-      return
-
-    try:
-      graph_dates = await self._provider.load_graph_dates()
-    except Exception as e:
-      await self.bot.send_message(
-        message.chat.id,
-        str(e),
-      )
-      return
-
+    graph_dates = await self._provider.load_graph_dates()
     if not graph_dates:
-      await self.bot.send_message(
-        message.chat.id,
-        "Graph list is empty",
-      )
-      return
+      raise ValueError("Graph list is empty")
 
     navigator = TelebotPageNavigator(self.bot)
     title = "Deye graphs:"

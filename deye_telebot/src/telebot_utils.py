@@ -12,6 +12,7 @@ import types
 
 from telebot.async_telebot import AsyncTeleBot
 
+from datetime import timedelta
 from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator, Callable
 from typing import Any, Dict, List, Optional, Sequence
@@ -139,7 +140,12 @@ class TelebotUtils:
     asyncio.create_task(delayed_task())
 
   @staticmethod
-  async def remove_inline_buttons_with_delay(bot: AsyncTeleBot, chat_id: int, message_id: int, delay: float) -> None:
+  async def remove_inline_buttons_with_delay(
+    bot: AsyncTeleBot,
+    chat_id: int,
+    message_id: int,
+    delay: timedelta,
+  ) -> None:
     """
     Schedule removal of inline buttons from a message after a delay.
 
@@ -150,7 +156,7 @@ class TelebotUtils:
     """
     async def delayed_task() -> None:
       try:
-        await asyncio.sleep(delay)
+        await asyncio.sleep(delay.total_seconds())
         await TelebotUtils.remove_inline_buttons(bot, chat_id, message_id)
       except asyncio.CancelledError:
         raise
@@ -235,25 +241,30 @@ class TelebotUtils:
       return "Wrong json response"
 
   @staticmethod
-  def make_callback_query_filter(prefix: str) -> Callable[[telebot.types.CallbackQuery], bool]:
+  def make_prefix_filter(prefix: str) -> Callable[[Any], bool]:
     """
-    Creates a callback query filter function for use with TeleBot's
-    `callback_query_handler`.
+    Creates a prefix filter function for use with TeleBot handlers.
 
-    The returned function checks whether the received `CallbackQuery`
-    object has non-empty `data` and whether it starts with the specified
-    prefix string. Useful for registering different handlers for
-    callback commands with distinct prefixes.
+    The returned function checks whether the received object is a
+    `CallbackQuery` with non-empty `data` or a `Message` with non-empty
+    `text` starting with the specified prefix string. Useful for registering
+    handlers for commands or callback payloads with distinct prefixes.
 
     Args:
-        prefix (str): The prefix that `call.data` must start with (e.g., "/").
+        prefix (str): The prefix that `data` or `text` must start with
+            (e.g., "/").
 
     Returns:
-        A filter function compatible with `callback_query_handler(func=...)`
-        that returns True when the callback data starts with the given prefix.
+        A filter function compatible with `func=...` handler registration
+        that returns True when the matching field starts with the given
+        prefix.
     """
-    def filter_func(call: Any) -> bool:
-      return bool(isinstance(call, telebot.types.CallbackQuery) and call.data and call.data.startswith(prefix))
+    def filter_func(obj: Any) -> bool:
+      if isinstance(obj, telebot.types.CallbackQuery):
+        return bool(obj.data and obj.data.startswith(prefix))
+      if isinstance(obj, telebot.types.Message):
+        return bool(obj.text and obj.text.startswith(prefix))
+      return False
 
     return filter_func
 

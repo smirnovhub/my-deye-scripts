@@ -32,6 +32,9 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   def command(self) -> TelebotMenuItem:
     return TelebotMenuItem.deye_writable_registers
 
+  async def process_message(self, message: telebot.types.Message) -> None:
+    raise NotImplementedError("Method is not implemented")
+
   def get_commands(self) -> List[telebot.types.BotCommand]:
     commands = []
     registers = DeyeRegisters()
@@ -85,7 +88,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     if isinstance(register.value, datetime) and register.name == registers.inverter_system_time_register.name:
       time_diff = register.value - datetime.now()
       diff_seconds = int(abs(time_diff.total_seconds()))
-      if diff_seconds > TelebotConstants.inverter_system_time_need_sync_difference_sec:
+      if diff_seconds > TelebotConstants.inverter_system_time_need_sync_difference.total_seconds():
         return TelebotDeyeHelper.build_keyboard_for_register(register, [
           {
             TelebotConstants.sync_inverter_time_button_name: f"/{TelebotMenuItem.deye_sync_time.command}"
@@ -184,7 +187,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
       bot = self.bot,
       chat_id = message.chat.id,
       message_id = message_id,
-      delay = TelebotConstants.buttons_remove_delay_sec,
+      delay = TelebotConstants.buttons_remove_delay,
     )
 
     if not message.text:
@@ -372,7 +375,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
         bot = self.bot,
         chat_id = message.chat.id,
         message_id = sent.message_id,
-        delay = TelebotConstants.undo_button_remove_delay_sec,
+        delay = TelebotConstants.undo_button_remove_delay,
       )
     else:
       await self.bot.send_message(message.chat.id, text, parse_mode = "HTML")

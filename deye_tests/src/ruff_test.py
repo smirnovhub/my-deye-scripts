@@ -24,6 +24,7 @@ IGNORE_CODES = [
   "LOG015", # `warning()` call on root logger
   "PIE790", # Unnecessary `pass` statement
   "PLW1510", # `subprocess.run` without explicit `check` argument
+  "PYI034", # methods in classes usually return `self` at runtime
   "RUF012", # Mutable default value for class attribute
   "S110", # `try`-`except`-`pass` detected, consider logging the exception
   "SIM102", # Use a single `if` statement instead of nested `if` statements
@@ -34,13 +35,12 @@ IGNORE_CODES = [
   "UP035", # `typing.Dict` is deprecated, use `dict` instead
   "UP041", # Replace aliased errors with `TimeoutError`
   "UP045", # Use `X | None` for type annotations
-  "PYI034", # methods in classes usually return `self` at runtime
 ]
 
 EXTENDED_CODES = [
-  "Q", # Enforce consistent quote style in strings and docstrings
   "ANN0", # Require type annotations for function arguments, *args, and **kwargs
   "ANN2", # Require return type annotations for functions and methods
+  "Q", # Enforce consistent quote style in strings and docstrings
 ]
 
 def main() -> None:

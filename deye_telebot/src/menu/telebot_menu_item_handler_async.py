@@ -1,18 +1,20 @@
 import telebot
 
+from abc import ABC, abstractmethod
 from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator
 from telebot.async_telebot import AsyncTeleBot
 
+from deye_telebot.src.choices.retry_choice import retry_choice
 from deye_telebot.src.git.telebot_local_update_checker_async import TelebotLocalUpdateCheckerAsync
 from deye_telebot.src.git.telebot_remote_update_checker_async import TelebotRemoteUpdateCheckerAsync
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler import TelebotMenuItemHandler
 from deye_telebot.src.telebot_utils import TelebotUtils
 
-class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
+class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
   """
-  Base class for handling Telebot menu item commands and user authorization
+  Async base class for handling Telebot menu item commands, updates, and errors
   """
   def __init__(
     self,
@@ -52,8 +54,13 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
       if await self.has_updates(message):
         return
 
-      await self.process_message(message)
+      @retry_choice(bot = self.bot, chat_id = message.chat.id)
+      async def process_with_retry() -> None:
+        await self.process_message(message)
 
+      await process_with_retry()
+
+  @abstractmethod
   async def process_message(self, message: telebot.types.Message) -> None:
     """
     Process the incoming message for this command
@@ -62,14 +69,26 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
 
     Args:
         message (telebot.types.Message): The incoming message
-
-    Raises:
-        NotImplementedError: Always, if not implemented in subclass
     """
-    raise NotImplementedError(
-      f"{self.__class__.__name__}: process_message() for command {self.command.command} is not implemented")
+    pass
 
   async def has_updates(self, message: telebot.types.Message) -> bool:
+    """
+    Check for remote or local repository updates
+
+    Args:
+        message (telebot.types.Message): The incoming message
+
+    Returns:
+        bool: True if updates were found and reported, False otherwise
+    """
+    if message.from_user is None:
+      return False
+
+    # Skip checking update for non-admin users
+    if not self.users.is_user_admin(message.from_user.id):
+      return False
+
     # Skip checking update on update command
     if message.text and message.text.startswith(f"/{TelebotMenuItem.update.command}"):
       return False
@@ -103,7 +122,12 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler):
 
   @asynccontextmanager
   async def handle_errors_with_details(self, chat_id: int) -> AsyncGenerator[None, None]:
-    """Context manager to catch exceptions, log them, and send a rich error report with an attached zip archive."""
+    """
+    Context manager to catch exceptions, log them, and send a rich error report with an attached zip archive
+
+    Args:
+        chat_id (int): Telegram chat ID to send the error report to
+    """
     async with TelebotUtils.handle_errors_with_details(
         bot = self.bot,
         chat_id = chat_id,

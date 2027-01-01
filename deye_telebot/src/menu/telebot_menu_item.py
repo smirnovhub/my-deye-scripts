@@ -1,9 +1,11 @@
 from enum import Enum
-from typing import List
 
 from deye.src.deye_system_type import DeyeSystemType
 
 class TelebotMenuItem(Enum):
+  """
+  Enum of Telegram bot menu items with command templates, descriptions, and system filters
+  """
   _command: str
   _description: str
   _system_type: DeyeSystemType
@@ -43,17 +45,35 @@ class TelebotMenuItem(Enum):
 
   @property
   def command(self) -> str:
+    """
+    Return the command name or format template for this menu item
+    """
     return self._command
 
   @property
   def description(self) -> str:
+    """
+    Return the human-readable description or format template for this menu item
+    """
     return self._description
 
   @property
   def system_type(self) -> DeyeSystemType:
+    """
+    Return the inverter system type filter for this menu item
+    """
     return self._system_type
 
   def is_acceptable(self, system_type: DeyeSystemType) -> bool:
+    """
+    Check whether this menu item applies to the given system type
+
+    Args:
+        system_type (DeyeSystemType): Inverter system type to match against
+
+    Returns:
+        bool: True if the item is allowed for the system type, False otherwise
+    """
     return self.system_type in (DeyeSystemType.any, system_type)
 
   def __new__(
@@ -62,6 +82,17 @@ class TelebotMenuItem(Enum):
     description: str,
     system_type: DeyeSystemType = DeyeSystemType.any,
   ) -> "TelebotMenuItem":
+    """
+    Create an enum member with an auto-incremented value and metadata fields
+
+    Args:
+        command (str): Command name or format template
+        description (str): Command description or format template
+        system_type (DeyeSystemType): System type filter for the command
+
+    Returns:
+        TelebotMenuItem: Initialized enum member
+    """
     obj = object.__new__(cls)
     obj._value_ = cls._next_value()
     obj._command = command
@@ -70,11 +101,13 @@ class TelebotMenuItem(Enum):
     return obj
 
   @classmethod
-  def all(cls) -> List["TelebotMenuItem"]:
-    return list(cls)
-
-  @classmethod
   def _next_value(cls) -> int:
+    """
+    Compute the next sequential integer value for a new enum member
+
+    Returns:
+        int: Next available enum value
+    """
     # Collect all existing _value_ attributes of current enum members
     existing = [m._value_ for m in cls.__members__.values()]
     # Return the next integer value: one higher than the current maximum,

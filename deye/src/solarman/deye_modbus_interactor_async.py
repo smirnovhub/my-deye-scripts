@@ -3,6 +3,7 @@ import time
 import asyncio
 
 from typing import Any, Dict
+from datetime import timedelta
 
 from deye.src.loggers.deye_logger import DeyeLogger
 from deye.src.solarman.cache.deye_register_cache_data import DeyeRegisterCacheData
@@ -50,7 +51,7 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
     if not self._registers:
       return
 
-    if self._default_caching_time < 1:
+    if self._default_caching_time < timedelta(seconds = 1):
       # Do NOT use any caching on read
       self._registers = await self._read_from_inverter(self._registers)
 
@@ -72,7 +73,7 @@ class DeyeModbusInteractorAsync(DeyeModbusInteractor):
       await self.reset_cache()
 
     if self._verbose:
-      registers_caching_time = {addr: reg.caching_time for addr, reg in self._registers.items()}
+      registers_caching_time = {addr: round(reg.caching_time.total_seconds()) for addr, reg in self._registers.items()}
       self._log.info(f"{self.name} registers cache times: {registers_caching_time}")
       cached_data_map = {addr: reg.values for addr, reg in cached_registers.items()}
       self._log.info(f"{self.name} cached registers: {cached_data_map}")

@@ -3,10 +3,22 @@ import logging
 from http import HTTPStatus
 from typing import Optional
 
+from common.utils.async_retry import async_retry
 from common.utils.env_utils import EnvUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 
 class TelegramAsync:
+  NON_RETRYABLE_HTTP_STATUSES = [
+    HTTPStatus.BAD_REQUEST, # 400
+    HTTPStatus.UNAUTHORIZED, # 401
+    HTTPStatus.FORBIDDEN, # 403
+    HTTPStatus.NOT_FOUND, # 404
+    HTTPStatus.METHOD_NOT_ALLOWED, # 405
+    HTTPStatus.CONFLICT, # 409
+    HTTPStatus.UNPROCESSABLE_ENTITY, # 422
+    HTTPStatus.TOO_MANY_REQUESTS, # 429
+  ]
+
   @staticmethod
   async def send_private_telegram_message(
     message: str,
@@ -52,6 +64,7 @@ class TelegramAsync:
       logger.exception("Failed to send public telegram message")
 
   @staticmethod
+  @async_retry(retries = 3, delay = 1, multiplier = 2)
   async def _send_telegram_message(
     message: str,
     token: str,
@@ -65,14 +78,20 @@ class TelegramAsync:
       "parse_mode": "HTML",
     }
 
-    session = await HttpSessionSingletonAsync.get_session()
-    async with session.post(TelegramAsync._get_api_url(token), data = payload) as response:
-      if response.status != HTTPStatus.OK:
-        text = await response.text()
-        logger.error(f"Failed to send {message_type} telegram message, "
-                     f"chat_id = {chat_id}, status {response.status}: {text}")
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
 
-  @staticmethod
-  def _get_api_url(token: str) -> str:
-    api_url = "https://api.telegram.org/bot{0}/sendMessage"
-    return api_url.format(token)
+    session = await HttpSessionSingletonAsync.get_session()
+    async with session.post(url, data = payload) as response:
+      text = await response.text()
+
+      if response.status == HTTPStatus.OK:
+        logger.info(f"Sent {message_type} telegram message: '{message}'")
+        return
+
+      error_message = (f"Failed to send {message_type} telegram message '{message}', "
+                       f"chat_id = {chat_id}, status {response.status}: {text}")
+
+      if response.status in TelegramAsync.NON_RETRYABLE_HTTP_STATUSES:
+        logger.error(error_message)
+      else:
+        raise RuntimeError(error_message)

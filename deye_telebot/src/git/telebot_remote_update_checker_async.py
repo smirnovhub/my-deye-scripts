@@ -30,7 +30,7 @@ class TelebotRemoteUpdateCheckerAsync:
       return True
 
     last_ask_time = await self._load_last_remote_update_ask_time()
-    if time.time() - last_ask_time < TelebotConstants.git_repository_remote_check_period_sec:
+    if time.time() - last_ask_time < TelebotConstants.git_repository_remote_check_period.total_seconds():
       # Too soon since the last check; skip
       return True
 
@@ -63,7 +63,7 @@ class TelebotRemoteUpdateCheckerAsync:
       return False
 
     last_ask_time = await self._load_last_remote_update_ask_time()
-    if time.time() - last_ask_time < TelebotConstants.git_repository_remote_check_period_sec:
+    if time.time() - last_ask_time < TelebotConstants.git_repository_remote_check_period.total_seconds():
       # Too soon since the last check; skip
       return False
 

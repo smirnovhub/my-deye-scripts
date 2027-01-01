@@ -1,5 +1,6 @@
-from common.utils.env_var import EnvVar
+from datetime import timedelta
 
+from common.utils.env_var import EnvVar
 from deye_proxy.src.config.deye_proxy_config_base import DeyeBaseProxyConfig
 
 class DeyeReadOnlyProxyConfig(DeyeBaseProxyConfig):
@@ -31,9 +32,11 @@ class DeyeReadOnlyProxyConfig(DeyeBaseProxyConfig):
     return self._logger_fake_serial.as_int()
 
   @property
-  def CACHE_UPDATE_INTERVAL(self) -> int:
-    return self._cache_update_interval.as_int()
+  def CACHE_UPDATE_INTERVAL(self) -> timedelta:
+    value = self._cache_update_interval.as_int()
+    return timedelta(seconds = value)
 
   @property
-  def CACHE_PURGE_TIMEOUT(self) -> int:
-    return self._cache_purge_timeout.as_int()
+  def CACHE_PURGE_TIMEOUT(self) -> timedelta:
+    value = self._cache_purge_timeout.as_int()
+    return timedelta(seconds = value)

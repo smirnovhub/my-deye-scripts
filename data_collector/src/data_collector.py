@@ -6,7 +6,7 @@ import logging
 
 from typing import Any, Dict, List, Optional
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from common.locker.deye_file_with_lock_async import DeyeFileWithLockAsync
 from data_collector.src.data_collector_config import DataCollectorConfig
@@ -20,9 +20,8 @@ from deye.src.utils.deye_csv_utils import DeyeCsvUtils
 class DataCollector:
   def __init__(self, config: DataCollectorConfig) -> None:
     self._loggers = DeyeLoggers()
+    self._config = config
     self._data_path = f"data/{config.DEYE_DATA_COLLECTOR_DIR}"
-    self._data_retention_days = config.DATA_RETENTION_DAYS
-    self._load_power_ratio_threshold = config.DEYE_DATA_COLLECTOR_LOAD_POWER_RATIO
 
     self._make_dirs(self._data_path)
 
@@ -56,11 +55,14 @@ class DataCollector:
     if write_header:
       self._remove_old_files(
         directory = Path(self._data_path),
-        days_threshold = self._data_retention_days,
+        retention_interval = self._config.DATA_RETENTION_INTERVAL,
         logger = logger,
       )
 
-    holder = await self._read_registers(self._load_power_ratio_threshold, logger)
+    holder = await self._read_registers(
+      load_power_ratio_threshold = self._config.DEYE_DATA_COLLECTOR_LOAD_POWER_RATIO,
+      logger = logger,
+    )
 
     lines = DeyeCsvUtils.get_csv_lines(
       holder = holder,
@@ -188,13 +190,11 @@ class DataCollector:
   def _remove_old_files(
     self,
     directory: Path,
-    days_threshold: int,
+    retention_interval: timedelta,
     logger: logging.Logger,
   ) -> None:
-    logger.info(f"Deleting old data files with age more than {days_threshold} days...")
+    logger.info(f"Deleting old data files with age more than {retention_interval} days...")
 
-    # Convert days to seconds for comparison
-    seconds_threshold = days_threshold * 24 * 60 * 60
     current_time = time.time()
 
     pattern = re.compile(r"^\d{4}-\d{2}-\d{2}\.csv$")
@@ -210,7 +210,7 @@ class DataCollector:
         file_age_seconds = current_time - file_mod_time
 
         # Check if the file is older than the threshold
-        if file_age_seconds > seconds_threshold:
+        if file_age_seconds > retention_interval.total_seconds():
           file_path.unlink()
           logger.info(f"Deleted: {file_path}")
       except Exception as e:

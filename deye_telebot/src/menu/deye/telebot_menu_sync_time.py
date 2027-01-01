@@ -77,8 +77,8 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
 
     now = DeyeUtils.get_current_time().strftime(DeyeUtils.time_format_str)
     time_diff = register.value - DeyeUtils.get_current_time()
-    diff_seconds = int(abs(time_diff.total_seconds()))
-    if diff_seconds > TelebotConstants.inverter_system_time_too_big_difference_sec:
+    diff_seconds = abs(time_diff.total_seconds())
+    if diff_seconds > TelebotConstants.inverter_system_time_too_big_difference.total_seconds():
       result = await UserChoices.ask_confirmation(
         self.bot,
         message.chat.id,
@@ -90,7 +90,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
         f"<b>Are you sure to sync inverter time?</b>",
       )
       await self._on_confirmation(register, message.chat.id, result)
-    elif diff_seconds > TelebotConstants.inverter_system_time_need_sync_difference_sec:
+    elif diff_seconds > TelebotConstants.inverter_system_time_need_sync_difference.total_seconds():
       await self._on_confirmation(register, message.chat.id, True)
     else:
       await self.bot.send_message(
@@ -143,7 +143,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
         bot = self.bot,
         chat_id = chat_id,
         message_id = sent.message_id,
-        delay = TelebotConstants.undo_button_remove_delay_sec,
+        delay = TelebotConstants.undo_button_remove_delay,
       )
 
     except Exception as e:

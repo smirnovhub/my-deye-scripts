@@ -46,14 +46,23 @@ class TelebotNavigationPage(ABC):
   @property
   @abstractmethod
   def text(self) -> Union[str, telebot.types.InputRichMessage]:
+    """
+    Return the rendered page content as HTML text or a rich message
+    """
     pass
 
   @property
   def need_user_input(self) -> bool:
+    """
+    Indicate whether the page expects free-form text input from the user
+    """
     return False
 
   @property
   def resend_message_on_user_input(self) -> bool:
+    """
+    Indicate whether the page message should be resent after user input
+    """
     return True
 
   @property
@@ -76,6 +85,7 @@ class TelebotNavigationPage(ABC):
     Can be overridden in subclasses to initialize state.
 
     Args:
+        navigator (TelebotPageNavigator): The navigator instance managing this page
         **kwargs: Any: Arbitrary keyword arguments passed during navigation.
     """
     pass
@@ -103,7 +113,7 @@ class TelebotNavigationPage(ABC):
 
     Args:
         navigator (TelebotPageNavigator): The navigator instance managing this page.
-        button_id (int): The unique ID of the clicked button.
+        button_id (str): The unique ID of the clicked button
     """
     for button in self.buttons:
       if button.id == button_id:
@@ -146,6 +156,13 @@ class TelebotNavigationPage(ABC):
       raise ValueError(f"Unsupported argument count for button {button.text} on page {self.page_type}")
 
   async def on_user_input(self, navigator: TelebotPageNavigator, text: str) -> None:
+    """
+    Handle free-form text submitted by the user while this page is active
+
+    Args:
+        navigator (TelebotPageNavigator): The current navigator instance
+        text (str): Text entered by the user
+    """
     pass
 
   async def on_websocket_update(
@@ -153,15 +170,34 @@ class TelebotNavigationPage(ABC):
     navigator: TelebotPageNavigator,
     data: Dict[str, Any],
   ) -> None:
+    """
+    Handle an incoming WebSocket payload for the active page
+
+    Args:
+        navigator (TelebotPageNavigator): The current navigator instance
+        data (Dict[str, Any]): Decoded JSON update payload
+    """
     pass
 
   async def on_start(self) -> None:
+    """
+    Run page-level initialization when navigation starts
+    """
     pass
 
   async def on_stop(self) -> None:
+    """
+    Run page-level cleanup when navigation stops
+    """
     pass
 
   async def on_auto_update(self, navigator: TelebotPageNavigator) -> None:
+    """
+    Run periodic background refresh for the active page
+
+    Args:
+        navigator (TelebotPageNavigator): The current navigator instance
+    """
     pass
 
   def register_button(
@@ -169,6 +205,13 @@ class TelebotNavigationPage(ABC):
     button: ButtonNode,
     handler: Optional[ButtonHandler] = None,
   ) -> None:
+    """
+    Register a button and its optional click handler on this page
+
+    Args:
+        button (ButtonNode): Button node to add to the page
+        handler (Optional[ButtonHandler]): Async callback invoked when the button is clicked
+    """
     page_key = f":{self.page_type}:{TelebotNavigationPage._global_session_key}"
 
     if page_key in button.key:
@@ -190,9 +233,6 @@ class TelebotNavigationPage(ABC):
     Args:
         button (ButtonNode): The button to register.
         handler (ButtonHandler): The function to execute.
-
-    Returns:
-        ButtonNode: The same button instance for chaining.
     """
     if button.id in self._button_handlers:
       self.clear_buttons()
@@ -218,4 +258,13 @@ class TelebotNavigationPage(ABC):
     return ""
 
   def get_stop_by_command_message(self, command: str) -> Union[str, telebot.types.InputRichMessage]:
+    """
+    Return a message to display when navigation stops due to a command
+
+    Args:
+        command (str): Triggering bot command
+
+    Returns:
+        Union[str, telebot.types.InputRichMessage]: Closing message content
+    """
     return ""
