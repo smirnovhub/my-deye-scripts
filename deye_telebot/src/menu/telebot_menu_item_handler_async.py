@@ -14,7 +14,7 @@ from deye_telebot.src.telebot_utils import TelebotUtils
 
 class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
   """
-  Base class for handling Telebot menu item commands and user authorization
+  Async base class for handling Telebot menu item commands, updates, and errors
   """
   def __init__(
     self,
@@ -73,6 +73,15 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
     pass
 
   async def has_updates(self, message: telebot.types.Message) -> bool:
+    """
+    Check for remote or local repository updates
+
+    Args:
+        message (telebot.types.Message): The incoming message
+
+    Returns:
+        bool: True if updates were found and reported, False otherwise
+    """
     if message.from_user is None:
       return False
 
@@ -113,7 +122,12 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
 
   @asynccontextmanager
   async def handle_errors_with_details(self, chat_id: int) -> AsyncGenerator[None, None]:
-    """Context manager to catch exceptions, log them, and send a rich error report with an attached zip archive."""
+    """
+    Context manager to catch exceptions, log them, and send a rich error report with an attached zip archive
+
+    Args:
+        chat_id (int): Telegram chat ID to send the error report to
+    """
     async with TelebotUtils.handle_errors_with_details(
         bot = self.bot,
         chat_id = chat_id,
