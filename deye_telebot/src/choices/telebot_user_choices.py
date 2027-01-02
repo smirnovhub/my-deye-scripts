@@ -7,6 +7,7 @@ from typing import List, Optional, Tuple, Union
 
 from common.utils.app_logger import AppLogger
 from deye_telebot.src.choices.telebot_user_choices_page import UserChoicePage
+from deye_telebot.src.di.context.navigator_context import NavigatorContext
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
@@ -15,9 +16,11 @@ class UserChoices:
     self,
     bot: AsyncTeleBot,
     logger: AppLogger,
+    navigator_context: NavigatorContext,
   ) -> None:
     self._bot = bot
     self._logger = logger
+    self._navigator_context = navigator_context
 
   async def ask_confirmation(
     self,
@@ -46,10 +49,7 @@ class UserChoices:
     wrong_choice_text: str = "No such option",
     initial_message: Optional[telebot.types.Message] = None,
   ) -> Tuple[ButtonNode, telebot.types.Message]:
-    navigator = TelebotPageNavigator(
-      bot = self._bot,
-      logger = self._logger,
-    )
+    navigator = TelebotPageNavigator(context = self._navigator_context)
 
     future = asyncio.get_running_loop().create_future()
     page = UserChoicePage(

@@ -24,10 +24,12 @@ class DeyeGraphsInverterPage(TelebotNavigationPage):
   def __init__(
     self,
     logger: AppLogger,
+    progress_message: TelebotProgressMessage,
     provider: DeyeGraphsDataProvider,
     title: str,
   ) -> None:
     super().__init__(logger)
+    self._progress_message = progress_message
     self._provider = provider
     self._title = title
     lockfile = os.path.join(DeyeFileLock.lock_path, "full_report.lock")
@@ -84,10 +86,8 @@ class DeyeGraphsInverterPage(TelebotNavigationPage):
       await navigator.stop(f"{self._title} already working")
       return
 
-    progress = TelebotProgressMessage(bot)
-
     try:
-      await progress.show(chat_id, "Generating full report")
+      await self._progress_message.show(chat_id, "Generating full report")
       await navigator.stop(f"{self._title} full report")
 
       selected_date = self._provider.selected_date
@@ -109,7 +109,7 @@ class DeyeGraphsInverterPage(TelebotNavigationPage):
       )
     finally:
       self._release_lock()
-      await progress.hide()
+      await self._progress_message.hide(chat_id)
 
   async def _handle_raw_data(self, navigator: TelebotPageNavigator) -> None:
     chat_id = navigator.chat_id

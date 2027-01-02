@@ -22,12 +22,14 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     context: TelebotMenuContext,
+    async_step_manager: TelebotAsyncStepManager,
   ) -> None:
     super().__init__(context)
     self._deye_loggers = context.deye_loggers
     self._deye_helper = context.deye_helper
     self._user_choices = context.user_choices
     self._command_choice = context.command_choice
+    self._async_step_manager = async_step_manager
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -119,7 +121,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     register = registers.get_register_by_name(register_name)
     if register is None:
       await self.bot.send_message(message.chat.id, f"Register {register_name} not found")
-      TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
+      self._async_step_manager.clear_step_handler_by_chat_id(message.chat.id)
       return
 
     if not self.auth_helper.is_writable_register_allowed(message.from_user.id, register_name):
@@ -164,8 +166,8 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
         reply_markup = keyboard,
         parse_mode = "HTML",
       )
-      TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
-      TelebotAsyncStepManager.register_next_step_handler(message, next_step_callback, sent.message_id, registers)
+      self._async_step_manager.clear_step_handler_by_chat_id(message.chat.id)
+      self._async_step_manager.register_next_step_handler(message, next_step_callback, sent.message_id, registers)
     except Exception as e:
       self.logger.exception("Register write error")
       await self.bot.send_message(
@@ -202,7 +204,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     register = registers.get_register_by_name(register_name)
     if register is None:
       await self.bot.send_message(message.chat.id, f"Register {register_name} not found")
-      TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
+      self._async_step_manager.clear_step_handler_by_chat_id(message.chat.id)
       return
 
     try:

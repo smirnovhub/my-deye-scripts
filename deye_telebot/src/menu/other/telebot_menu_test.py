@@ -28,10 +28,11 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     self,
     context: TelebotMenuContext,
     advanced_choice: AdvancedChoice,
+    progress_message: TelebotProgressMessage,
   ) -> None:
     super().__init__(context)
     self._advanced_choice = advanced_choice
-    self._progress = TelebotProgressMessage(context.bot)
+    self._progress_message = progress_message
     lockfile = os.path.join(DeyeFileLock.lock_path, "teletest.lock")
     self._locker = DeyeFileLocker("teletest", lockfile)
     data_dir = TelebotUtils.get_data_dir()
@@ -94,7 +95,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       )
 
     finally:
-      await self.release_lock()
+      await self.release_lock(message.chat.id)
 
   async def process_test_next_step(
     self,
@@ -108,7 +109,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     try:
       await self._execute_tests_workflow(chat_id, test_name, tests_scripts)
     finally:
-      await self.release_lock()
+      await self.release_lock(chat_id)
       self.remove_logs(tests_scripts)
 
   async def _execute_tests_workflow(
@@ -205,7 +206,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       await asyncio.sleep(1)
       self._running_test = (f"{CommonUtils.white_circle_emoji} "
                             f"[{i + 1}/{len(scripts)}] Running: {test_name}")
-      await self._progress.show(
+      await self._progress_message.show(
         chat_id,
         self._running_test,
       )
@@ -220,7 +221,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         await process.wait()
         returncode = process.returncode
       except Exception as e:
-        await self._progress.hide()
+        await self._progress_message.hide(chat_id)
         await asyncio.sleep(1)
         with open(log_file, "a", encoding = "utf-8") as f:
           self.write_and_flush(f, f"An exception while running {test_name}: {e}\n")
@@ -237,7 +238,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         continue
 
       if returncode != 0:
-        await self._progress.hide()
+        await self._progress_message.hide(chat_id)
         await asyncio.sleep(1)
         msg = f"Error: {test_name} exited with code {returncode}. Tests failed."
         with open(log_file, "a", encoding = "utf-8") as f:
@@ -261,7 +262,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       if elapsed < 5:
         await asyncio.sleep(5 - elapsed)
 
-      await self._progress.hide()
+      await self._progress_message.hide(chat_id)
       await asyncio.sleep(1)
 
       last_iteration_time = time.time()
@@ -364,20 +365,20 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       self._locker.acquire(timeout = 0)
       return True
     except (DeyeLockAlreadyAcquiredException, DeyeLockTimeoutException):
-      await self._progress.hide()
-      await self._progress.show(chat_id, self._running_test)
+      await self._progress_message.hide(chat_id)
+      await self._progress_message.show(chat_id, self._running_test)
       return False
     except Exception as e:
-      await self._progress.hide()
+      await self._progress_message.hide(chat_id)
       await self.bot.send_message(
         chat_id,
         str(e),
       )
       return False
 
-  async def release_lock(self) -> None:
+  async def release_lock(self, chat_id: int) -> None:
     try:
       self._locker.release()
-      await self._progress.hide()
+      await self._progress_message.hide(chat_id)
     except Exception:
       pass

@@ -27,13 +27,13 @@ class TeleTest:
     container: AsyncContainer,
     logger: AppLogger,
     deye_loggers: DeyeLoggers,
-    register_test_modules: TelebotTestModules,
+    test_modules: TelebotTestModules,
   ) -> None:
     self._bot = bot
     self._container = container
     self._log = logger
     self._deye_loggers = deye_loggers
-    self._register_test_modules = register_test_modules
+    self._test_modules = test_modules
 
   async def run_tests(self) -> None:
     if not self._deye_loggers.is_test_loggers:
@@ -107,6 +107,6 @@ class TeleTest:
       server.clear_registers_status()
 
   async def _get_test_modules(self) -> List[TelebotBaseTestModule]:
-    modules = [await self._container.get(test_type) for test_type in self._register_test_modules.modules_types]
-    modules.extend(self._register_test_modules.modules)
+    modules = [await self._container.get(test_type) for test_type in self._test_modules.modules_types]
+    modules.extend(self._test_modules.modules)
     return modules

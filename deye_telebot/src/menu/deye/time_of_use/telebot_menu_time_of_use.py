@@ -1,5 +1,6 @@
 import telebot
 
+from deye_telebot.src.di.context.navigator_context import NavigatorContext
 from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_edit_page import TimeOfUseEditPage
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_enable_page import TimeOfUseEnablePage
@@ -20,9 +21,11 @@ class TelebotMenuTimeOfUse(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     context: TelebotMenuContext,
+    navigator_context: NavigatorContext,
   ) -> None:
     super().__init__(context)
     self._deye_loggers = context.deye_loggers
+    self._navigator_context = navigator_context
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -34,10 +37,7 @@ class TelebotMenuTimeOfUse(TelebotMenuItemHandlerAsync):
 
     battery_low_batt_soc_register = tou_registers.battery_low_batt_soc_register
 
-    navigator = TelebotPageNavigator(
-      bot = self.bot,
-      logger = self.logger,
-    )
+    navigator = TelebotPageNavigator(context = self._navigator_context)
 
     tou_data_holder = TimeOfUseDataHolder(tou_data)
 

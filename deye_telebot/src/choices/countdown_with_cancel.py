@@ -5,6 +5,7 @@ from telebot.async_telebot import AsyncTeleBot
 
 from common.utils.app_logger import AppLogger
 from deye_telebot.src.choices.countdown_with_cancel_page import CountdownWithCancelPage
+from deye_telebot.src.di.context.navigator_context import NavigatorContext
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
 class CountdownWithCancel:
@@ -12,9 +13,11 @@ class CountdownWithCancel:
     self,
     bot: AsyncTeleBot,
     logger: AppLogger,
+    navigator_context: NavigatorContext,
   ) -> None:
     self._bot = bot
     self._logger = logger
+    self._navigator_context = navigator_context
 
   async def show_countdown(
     self,
@@ -22,10 +25,7 @@ class CountdownWithCancel:
     text: str,
     seconds: int,
   ) -> bool:
-    navigator = TelebotPageNavigator(
-      bot = self._bot,
-      logger = self._logger,
-    )
+    navigator = TelebotPageNavigator(context = self._navigator_context)
 
     future = asyncio.get_running_loop().create_future()
     page = CountdownWithCancelPage(

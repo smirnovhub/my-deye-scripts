@@ -13,8 +13,10 @@ class CommandChoice:
   def __init__(
     self,
     bot: AsyncTeleBot,
+    async_step_manager: TelebotAsyncStepManager,
   ) -> None:
     self._bot = bot
+    self._async_step_manager = async_step_manager
 
   async def ask_command_choice(
     self,
@@ -81,8 +83,8 @@ class CommandChoice:
         parse_mode = "HTML",
       )
 
-    TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
-    TelebotAsyncStepManager.register_next_step_handler(
+    self._async_step_manager.clear_step_handler_by_chat_id(message.chat.id)
+    self._async_step_manager.register_next_step_handler(
       message,
       self._user_command_choice_next_step_handler,
       self._bot,

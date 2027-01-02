@@ -2,6 +2,7 @@ import telebot
 
 from datetime import timedelta
 
+from deye_telebot.src.di.context.navigator_context import NavigatorContext
 from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.other.docker.docker_ui_state import DockerUiState
 from deye_telebot.src.menu.other.docker.pages.telebot_menu_docker_created_page import TelebotMenuDockerCreatedPage
@@ -15,18 +16,17 @@ class TelebotMenuDocker(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     context: TelebotMenuContext,
+    navigator_context: NavigatorContext,
   ) -> None:
     super().__init__(context)
+    self._navigator_context = navigator_context
 
   @property
   def command(self) -> TelebotMenuItem:
     return TelebotMenuItem.docker
 
   async def process_message(self, message: telebot.types.Message) -> None:
-    navigator = TelebotPageNavigator(
-      bot = self.bot,
-      logger = self.logger,
-    )
+    navigator = TelebotPageNavigator(context = self._navigator_context)
 
     ui_state = DockerUiState(
       items_per_page = 10,

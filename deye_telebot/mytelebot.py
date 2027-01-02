@@ -17,7 +17,6 @@ from deye_telebot.src.di.providers.menu_provider import WRITABLE_REGISTERS_MENU_
 from deye_telebot.src.git.telebot_local_update_checker_async import TelebotLocalUpdateCheckerAsync
 from deye_telebot.src.menu.other.telebot_menu_unknown_command_handler import TelebotMenuUnknownCommandHandler
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.telebot_async_step_manager import TelebotAsyncStepManager
 from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
 from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.test.teletest import TeleTest
@@ -48,8 +47,6 @@ class MyTelebot:
 
   async def initialize(self) -> None:
     self._logger.info(f"{self.__class__.__name__}: initializing...")
-
-    TelebotAsyncStepManager.setup(self._bot)
 
     # Launch the monitoring task in the background loop
     asyncio.create_task(TelebotUtils.monitor_hanging_tasks(300))
