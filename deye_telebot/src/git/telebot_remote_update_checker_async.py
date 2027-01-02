@@ -1,5 +1,4 @@
 import time
-import logging
 import telebot
 
 from telebot.async_telebot import AsyncTeleBot
@@ -7,6 +6,7 @@ from telebot.async_telebot import AsyncTeleBot
 from common.utils.env_utils import EnvUtils
 from common.utils.git_helper_async import GitHelperAsync
 from deye_telebot.src.choices.telebot_command_choice import CommandChoice
+from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.telebot_constants import TelebotConstants
 
@@ -21,9 +21,13 @@ class TelebotRemoteUpdateCheckerAsync:
   """
   _last_remote_update_ask_time: float = 0
 
-  def __init__(self) -> None:
-    self._git_helper = GitHelperAsync()
-    self._logger = logging.getLogger()
+  def __init__(
+    self,
+    logger: AppLogger,
+    git_helper: GitHelperAsync,
+  ) -> None:
+    self._logger = logger
+    self._git_helper = git_helper
 
   async def is_on_branch(self) -> bool:
     if EnvUtils.is_tests_on():

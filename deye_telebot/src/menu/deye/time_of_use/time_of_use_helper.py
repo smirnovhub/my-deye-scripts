@@ -26,9 +26,7 @@ class TimeOfUseHelper:
       raise RuntimeError(f"Index {index} should be less than {count - 1}")
 
   @staticmethod
-  async def read_time_of_use() -> TimeOfUseRegisters:
-    loggers = DeyeLoggers()
-
+  async def read_time_of_use(deye_loggers: DeyeLoggers) -> TimeOfUseRegisters:
     # Variable to store reference to the created registers object
     tou_registers: Optional[TimeOfUseRegisters] = None
 
@@ -38,7 +36,7 @@ class TimeOfUseHelper:
       return tou_registers
 
     holder = DeyeRegistersHolderAsync(
-      loggers = [loggers.master],
+      loggers = [deye_loggers.master],
       register_creator = create_registers,
       **TelebotDeyeHelper.holder_kwargs,
     )
@@ -65,9 +63,10 @@ class TimeOfUseHelper:
     return tou_data
 
   @staticmethod
-  async def write_time_of_use(tou_data: TimeOfUseData) -> None:
-    loggers = DeyeLoggers()
-
+  async def write_time_of_use(
+    tou_data: TimeOfUseData,
+    deye_loggers: DeyeLoggers,
+  ) -> None:
     # Variable to store reference to the created registers object
     tou_registers: Optional[TimeOfUseRegisters] = None
 
@@ -78,7 +77,7 @@ class TimeOfUseHelper:
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = [loggers.master],
+      loggers = [deye_loggers.master],
       register_creator = create_registers,
       **TelebotDeyeHelper.holder_kwargs,
     )

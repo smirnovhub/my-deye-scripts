@@ -1,3 +1,4 @@
+from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.registers.read_write.time_of_use.data.time_of_use_times import TimeOfUseTimes
 from deye_telebot.src.menu.deye.time_of_use.pages.buttons.time_of_use_ask_data import TimeOfUseAskData
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
@@ -14,10 +15,12 @@ class TimeOfUseBottomButtons:
   def __init__(
     self,
     tou_data_holder: TimeOfUseDataHolder,
+    deye_loggers: DeyeLoggers,
     ask_data: TimeOfUseAskData,
   ) -> None:
     super().__init__()
     self._tou_data_holder = tou_data_holder
+    self._deye_loggers = deye_loggers
     self._ask_data = ask_data
 
   def create_buttons(
@@ -64,7 +67,10 @@ class TimeOfUseBottomButtons:
       original_data = self._tou_data_holder.tou_original_data,
     )
 
-    await TimeOfUseHelper.write_time_of_use(data)
+    await TimeOfUseHelper.write_time_of_use(
+      tou_data = data,
+      deye_loggers = self._deye_loggers,
+    )
 
     await navigator.navigate(TimeOfUsePageType.undo)
 

@@ -4,6 +4,7 @@ import telebot
 from enum import Enum
 from typing import Union
 
+from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
 from deye_telebot.src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
 from deye_telebot.src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
@@ -17,9 +18,11 @@ class TimeOfUseEnablePage(TelebotNavigationPage):
   def __init__(
     self,
     tou_data_holder: TimeOfUseDataHolder,
+    deye_loggers: DeyeLoggers,
   ) -> None:
     super().__init__()
     self._tou_data_holder = tou_data_holder
+    self._deye_loggers = deye_loggers
 
   @property
   def page_type(self) -> Enum:
@@ -47,9 +50,12 @@ class TimeOfUseEnablePage(TelebotNavigationPage):
     data.socs.values.clear()
 
     try:
-      await TimeOfUseHelper.write_time_of_use(data)
+      await TimeOfUseHelper.write_time_of_use(
+        tou_data = data,
+        deye_loggers = self._deye_loggers,
+      )
 
-      tou_registers = await TimeOfUseHelper.read_time_of_use()
+      tou_registers = await TimeOfUseHelper.read_time_of_use(self._deye_loggers)
       tou_data = TimeOfUseHelper.get_time_of_use_data(tou_registers)
       self._tou_data_holder.actualize(tou_data)
     except Exception as e:
