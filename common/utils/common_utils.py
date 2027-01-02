@@ -1,10 +1,11 @@
 import asyncio
-import logging
 import socket
 
 from typing import Optional
-from logging import Logger
 from urllib.parse import unquote
+
+from common.utils.app_logger import AppLogger
+from common.utils.empty_app_logger import EmptyAppLogger
 
 class CommonUtils:
   large_green_circle_emoji = unquote("%F0%9F%9F%A2") # 🟢
@@ -19,8 +20,8 @@ class CommonUtils:
   nbsp = unquote("%C2%A0")
 
   @staticmethod
-  async def wait_tasks(timeout: int = 5, logger: Optional[Logger] = None) -> None:
-    log = logger or logging.getLogger()
+  async def wait_tasks(timeout: int = 5, logger: Optional[AppLogger] = None) -> None:
+    log = logger or EmptyAppLogger()
 
     # Get all active tasks excluding the current task
     active_tasks = [task for task in asyncio.all_tasks() if task is not asyncio.current_task()]

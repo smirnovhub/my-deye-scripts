@@ -4,10 +4,10 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from http import HTTPStatus
-from logging import Logger
 from typing import List, Optional
 from urllib.parse import urljoin
 
+from common.utils.app_logger import AppLogger
 from common.utils.common_utils import CommonUtils
 from common.utils.env_utils import EnvUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
@@ -48,7 +48,7 @@ class DockerContainersHelper:
     re.IGNORECASE,
   )
 
-  def __init__(self, logger: Logger) -> None:
+  def __init__(self, logger: AppLogger) -> None:
     self._logger = logger
 
   async def get_containers(self) -> List[DockerContainerDto]:

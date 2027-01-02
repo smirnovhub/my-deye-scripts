@@ -24,10 +24,12 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     context: TelebotMenuContext,
+    user_choices: UserChoices,
   ) -> None:
     super().__init__(context)
-    self.deye_loggers = context.deye_loggers
-    self.deye_helper = context.deye_helper
+    self._deye_loggers = context.deye_loggers
+    self._deye_helper = context.deye_helper
+    self._user_choices = user_choices
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -90,7 +92,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
       time_diff = register.value - datetime.now()
       diff_seconds = int(abs(time_diff.total_seconds()))
       if diff_seconds > TelebotConstants.inverter_system_time_need_sync_difference.total_seconds():
-        return self.deye_helper.build_keyboard_for_register(register, [
+        return self._deye_helper.build_keyboard_for_register(register, [
           {
             TelebotConstants.sync_inverter_time_button_name: f"/{TelebotMenuItem.deye_sync_time.command}"
           },
@@ -98,7 +100,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
       else:
         return None
 
-    return self.deye_helper.get_keyboard_for_register(registers, register)
+    return self._deye_helper.get_keyboard_for_register(registers, register)
 
   async def process_read_write_register_step1(
     self,
@@ -123,7 +125,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
       return
 
     if not self.auth_helper.is_writable_register_allowed(message.from_user.id, register_name):
-      available_registers = self.deye_helper.get_available_registers(
+      available_registers = self._deye_helper.get_available_registers(
         registers,
         self.auth_helper,
         message.from_user.id,
@@ -217,7 +219,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   async def get_register_value(self, register: DeyeRegister) -> str:
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = [self.deye_loggers.master],
+      loggers = [self._deye_loggers.master],
       register_creator = lambda prefix: DeyeCustomSingleRegisters(register, prefix),
       **TelebotDeyeHelper.holder_kwargs,
     )
@@ -247,7 +249,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = [self.deye_loggers.master],
+      loggers = [self._deye_loggers.master],
       register_creator = lambda prefix: DeyeCustomSingleRegisters(register, prefix),
       **TelebotDeyeHelper.holder_kwargs,
     )
@@ -294,8 +296,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
 
       if isinstance(value, DeyeBaseEnum) and not is_undo_button_pressed:
         suffix = f" {register.suffix}".rstrip()
-        result = await UserChoices.ask_confirmation(
-          self.bot,
+        result = await self._user_choices.ask_confirmation(
           message.chat.id,
           f"Do you really want to change <b>{register.description}</b> "
           f"to {value.pretty}{suffix}?",

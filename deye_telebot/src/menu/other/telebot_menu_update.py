@@ -15,9 +15,13 @@ class TelebotMenuUpdate(TelebotMenuItemHandlerAsync):
     self,
     context: TelebotMenuContext,
     git_helper: GitHelperAsync,
+    countdown: CountdownWithCancel,
+    user_choices: UserChoices,
   ) -> None:
     super().__init__(context)
     self._git_helper = git_helper
+    self._countdown = countdown
+    self._user_choices = user_choices
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -53,8 +57,7 @@ class TelebotMenuUpdate(TelebotMenuItemHandlerAsync):
     for match in matches:
       await self.bot.send_message(message.chat.id, match)
 
-    res = await UserChoices.ask_confirmation(
-      self.bot,
+    res = await self._user_choices.ask_confirmation(
       message.chat.id,
       "Update completed. For the changes to take effect, need to restart the bot. "
       "<b>Do you want to restart it now?</b>",
@@ -64,8 +67,7 @@ class TelebotMenuUpdate(TelebotMenuItemHandlerAsync):
       await self.bot.send_message(message.chat.id, "Restart cancelled")
       return
 
-    res = await CountdownWithCancel.show_countdown(
-      bot = self.bot,
+    res = await self._countdown.show_countdown(
       chat_id = message.chat.id,
       text = "Will restart in: ",
       seconds = 5,

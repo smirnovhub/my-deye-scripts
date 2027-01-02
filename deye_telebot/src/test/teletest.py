@@ -6,13 +6,13 @@ from typing import List, Optional
 
 from dishka import AsyncContainer
 
+from common.utils.app_logger import AppLogger
 from common.utils.common_utils import CommonUtils
 from common.utils.debug_timer import DebugTimerWithLog
 from common.utils.telegram_send_message_async import TelegramAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye.src.utils.deye_test_helper import DeyeTestHelper
-from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.di.providers.telebot_test_modules import TelebotTestModules
 from deye_telebot.src.handlers.telebot_logging_middleware import TelebotLoggingMiddleware
 from deye_telebot.src.telebot_utils import TelebotUtils

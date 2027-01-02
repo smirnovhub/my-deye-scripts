@@ -23,19 +23,31 @@ class TelebotMenuDocker(TelebotMenuItemHandlerAsync):
     return TelebotMenuItem.docker
 
   async def process_message(self, message: telebot.types.Message) -> None:
-    navigator = TelebotPageNavigator(self.bot)
+    navigator = TelebotPageNavigator(
+      bot = self.bot,
+      logger = self.logger,
+    )
 
     ui_state = DockerUiState(
       items_per_page = 10,
       current_page_index = 0,
     )
 
-    main_page = TelebotMenuDockerHealthPage(ui_state)
+    main_page = TelebotMenuDockerHealthPage(
+      logger = self.logger,
+      ui_state = ui_state,
+    )
 
     navigator.register_pages([
       main_page,
-      TelebotMenuDockerIPsPage(ui_state),
-      TelebotMenuDockerCreatedPage(ui_state),
+      TelebotMenuDockerIPsPage(
+        logger = self.logger,
+        ui_state = ui_state,
+      ),
+      TelebotMenuDockerCreatedPage(
+        logger = self.logger,
+        ui_state = ui_state,
+      ),
     ])
 
     await navigator.start(

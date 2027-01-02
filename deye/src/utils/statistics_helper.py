@@ -1,6 +1,5 @@
 from datetime import date
 from http import HTTPStatus
-from logging import Logger
 from typing import Optional
 from urllib.parse import urljoin
 
@@ -8,13 +7,14 @@ from common.statistics.inverter_energy_statistics_dto import InverterEnergyStati
 from common.statistics.printable.printable_energy_statistics_dto import PrintableEnergyStatisticsDto
 from common.statistics.printable.printable_energy_statistics_row_dto import PrintableEnergyStatisticsRowDto
 from common.statistics.statistics_period import StatisticsPeriod
+from common.utils.app_logger import AppLogger
 from common.utils.env_utils import EnvUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 
 class StatisticsHelper:
-  def __init__(self, logger: Logger) -> None:
+  def __init__(self, logger: AppLogger) -> None:
     self._logger = logger
     self._loggers = DeyeLoggers()
 

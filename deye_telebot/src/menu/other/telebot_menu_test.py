@@ -27,17 +27,19 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     context: TelebotMenuContext,
+    advanced_choice: AdvancedChoice,
   ) -> None:
     super().__init__(context)
-    self.progress = TelebotProgressMessage(context.bot)
+    self._advanced_choice = advanced_choice
+    self._progress = TelebotProgressMessage(context.bot)
     lockfile = os.path.join(DeyeFileLock.lock_path, "teletest.lock")
-    self.locker = DeyeFileLocker("teletest", lockfile)
+    self._locker = DeyeFileLocker("teletest", lockfile)
     data_dir = TelebotUtils.get_data_dir()
-    self.logs_path = f"{data_dir}/logs"
-    self.running_test = "none"
-    self.intro_text = "Select test to run:"
-    self.tests_base_dir = "../deye_tests/src"
-    self.all_tests = "all_tests"
+    self._logs_path = f"{data_dir}/logs"
+    self._running_test = "none"
+    self._intro_text = "Select test to run:"
+    self._tests_base_dir = "../deye_tests/src"
+    self._all_tests = "all_tests"
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -52,9 +54,9 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       return
 
     try:
-      DeyeUtils.ensure_dir_exists(self.logs_path)
+      DeyeUtils.ensure_dir_exists(self._logs_path)
 
-      tests_scripts = TelebotTestUtils.find_tests(self.tests_base_dir)
+      tests_scripts = TelebotTestUtils.find_tests(self._tests_base_dir)
       self.remove_logs(tests_scripts)
 
       pos = message.text.find(" ")
@@ -72,15 +74,14 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       tests_names.sort()
 
       options: List[ButtonNode] = [
-        ButtonNode(text = self.all_tests, data = f"/{TelebotMenuItem.test.command} {self.all_tests}"),
+        ButtonNode(text = self._all_tests, data = f"/{TelebotMenuItem.test.command} {self._all_tests}"),
       ]
 
       options.extend([ButtonNode(text = s, data = f"/{TelebotMenuItem.test.command} {s}") for s in tests_names])
 
-      button = await AdvancedChoice.ask_advanced_choice(
-        bot = self.bot,
+      button = await self._advanced_choice.ask_advanced_choice(
         chat_id = message.chat.id,
-        text = self.intro_text,
+        text = self._intro_text,
         options = options,
         max_per_row = 1,
         edit_message_with_user_selection = True,
@@ -120,7 +121,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       await self.bot.send_message(chat_id, "Test name is empty")
       return
 
-    if test_name != self.all_tests:
+    if test_name != self._all_tests:
       found = False
       for tests_script in tests_scripts:
         if test_name in tests_script:
@@ -135,7 +136,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     all_start_time = datetime.now()
 
     try:
-      tests = tests_scripts if test_name == self.all_tests else [test_name]
+      tests = tests_scripts if test_name == self._all_tests else [test_name]
 
       failed_count = await self.run_tests(chat_id, tests)
       t = DeyeUtils.format_timedelta(datetime.now() - all_start_time, add_seconds = True)
@@ -180,7 +181,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
 
   def remove_logs(self, scripts: List[str]) -> None:
     for script in scripts:
-      log_file = os.path.join(self.logs_path, os.path.basename(script).replace(".py", ".log"))
+      log_file = os.path.join(self._logs_path, os.path.basename(script).replace(".py", ".log"))
       try:
         os.remove(log_file)
       except Exception:
@@ -194,7 +195,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
     failed_count = 0
     last_iteration_time = time.time()
     for i, script in enumerate(scripts):
-      log_file = os.path.join(self.logs_path, os.path.basename(script).replace(".py", ".log"))
+      log_file = os.path.join(self._logs_path, os.path.basename(script).replace(".py", ".log"))
       test_name = os.path.basename(script).replace(".py", "").replace("_", " ")
 
       # Initialize log file with running header
@@ -202,11 +203,11 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         self.write_and_flush(f, f"--- RUNNING [{i + 1}/{len(scripts)}] {test_name} ---\n\n")
 
       await asyncio.sleep(1)
-      self.running_test = (f"{CommonUtils.white_circle_emoji} "
-                           f"[{i + 1}/{len(scripts)}] Running: {test_name}")
-      await self.progress.show(
+      self._running_test = (f"{CommonUtils.white_circle_emoji} "
+                            f"[{i + 1}/{len(scripts)}] Running: {test_name}")
+      await self._progress.show(
         chat_id,
-        self.running_test,
+        self._running_test,
       )
 
       await asyncio.sleep(1)
@@ -219,7 +220,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         await process.wait()
         returncode = process.returncode
       except Exception as e:
-        await self.progress.hide()
+        await self._progress.hide()
         await asyncio.sleep(1)
         with open(log_file, "a", encoding = "utf-8") as f:
           self.write_and_flush(f, f"An exception while running {test_name}: {e}\n")
@@ -236,7 +237,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
         continue
 
       if returncode != 0:
-        await self.progress.hide()
+        await self._progress.hide()
         await asyncio.sleep(1)
         msg = f"Error: {test_name} exited with code {returncode}. Tests failed."
         with open(log_file, "a", encoding = "utf-8") as f:
@@ -260,7 +261,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       if elapsed < 5:
         await asyncio.sleep(5 - elapsed)
 
-      await self.progress.hide()
+      await self._progress.hide()
       await asyncio.sleep(1)
 
       last_iteration_time = time.time()
@@ -305,7 +306,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
 
     # Collect log files from scripts
     for script in scripts:
-      file_path = os.path.join(self.logs_path, os.path.basename(script).replace(".py", ".log"))
+      file_path = os.path.join(self._logs_path, os.path.basename(script).replace(".py", ".log"))
       if os.path.exists(file_path):
         all_log_files.append(file_path)
 
@@ -348,7 +349,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
       str: The name of the created ZIP file (relative to the current working directory).
     """
     zip_file_name = os.path.join(
-      self.logs_path,
+      self._logs_path,
       f"test-logs-{datetime.now().strftime('%Y-%m-%d-%H-%M-%S')}.zip",
     )
 
@@ -360,14 +361,14 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
 
   async def acquire_lock(self, chat_id: int) -> bool:
     try:
-      self.locker.acquire(timeout = 0)
+      self._locker.acquire(timeout = 0)
       return True
     except (DeyeLockAlreadyAcquiredException, DeyeLockTimeoutException):
-      await self.progress.hide()
-      await self.progress.show(chat_id, self.running_test)
+      await self._progress.hide()
+      await self._progress.show(chat_id, self._running_test)
       return False
     except Exception as e:
-      await self.progress.hide()
+      await self._progress.hide()
       await self.bot.send_message(
         chat_id,
         str(e),
@@ -376,7 +377,7 @@ class TelebotMenuTest(TelebotMenuItemHandlerAsync):
 
   async def release_lock(self) -> None:
     try:
-      self.locker.release()
-      await self.progress.hide()
+      self._locker.release()
+      await self._progress.hide()
     except Exception:
       pass

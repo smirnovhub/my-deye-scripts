@@ -3,6 +3,7 @@ import telebot
 from abc import ABC, abstractmethod
 from typing import Any, List, Union, Generic, TypeVar
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.menu.other.docker.docker_container_dto import DockerContainerDto
 from deye_telebot.src.menu.other.docker.docker_containers_helper import DockerContainersHelper
 from deye_telebot.src.menu.other.docker.docker_ui_state import DockerUiState
@@ -18,13 +19,14 @@ RowDtoT = TypeVar("RowDtoT")
 class TelebotMenuDockerBasePage(TelebotNavigationPage, ABC, Generic[RowDtoT]):
   def __init__(
     self,
+    logger: AppLogger,
     ui_state: DockerUiState,
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._ui_state = ui_state
     self._rows: List[RowDtoT] = []
     self._texts: List[telebot.types.InputRichBlock] = []
-    self._containers_helper = DockerContainersHelper(self._logger)
+    self._containers_helper = DockerContainersHelper(logger)
 
   @property
   def total_pages(self) -> int:

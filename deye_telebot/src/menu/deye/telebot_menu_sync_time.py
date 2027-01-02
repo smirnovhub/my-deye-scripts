@@ -20,10 +20,12 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     context: TelebotMenuContext,
+    user_choices: UserChoices,
   ) -> None:
     super().__init__(context)
-    self.deye_loggers = context.deye_loggers
-    self.deye_helper = context.deye_helper
+    self._deye_loggers = context.deye_loggers
+    self._deye_helper = context.deye_helper
+    self._user_choices = user_choices
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -37,7 +39,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
     register = registers.inverter_system_time_register
 
     if not self.auth_helper.is_writable_register_allowed(message.from_user.id, register.name):
-      available_registers = self.deye_helper.get_available_registers(
+      available_registers = self._deye_helper.get_available_registers(
         registers,
         self.auth_helper,
         message.from_user.id,
@@ -53,7 +55,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = [self.deye_loggers.master],
+      loggers = [self._deye_loggers.master],
       register_creator = lambda prefix: DeyeCustomSingleRegisters(register, prefix),
       **TelebotDeyeHelper.holder_kwargs,
     )
@@ -74,8 +76,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
     time_diff = register.value - DeyeUtils.get_current_time()
     diff_seconds = abs(time_diff.total_seconds())
     if diff_seconds > TelebotConstants.inverter_system_time_too_big_difference.total_seconds():
-      result = await UserChoices.ask_confirmation(
-        self.bot,
+      result = await self._user_choices.ask_confirmation(
         message.chat.id,
         f"<b>Warning!</b> "
         f"Difference between inverter time and current time is too big:\n"
@@ -108,7 +109,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = [self.deye_loggers.master],
+      loggers = [self._deye_loggers.master],
       register_creator = None,
       **TelebotDeyeHelper.holder_kwargs,
     )

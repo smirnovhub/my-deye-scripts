@@ -34,16 +34,22 @@ class TelebotMenuTimeOfUse(TelebotMenuItemHandlerAsync):
 
     battery_low_batt_soc_register = tou_registers.battery_low_batt_soc_register
 
-    navigator = TelebotPageNavigator(self.bot)
+    navigator = TelebotPageNavigator(
+      bot = self.bot,
+      logger = self.logger,
+    )
+
     tou_data_holder = TimeOfUseDataHolder(tou_data)
 
     enable_page = TimeOfUseEnablePage(
+      logger = self.logger,
       tou_data_holder = tou_data_holder,
       deye_loggers = self._deye_loggers,
     )
 
     main_page = TimeOfUseMainPage(
-      tou_data_holder,
+      logger = self.logger,
+      tou_data_holder = tou_data_holder,
       deye_loggers = self._deye_loggers,
     )
 
@@ -51,39 +57,49 @@ class TelebotMenuTimeOfUse(TelebotMenuItemHandlerAsync):
       enable_page,
       main_page,
       TimeOfUseEditPage(
+        logger = self.logger,
         tou_data_holder = tou_data_holder,
         deye_loggers = self._deye_loggers,
       ),
       TimeOfUseHoursPage(
+        logger = self.logger,
         title = "Start hour:",
         tou_data_holder = tou_data_holder,
         page_type = TimeOfUsePageType.start_hours,
         next_page_type = TimeOfUsePageType.start_minutes,
       ),
       TimeOfUseMinutesPage(
+        logger = self.logger,
         title = "Start minute:",
         tou_data_holder = tou_data_holder,
         page_type = TimeOfUsePageType.start_minutes,
         prev_page_type = TimeOfUsePageType.start_hours,
       ),
       TimeOfUseHoursPage(
+        logger = self.logger,
         title = "End hour:",
         tou_data_holder = tou_data_holder,
         page_type = TimeOfUsePageType.end_hours,
         next_page_type = TimeOfUsePageType.end_minutes,
       ),
       TimeOfUseMinutesPage(
+        logger = self.logger,
         title = "End minute:",
         tou_data_holder = tou_data_holder,
         page_type = TimeOfUsePageType.end_minutes,
         prev_page_type = TimeOfUsePageType.end_hours,
       ),
-      TimeOfUsePowersPage(tou_data_holder),
+      TimeOfUsePowersPage(
+        logger = self.logger,
+        tou_data_holder = tou_data_holder,
+      ),
       TimeOfUseSocsPage(
+        logger = self.logger,
         tou_data_holder = tou_data_holder,
         minimum_soc = battery_low_batt_soc_register.value - 1,
       ),
       TimeOfUseUndoPage(
+        logger = self.logger,
         tou_data_holder = tou_data_holder,
         deye_loggers = self._deye_loggers,
       ),

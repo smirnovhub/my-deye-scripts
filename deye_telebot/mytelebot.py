@@ -5,11 +5,11 @@ from typing import List
 from dishka import AsyncContainer
 from telebot.async_telebot import AsyncTeleBot
 
+from common.utils.app_logger import AppLogger
 from common.utils.env_utils import EnvUtils
 from common.utils.telegram_send_message_async import TelegramAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.utils.deye_utils import DeyeUtils
-from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.di.providers.menu_provider import AUTHORIZED_MENU_ITEMS
 from deye_telebot.src.di.providers.menu_provider import COMMON_HANDLERS
 from deye_telebot.src.di.providers.menu_provider import DEFAULT_MENU_ITEMS

@@ -1,4 +1,3 @@
-
 import telebot
 
 from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
@@ -30,9 +29,14 @@ class TelebotMenuGraphs(TelebotMenuItemHandlerAsync):
     if not graph_dates:
       raise ValueError("Graph list is empty")
 
-    navigator = TelebotPageNavigator(self.bot)
+    navigator = TelebotPageNavigator(
+      bot = self.bot,
+      logger = self.logger,
+    )
+
     title = "Deye graphs:"
     main_page = DeyeGraphsMainPage(
+      logger = self.logger,
       provider = self._provider,
       title = title,
     )
@@ -40,14 +44,17 @@ class TelebotMenuGraphs(TelebotMenuItemHandlerAsync):
     navigator.register_pages([
       main_page,
       DeyeGraphsInverterPage(
+        logger = self.logger,
         provider = self._provider,
         title = title,
       ),
       DeyeGraphsGroupPage(
+        logger = self.logger,
         provider = self._provider,
         title = title,
       ),
       DeyeGraphsGraphNamePage(
+        logger = self.logger,
         provider = self._provider,
         title = title,
       ),

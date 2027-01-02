@@ -19,12 +19,12 @@ from telebot.async_telebot import AsyncTeleBot
 
 # Should be first in imports list to make possible
 # to send error messages if some import fails
+from common.utils.app_logger import AppLogger
 from common.utils.common_utils import CommonUtils
 from common.utils.env_utils import EnvUtils
 from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.telegram_send_message_async import TelegramAsync
 from deye_telebot.mytelebot import MyTelebot
-from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.di.providers.app_provider import AppProvider
 from deye_telebot.src.di.providers.menu_provider import MenuProvider
 from deye_telebot.src.di.providers.prod_provider import ProdProvider

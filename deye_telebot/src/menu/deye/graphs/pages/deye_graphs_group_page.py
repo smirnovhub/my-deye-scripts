@@ -4,6 +4,7 @@ from enum import Enum
 from typing import List, Union
 
 from common.graphs.deye_graph_group_data import DeyeGraphGroupData
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
 from deye_telebot.src.navigator.buttons.telebot_buttons import BackButtonNode
@@ -17,10 +18,11 @@ from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigat
 class DeyeGraphsGroupPage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     provider: DeyeGraphsDataProvider,
     title: str,
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._provider = provider
     self._title = title
 

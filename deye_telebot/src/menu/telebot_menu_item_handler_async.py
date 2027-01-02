@@ -29,6 +29,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
     self.logger = context.logger
     self._local_update_checker = context.local_update_checker
     self._remote_update_checker = context.remote_update_checker
+    self._user_choices = context.user_choices
 
   def register_handlers(self) -> None:
     """
@@ -54,7 +55,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
       if await self.has_updates(message):
         return
 
-      @retry_choice(bot = self.bot, chat_id = message.chat.id)
+      @retry_choice(user_choices = self._user_choices, chat_id = message.chat.id)
       async def process_with_retry() -> None:
         await self.process_message(message)
 

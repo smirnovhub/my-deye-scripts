@@ -4,6 +4,7 @@ import telebot
 from enum import Enum, auto
 from typing import List, Union
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import CancelButtonNode
@@ -16,6 +17,7 @@ class AdvancedChoicePageType(Enum):
 class AdvancedChoicePage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     text: str,
     options: List[ButtonNode],
     chat_id: int,
@@ -25,7 +27,7 @@ class AdvancedChoicePage(TelebotNavigationPage):
     add_cancel_button: bool = True,
     edit_message_with_user_selection: bool = False,
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._text = text
     self._options = options
     self._chat_id = chat_id

@@ -7,6 +7,7 @@ from enum import Enum
 from typing import Optional, Union
 
 from common.locker.deye_file_lock import DeyeFileLock
+from common.utils.app_logger import AppLogger
 from deye.src.locker.deye_file_locker import DeyeFileLocker
 from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
@@ -22,10 +23,11 @@ from deye_telebot.src.telebot_progress_message import TelebotProgressMessage
 class DeyeGraphsInverterPage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     provider: DeyeGraphsDataProvider,
     title: str,
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._provider = provider
     self._title = title
     lockfile = os.path.join(DeyeFileLock.lock_path, "full_report.lock")

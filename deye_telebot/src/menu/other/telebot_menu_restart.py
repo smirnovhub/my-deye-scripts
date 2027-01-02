@@ -12,16 +12,19 @@ class TelebotMenuRestart(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     context: TelebotMenuContext,
+    countdown: CountdownWithCancel,
+    user_choices: UserChoices,
   ) -> None:
     super().__init__(context)
+    self._countdown = countdown
+    self._user_choices = user_choices
 
   @property
   def command(self) -> TelebotMenuItem:
     return TelebotMenuItem.restart
 
   async def process_message(self, message: telebot.types.Message) -> None:
-    result = await UserChoices.ask_confirmation(
-      self.bot,
+    result = await self._user_choices.ask_confirmation(
       message.chat.id,
       "<b>Warning!</b> Bot process will be killed "
       "and will <b>not</b> restart automatically if you didn't configure it "
@@ -32,8 +35,7 @@ class TelebotMenuRestart(TelebotMenuItemHandlerAsync):
       await self.bot.send_message(message.chat.id, "Restart cancelled")
       return
 
-    result = await CountdownWithCancel.show_countdown(
-      bot = self.bot,
+    result = await self._countdown.show_countdown(
       chat_id = message.chat.id,
       text = "Will restart in: ",
       seconds = 5,

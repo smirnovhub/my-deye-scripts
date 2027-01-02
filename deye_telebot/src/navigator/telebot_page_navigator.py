@@ -1,4 +1,3 @@
-import logging
 import telebot
 import asyncio
 import websockets
@@ -11,6 +10,7 @@ from typing import TYPE_CHECKING, Any, Dict, List, Optional, Type, Union, cast, 
 from telebot.async_telebot import AsyncTeleBot
 from telebot.asyncio_handler_backends import BaseMiddleware
 
+from common.utils.app_logger import AppLogger
 from common.utils.async_rlock import AsyncRLock
 from deye_telebot.src.telebot_async_step_manager import TelebotAsyncStepManager
 from deye_telebot.src.telebot_utils import TelebotUtils
@@ -79,6 +79,7 @@ class TelebotPageNavigator:
   def __init__(
     self,
     bot: AsyncTeleBot,
+    logger: AppLogger,
   ) -> None:
     """
     Initializes the navigator and registers global handlers if not already done.
@@ -87,13 +88,13 @@ class TelebotPageNavigator:
         bot (AsyncTeleBot): The Telegram bot instance
     """
     self._bot = bot
+    self._logger = logger
     self._chat_id: Optional[int] = None
     self._message: Optional[telebot.types.Message] = None
     self._pages: Dict[Enum, TelebotNavigationPage] = {}
     self._current_page: Optional[TelebotNavigationPage] = None
     self._main_page: Optional[TelebotNavigationPage] = None
     self._markup: Optional[telebot.types.InlineKeyboardMarkup] = None
-    self._logger = logging.getLogger()
     self._tasks: List[asyncio.Task] = []
     self._async_lock = AsyncRLock()
 

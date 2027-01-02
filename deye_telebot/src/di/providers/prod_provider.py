@@ -3,8 +3,8 @@ from dishka import Provider, Scope, provide
 
 from telebot.async_telebot import AsyncTeleBot
 
+from common.utils.app_logger import AppLogger
 from common.utils.env_utils import EnvUtils
-from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.users.telebot_real_users import TelebotRealUsers
 from deye_telebot.src.users.telebot_users import TelebotUsers
 

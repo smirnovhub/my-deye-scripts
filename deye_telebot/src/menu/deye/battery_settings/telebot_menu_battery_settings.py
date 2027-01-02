@@ -40,7 +40,10 @@ class TelebotMenuBatterySettings(TelebotMenuItemHandlerAsync):
 
     registers = holder.master_registers
 
-    navigator = TelebotPageNavigator(self.bot)
+    navigator = TelebotPageNavigator(
+      bot = self.bot,
+      logger = self.logger,
+    )
 
     batt_data = BatterySettingsData(
       values = {
@@ -63,11 +66,13 @@ class TelebotMenuBatterySettings(TelebotMenuItemHandlerAsync):
     title = "Battery settings:"
 
     main_page = BatterySettingsMainPage(
+      logger = self.logger,
       batt_data = batt_data,
       title = title,
     )
 
     edit_page = BatterySettingsEditPage(
+      logger = self.logger,
       batt_data = batt_data,
       deye_loggers = self.deye_loggers,
       title = title,
@@ -77,10 +82,12 @@ class TelebotMenuBatterySettings(TelebotMenuItemHandlerAsync):
     navigator.register_page(edit_page)
 
     for page_type in batt_data.values:
-      navigator.register_page(BatterySettingsSocsPage(
-        page_type = page_type,
-        batt_data = batt_data,
-      ))
+      navigator.register_page(
+        BatterySettingsSocsPage(
+          logger = self.logger,
+          page_type = page_type,
+          batt_data = batt_data,
+        ))
 
     await navigator.start(
       page = main_page,

@@ -8,8 +8,8 @@ from typing import Any, Optional
 from telebot.asyncio_handler_backends import BaseMiddleware
 
 from common.locker.deye_file_lock import DeyeFileLock
+from common.utils.app_logger import AppLogger
 from deye.src.utils.deye_utils import DeyeUtils
-from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.users.telebot_users import TelebotUsers
 

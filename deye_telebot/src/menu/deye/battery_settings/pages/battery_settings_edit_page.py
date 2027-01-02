@@ -4,6 +4,7 @@ import telebot
 from enum import Enum
 from typing import Union
 
+from common.utils.app_logger import AppLogger
 from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_telebot.src.menu.deye.battery_settings.battery_settings_data import BatterySettingsData
@@ -22,11 +23,12 @@ from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigat
 class BatterySettingsEditPage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     batt_data: BatterySettingsData,
     deye_loggers: DeyeLoggers,
     title: str,
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._deye_loggers = deye_loggers
     self._batt_data = batt_data
     self._batt_data_original_values = copy.deepcopy(batt_data.values)

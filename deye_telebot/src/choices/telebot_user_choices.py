@@ -5,22 +5,29 @@ from telebot.async_telebot import AsyncTeleBot
 
 from typing import List, Optional, Tuple, Union
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.choices.telebot_user_choices_page import UserChoicePage
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
 class UserChoices:
-  @staticmethod
-  async def ask_confirmation(
+  def __init__(
+    self,
     bot: AsyncTeleBot,
+    logger: AppLogger,
+  ) -> None:
+    self._bot = bot
+    self._logger = logger
+
+  async def ask_confirmation(
+    self,
     chat_id: int,
     text: Union[str, telebot.types.InputRichMessage],
   ) -> bool:
     yes_button = ButtonNode(text = "Yes")
     no_button = ButtonNode(text = "No")
 
-    button = await UserChoices.ask_choice(
-      bot = bot,
+    button = await self.ask_choice(
       chat_id = chat_id,
       text = text,
       options = [yes_button, no_button],
@@ -29,9 +36,8 @@ class UserChoices:
 
     return button.text == yes_button.text
 
-  @staticmethod
   async def ask_choice_with_message(
-    bot: AsyncTeleBot,
+    self,
     chat_id: int,
     text: Union[str, telebot.types.InputRichMessage],
     options: List[ButtonNode],
@@ -40,10 +46,14 @@ class UserChoices:
     wrong_choice_text: str = "No such option",
     initial_message: Optional[telebot.types.Message] = None,
   ) -> Tuple[ButtonNode, telebot.types.Message]:
-    navigator = TelebotPageNavigator(bot)
+    navigator = TelebotPageNavigator(
+      bot = self._bot,
+      logger = self._logger,
+    )
 
     future = asyncio.get_running_loop().create_future()
     page = UserChoicePage(
+      logger = self._logger,
       text = text,
       options = options,
       chat_id = chat_id,
@@ -64,9 +74,8 @@ class UserChoices:
     button = await future
     return (button, prompt_message)
 
-  @staticmethod
   async def ask_choice(
-    bot: AsyncTeleBot,
+    self,
     chat_id: int,
     text: Union[str, telebot.types.InputRichMessage],
     options: List[ButtonNode],
@@ -75,8 +84,7 @@ class UserChoices:
     wrong_choice_text: str = "No such option",
     initial_message: Optional[telebot.types.Message] = None,
   ) -> ButtonNode:
-    button, _ = await UserChoices.ask_choice_with_message(
-      bot = bot,
+    button, _ = await self.ask_choice_with_message(
       chat_id = chat_id,
       text = text,
       options = options,

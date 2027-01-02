@@ -4,6 +4,7 @@ import telebot
 from enum import Enum, auto
 from typing import List, Union
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
@@ -15,6 +16,7 @@ class UserChoicePageType(Enum):
 class UserChoicePage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     text: Union[str, telebot.types.InputRichMessage],
     options: List[ButtonNode],
     chat_id: int,
@@ -23,7 +25,7 @@ class UserChoicePage(TelebotNavigationPage):
     accept_wrong_choice_from_user_input: bool = False,
     wrong_choice_text: str = "No such option",
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._text = text
     self._options = options
     self._chat_id = chat_id

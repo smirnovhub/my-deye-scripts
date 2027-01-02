@@ -19,9 +19,15 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
     self,
     context: TelebotMenuContext,
     git_helper: GitHelperAsync,
+    countdown: CountdownWithCancel,
+    advanced_choice: AdvancedChoice,
+    user_choices: UserChoices,
   ) -> None:
     super().__init__(context)
     self._git_helper = git_helper
+    self._countdown = countdown
+    self._advanced_choice = advanced_choice
+    self._user_choices = user_choices
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -86,8 +92,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
       )
       return
 
-    await AdvancedChoice.ask_advanced_choice(
-      bot = self.bot,
+    await self._advanced_choice.ask_advanced_choice(
       chat_id = message.chat.id,
       text = (f"You are currently on branch '{branch_name}'.\n"
               "Enter commit hash to revert to:"),
@@ -134,8 +139,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
 
     await self.bot.send_message(chat_id, result)
 
-    res = await UserChoices.ask_confirmation(
-      self.bot,
+    res = await self._user_choices.ask_confirmation(
       chat_id,
       "Revert completed. For the changes to take effect, need to restart the bot. "
       "<b>Do you want to restart it now?</b>",
@@ -145,8 +149,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
       await self.bot.send_message(chat_id, "Restart cancelled")
       return
 
-    res = await CountdownWithCancel.show_countdown(
-      bot = self.bot,
+    res = await self._countdown.show_countdown(
       chat_id = chat_id,
       text = "Will restart in: ",
       seconds = 5,
