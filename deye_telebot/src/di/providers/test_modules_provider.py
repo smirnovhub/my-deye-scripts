@@ -1,8 +1,13 @@
 from typing import List, Type
+from collections.abc import AsyncIterator
+from dishka import Provider, Scope, provide, provide_all, alias
 
-from dishka import Provider, Scope, provide, provide_all
+from telebot.async_telebot import AsyncTeleBot
 
+from common.utils.env_utils import EnvUtils
 from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.di.providers.telebot_test_modules import TelebotTestModules
 from deye_telebot.src.menu.deye.registers.accumulated_info_registers import AccumulatedInfoRegisters
@@ -13,6 +18,7 @@ from deye_telebot.src.menu.deye.registers.master_settings_registers import Maste
 from deye_telebot.src.menu.deye.registers.slave_info_registers import SlaveInfoRegisters
 from deye_telebot.src.menu.deye.registers.today_stat_registers import TodayStatRegisters
 from deye_telebot.src.menu.deye.registers.total_stat_registers import TotalStatRegisters
+from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.telebot_constants import TelebotConstants
 from deye_telebot.src.test.telebot_allowed_commands_test_module import TelebotAllowedCommandsTestModule
@@ -30,7 +36,11 @@ from deye_telebot.src.test.telebot_writable_registers_test4_module import Telebo
 from deye_telebot.src.test.telebot_writable_registers_test5_module import TelebotWritableRegistersTest5Module
 from deye_telebot.src.test.telebot_writable_registers_undo_test_module import TelebotWritableRegistersUndoTestModule
 from deye_telebot.src.test.teletest import TeleTest
+from deye_telebot.src.test.testable_telebot import TestableTelebot
 from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
+from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
+from deye_telebot.src.users.telebot_users import TelebotUsers
+from deye_telebot.src.users.telebot_users import TelebotUsers
 
 TEST_MODULES: List[Type[TelebotBaseTestModule]] = [
   TelebotBlockedUserTestModule,
@@ -55,6 +65,40 @@ class TestModulesProvider(Provider):
     TeleTest,
     TestModuleContext,
   )
+
+  @provide
+  async def testable_telebot(
+    self,
+    logger: AppLogger,
+    deye_helper: TelebotDeyeHelper,
+  ) -> AsyncIterator[TestableTelebot]:
+    logger.info("Creating bot...")
+
+    token = EnvUtils.get_telegram_bot_api_test_token()
+    bot = TestableTelebot(
+      token = token,
+      deye_helper = deye_helper,
+    )
+
+    logger.info("Bot created")
+
+    try:
+      yield bot
+    finally:
+      try:
+        logger.info("Closing bot session...")
+        await bot.close_session()
+      except Exception:
+        logger.exception("Failed to close bot session")
+
+  async_telebot = alias(
+    source = TestableTelebot,
+    provides = AsyncTeleBot,
+  )
+
+  @provide
+  def telebot_users(self) -> TelebotUsers:
+    return TelebotTestUsers()
 
   @provide
   def test_users(self) -> TelebotTestUsers:

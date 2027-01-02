@@ -27,6 +27,7 @@ from deye_telebot.mytelebot import MyTelebot
 from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.di.providers.app_provider import AppProvider
 from deye_telebot.src.di.providers.menu_provider import MenuProvider
+from deye_telebot.src.di.providers.prod_provider import ProdProvider
 from deye_telebot.src.di.providers.test_modules_provider import TestModulesProvider
 from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.test.testable_telebot import TestableTelebot
@@ -39,6 +40,10 @@ async def main() -> None:
 
   if EnvUtils.is_tests_on():
     providers.append(TestModulesProvider())
+  else:
+    providers.append(ProdProvider())
+    await TelegramAsync.send_private_telegram_message(
+      f"{CommonUtils.clock_face_two_oclock_emoji} Telebot is starting...")
 
   container = make_async_container(*providers)
 
@@ -87,10 +92,6 @@ async def main() -> None:
 
   try:
     asyncio_helper.RETRY_ON_ERROR = True
-
-    if not EnvUtils.is_tests_on():
-      await TelegramAsync.send_private_telegram_message(
-        f"{CommonUtils.clock_face_two_oclock_emoji} Telebot is starting...")
 
     bot = await container.get(AsyncTeleBot)
     telebot = await container.get(MyTelebot)
