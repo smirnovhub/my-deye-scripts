@@ -4,9 +4,7 @@ from typing import List
 
 from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler import TelebotMenuItemHandler
-from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.telebot_utils import TelebotUtils
 
 class TelebotMenuUnknownCommandHandler(TelebotMenuItemHandler):
