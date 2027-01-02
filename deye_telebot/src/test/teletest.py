@@ -1,5 +1,4 @@
 import asyncio
-import logging
 import shutil
 
 from pathlib import Path
@@ -11,7 +10,8 @@ from common.utils.telegram_send_message_async import TelegramAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye.src.utils.deye_test_helper import DeyeTestHelper
-from deye_telebot.src.handlers.telebot_logging_handler import TelebotLoggingHandler
+from deye_telebot.src.di.app_logger import AppLogger
+from deye_telebot.src.handlers.telebot_logging_middleware import TelebotLoggingMiddleware
 from deye_telebot.src.menu.deye.registers.accumulated_info_registers import AccumulatedInfoRegisters
 from deye_telebot.src.menu.deye.registers.all_settings_registers import AllSettingsRegisters
 from deye_telebot.src.menu.deye.registers.forecast_registers import ForecastRegisters
@@ -43,7 +43,7 @@ class TeleTest:
   def __init__(
     self,
     bot: TestableTelebot,
-    logger: logging.Logger,
+    logger: AppLogger,
   ) -> None:
     self._bot = bot
     self._log = logger
@@ -73,7 +73,7 @@ class TeleTest:
 
     try:
       for module in modules:
-        self._clear_data(servers, self._log)
+        self._clear_data(servers)
         self._log.info(f"Running module {type(module).__name__}...")
         with DebugTimerWithLog(type(module).__name__):
           await module.run_tests(servers)
@@ -95,8 +95,8 @@ class TeleTest:
   def _clear_old_logs(self) -> None:
     data_dir = Path(TelebotUtils.get_data_dir())
     log_dirs = [
-      data_dir / TelebotLoggingHandler.KNOWN_USERS_MESSAGES_PATH,
-      data_dir / TelebotLoggingHandler.UNKNOWN_USERS_MESSAGES_PATH,
+      data_dir / TelebotLoggingMiddleware.KNOWN_USERS_MESSAGES_PATH,
+      data_dir / TelebotLoggingMiddleware.UNKNOWN_USERS_MESSAGES_PATH,
     ]
 
     for log_dir in log_dirs:
@@ -114,7 +114,7 @@ class TeleTest:
         except FileNotFoundError:
           continue
 
-  def _clear_data(self, servers: List[SolarmanTestServer], log: logging.Logger) -> None:
+  def _clear_data(self, servers: List[SolarmanTestServer]) -> None:
     self._bot.clear_messages()
     for server in servers:
       server.clear_registers()

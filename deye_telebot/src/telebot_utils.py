@@ -4,6 +4,7 @@ import io
 import json
 import os
 import signal
+from deye_telebot.src.di.app_logger import AppLogger
 import telebot
 import traceback
 import logging
@@ -282,15 +283,14 @@ class TelebotUtils:
   async def handle_errors_with_details(
     bot: AsyncTeleBot,
     chat_id: int,
-    logger: Optional[logging.Logger] = None,
+    logger: AppLogger,
   ) -> AsyncGenerator[None, None]:
     """Context manager to catch exceptions, log them, and send a rich error report with an attached zip archive."""
     try:
       yield
     except Exception as e:
       tb_str = traceback.format_exc()
-      log = logger or logging.getLogger()
-      log.error(tb_str)
+      logger.error(tb_str)
 
       # Create an in-memory zip archive containing the full traceback
       zip_buffer = io.BytesIO()

@@ -1,12 +1,11 @@
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from typing import List, Type
 
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_telebot.src.choices.telebot_command_choice import CommandChoice
+from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
@@ -14,13 +13,15 @@ from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuIte
 class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
     registers_class: Type[DeyeRegisters],
     main_command: TelebotMenuItem,
     all_command: TelebotMenuItem,
     master_command: TelebotMenuItem,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self.deye_loggers = context.deye_loggers
+    self.deye_helper = context.deye_helper
     self.registers_class = registers_class
     self.main_command = main_command
     self.all_command = all_command
@@ -31,7 +32,7 @@ class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
     return self.main_command
 
   def get_commands(self) -> List[telebot.types.BotCommand]:
-    name = self.loggers.master.name if self.main_command == self.master_command else self.loggers.accumulated_registers_prefix
+    name = self.deye_loggers.master.name if self.main_command == self.master_command else self.deye_loggers.accumulated_registers_prefix
     return [
       telebot.types.BotCommand(
         command = self.command.command.format(name),
@@ -45,7 +46,7 @@ class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = [self.loggers.master] if self.main_command == self.master_command else self.loggers.loggers,
+      loggers = [self.deye_loggers.master] if self.main_command == self.master_command else self.deye_loggers.loggers,
       register_creator = lambda prefix: self.registers_class(prefix = prefix),
       **TelebotDeyeHelper.holder_kwargs,
     )
@@ -55,7 +56,7 @@ class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
     finally:
       holder.disconnect()
 
-    choices = TelebotDeyeHelper.get_choices_of_inverters(
+    choices = self.deye_helper.get_choices_of_inverters(
       user_id = message.from_user.id,
       all_command = self.all_command,
       master_command = self.master_command,
@@ -63,11 +64,11 @@ class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
     )
 
     if self.main_command == self.master_command:
-      info = TelebotDeyeHelper.get_register_values(holder.master_registers.all_registers)
-      inverter_name = self.loggers.master.name.title()
+      info = self.deye_helper.get_register_values(holder.master_registers.all_registers)
+      inverter_name = self.deye_loggers.master.name.title()
     else:
-      info = TelebotDeyeHelper.get_register_values(holder.accumulated_registers.all_registers)
-      inverter_name = self.loggers.accumulated_registers_prefix.title()
+      info = self.deye_helper.get_register_values(holder.accumulated_registers.all_registers)
+      inverter_name = self.deye_loggers.accumulated_registers_prefix.title()
 
     await CommandChoice.ask_command_choice(
       self.bot,

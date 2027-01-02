@@ -43,8 +43,13 @@ class TestableTelebot(AsyncTeleBot):
   - Intended solely for testing and development; does not communicate with Telegram.
   - `TelebotFakeTestMessage` is used to simulate `Message` objects returned by `send_message`.
   """
-  def __init__(self, token: str) -> None:
+  def __init__(
+    self,
+    token: str,
+    deye_helper: TelebotDeyeHelper,
+  ) -> None:
     super().__init__(token)
+    self._deye_helper = deye_helper
     self._messages: List[MessageTestData] = []
     self._log = logging.getLogger()
 
@@ -195,7 +200,7 @@ class TestableTelebot(AsyncTeleBot):
 
     def fmt(value: Any) -> str:
       """Format a value for logging."""
-      s = TelebotDeyeHelper.get_object_as_str(value)
+      s = self._deye_helper.get_object_as_str(value)
       # Replace literal "\n" with actual newline
       if isinstance(value, str):
         return s.replace(r"\n", "\n")

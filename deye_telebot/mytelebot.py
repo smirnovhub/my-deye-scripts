@@ -1,69 +1,54 @@
 import asyncio
-import logging
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from typing import List
+from dishka import AsyncContainer
+from telebot.async_telebot import AsyncTeleBot
 
 from common.utils.env_utils import EnvUtils
 from common.utils.telegram_send_message_async import TelegramAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.utils.deye_utils import DeyeUtils
+from deye_telebot.src.di.app_logger import AppLogger
+from deye_telebot.src.di.providers.menu_provider import AUTHORIZED_MENU_ITEMS
+from deye_telebot.src.di.providers.menu_provider import COMMON_HANDLERS
+from deye_telebot.src.di.providers.menu_provider import DEFAULT_MENU_ITEMS
+from deye_telebot.src.di.providers.menu_provider import WRITABLE_REGISTERS_MENU_ITEMS
 from deye_telebot.src.git.telebot_local_update_checker_async import TelebotLocalUpdateCheckerAsync
-from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
-from deye_telebot.src.handlers.telebot_logging_handler import TelebotLoggingHandler
-from deye_telebot.src.handlers.telebot_run_command_from_button_handler import TelebotRunCommandFromButtonHandler
-from deye_telebot.src.menu.deye.all.telebot_menu_all_info import TelebotMenuAllInfo
-from deye_telebot.src.menu.deye.all.telebot_menu_all_today_stat import TelebotMenuAllTodayStat
-from deye_telebot.src.menu.deye.all.telebot_menu_all_total_stat import TelebotMenuAllTotalStat
-from deye_telebot.src.menu.deye.battery_settings.telebot_menu_battery_settings import TelebotMenuBatterySettings
-from deye_telebot.src.menu.deye.forecast.telebot_menu_battery_forecast import TelebotMenuBatteryForecast
-from deye_telebot.src.menu.deye.forecast.telebot_menu_battery_forecast_by_percent import TelebotMenuBatteryForecastByPercent
-from deye_telebot.src.menu.deye.forecast.telebot_menu_battery_forecast_by_time import TelebotMenuBatteryForecastByTime
-from deye_telebot.src.menu.deye.graphs.telebot_menu_graphs import TelebotMenuGraphs
-from deye_telebot.src.menu.deye.master.settings.telebot_menu_all_settings import TelebotMenuAllSettings
-from deye_telebot.src.menu.deye.master.settings.telebot_menu_master_settings import TelebotMenuMasterSettings
-from deye_telebot.src.menu.deye.master.telebot_menu_master_info import TelebotMenuMasterInfo
-from deye_telebot.src.menu.deye.master.telebot_menu_master_today_stat import TelebotMenuMasterTodayStat
-from deye_telebot.src.menu.deye.master.telebot_menu_master_total_stat import TelebotMenuMasterTotalStat
-from deye_telebot.src.menu.deye.slave.telebot_menu_slave_info import TelebotMenuSlaveInfo
-from deye_telebot.src.menu.deye.slave.telebot_menu_slave_today_stat import TelebotMenuSlaveTodayStat
-from deye_telebot.src.menu.deye.slave.telebot_menu_slave_total_stat import TelebotMenuSlaveTotalStat
-from deye_telebot.src.menu.deye.telebot_menu_cache import TelebotMenuCache
-from deye_telebot.src.menu.deye.telebot_menu_sync_time import TelebotMenuSyncTime
-from deye_telebot.src.menu.deye.telebot_menu_writable_registers import TelebotMenuWritableRegisters
-from deye_telebot.src.menu.deye.time_of_use.telebot_menu_time_of_use import TelebotMenuTimeOfUse
-from deye_telebot.src.menu.other.docker.telebot_menu_docker import TelebotMenuDocker
-from deye_telebot.src.menu.other.telebot_menu_restart import TelebotMenuRestart
-from deye_telebot.src.menu.other.telebot_menu_revert import TelebotMenuRevert
-from deye_telebot.src.menu.other.telebot_menu_test import TelebotMenuTest
 from deye_telebot.src.menu.other.telebot_menu_unknown_command_handler import TelebotMenuUnknownCommandHandler
-from deye_telebot.src.menu.other.telebot_menu_update import TelebotMenuUpdate
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.menu.telebot_menu_item_handler import TelebotMenuItemHandler
 from deye_telebot.src.telebot_async_step_manager import TelebotAsyncStepManager
 from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
 from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.test.teletest import TeleTest
 from deye_telebot.src.test.testable_telebot import TestableTelebot
 from deye_telebot.src.users.telebot_user import TelebotUser
-from deye_telebot.src.users.telebot_users_factory import TelebotUsersFactory
+from deye_telebot.src.users.telebot_users import TelebotUsers
 
 class MyTelebot:
   def __init__(
     self,
     bot: AsyncTeleBot,
-    logger: logging.Logger,
+    container: AsyncContainer,
+    logger: AppLogger,
+    users: TelebotUsers,
+    auth_helper: TelebotAuthHelper,
+    unknown_command_handler: TelebotMenuUnknownCommandHandler,
+    update_checker: TelebotLocalUpdateCheckerAsync,
+    deye_loggers: DeyeLoggers,
   ) -> None:
     self._bot = bot
-    self._users = TelebotUsersFactory.create()
-    self._loggers = DeyeLoggers()
-    self._auth_helper = TelebotAuthHelper()
-    self._update_checker = TelebotLocalUpdateCheckerAsync()
     self._logger = logger
+    self._users = users
+    self._auth_helper = auth_helper
+    self._container = container
+    self._unknown_command_handler = unknown_command_handler
+    self._update_checker = update_checker
+    self._deye_loggers = deye_loggers
 
   async def initialize(self) -> None:
+    self._logger.info(f"{self.__class__.__name__}: initializing...")
+
     TelebotAsyncStepManager.setup(self._bot)
 
     # Launch the monitoring task in the background loop
@@ -86,20 +71,22 @@ class MyTelebot:
       await TelegramAsync.send_private_telegram_message(f"Error while updating last commit hash: {e}")
 
     # Register common handlers
-    for handler in self.get_common_handlers(self._bot):
+    for handler_type in COMMON_HANDLERS:
+      handler = await self._container.get(handler_type)
       handler.register_handlers()
 
-    default_menu_items = self.get_default_menu_items(self._bot)
-    authorized_menu_items = self.get_authorized_menu_items(self._bot)
-    authorized_menu_items.extend(self.get_writable_registers_menu_items(self._bot))
+    authorized_menu_items = [
+      await self._container.get(item_type) for item_type in (AUTHORIZED_MENU_ITEMS + WRITABLE_REGISTERS_MENU_ITEMS)
+    ]
 
     # unknown command handler should be always last
-    authorized_menu_items.append(TelebotMenuUnknownCommandHandler(self._bot))
+    authorized_menu_items.append(self._unknown_command_handler)
 
     default_commands: List[telebot.types.BotCommand] = []
 
-    for menu_item in default_menu_items:
-      if menu_item.command.is_acceptable(self._loggers.system_type):
+    for menu_item_type in DEFAULT_MENU_ITEMS:
+      menu_item = await self._container.get(menu_item_type)
+      if menu_item.command.is_acceptable(self._deye_loggers.system_type):
         default_commands.extend(menu_item.get_commands())
       menu_item.register_handlers()
 
@@ -115,7 +102,7 @@ class MyTelebot:
     # Add all commands for admin user
     admin_commands: List[telebot.types.BotCommand] = []
     for menu_item in authorized_menu_items:
-      if menu_item.command.is_acceptable(self._loggers.system_type):
+      if menu_item.command.is_acceptable(self._deye_loggers.system_type):
         cmds = menu_item.get_commands()
         admin_commands.extend(cmds)
 
@@ -137,7 +124,7 @@ class MyTelebot:
 
       authorized_commands: List[telebot.types.BotCommand] = []
       for menu_item in authorized_menu_items:
-        if menu_item.is_item_allowed_for_user(user) and menu_item.command.is_acceptable(self._loggers.system_type):
+        if menu_item.is_item_allowed_for_user(user) and menu_item.command.is_acceptable(self._deye_loggers.system_type):
           commands = menu_item.get_commands()
           for command in commands:
             if menu_item.command != TelebotMenuItem.deye_writable_registers:
@@ -171,54 +158,6 @@ class MyTelebot:
       await self._send_user_list()
     except Exception:
       self._logger.exception("An exception occurred while sending user list")
-
-  def get_common_handlers(self, bot: AsyncTeleBot) -> List[TelebotBaseHandler]:
-    return [
-      TelebotLoggingHandler(bot),
-      TelebotRunCommandFromButtonHandler(bot),
-    ]
-
-  def get_default_menu_items(self, bot: AsyncTeleBot) -> List[TelebotMenuItemHandler]:
-    return []
-
-  def get_authorized_menu_items(
-    self,
-    bot: AsyncTeleBot,
-  ) -> List[TelebotMenuItemHandler]:
-    return [
-      TelebotMenuAllInfo(bot),
-      TelebotMenuMasterInfo(bot),
-      TelebotMenuSlaveInfo(bot),
-      TelebotMenuAllTodayStat(bot),
-      TelebotMenuAllTotalStat(bot),
-      TelebotMenuMasterTodayStat(bot),
-      TelebotMenuMasterTotalStat(bot),
-      TelebotMenuSlaveTodayStat(bot),
-      TelebotMenuSlaveTotalStat(bot),
-      TelebotMenuAllSettings(bot),
-      TelebotMenuMasterSettings(bot),
-      TelebotMenuGraphs(bot),
-      TelebotMenuTimeOfUse(bot),
-      TelebotMenuBatterySettings(bot),
-      TelebotMenuBatteryForecast(bot),
-      TelebotMenuBatteryForecastByPercent(bot),
-      TelebotMenuBatteryForecastByTime(bot),
-      TelebotMenuSyncTime(bot),
-      TelebotMenuRestart(bot),
-      TelebotMenuRevert(bot),
-      TelebotMenuCache(bot),
-      TelebotMenuUpdate(bot),
-      TelebotMenuTest(bot),
-      TelebotMenuDocker(bot),
-    ]
-
-  def get_writable_registers_menu_items(
-    self,
-    bot: AsyncTeleBot,
-  ) -> List[TelebotMenuItemHandler]:
-    return [
-      TelebotMenuWritableRegisters(bot),
-    ]
 
   async def run_tests(self) -> None:
     if not isinstance(self._bot, TestableTelebot):

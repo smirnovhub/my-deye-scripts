@@ -6,8 +6,6 @@ import zipfile
 import telebot
 
 from datetime import datetime
-from telebot.async_telebot import AsyncTeleBot
-
 from typing import List, TextIO
 
 from common.exceptions.lock_exceptions import DeyeLockAlreadyAcquiredException
@@ -17,6 +15,7 @@ from common.utils.common_utils import CommonUtils
 from deye.src.locker.deye_file_locker import DeyeFileLocker
 from deye.src.utils.deye_utils import DeyeUtils
 from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
+from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
@@ -27,10 +26,10 @@ from deye_telebot.src.test.telebot_test_utils import TelebotTestUtils
 class TelebotMenuTest(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
   ) -> None:
-    super().__init__(bot)
-    self.progress = TelebotProgressMessage(bot)
+    super().__init__(context)
+    self.progress = TelebotProgressMessage(context.bot)
     lockfile = os.path.join(DeyeFileLock.lock_path, "teletest.lock")
     self.locker = DeyeFileLocker("teletest", lockfile)
     data_dir = TelebotUtils.get_data_dir()

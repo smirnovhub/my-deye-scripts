@@ -1,7 +1,7 @@
+
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
+from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_graph_name_page import DeyeGraphsGraphNamePage
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_group_page import DeyeGraphsGroupPage
@@ -14,9 +14,9 @@ from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigat
 class TelebotMenuGraphs(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
     self._provider = DeyeGraphsDataProvider()
 
   @property

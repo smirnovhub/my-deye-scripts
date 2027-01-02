@@ -1,8 +1,6 @@
 import re
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from typing import List
 
 from common.utils.common_utils import CommonUtils
@@ -10,6 +8,7 @@ from common.utils.git_helper_async import GitHelperAsync
 from deye_telebot.src.choices.countdown_with_cancel import CountdownWithCancel
 from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
 from deye_telebot.src.choices.telebot_user_choices import UserChoices
+from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
@@ -18,10 +17,11 @@ from deye_telebot.src.telebot_utils import TelebotUtils
 class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
+    git_helper: GitHelperAsync,
   ) -> None:
-    super().__init__(bot)
-    self._git_helper = GitHelperAsync()
+    super().__init__(context)
+    self._git_helper = git_helper
 
   @property
   def command(self) -> TelebotMenuItem:

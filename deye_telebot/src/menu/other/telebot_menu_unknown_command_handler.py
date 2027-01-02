@@ -1,26 +1,24 @@
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from typing import List
 
+from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
+from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
+from deye_telebot.src.menu.telebot_menu_item_handler import TelebotMenuItemHandler
+from deye_telebot.src.telebot_utils import TelebotUtils
 from deye_telebot.src.telebot_utils import TelebotUtils
 
-class TelebotMenuUnknownCommandHandler(TelebotMenuItemHandlerAsync):
+class TelebotMenuUnknownCommandHandler(TelebotMenuItemHandler):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
 
   @property
   def command(self) -> TelebotMenuItem:
     return TelebotMenuItem.unknown_command_echo
-
-  async def process_message(self, message: telebot.types.Message) -> None:
-    raise NotImplementedError("Method is not implemented")
 
   def get_commands(self) -> List[telebot.types.BotCommand]:
     return []
@@ -32,4 +30,7 @@ class TelebotMenuUnknownCommandHandler(TelebotMenuItemHandlerAsync):
         return
 
       if message.text:
-        await self.bot.send_message(message.chat.id, f"Unknown command: /\u200B{message.text.strip('/')}")
+        await self.bot.send_message(
+          message.chat.id,
+          f"Unknown command: /\u200B{message.text.strip('/')}",
+        )

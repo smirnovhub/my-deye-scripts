@@ -5,7 +5,7 @@ from common.utils.env_utils import EnvUtils
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye_telebot.src.users.telebot_user import TelebotUser
 
-class TelebotBaseUsers(ABC):
+class TelebotUsers(ABC):
   def __init__(self) -> None:
     self.registers = DeyeRegisters()
     self._admin_user_id = EnvUtils.get_telegram_admin_user_id()

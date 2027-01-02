@@ -1,13 +1,12 @@
 import re
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from typing import List, Type
 
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_telebot.src.choices.telebot_command_choice import CommandChoice
+from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
@@ -17,14 +16,16 @@ from deye_telebot.src.telebot_constants import TelebotConstants
 class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
     registers_class: Type[DeyeRegisters],
     all_command: TelebotMenuItem,
     master_command: TelebotMenuItem,
     slave_command: TelebotMenuItem,
     title: str = TelebotConstants.default_title,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self.deye_loggers = context.deye_loggers
+    self.deye_helper = context.deye_helper
     self.registers_class = registers_class
     self.all_command = all_command
     self.master_command = master_command
@@ -37,8 +38,8 @@ class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
 
   def get_commands(self) -> List[telebot.types.BotCommand]:
     commands = []
-    for logger in self.loggers.loggers:
-      if logger.name != self.loggers.master.name:
+    for logger in self.deye_loggers.loggers:
+      if logger.name != self.deye_loggers.master.name:
         commands.append(
           telebot.types.BotCommand(
             command = self.command.command.format(logger.name),
@@ -59,7 +60,7 @@ class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
     match = pattern.fullmatch(command_name)
     slave_name = match.group(1) if match else command_name
 
-    logger = self.loggers.get_logger_by_name(slave_name)
+    logger = self.deye_loggers.get_logger_by_name(slave_name)
     if logger is None:
       raise ValueError(f"Logger with name {slave_name} not found")
 
@@ -75,7 +76,7 @@ class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
     finally:
       holder.disconnect()
 
-    choices = TelebotDeyeHelper.get_choices_of_inverters(
+    choices = self.deye_helper.get_choices_of_inverters(
       user_id = message.from_user.id,
       all_command = self.all_command,
       master_command = self.master_command,
@@ -91,7 +92,7 @@ class TelebotMenuSlaveTotalBase(TelebotMenuItemHandlerAsync):
       # add time sync command
       choices[TelebotConstants.sync_inverter_time_button_name] = f"/{TelebotMenuItem.deye_sync_time.command}"
 
-    info = TelebotDeyeHelper.get_register_values(registers.all_registers)
+    info = self.deye_helper.get_register_values(registers.all_registers)
 
     await CommandChoice.ask_command_choice(
       self.bot,

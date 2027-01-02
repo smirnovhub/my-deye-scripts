@@ -29,8 +29,15 @@ class TelebotDeyeHelper:
       "verbose": True,
     }
 
-  @staticmethod
-  def get_register_values(registers: List[DeyeRegister]) -> str:
+  def __init__(
+    self,
+    auth_helper: TelebotAuthHelper,
+    deye_loggers: DeyeLoggers,
+  ) -> None:
+    self._auth_helper = auth_helper
+    self._deye_loggers = deye_loggers
+
+  def get_register_values(self, registers: List[DeyeRegister]) -> str:
     """
     Generate a formatted string with the values of the given Deye registers.
 
@@ -53,8 +60,8 @@ class TelebotDeyeHelper:
 
     return result
 
-  @staticmethod
   def get_keyboard_for_register(
+    self,
     registers: DeyeRegisters,
     register: DeyeRegister,
   ) -> Optional[telebot.types.InlineKeyboardMarkup]:
@@ -73,103 +80,103 @@ class TelebotDeyeHelper:
         telebot.types.InlineKeyboardMarkup | None: Inline keyboard or None.
     """
     if register.name == registers.ac_couple_frz_high_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["50.5", "51", "51.5", "52"],
       ])
     elif register.name == registers.backup_delay_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["0", "100", "250", "500"],
         ["1000", "2000", "3000", "5000"],
         ["7000", "10000", "15000", "30000"],
       ])
     elif register.name == registers.battery_gen_charge_current_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["0", "1", "3", "5", "7"],
         ["10", "15", "20", "25", "30"],
         ["35", "40", "45", "50", "55"],
         ["60", "65", "70", "75", "80"],
       ])
     elif register.name == registers.battery_grid_charge_current_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["0", "1", "3", "5", "7"],
         ["10", "15", "20", "25", "30"],
         ["35", "40", "45", "50", "55"],
         ["60", "65", "70", "75", "80"],
       ])
     elif register.name == registers.battery_low_batt_soc_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["5", "7", "10", "12", "15"],
         ["17", "20", "25", "30", "35"],
         ["40", "45", "50", "55", "60"],
       ])
     elif register.name == registers.battery_max_charge_current_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["0", "1", "3", "5", "7"],
         ["10", "15", "20", "25", "30"],
         ["35", "40", "45", "50", "55"],
         ["60", "65", "70", "75", "80"],
       ])
     elif register.name == registers.battery_restart_soc_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["5", "7", "10", "12", "15"],
         ["17", "20", "25", "30", "35"],
         ["40", "45", "50", "55", "60"],
       ])
     elif register.name == registers.battery_shutdown_soc_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["5", "7", "10", "12", "15"],
         ["17", "20", "25", "30", "35"],
         ["40", "45", "50", "55", "60"],
       ])
     elif register.name == registers.grid_charging_start_soc_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["50", "55", "60"],
         ["65", "70", "75"],
         ["80", "85", "90"],
       ])
     elif register.name == registers.grid_reconnection_time_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["60", "120", "240"],
         ["300", "420", "480"],
         ["600", "720", "900"],
       ])
     elif register.name == registers.grid_peak_shaving_power_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["1000", "1500", "2000"],
         ["2500", "3000", "3500"],
         ["4000", "4500", "5000"],
         ["5500", "6000", "6500"],
       ])
     elif register.name == registers.gen_peak_shaving_power_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["500", "750", "1000"],
         ["1250", "1500", "2000"],
         ["2500", "3000", "3500"],
         ["4000", "4500", "5000"],
       ])
     elif register.name == registers.time_of_use_power_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["0", "250", "500"],
         ["1000", "1500", "2000"],
         ["2500", "3000", "3500"],
         ["4000", "5000", "6000"],
       ])
     elif register.name == registers.time_of_use_soc_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["15", "20", "25", "30", "35"],
         ["40", "45", "50", "55", "60"],
         ["65", "70", "75", "80", "85"],
         ["90", "93", "95", "97", "100"],
       ])
     elif register.name == registers.zero_export_power_register.name:
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         ["0", "5", "10", "15"],
         ["20", "25", "30", "35"],
         ["40", "45", "50", "60"],
         ["70", "80", "90", "100"],
       ])
     elif isinstance(register.value, DeyeOnOffState):
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [
+      return self.build_keyboard_for_register(register, [
         {
           DeyeOnOffState.on.pretty: f"/{register.name} {DeyeOnOffState.on.name}",
           DeyeOnOffState.off.pretty: f"/{register.name} {DeyeOnOffState.off.name}",
@@ -181,11 +188,11 @@ class TelebotDeyeHelper:
         if enum_item.value >= 0:
           buttons_dict[enum_item.pretty] = f"/{register.name} {enum_item}"
           buttons_dict[str(enum_item.value)] = BreakButtonNode.row_break_str
-      return TelebotDeyeHelper.build_keyboard_for_register(register, [buttons_dict])
+      return self.build_keyboard_for_register(register, [buttons_dict])
     return None
 
-  @staticmethod
   def build_keyboard_for_register(
+    self,
     register: DeyeRegister,
     rows: List[Union[List[str], Dict[str, str]]],
   ) -> telebot.types.InlineKeyboardMarkup:
@@ -264,8 +271,8 @@ class TelebotDeyeHelper:
     # Return the fully constructed keyboard object
     return keyboard
 
-  @staticmethod
   def get_choices_of_inverters(
+    self,
     user_id: int,
     all_command: TelebotMenuItem,
     master_command: TelebotMenuItem,
@@ -285,22 +292,19 @@ class TelebotDeyeHelper:
     Returns:
         Dict[str, str]: Mapping of button text to callback command.
     """
-    loggers = DeyeLoggers()
-    auth_helper = TelebotAuthHelper()
-
     choices: Dict[str, str] = {}
-    if loggers.count == 1:
+    if self._deye_loggers.count == 1:
       return choices
 
-    if auth_helper.is_menu_item_allowed(user_id, all_command):
-      command = all_command.command.format(loggers.accumulated_registers_prefix)
-      description = all_command.description.format(loggers.accumulated_registers_prefix.title())
+    if self._auth_helper.is_menu_item_allowed(user_id, all_command):
+      command = all_command.command.format(self._deye_loggers.accumulated_registers_prefix)
+      description = all_command.description.format(self._deye_loggers.accumulated_registers_prefix.title())
       choices[description] = f"/{command}"
       # add line break
       choices[BreakButtonNode.row_break_str] = BreakButtonNode.row_break_str
 
-    if auth_helper.is_menu_item_allowed(user_id, master_command):
-      master_name = loggers.master.name
+    if self._auth_helper.is_menu_item_allowed(user_id, master_command):
+      master_name = self._deye_loggers.master.name
       command = master_command.command.format(master_name)
       description = master_command.description.format(master_name.title())
       choices[description] = f"/{command}"
@@ -308,17 +312,17 @@ class TelebotDeyeHelper:
     if slave_command is None:
       return choices
 
-    if auth_helper.is_menu_item_allowed(user_id, slave_command):
-      for logger in loggers.loggers:
-        if logger.name != loggers.master.name:
+    if self._auth_helper.is_menu_item_allowed(user_id, slave_command):
+      for logger in self._deye_loggers.loggers:
+        if logger.name != self._deye_loggers.master.name:
           command = slave_command.command.format(logger.name)
           description = slave_command.description.format(logger.name.title())
           choices[description] = f"/{command}"
 
     return choices
 
-  @staticmethod
   def get_available_registers(
+    self,
     registers: DeyeRegisters,
     auth_helper: TelebotAuthHelper,
     user_id: int,
@@ -345,8 +349,11 @@ class TelebotDeyeHelper:
         num += 1
     return str
 
-  @staticmethod
-  def get_object_as_str(obj: Any, indent: int = 2) -> str:
+  def get_object_as_str(
+    self,
+    obj: Any,
+    indent: int = 2,
+  ) -> str:
     """Return a pretty-printed string representation of any Python object."""
     def to_serializable(o: Any, _seen: Optional[Set[int]] = None) -> Any:
       if _seen is None:

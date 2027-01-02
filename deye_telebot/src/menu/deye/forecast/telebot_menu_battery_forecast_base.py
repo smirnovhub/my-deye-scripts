@@ -1,7 +1,5 @@
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from typing import Dict
 
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
@@ -10,6 +8,7 @@ from deye.src.utils.battery_forecast_utils import BatteryForecastType
 from deye.src.utils.battery_forecast_utils import BatteryForecastUtils
 from deye.src.utils.deye_utils import DeyeUtils
 from deye_telebot.src.choices.telebot_command_choice import CommandChoice
+from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.registers.forecast_registers import ForecastRegisters
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
@@ -19,11 +18,13 @@ from deye_telebot.src.telebot_utils import TelebotUtils
 class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
     command: TelebotMenuItem,
     order_type: BatteryForecastOrderType,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self.deye_loggers = context.deye_loggers
+    self.deye_helper = context.deye_helper
     self.cmd = command
     self.order_type = order_type
 
@@ -37,7 +38,7 @@ class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = self.loggers.loggers,
+      loggers = self.deye_loggers.loggers,
       register_creator = lambda prefix: ForecastRegisters(prefix),
       **TelebotDeyeHelper.holder_kwargs,
     )
@@ -47,10 +48,10 @@ class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
     finally:
       holder.disconnect()
 
-    result = f"<b>Inverter: {self.loggers.accumulated_registers_prefix}</b>\n"
+    result = f"<b>Inverter: {self.deye_loggers.accumulated_registers_prefix}</b>\n"
 
     try:
-      result += TelebotDeyeHelper.get_register_values(holder.accumulated_registers.all_registers)
+      result += self.deye_helper.get_register_values(holder.accumulated_registers.all_registers)
 
       if self.order_type == BatteryForecastOrderType.by_percent:
         forecast = BatteryForecastUtils.get_forecast_by_percent(

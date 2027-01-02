@@ -1,6 +1,7 @@
 aiohttp
 aioimaplib
 codespell
+dishka
 fastapi
 flake8
 mashumaro

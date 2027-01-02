@@ -79,17 +79,14 @@ class TelebotPageNavigator:
   def __init__(
     self,
     bot: AsyncTeleBot,
-    auto_update_period: Optional[timedelta] = None,
   ) -> None:
     """
     Initializes the navigator and registers global handlers if not already done.
 
     Args:
         bot (AsyncTeleBot): The Telegram bot instance
-        auto_update_period (Optional[timedelta]): Interval for periodic page auto-updates
     """
     self._bot = bot
-    self._auto_update_period = auto_update_period
     self._chat_id: Optional[int] = None
     self._message: Optional[telebot.types.Message] = None
     self._pages: Dict[Enum, TelebotNavigationPage] = {}
@@ -144,6 +141,7 @@ class TelebotPageNavigator:
     page: "TelebotNavigationPage",
     chat_id: int,
     initial_message: Optional[telebot.types.Message] = None,
+    auto_update_period: Optional[timedelta] = None,
   ) -> telebot.types.Message:
     """
     Start a navigation session in a chat and render the initial page
@@ -152,6 +150,7 @@ class TelebotPageNavigator:
         page (TelebotNavigationPage): Initial main page for the session
         chat_id (int): Target Telegram chat ID
         initial_message (Optional[telebot.types.Message]): Existing message to edit in place if possible
+        auto_update_period (Optional[timedelta]): Interval for periodic page auto-updates
 
     Returns:
         telebot.types.Message: Active navigation message in Telegram
@@ -223,8 +222,8 @@ class TelebotPageNavigator:
         self._message,
       )
 
-      if self._auto_update_period is not None:
-        self._start_auto_update_loop()
+      if auto_update_period is not None:
+        self._start_auto_update_loop(auto_update_period)
 
     return self._message
 
@@ -455,15 +454,15 @@ class TelebotPageNavigator:
 
     task.add_done_callback(on_done)
 
-  def _start_auto_update_loop(self) -> None:
+  def _start_auto_update_loop(self, auto_update_period: timedelta) -> None:
     """
     Start a background task that periodically invokes `on_auto_update` on the active page
+
+    Args:
+        auto_update_period (timedelta): Interval between periodic auto-updates
     """
     async def auto_update_worker() -> None:
-      if self._auto_update_period is None:
-        return
-
-      period_seconds = self._auto_update_period.total_seconds()
+      period_seconds = auto_update_period.total_seconds()
 
       while True:
         try:

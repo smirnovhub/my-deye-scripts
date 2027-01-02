@@ -1,8 +1,7 @@
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.battery_settings.battery_settings_data import BatterySettingsData
 from deye_telebot.src.menu.deye.battery_settings.battery_settings_registers import BatterySettingsRegisters
 from deye_telebot.src.menu.deye.battery_settings.pages.battery_settings_edit_page import BatterySettingsEditPage
@@ -17,9 +16,10 @@ from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigat
 class TelebotMenuBatterySettings(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self.deye_loggers = context.deye_loggers
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -28,7 +28,7 @@ class TelebotMenuBatterySettings(TelebotMenuItemHandlerAsync):
   async def process_message(self, message: telebot.types.Message) -> None:
     # Should be local to avoid issues with locks and threads
     holder = DeyeRegistersHolderAsync(
-      loggers = [self.loggers.master],
+      loggers = [self.deye_loggers.master],
       register_creator = lambda prefix: BatterySettingsRegisters(prefix),
       **TelebotDeyeHelper.holder_kwargs,
     )

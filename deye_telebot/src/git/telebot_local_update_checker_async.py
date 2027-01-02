@@ -1,5 +1,4 @@
 import time
-import logging
 import telebot
 
 from telebot.async_telebot import AsyncTeleBot
@@ -11,6 +10,7 @@ from common.utils.env_utils import EnvUtils
 from common.utils.git_helper_async import GitHelperAsync
 from deye_telebot.src.choices.countdown_with_cancel import CountdownWithCancel
 from deye_telebot.src.choices.telebot_user_choices import UserChoices
+from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.telebot_constants import TelebotConstants
 from deye_telebot.src.telebot_utils import TelebotUtils
@@ -27,9 +27,13 @@ class TelebotLocalUpdateCheckerAsync:
   _last_commit_hash: str = ""
   _last_local_update_ask_time: float = 0
 
-  def __init__(self) -> None:
-    self._git_helper = GitHelperAsync()
-    self._logger = logging.getLogger()
+  def __init__(
+    self,
+    git_helper: GitHelperAsync,
+    logger: AppLogger,
+  ) -> None:
+    self._git_helper = git_helper
+    self._logger = logger
 
   async def check_for_local_updates(
     self,
