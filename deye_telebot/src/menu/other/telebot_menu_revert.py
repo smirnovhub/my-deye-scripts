@@ -8,7 +8,7 @@ from common.utils.git_helper_async import GitHelperAsync
 from deye_telebot.src.choices.countdown_with_cancel import CountdownWithCancel
 from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
 from deye_telebot.src.choices.telebot_user_choices import UserChoices
-from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode

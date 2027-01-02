@@ -5,7 +5,7 @@ from typing import List, Type
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye_telebot.src.choices.telebot_command_choice import CommandChoice
-from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync

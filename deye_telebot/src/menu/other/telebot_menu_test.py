@@ -15,7 +15,7 @@ from common.utils.common_utils import CommonUtils
 from deye.src.locker.deye_file_locker import DeyeFileLocker
 from deye.src.utils.deye_utils import DeyeUtils
 from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
-from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode

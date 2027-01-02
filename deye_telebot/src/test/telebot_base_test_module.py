@@ -1,5 +1,4 @@
 import asyncio
-import logging
 import telebot
 
 from abc import ABC, abstractmethod
@@ -7,21 +6,20 @@ from typing import List, Optional, Set, NoReturn
 
 from common.exceptions.deye_exceptions import DeyeKnownException
 from common.utils.async_retry import async_retry
-from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.registers.deye_register import DeyeRegister
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.test.telebot_fake_test_message import TelebotFakeTestMessage
-from deye_telebot.src.test.testable_telebot import TestableTelebot
 from deye_telebot.src.users.telebot_user import TelebotUser
 
 class TelebotBaseTestModule(ABC):
   def __init__(
     self,
-    bot: TestableTelebot,
+    context: TestModuleContext,
   ) -> None:
-    self._bot = bot
-    self._log = logging.getLogger()
-    self._loggers = DeyeLoggers()
+    self._bot = context.bot
+    self._logger = context.logger
+    self._deye_loggers = context.deye_loggers
 
   @property
   @abstractmethod
@@ -36,7 +34,7 @@ class TelebotBaseTestModule(ABC):
     master_server: Optional[SolarmanTestServer] = None
 
     for srv in servers:
-      if srv.name == self._loggers.master.name:
+      if srv.name == self._deye_loggers.master.name:
         master_server = srv
         break
 
@@ -101,59 +99,59 @@ class TelebotBaseTestModule(ABC):
 
   @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_text(self, text: str) -> None:
-    self._log.info(f"Waiting for message '{text}'...")
+    self._logger.info(f"Waiting for message '{text}'...")
 
     if not self._bot.is_messages_contains(text):
       raise DeyeKnownException(f"Waiting for message '{text}'...")
 
-    self._log.info(f"Received message '{text}'")
+    self._logger.info(f"Received message '{text}'")
     self._bot.clear_messages()
 
   @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_text_regex(self, text: str) -> None:
-    self._log.info(f"Waiting for message '{text}'...")
+    self._logger.info(f"Waiting for message '{text}'...")
 
     if not self._bot.is_messages_contains_regex(text):
       raise DeyeKnownException(f"Waiting for message '{text}'...")
 
-    self._log.info(f"Received message '{text}'")
+    self._logger.info(f"Received message '{text}'")
     self._bot.clear_messages()
 
   @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_text_regex_and_get_undo_data(self, text: str) -> str:
-    self._log.info(f"Waiting for message with undo '{text}'...")
+    self._logger.info(f"Waiting for message with undo '{text}'...")
 
     data = self._bot.get_undo_data_regex(text)
     if data is None:
       raise DeyeKnownException(f"Waiting for message with undo '{text}'...")
 
-    self._log.info(f"Received message with undo '{text}'")
+    self._logger.info(f"Received message with undo '{text}'")
     self._bot.clear_messages()
 
     return str(data)
 
   @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_text_regex_and_get_buttons_data(self, text: str) -> List[str]:
-    self._log.info(f"Waiting for message with buttons '{text}'...")
+    self._logger.info(f"Waiting for message with buttons '{text}'...")
 
     data = self._bot.get_buttons_data_regex(text)
     if data is None:
       raise DeyeKnownException(f"Waiting for message with buttons '{text}'...")
 
-    self._log.info(f"Received message with buttons '{text}'")
+    self._logger.info(f"Received message with buttons '{text}'")
     self._bot.clear_messages()
 
     return data
 
   @async_retry(retries = 15, delay = 0.001, multiplier = 2.0, log_exception = False)
   async def wait_for_server_changes(self, server: SolarmanTestServer, register: DeyeRegister) -> None:
-    self._log.info(f"Waiting for register '{register.name}' change on server side...")
+    self._logger.info(f"Waiting for register '{register.name}' change on server side...")
 
     if not server.is_registers_written(register.address, register.quantity):
       raise DeyeKnownException(f"Waiting for register '{register.name}' change on server side...")
 
-    self._log.info(f"Register '{register.name}' changed on server side")
+    self._logger.info(f"Register '{register.name}' changed on server side")
 
   def error(self, message: str) -> NoReturn:
-    self._log.error(message)
+    self._logger.error(message)
     raise DeyeKnownException(message)

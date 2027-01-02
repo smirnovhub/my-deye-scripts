@@ -2,7 +2,7 @@ import telebot
 
 from datetime import timedelta
 
-from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.other.docker.docker_ui_state import DockerUiState
 from deye_telebot.src.menu.other.docker.pages.telebot_menu_docker_created_page import TelebotMenuDockerCreatedPage
 from deye_telebot.src.menu.other.docker.pages.telebot_menu_docker_health_page import TelebotMenuDockerHealthPage

@@ -4,9 +4,8 @@ from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
-from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
 
 class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
   """
@@ -29,19 +28,20 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
   """
   def __init__(
     self,
-    bot: TestableTelebot,
+    context: TestModuleContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self._test_users = context.test_users
 
   @property
   def description(self) -> str:
     return "writable registers undo button test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
-    if not self._loggers.is_test_loggers:
+    if not self._deye_loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
-    user = TelebotTestUsers().test_user1
+    user = self._test_users.test_user1
     registers = DeyeRegisters()
     master_server = self.get_master_server(servers)
 
@@ -51,7 +51,7 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
 
       old_random_value = DeyeTestHelper.get_random_by_register_type(register)
       if old_random_value is None:
-        self._log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
+        self._logger.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
         continue
 
       master_server.set_register_values(old_random_value.register.addresses, old_random_value.values)
@@ -71,8 +71,8 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
 
       command = f"/{register.name}"
 
-      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-      self._log.info(f"Sending command '{command}'")
+      self._logger.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._logger.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(rf"Current.+{register.description}.+value.*Enter new value")
@@ -87,11 +87,11 @@ class TelebotWritableRegistersUndoTestModule(TelebotBaseTestModule):
       undo_data = await self.wait_for_text_regex_and_get_undo_data(rf"{register.description}.+changed from .+ to ")
 
       expected = f"/{register.name} {old_random_value.value}"
-      self._log.info(f"Checking expected undo data '{expected}' for register '{register.name}'...")
+      self._logger.info(f"Checking expected undo data '{expected}' for register '{register.name}'...")
 
       if undo_data != expected:
         self.error(f"Undo data is wrong for register '{register.name}': expected '{expected}', but found '{undo_data}'")
       else:
-        self._log.info(f"Undo data is ok for register '{register.name}'")
+        self._logger.info(f"Undo data is ok for register '{register.name}'")
 
-    self._log.info("Seems all registers have correct undo buttons")
+    self._logger.info("Seems all registers have correct undo buttons")

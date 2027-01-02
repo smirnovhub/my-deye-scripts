@@ -8,7 +8,7 @@ from deye.src.utils.battery_forecast_utils import BatteryForecastType
 from deye.src.utils.battery_forecast_utils import BatteryForecastUtils
 from deye.src.utils.deye_utils import DeyeUtils
 from deye_telebot.src.choices.telebot_command_choice import CommandChoice
-from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.registers.forecast_registers import ForecastRegisters
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem

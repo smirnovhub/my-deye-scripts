@@ -1,7 +1,7 @@
 import telebot
 
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
-from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.battery_settings.battery_settings_data import BatterySettingsData
 from deye_telebot.src.menu.deye.battery_settings.battery_settings_registers import BatterySettingsRegisters
 from deye_telebot.src.menu.deye.battery_settings.pages.battery_settings_edit_page import BatterySettingsEditPage
@@ -69,6 +69,7 @@ class TelebotMenuBatterySettings(TelebotMenuItemHandlerAsync):
 
     edit_page = BatterySettingsEditPage(
       batt_data = batt_data,
+      deye_loggers = self.deye_loggers,
       title = title,
     )
 

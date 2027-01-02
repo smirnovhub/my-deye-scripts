@@ -6,23 +6,23 @@ from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.telebot_constants import TelebotConstants
 from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
-from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
 
 class TelebotRegistersTestModule(TelebotBaseTestModule):
   def __init__(
     self,
-    bot: TestableTelebot,
+    context: TestModuleContext,
     name: str,
     command: TelebotMenuItem,
     register_creator: Callable[[str], DeyeRegisters],
     title: str = TelebotConstants.default_title,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self._test_users = context.test_users
     self._name = name
     self._command = command
     self._register_creator = register_creator
@@ -33,25 +33,25 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
     return f"{self._command.command.format(self._name).replace('_', ' ')} test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
-    if not self._loggers.is_test_loggers:
+    if not self._deye_loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
-    user = TelebotTestUsers().test_user1
+    user = self._test_users.test_user1
 
-    self._log.info(f"Running module {type(self).__name__}: "
-                   f"name = '{self._name}', "
-                   f"command = '{self._command}', "
-                   f"register_creator = '{type(self._register_creator(self._name)).__name__}'")
+    self._logger.info(f"Running module {type(self).__name__}: "
+                      f"name = '{self._name}', "
+                      f"command = '{self._command}', "
+                      f"register_creator = '{type(self._register_creator(self._name)).__name__}'")
 
     command = f"/{self._command.command.format(self._name)}"
 
-    self._log.info(f"Run regular command: {command}")
+    self._logger.info(f"Run regular command: {command}")
 
     holder = await self._init_registers(servers)
     await self.send_text(user, command)
     await self._check_results(holder)
 
-    self._log.info(f"Run command from button: {command}")
+    self._logger.info(f"Run command from button: {command}")
 
     self._bot.clear_messages()
 
@@ -80,7 +80,7 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = self._loggers.loggers,
+      loggers = self._deye_loggers.loggers,
       register_creator = self._register_creator,
       **TelebotDeyeHelper.holder_kwargs,
     )
@@ -107,12 +107,12 @@ class TelebotRegistersTestModule(TelebotBaseTestModule):
       info = f"{desc}: {register.pretty_value}{suffix}"
 
       if self._bot.is_messages_contains(info):
-        self._log.info(f"{info} - OK")
+        self._logger.info(f"{info} - OK")
       else:
-        self._log.error(f"{info} - FAILED")
+        self._logger.error(f"{info} - FAILED")
         found = False
 
     if not found:
       self.error("Some registers or values not found")
     else:
-      self._log.info("All registers and values found")
+      self._logger.info("All registers and values found")

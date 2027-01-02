@@ -5,9 +5,8 @@ from typing import List
 
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
-from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
 
 class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
   """
@@ -42,18 +41,19 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
   """
   def __init__(
     self,
-    bot: TestableTelebot,
+    context: TestModuleContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self._test_users = context.test_users
 
   @property
   def description(self) -> str:
     return "unknown commands test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
-    user = TelebotTestUsers().test_user1
+    user = self._test_users.test_user1
 
-    if not self._loggers.is_test_loggers:
+    if not self._deye_loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
     choices = string.ascii_letters + string.digits + "_"
@@ -61,7 +61,7 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
     for i in range(5):
       command = "".join(random.choices(choices, k = 16))
 
-      self._log.info(f"Sending command '/{command}'")
+      self._logger.info(f"Sending command '/{command}'")
 
       await self.send_text(user, f"/{command}")
       await self.wait_for_text_regex(rf"Unknown command: /.*{command}")
@@ -70,12 +70,12 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
       command = "".join(random.choices(choices, k = 16))
       param = "".join(random.choices(choices, k = 8))
 
-      self._log.info(f"Sending command '/{command} {param}'")
+      self._logger.info(f"Sending command '/{command} {param}'")
 
       await self.send_text(user, f"/{command} {param}")
       await self.wait_for_text_regex(rf"Unknown command: /.*{command}")
 
-    self._log.info("Testing non-writable registers as a command...")
+    self._logger.info("Testing non-writable registers as a command...")
 
     registers = DeyeRegisters()
 
@@ -86,11 +86,11 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
       if register.name == registers.time_of_use_register.name:
         continue
 
-      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._logger.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
 
       command = f"/{register.name}"
 
-      self._log.info(f"Sending command '{command}'")
+      self._logger.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(rf"Unknown command: /.*{register.name}")
@@ -98,9 +98,9 @@ class TelebotUnknownCommandTestModule(TelebotBaseTestModule):
       value = "".join(random.choices(string.ascii_letters, k = 8))
       command = f"/{register.name} {value}"
 
-      self._log.info(f"Sending command '{command}'")
+      self._logger.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(rf"Unknown command: /.*{register.name}")
 
-    self._log.info("Seems unknown commands processed correctly")
+    self._logger.info("Seems unknown commands processed correctly")

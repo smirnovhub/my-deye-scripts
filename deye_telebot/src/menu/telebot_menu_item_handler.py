@@ -3,7 +3,7 @@ import telebot
 from typing import List
 from abc import abstractmethod
 
-from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.users.telebot_user import TelebotUser

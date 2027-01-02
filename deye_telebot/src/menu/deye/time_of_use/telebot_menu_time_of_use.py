@@ -1,6 +1,6 @@
 import telebot
 
-from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_edit_page import TimeOfUseEditPage
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_enable_page import TimeOfUseEnablePage
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_hours_page import TimeOfUseHoursPage

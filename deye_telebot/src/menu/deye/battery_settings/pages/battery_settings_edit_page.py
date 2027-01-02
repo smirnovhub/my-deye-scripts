@@ -23,10 +23,11 @@ class BatterySettingsEditPage(TelebotNavigationPage):
   def __init__(
     self,
     batt_data: BatterySettingsData,
+    deye_loggers: DeyeLoggers,
     title: str,
   ) -> None:
     super().__init__()
-    self._loggers = DeyeLoggers()
+    self._deye_loggers = deye_loggers
     self._batt_data = batt_data
     self._batt_data_original_values = copy.deepcopy(batt_data.values)
     self._title = title
@@ -109,7 +110,7 @@ class BatterySettingsEditPage(TelebotNavigationPage):
 
   async def _handle_save(self, navigator: TelebotPageNavigator) -> None:
     holder = DeyeRegistersHolderAsync(
-      loggers = [self._loggers.master],
+      loggers = [self._deye_loggers.master],
       register_creator = lambda prefix: BatterySettingsRegisters(prefix),
       **TelebotDeyeHelper.holder_kwargs,
     )

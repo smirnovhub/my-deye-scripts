@@ -4,7 +4,6 @@ import io
 import json
 import os
 import signal
-from deye_telebot.src.di.app_logger import AppLogger
 import telebot
 import traceback
 import logging
@@ -20,6 +19,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from common.utils.common_utils import CommonUtils
 from common.utils.env_utils import EnvUtils
+from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
