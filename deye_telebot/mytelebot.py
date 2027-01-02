@@ -10,6 +10,7 @@ from common.utils.env_utils import EnvUtils
 from common.utils.telegram_send_message_async import TelegramAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye.src.utils.deye_utils import DeyeUtils
+from deye_telebot.src.di.providers.extended_menu_provider import EXTENDED_MENU_ITEMS
 from deye_telebot.src.di.providers.menu_provider import AUTHORIZED_MENU_ITEMS
 from deye_telebot.src.di.providers.menu_provider import COMMON_HANDLERS
 from deye_telebot.src.di.providers.menu_provider import DEFAULT_MENU_ITEMS
@@ -73,7 +74,8 @@ class MyTelebot:
       handler.register_handlers()
 
     authorized_menu_items = [
-      await self._container.get(item_type) for item_type in (AUTHORIZED_MENU_ITEMS + WRITABLE_REGISTERS_MENU_ITEMS)
+      await self._container.get(item_type)
+      for item_type in (AUTHORIZED_MENU_ITEMS + EXTENDED_MENU_ITEMS + WRITABLE_REGISTERS_MENU_ITEMS)
     ]
 
     # unknown command handler should be always last

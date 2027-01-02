@@ -26,6 +26,7 @@ from common.utils.http_session_singleton_async import HttpSessionSingletonAsync
 from common.utils.telegram_send_message_async import TelegramAsync
 from deye_telebot.mytelebot import MyTelebot
 from deye_telebot.src.di.providers.app_provider import AppProvider
+from deye_telebot.src.di.providers.extended_menu_provider import ExtendedMenuProvider
 from deye_telebot.src.di.providers.menu_provider import MenuProvider
 from deye_telebot.src.di.providers.prod_provider import ProdProvider
 from deye_telebot.src.di.providers.test_modules_provider import TestModulesProvider
@@ -36,6 +37,7 @@ async def main() -> None:
   providers = [
     AppProvider(),
     MenuProvider(),
+    ExtendedMenuProvider(),
   ]
 
   if EnvUtils.is_tests_on():
