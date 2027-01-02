@@ -163,10 +163,7 @@ class MyTelebot:
     if not isinstance(self._bot, TestableTelebot):
       raise TypeError(f"Can't run tests because telebot is not {TestableTelebot.__name__}")
 
-    teletest = TeleTest(
-      bot = self._bot,
-      logger = self._logger,
-    )
+    teletest = await self._container.get(TeleTest)
 
     await teletest.run_tests()
 
