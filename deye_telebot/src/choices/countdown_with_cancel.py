@@ -14,10 +14,7 @@ class CountdownWithCancel:
     text: str,
     seconds: int,
   ) -> bool:
-    navigator = TelebotPageNavigator(
-      bot,
-      auto_update_period = timedelta(seconds = 1),
-    )
+    navigator = TelebotPageNavigator(bot)
 
     future = asyncio.get_running_loop().create_future()
     page = CountdownWithCancelPage(
@@ -32,6 +29,7 @@ class CountdownWithCancel:
     await navigator.start(
       page = page,
       chat_id = chat_id,
+      auto_update_period = timedelta(seconds = 1),
     )
 
     # Wait until the user completes the selection and the callback is triggered
