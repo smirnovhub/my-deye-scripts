@@ -2,6 +2,7 @@ from dishka import Provider, Scope, alias, provide, provide_all
 
 from telebot.async_telebot import AsyncTeleBot
 
+from common.blackout.parser.cek_power_outage_parser_v2 import CekPowerOutageParserV2
 from common.utils.app_logger import AppLogger
 from common.utils.git_helper_async import GitHelperAsync
 from deye.src.loggers.deye_loggers import DeyeLoggers
@@ -25,6 +26,7 @@ class AppProvider(Provider):
 
   services = provide_all(
     AdvancedChoice,
+    CekPowerOutageParserV2,
     CommandChoice,
     CountdownWithCancel,
     GitHelperAsync,
