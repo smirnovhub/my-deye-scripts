@@ -2,7 +2,7 @@ from typing import List, Type
 
 from dishka import Provider, Scope, provide_all
 
-from deye_telebot.src.di.menu.telebot_menu_context import TelebotMenuContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
 from deye_telebot.src.handlers.telebot_logging_handler import TelebotLoggingHandler
 from deye_telebot.src.handlers.telebot_logging_middleware import TelebotLoggingMiddleware
