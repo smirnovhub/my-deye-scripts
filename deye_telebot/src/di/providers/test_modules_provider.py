@@ -6,7 +6,6 @@ from telebot.async_telebot import AsyncTeleBot
 
 from common.utils.env_utils import EnvUtils
 from deye.src.loggers.deye_loggers import DeyeLoggers
-from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye_telebot.src.di.app_logger import AppLogger
 from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.di.providers.telebot_test_modules import TelebotTestModules
@@ -38,8 +37,6 @@ from deye_telebot.src.test.telebot_writable_registers_undo_test_module import Te
 from deye_telebot.src.test.teletest import TeleTest
 from deye_telebot.src.test.testable_telebot import TestableTelebot
 from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
-from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
-from deye_telebot.src.users.telebot_users import TelebotUsers
 from deye_telebot.src.users.telebot_users import TelebotUsers
 
 TEST_MODULES: List[Type[TelebotBaseTestModule]] = [
