@@ -50,7 +50,10 @@ class TelebotMenuTimeOfUse(TelebotMenuItemHandlerAsync):
     navigator.register_pages([
       enable_page,
       main_page,
-      TimeOfUseEditPage(tou_data_holder = tou_data_holder),
+      TimeOfUseEditPage(
+        tou_data_holder = tou_data_holder,
+        deye_loggers = self._deye_loggers,
+      ),
       TimeOfUseHoursPage(
         title = "Start hour:",
         tou_data_holder = tou_data_holder,
