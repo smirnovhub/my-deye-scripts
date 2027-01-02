@@ -4,6 +4,7 @@ from telebot.async_telebot import AsyncTeleBot
 
 from common.utils.app_logger import AppLogger
 from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye_telebot.src.choices.telebot_command_choice import CommandChoice
 from deye_telebot.src.choices.telebot_user_choices import UserChoices
 from deye_telebot.src.git.telebot_local_update_checker_async import TelebotLocalUpdateCheckerAsync
 from deye_telebot.src.git.telebot_remote_update_checker_async import TelebotRemoteUpdateCheckerAsync
@@ -22,3 +23,4 @@ class TelebotMenuContext:
   deye_loggers: DeyeLoggers
   deye_helper: TelebotDeyeHelper
   user_choices: UserChoices
+  command_choice: CommandChoice

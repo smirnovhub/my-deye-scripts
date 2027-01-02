@@ -7,7 +7,6 @@ from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.utils.deye_utils import DeyeUtils
-from deye_telebot.src.choices.telebot_command_choice import CommandChoice
 from deye_telebot.src.choices.telebot_user_choices import UserChoices
 from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
@@ -25,6 +24,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
     super().__init__(context)
     self._deye_loggers = context.deye_loggers
     self._deye_helper = context.deye_helper
+    self._command_choice = context.command_choice
     self._user_choices = user_choices
 
   @property
@@ -126,8 +126,7 @@ class TelebotMenuSyncTime(TelebotMenuItemHandlerAsync):
     text = (f"<b>{register.description}</b> changed from {old_value} "
             f"to {value} {register.suffix}")
 
-    sent = await CommandChoice.ask_command_choice(
-      self.bot,
+    sent = await self._command_choice.ask_command_choice(
       chat_id,
       text,
       {TelebotConstants.undo_button_name: f"/{register.name} {old_value}"},

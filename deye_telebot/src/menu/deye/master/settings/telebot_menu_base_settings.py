@@ -4,7 +4,6 @@ from typing import List, Type
 
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
-from deye_telebot.src.choices.telebot_command_choice import CommandChoice
 from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
@@ -22,6 +21,7 @@ class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
     super().__init__(context)
     self.deye_loggers = context.deye_loggers
     self.deye_helper = context.deye_helper
+    self.command_choice = context.command_choice
     self.registers_class = registers_class
     self.main_command = main_command
     self.all_command = all_command
@@ -70,8 +70,7 @@ class TelebotMenuBaseSettings(TelebotMenuItemHandlerAsync):
       info = self.deye_helper.get_register_values(holder.accumulated_registers.all_registers)
       inverter_name = self.deye_loggers.accumulated_registers_prefix.title()
 
-    await CommandChoice.ask_command_choice(
-      self.bot,
+    await self.command_choice.ask_command_choice(
       message.chat.id,
       f"<b>{inverter_name} settings:</b>\n{info}",
       choices,

@@ -10,9 +10,14 @@ from deye_telebot.src.telebot_constants import TelebotConstants
 from deye_telebot.src.telebot_utils import TelebotUtils
 
 class CommandChoice:
-  @staticmethod
-  async def ask_command_choice(
+  def __init__(
+    self,
     bot: AsyncTeleBot,
+  ) -> None:
+    self._bot = bot
+
+  async def ask_command_choice(
+    self,
     chat_id: int,
     text: Union[str, telebot.types.InputRichMessage],
     options: Dict[str, str],
@@ -41,12 +46,12 @@ class CommandChoice:
     """
     if not options:
       if isinstance(text, telebot.types.InputRichMessage):
-        return await bot.send_rich_message(
+        return await self._bot.send_rich_message(
           chat_id,
           text,
         )
       else:
-        return await bot.send_message(
+        return await self._bot.send_message(
           chat_id,
           text,
           parse_mode = "HTML",
@@ -63,13 +68,13 @@ class CommandChoice:
     )
 
     if isinstance(text, telebot.types.InputRichMessage):
-      message = await bot.send_rich_message(
+      message = await self._bot.send_rich_message(
         chat_id,
         text,
         reply_markup = keyboard,
       )
     else:
-      message = await bot.send_message(
+      message = await self._bot.send_message(
         chat_id,
         text,
         reply_markup = keyboard,
@@ -79,15 +84,15 @@ class CommandChoice:
     TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
     TelebotAsyncStepManager.register_next_step_handler(
       message,
-      CommandChoice._user_command_choice_next_step_handler,
-      bot,
+      self._user_command_choice_next_step_handler,
+      self._bot,
       message.message_id,
     )
 
     return message
 
-  @staticmethod
   async def _user_command_choice_next_step_handler(
+    self,
     message: telebot.types.Message,
     bot: AsyncTeleBot,
     message_id: int,

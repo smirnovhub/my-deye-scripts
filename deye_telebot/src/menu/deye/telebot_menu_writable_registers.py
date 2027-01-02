@@ -9,8 +9,6 @@ from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
-from deye_telebot.src.choices.telebot_command_choice import CommandChoice
-from deye_telebot.src.choices.telebot_user_choices import UserChoices
 from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
@@ -24,12 +22,12 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
     context: TelebotMenuContext,
-    user_choices: UserChoices,
   ) -> None:
     super().__init__(context)
     self._deye_loggers = context.deye_loggers
     self._deye_helper = context.deye_helper
-    self._user_choices = user_choices
+    self._user_choices = context.user_choices
+    self._command_choice = context.command_choice
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -365,8 +363,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     ) is not None
 
     if old_value != register.value and not is_undo_button_pressed:
-      sent = await CommandChoice.ask_command_choice(
-        self.bot,
+      sent = await self._command_choice.ask_command_choice(
         message.chat.id,
         text,
         {TelebotConstants.undo_button_name: f"/{register.name} {pretty}"},

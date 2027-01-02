@@ -7,7 +7,6 @@ from deye.src.utils.battery_forecast_utils import BatteryForecastOrderType
 from deye.src.utils.battery_forecast_utils import BatteryForecastType
 from deye.src.utils.battery_forecast_utils import BatteryForecastUtils
 from deye.src.utils.deye_utils import DeyeUtils
-from deye_telebot.src.choices.telebot_command_choice import CommandChoice
 from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.registers.forecast_registers import ForecastRegisters
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
@@ -25,6 +24,7 @@ class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
     super().__init__(context)
     self.deye_loggers = context.deye_loggers
     self.deye_helper = context.deye_helper
+    self.command_choice = context.command_choice
     self.cmd = command
     self.order_type = order_type
 
@@ -83,8 +83,7 @@ class TelebotMenuBatteryForecastBase(TelebotMenuItemHandlerAsync):
       if self.auth_helper.is_menu_item_allowed(message.from_user.id, TelebotMenuItem.deye_battery_forecast_by_time):
         choices["By time"] = f"/{TelebotMenuItem.deye_battery_forecast_by_time.command}"
 
-      await CommandChoice.ask_command_choice(
-        self.bot,
+      await self.command_choice.ask_command_choice(
         message.chat.id,
         result,
         choices,

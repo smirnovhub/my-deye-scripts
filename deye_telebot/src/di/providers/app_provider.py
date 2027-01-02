@@ -6,6 +6,7 @@ from deye.src.loggers.deye_loggers import DeyeLoggers
 from deye_telebot.mytelebot import MyTelebot
 from deye_telebot.src.choices.countdown_with_cancel import CountdownWithCancel
 from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
+from deye_telebot.src.choices.telebot_command_choice import CommandChoice
 from deye_telebot.src.choices.telebot_sequential_choices import SequentialChoices
 from deye_telebot.src.choices.telebot_user_choices import UserChoices
 from deye_telebot.src.di.telebot_app_logger import TelebotAppLogger
@@ -19,6 +20,7 @@ class AppProvider(Provider):
 
   services = provide_all(
     AdvancedChoice,
+    CommandChoice,
     CountdownWithCancel,
     GitHelperAsync,
     MyTelebot,
