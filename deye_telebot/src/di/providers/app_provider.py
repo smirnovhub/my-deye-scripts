@@ -40,7 +40,7 @@ class AppProvider(Provider):
 
     if EnvUtils.is_tests_on():
       token = EnvUtils.get_telegram_bot_api_test_token()
-      bot = TestableTelebot(
+      bot: AsyncTeleBot = TestableTelebot(
         token = token,
         deye_helper = deye_helper,
       )
