@@ -17,6 +17,7 @@ from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator, Callable
 from typing import Any, Dict, List, Optional, Sequence
 
+from common.utils.app_logger import AppLogger
 from common.utils.common_utils import CommonUtils
 from common.utils.env_utils import EnvUtils
 from deye_telebot.src.navigator.buttons.button_style import ButtonStyle
@@ -282,15 +283,14 @@ class TelebotUtils:
   async def handle_errors_with_details(
     bot: AsyncTeleBot,
     chat_id: int,
-    logger: Optional[logging.Logger] = None,
+    logger: AppLogger,
   ) -> AsyncGenerator[None, None]:
     """Context manager to catch exceptions, log them, and send a rich error report with an attached zip archive."""
     try:
       yield
     except Exception as e:
       tb_str = traceback.format_exc()
-      log = logger or logging.getLogger()
-      log.error(tb_str)
+      logger.error(tb_str)
 
       # Create an in-memory zip archive containing the full traceback
       zip_buffer = io.BytesIO()

@@ -4,9 +4,8 @@ from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
-from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
 
 class TelebotWritableRegistersTest1Module(TelebotBaseTestModule):
   """
@@ -30,19 +29,20 @@ class TelebotWritableRegistersTest1Module(TelebotBaseTestModule):
   """
   def __init__(
     self,
-    bot: TestableTelebot,
+    context: TestModuleContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self._test_users = context.test_users
 
   @property
   def description(self) -> str:
     return "writable registers test 1"
 
   async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
-    if not self._loggers.is_test_loggers:
+    if not self._deye_loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
-    user = TelebotTestUsers().test_user1
+    user = self._test_users.test_user1
     registers = DeyeRegisters()
     master_server = self.get_master_server(servers)
 
@@ -52,13 +52,13 @@ class TelebotWritableRegistersTest1Module(TelebotBaseTestModule):
 
       value = DeyeTestHelper.get_random_by_register_value_type(register, skip_zero = True)
       if value is None:
-        self._log.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
+        self._logger.info(f"Skipping register '{register.name}' with type {type(register).__name__}")
         continue
 
       command = f"/{register.name}"
 
-      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-      self._log.info(f"Sending command '{command}'")
+      self._logger.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._logger.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
       await self.wait_for_text_regex(rf"Current.+{register.description}.+value.*Enter new value")
@@ -72,4 +72,4 @@ class TelebotWritableRegistersTest1Module(TelebotBaseTestModule):
       await self.wait_for_server_changes(master_server, register)
       await self.wait_for_text_regex(rf"{register.description}.+changed from .+ to ")
 
-    self._log.info("Seems all writable registers processed correctly")
+    self._logger.info("Seems all writable registers processed correctly")

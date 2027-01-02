@@ -5,6 +5,7 @@ from typing import List, Union
 
 from common.graphs.deye_graph_data import DeyeGraphData
 from common.graphs.deye_graph_group_data import DeyeGraphGroupData
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
 from deye_telebot.src.navigator.buttons.telebot_buttons import BackButtonNode
@@ -19,10 +20,13 @@ from deye_telebot.src.telebot_progress_message import TelebotProgressMessage
 class DeyeGraphsGraphNamePage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
+    progress_message: TelebotProgressMessage,
     provider: DeyeGraphsDataProvider,
     title: str,
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
+    self._progress_message = progress_message
     self._provider = provider
     self._title = title
 
@@ -76,7 +80,6 @@ class DeyeGraphsGraphNamePage(TelebotNavigationPage):
     async def handler(navigator: TelebotPageNavigator) -> None:
       chat_id = navigator.chat_id
       bot = navigator.bot
-      progress = TelebotProgressMessage(bot)
 
       if not chat_id:
         await navigator.stop(f"{self._title} chat id is not set")
@@ -84,7 +87,7 @@ class DeyeGraphsGraphNamePage(TelebotNavigationPage):
 
       await navigator.stop(f"{self._title} {graph.description}")
 
-      await progress.show(
+      await self._progress_message.show(
         chat_id = chat_id,
         text = "Creating graph",
       )
@@ -99,7 +102,7 @@ class DeyeGraphsGraphNamePage(TelebotNavigationPage):
           graph_name = graph.name,
         )
 
-        await progress.hide()
+        await self._progress_message.hide(chat_id = chat_id)
 
         # Send the file as a document
         await bot.send_document(
@@ -112,6 +115,6 @@ class DeyeGraphsGraphNamePage(TelebotNavigationPage):
           text = str(e),
         )
       finally:
-        await progress.hide()
+        await self._progress_message.hide(chat_id)
 
     return handler

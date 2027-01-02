@@ -3,9 +3,9 @@ import random
 from typing import List
 
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
-from deye_telebot.src.test.testable_telebot import TestableTelebot
 from deye_telebot.src.users.telebot_user import TelebotUser
 
 class TelebotUnauthorizedUserTestModule(TelebotBaseTestModule):
@@ -29,16 +29,16 @@ class TelebotUnauthorizedUserTestModule(TelebotBaseTestModule):
   """
   def __init__(
     self,
-    bot: TestableTelebot,
+    context: TestModuleContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
 
   @property
   def description(self) -> str:
     return "unauthorized user test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
-    if not self._loggers.is_test_loggers:
+    if not self._deye_loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
     for command in self.get_all_registered_commands():
@@ -47,7 +47,7 @@ class TelebotUnauthorizedUserTestModule(TelebotBaseTestModule):
         id = random.randint(1000, 9999),
       )
 
-      self._log.info(f"Sending command '/{command}' from user {user.id}")
+      self._logger.info(f"Sending command '/{command}' from user {user.id}")
 
       await self.send_text(user, f"/{command}")
 
@@ -56,4 +56,4 @@ class TelebotUnauthorizedUserTestModule(TelebotBaseTestModule):
       else:
         await self.wait_for_text(f"User {user.id} is not authorized")
 
-    self._log.info("Seems unauthorized users processed correctly")
+    self._logger.info("Seems unauthorized users processed correctly")

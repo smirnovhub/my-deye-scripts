@@ -3,6 +3,7 @@ import telebot
 from enum import Enum
 from typing import List, cast
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.menu.other.docker.docker_container_dto import DockerContainerDto
 from deye_telebot.src.menu.other.docker.docker_containers_helper import PrintableContainerNetworkRowDto
 from deye_telebot.src.menu.other.docker.docker_ui_state import DockerUiState
@@ -14,9 +15,13 @@ from deye_telebot.src.rich_messages.table_cell import TableCell
 class TelebotMenuDockerIPsPage(TelebotMenuDockerBasePage[PrintableContainerNetworkRowDto]):
   def __init__(
     self,
+    logger: AppLogger,
     ui_state: DockerUiState,
   ) -> None:
-    super().__init__(ui_state)
+    super().__init__(
+      logger = logger,
+      ui_state = ui_state,
+    )
 
   @property
   def page_type(self) -> Enum:

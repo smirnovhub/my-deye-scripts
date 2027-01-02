@@ -1,4 +1,3 @@
-import logging
 import telebot
 import asyncio
 import websockets
@@ -12,7 +11,7 @@ from telebot.async_telebot import AsyncTeleBot
 from telebot.asyncio_handler_backends import BaseMiddleware
 
 from common.utils.async_rlock import AsyncRLock
-from deye_telebot.src.telebot_async_step_manager import TelebotAsyncStepManager
+from deye_telebot.src.di.context.navigator_context import NavigatorContext
 from deye_telebot.src.telebot_utils import TelebotUtils
 
 if TYPE_CHECKING:
@@ -78,25 +77,23 @@ class TelebotPageNavigator:
 
   def __init__(
     self,
-    bot: AsyncTeleBot,
-    auto_update_period: Optional[timedelta] = None,
+    context: NavigatorContext,
   ) -> None:
     """
     Initializes the navigator and registers global handlers if not already done.
 
     Args:
         bot (AsyncTeleBot): The Telegram bot instance
-        auto_update_period (Optional[timedelta]): Interval for periodic page auto-updates
     """
-    self._bot = bot
-    self._auto_update_period = auto_update_period
+    self._bot = context.bot
+    self._logger = context.logger
+    self._async_step_manager = context.async_step_manager
     self._chat_id: Optional[int] = None
     self._message: Optional[telebot.types.Message] = None
     self._pages: Dict[Enum, TelebotNavigationPage] = {}
     self._current_page: Optional[TelebotNavigationPage] = None
     self._main_page: Optional[TelebotNavigationPage] = None
     self._markup: Optional[telebot.types.InlineKeyboardMarkup] = None
-    self._logger = logging.getLogger()
     self._tasks: List[asyncio.Task] = []
     self._async_lock = AsyncRLock()
 
@@ -144,6 +141,7 @@ class TelebotPageNavigator:
     page: "TelebotNavigationPage",
     chat_id: int,
     initial_message: Optional[telebot.types.Message] = None,
+    auto_update_period: Optional[timedelta] = None,
   ) -> telebot.types.Message:
     """
     Start a navigation session in a chat and render the initial page
@@ -152,6 +150,7 @@ class TelebotPageNavigator:
         page (TelebotNavigationPage): Initial main page for the session
         chat_id (int): Target Telegram chat ID
         initial_message (Optional[telebot.types.Message]): Existing message to edit in place if possible
+        auto_update_period (Optional[timedelta]): Interval for periodic page auto-updates
 
     Returns:
         telebot.types.Message: Active navigation message in Telegram
@@ -216,15 +215,15 @@ class TelebotPageNavigator:
       else:
         self._message = await self._send_start_message(page_text, keyboard)
 
-      TelebotAsyncStepManager.clear_step_handler_by_chat_id(self._chat_id)
-      TelebotAsyncStepManager.register_next_step_handler(
+      self._async_step_manager.clear_step_handler_by_chat_id(self._chat_id)
+      self._async_step_manager.register_next_step_handler(
         self._message,
         self._next_step_handler,
         self._message,
       )
 
-      if self._auto_update_period is not None:
-        self._start_auto_update_loop()
+      if auto_update_period is not None:
+        self._start_auto_update_loop(auto_update_period)
 
     return self._message
 
@@ -455,15 +454,15 @@ class TelebotPageNavigator:
 
     task.add_done_callback(on_done)
 
-  def _start_auto_update_loop(self) -> None:
+  def _start_auto_update_loop(self, auto_update_period: timedelta) -> None:
     """
     Start a background task that periodically invokes `on_auto_update` on the active page
+
+    Args:
+        auto_update_period (timedelta): Interval between periodic auto-updates
     """
     async def auto_update_worker() -> None:
-      if self._auto_update_period is None:
-        return
-
-      period_seconds = self._auto_update_period.total_seconds()
+      period_seconds = auto_update_period.total_seconds()
 
       while True:
         try:
@@ -555,8 +554,8 @@ class TelebotPageNavigator:
         parse_mode = "HTML",
       )
 
-    TelebotAsyncStepManager.clear_step_handler_by_chat_id(self._chat_id)
-    TelebotAsyncStepManager.register_next_step_handler(
+    self._async_step_manager.clear_step_handler_by_chat_id(self._chat_id)
+    self._async_step_manager.register_next_step_handler(
       self._message,
       self._next_step_handler,
       self._message,
@@ -586,7 +585,7 @@ class TelebotPageNavigator:
     if self._chat_id is not None:
       if TelebotPageNavigator._instances.get(self._chat_id) == self:
         del TelebotPageNavigator._instances[self._chat_id]
-      TelebotAsyncStepManager.clear_step_handler_by_chat_id(self._chat_id)
+      self._async_step_manager.clear_step_handler_by_chat_id(self._chat_id)
 
     async with self._async_lock:
       if self._current_page:
@@ -746,7 +745,7 @@ class TelebotPageNavigator:
       text = current_page.get_goodbye_message() or main_page.get_goodbye_message()
       await self.stop(text)
     else:
-      TelebotAsyncStepManager.register_next_step_handler(
+      self._async_step_manager.register_next_step_handler(
         sent_message,
         self._next_step_handler,
         sent_message,

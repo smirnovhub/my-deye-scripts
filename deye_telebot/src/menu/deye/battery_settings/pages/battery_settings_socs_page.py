@@ -3,6 +3,7 @@ import telebot
 from enum import Enum
 from typing import List, Union
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.menu.deye.battery_settings.battery_settings_data import BatterySettingsData
 from deye_telebot.src.menu.deye.battery_settings.pages.battery_settings_page_type import BatterySettingsPageType
 from deye_telebot.src.navigator.buttons.telebot_buttons import BackButtonNode
@@ -15,10 +16,11 @@ from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigat
 class BatterySettingsSocsPage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     page_type: BatterySettingsPageType,
     batt_data: BatterySettingsData,
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._page_type = page_type
     self._batt_data = batt_data
     self._row_length = 4

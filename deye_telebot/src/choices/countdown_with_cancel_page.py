@@ -4,6 +4,7 @@ import telebot
 from enum import Enum, auto
 from typing import Union
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.navigator.buttons.telebot_buttons import CancelButtonNode
 from deye_telebot.src.navigator.telebot_navigation_page import TelebotNavigationPage
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
@@ -14,12 +15,13 @@ class CountdownWithCancelPageType(Enum):
 class CountdownWithCancelPage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     chat_id: int,
     text: Union[str, telebot.types.InputRichMessage],
     seconds: int,
     result_future: asyncio.Future[bool],
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._chat_id = chat_id
     self._text = text
     self._seconds = seconds

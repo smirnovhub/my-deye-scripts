@@ -2,9 +2,8 @@ from typing import List
 
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
-from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
 
 class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
   """
@@ -41,18 +40,18 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
   """
   def __init__(
     self,
-    bot: TestableTelebot,
+    context: TestModuleContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
     self._registers = DeyeRegisters()
-    self._user = TelebotTestUsers().test_user1
+    self._test_users = context.test_users
 
   @property
   def description(self) -> str:
     return "writable registers test 5"
 
   async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
-    if not self._loggers.is_test_loggers:
+    if not self._deye_loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
     master_server = self.get_master_server(servers)
@@ -62,9 +61,11 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
     await self.test_registers(master_server, 0.01)
     await self.test_registers(master_server, -0.01)
 
-    self._log.info("Seems all writable registers with out-of-range values processed correctly")
+    self._logger.info("Seems all writable registers with out-of-range values processed correctly")
 
   async def test_registers(self, server: SolarmanTestServer, shift: float) -> None:
+    user = self._test_users.test_user1
+
     for register in self._registers.all_registers:
       if not register.can_write:
         continue
@@ -72,31 +73,31 @@ class TelebotWritableRegistersTest5Module(TelebotBaseTestModule):
       if not isinstance(register.value, int) and not isinstance(register.value, float):
         continue
 
-      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._logger.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
 
       if shift > 0:
         val = register.max_value + shift
-        self._log.info(f"Testing shift {shift} above register's max value {register.max_value}")
+        self._logger.info(f"Testing shift {shift} above register's max value {register.max_value}")
       else:
         val = register.min_value + shift
-        self._log.info(f"Testing shift {shift} below register's min value {register.min_value}")
+        self._logger.info(f"Testing shift {shift} below register's min value {register.min_value}")
 
       command = f"/{register.name}"
 
-      self._log.info(f"Sending command '{command}'")
+      self._logger.info(f"Sending command '{command}'")
 
-      await self.send_text(self._user, command)
+      await self.send_text(user, command)
       await self.wait_for_text_regex(rf"Current.+{register.description}.+value.*Enter new value")
 
-      await self.send_text(self._user, str(val))
+      await self.send_text(user, str(val))
 
       await self.wait_for_text_regex(
         rf"value should be (int|float)?\s?from {register.min_value} to {register.max_value}")
 
       command = f"/{register.name} {val}"
 
-      self._log.info(f"Sending command '{command}'")
-      await self.send_text(self._user, command)
+      self._logger.info(f"Sending command '{command}'")
+      await self.send_text(user, command)
 
       await self.wait_for_text_regex(
         rf"value should be (int|float)?\s?from {register.min_value} to {register.max_value}")

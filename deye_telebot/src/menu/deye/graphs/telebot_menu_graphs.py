@@ -1,7 +1,7 @@
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
+from deye_telebot.src.di.context.navigator_context import NavigatorContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_graph_name_page import DeyeGraphsGraphNamePage
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_group_page import DeyeGraphsGroupPage
@@ -10,14 +10,19 @@ from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_main_page import DeyeGr
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
+from deye_telebot.src.telebot_progress_message import TelebotProgressMessage
 
 class TelebotMenuGraphs(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
+    navigator_context: NavigatorContext,
+    progress_message: TelebotProgressMessage,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
     self._provider = DeyeGraphsDataProvider()
+    self._navigator_context = navigator_context
+    self._progress_message = progress_message
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -30,9 +35,11 @@ class TelebotMenuGraphs(TelebotMenuItemHandlerAsync):
     if not graph_dates:
       raise ValueError("Graph list is empty")
 
-    navigator = TelebotPageNavigator(self.bot)
+    navigator = TelebotPageNavigator(context = self._navigator_context)
+
     title = "Deye graphs:"
     main_page = DeyeGraphsMainPage(
+      logger = self.logger,
       provider = self._provider,
       title = title,
     )
@@ -40,14 +47,19 @@ class TelebotMenuGraphs(TelebotMenuItemHandlerAsync):
     navigator.register_pages([
       main_page,
       DeyeGraphsInverterPage(
+        logger = self.logger,
+        progress_message = self._progress_message,
         provider = self._provider,
         title = title,
       ),
       DeyeGraphsGroupPage(
+        logger = self.logger,
         provider = self._provider,
         title = title,
       ),
       DeyeGraphsGraphNamePage(
+        logger = self.logger,
+        progress_message = self._progress_message,
         provider = self._provider,
         title = title,
       ),

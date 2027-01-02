@@ -1,8 +1,7 @@
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
@@ -10,9 +9,10 @@ from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuIte
 class TelebotMenuCache(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self.deye_loggers = context.deye_loggers
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -21,7 +21,7 @@ class TelebotMenuCache(TelebotMenuItemHandlerAsync):
   async def process_message(self, message: telebot.types.Message) -> None:
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = self.loggers.loggers,
+      loggers = self.deye_loggers.loggers,
       register_creator = None,
       **TelebotDeyeHelper.holder_kwargs,
     )

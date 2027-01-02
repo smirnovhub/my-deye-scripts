@@ -33,7 +33,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install flake8 codespell mypy ruff pyright \
             aiohttp aiofiles fastapi uvicorn mashumaro websockets \
-            types-aiofiles matplotlib pandas pandas-stubs
+            types-aiofiles matplotlib pandas pandas-stubs dishka
 
       - name: Run codespell checks
         run: |

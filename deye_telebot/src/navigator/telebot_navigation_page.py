@@ -1,5 +1,4 @@
 import inspect
-import logging
 import secrets
 import telebot
 
@@ -7,6 +6,7 @@ from enum import Enum
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Union
 from abc import ABC, abstractmethod
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
@@ -24,13 +24,16 @@ class TelebotNavigationPage(ABC):
   # Global session key to invalidate and disable inline buttons created during previous bot runs
   _global_session_key = secrets.randbits(32)
 
-  def __init__(self) -> None:
+  def __init__(
+    self,
+    logger: AppLogger,
+  ) -> None:
     """
     Initializes the page and its internal button handler storage.
     """
+    self._logger = logger
     self._buttons: List[ButtonNode] = []
     self._button_handlers: Dict[str, ButtonHandler] = {}
-    self._logger = logging.getLogger()
 
   @property
   @abstractmethod

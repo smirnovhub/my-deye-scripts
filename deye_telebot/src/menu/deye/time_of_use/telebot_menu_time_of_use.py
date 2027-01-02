@@ -1,7 +1,7 @@
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
+from deye_telebot.src.di.context.navigator_context import NavigatorContext
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_edit_page import TimeOfUseEditPage
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_enable_page import TimeOfUseEnablePage
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_hours_page import TimeOfUseHoursPage
@@ -20,61 +20,89 @@ from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigat
 class TelebotMenuTimeOfUse(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
+    navigator_context: NavigatorContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self._deye_loggers = context.deye_loggers
+    self._navigator_context = navigator_context
 
   @property
   def command(self) -> TelebotMenuItem:
     return TelebotMenuItem.deye_time_of_use
 
   async def process_message(self, message: telebot.types.Message) -> None:
-    tou_registers = await TimeOfUseHelper.read_time_of_use()
+    tou_registers = await TimeOfUseHelper.read_time_of_use(self._deye_loggers)
     tou_data = TimeOfUseHelper.get_time_of_use_data(tou_registers)
 
     battery_low_batt_soc_register = tou_registers.battery_low_batt_soc_register
 
-    navigator = TelebotPageNavigator(self.bot)
+    navigator = TelebotPageNavigator(context = self._navigator_context)
+
     tou_data_holder = TimeOfUseDataHolder(tou_data)
 
-    enable_page = TimeOfUseEnablePage(tou_data_holder = tou_data_holder)
+    enable_page = TimeOfUseEnablePage(
+      logger = self.logger,
+      tou_data_holder = tou_data_holder,
+      deye_loggers = self._deye_loggers,
+    )
 
-    main_page = TimeOfUseMainPage(tou_data_holder)
+    main_page = TimeOfUseMainPage(
+      logger = self.logger,
+      tou_data_holder = tou_data_holder,
+      deye_loggers = self._deye_loggers,
+    )
 
     navigator.register_pages([
       enable_page,
       main_page,
-      TimeOfUseEditPage(tou_data_holder = tou_data_holder),
+      TimeOfUseEditPage(
+        logger = self.logger,
+        tou_data_holder = tou_data_holder,
+        deye_loggers = self._deye_loggers,
+      ),
       TimeOfUseHoursPage(
+        logger = self.logger,
         title = "Start hour:",
         tou_data_holder = tou_data_holder,
         page_type = TimeOfUsePageType.start_hours,
         next_page_type = TimeOfUsePageType.start_minutes,
       ),
       TimeOfUseMinutesPage(
+        logger = self.logger,
         title = "Start minute:",
         tou_data_holder = tou_data_holder,
         page_type = TimeOfUsePageType.start_minutes,
         prev_page_type = TimeOfUsePageType.start_hours,
       ),
       TimeOfUseHoursPage(
+        logger = self.logger,
         title = "End hour:",
         tou_data_holder = tou_data_holder,
         page_type = TimeOfUsePageType.end_hours,
         next_page_type = TimeOfUsePageType.end_minutes,
       ),
       TimeOfUseMinutesPage(
+        logger = self.logger,
         title = "End minute:",
         tou_data_holder = tou_data_holder,
         page_type = TimeOfUsePageType.end_minutes,
         prev_page_type = TimeOfUsePageType.end_hours,
       ),
-      TimeOfUsePowersPage(tou_data_holder),
+      TimeOfUsePowersPage(
+        logger = self.logger,
+        tou_data_holder = tou_data_holder,
+      ),
       TimeOfUseSocsPage(
+        logger = self.logger,
         tou_data_holder = tou_data_holder,
         minimum_soc = battery_low_batt_soc_register.value - 1,
       ),
-      TimeOfUseUndoPage(tou_data_holder = tou_data_holder),
+      TimeOfUseUndoPage(
+        logger = self.logger,
+        tou_data_holder = tou_data_holder,
+        deye_loggers = self._deye_loggers,
+      ),
     ])
 
     if tou_data.week.enabled:

@@ -4,6 +4,7 @@ from enum import Enum
 from typing import Union
 from datetime import date, timedelta
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.menu.deye.graphs.deye_graphs_data_provider import DeyeGraphsDataProvider
 from deye_telebot.src.menu.deye.graphs.pages.deye_graphs_page_type import DeyeGraphsPageType
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
@@ -16,10 +17,11 @@ from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigat
 class DeyeGraphsMainPage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     provider: DeyeGraphsDataProvider,
     title: str,
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._provider = provider
     self._title = title
 

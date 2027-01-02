@@ -4,6 +4,7 @@ import telebot
 from enum import Enum, auto
 from typing import List, Union
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.choices.telebot_sequential_choice_button import SequentialChoiceButton
 from deye_telebot.src.navigator.buttons.telebot_buttons import BreakButtonNode
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
@@ -17,12 +18,13 @@ class SequentialChoicePageType(Enum):
 class SequentialChoicePage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     text: Union[str, telebot.types.InputRichMessage],
     root: SequentialChoiceButton,
     chat_id: int,
     result_future: asyncio.Future[List[SequentialChoiceButton]],
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._text = text
     self._current_node = root
     self._chat_id = chat_id

@@ -3,6 +3,7 @@ import telebot
 from enum import Enum
 from typing import Union
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.menu.deye.time_of_use.pages.time_of_use_page_type import TimeOfUsePageType
 from deye_telebot.src.menu.deye.time_of_use.time_of_use_data_holder import TimeOfUseDataHolder
 from deye_telebot.src.menu.deye.time_of_use.time_of_use_helper import TimeOfUseHelper
@@ -17,12 +18,13 @@ from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigat
 class TimeOfUseMinutesPage(TelebotNavigationPage):
   def __init__(
     self,
+    logger: AppLogger,
     title: str,
     tou_data_holder: TimeOfUseDataHolder,
     page_type: TimeOfUsePageType,
     prev_page_type: TimeOfUsePageType,
   ) -> None:
-    super().__init__()
+    super().__init__(logger)
     self._title = title
     self._tou_data_holder = tou_data_holder
     self._page_type = page_type

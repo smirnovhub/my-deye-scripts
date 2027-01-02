@@ -1,8 +1,6 @@
 import re
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from typing import List
 
 from common.utils.common_utils import CommonUtils
@@ -10,6 +8,7 @@ from common.utils.git_helper_async import GitHelperAsync
 from deye_telebot.src.choices.countdown_with_cancel import CountdownWithCancel
 from deye_telebot.src.choices.telebot_advanced_choice import AdvancedChoice
 from deye_telebot.src.choices.telebot_user_choices import UserChoices
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
@@ -18,10 +17,17 @@ from deye_telebot.src.telebot_utils import TelebotUtils
 class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
+    git_helper: GitHelperAsync,
+    countdown: CountdownWithCancel,
+    advanced_choice: AdvancedChoice,
+    user_choices: UserChoices,
   ) -> None:
-    super().__init__(bot)
-    self._git_helper = GitHelperAsync()
+    super().__init__(context)
+    self._git_helper = git_helper
+    self._countdown = countdown
+    self._advanced_choice = advanced_choice
+    self._user_choices = user_choices
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -86,8 +92,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
       )
       return
 
-    await AdvancedChoice.ask_advanced_choice(
-      bot = self.bot,
+    await self._advanced_choice.ask_advanced_choice(
       chat_id = message.chat.id,
       text = (f"You are currently on branch '{branch_name}'.\n"
               "Enter commit hash to revert to:"),
@@ -134,8 +139,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
 
     await self.bot.send_message(chat_id, result)
 
-    res = await UserChoices.ask_confirmation(
-      self.bot,
+    res = await self._user_choices.ask_confirmation(
       chat_id,
       "Revert completed. For the changes to take effect, need to restart the bot. "
       "<b>Do you want to restart it now?</b>",
@@ -145,8 +149,7 @@ class TelebotMenuRevert(TelebotMenuItemHandlerAsync):
       await self.bot.send_message(chat_id, "Restart cancelled")
       return
 
-    res = await CountdownWithCancel.show_countdown(
-      bot = self.bot,
+    res = await self._countdown.show_countdown(
       chat_id = chat_id,
       text = "Will restart in: ",
       seconds = 5,

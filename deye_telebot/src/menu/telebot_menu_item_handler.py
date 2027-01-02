@@ -1,34 +1,31 @@
-import logging
 import telebot
 
 from typing import List
 from abc import abstractmethod
 
-from telebot.async_telebot import AsyncTeleBot
-
-from deye.src.loggers.deye_loggers import DeyeLoggers
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.handlers.telebot_base_handler import TelebotBaseHandler
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
-from deye_telebot.src.telebot_auth_helper import TelebotAuthHelper
 from deye_telebot.src.users.telebot_user import TelebotUser
-from deye_telebot.src.users.telebot_users_factory import TelebotUsersFactory
 
 class TelebotMenuItemHandler(TelebotBaseHandler):
   """
   Base class for handling Telebot menu item commands and user authorization
   """
-  def __init__(self, bot: AsyncTeleBot) -> None:
+  def __init__(
+    self,
+    context: TelebotMenuContext,
+  ) -> None:
     """
-    Initialize the TelebotMenuItemHandler with a bot instance
+    Initialize the TelebotMenuItemHandler with bot, users, and auth helper instances
 
     Args:
-        bot (AsyncTeleBot): The Telegram bot instance
+        context (TelebotMenuContext): Shared context providing the dependencies
+            required by the menu handler.
     """
-    self.bot = bot
-    self.users = TelebotUsersFactory.create()
-    self.loggers = DeyeLoggers()
-    self.logger = logging.getLogger()
-    self.auth_helper = TelebotAuthHelper()
+    self.bot = context.bot
+    self.users = context.users
+    self.auth_helper = context.auth_helper
 
   @property
   @abstractmethod

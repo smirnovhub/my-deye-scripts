@@ -5,7 +5,7 @@ import time
 import telebot
 import functools
 
-from typing import Any, Awaitable, Callable, List, Type
+from typing import Awaitable, Callable, List, Type
 from typing import Optional, ParamSpec, Tuple, TypeVar
 
 from deye_telebot.src.choices.telebot_user_choices import UserChoices
@@ -16,7 +16,7 @@ P = ParamSpec("P")
 R = TypeVar("R")
 
 def retry_choice(
-  bot: Any,
+  user_choices: UserChoices,
   chat_id: int,
   retry_text: str = "Retry",
   retry_delay: float = 1.5,
@@ -69,8 +69,7 @@ def retry_choice(
             CancelButtonNode(),
           ]
 
-          button, prompt_message = await UserChoices.ask_choice_with_message(
-            bot = bot,
+          button, prompt_message = await user_choices.ask_choice_with_message(
             chat_id = chat_id,
             text = html.escape(str(exc)),
             options = options,

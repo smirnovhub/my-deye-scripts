@@ -1,11 +1,11 @@
 import time
-import logging
 import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
 from typing import Optional
 
+from common.utils.app_logger import AppLogger
 from common.utils.common_utils import CommonUtils
 from common.utils.env_utils import EnvUtils
 from common.utils.git_helper_async import GitHelperAsync
@@ -27,9 +27,17 @@ class TelebotLocalUpdateCheckerAsync:
   _last_commit_hash: str = ""
   _last_local_update_ask_time: float = 0
 
-  def __init__(self) -> None:
-    self._git_helper = GitHelperAsync()
-    self._logger = logging.getLogger()
+  def __init__(
+    self,
+    git_helper: GitHelperAsync,
+    logger: AppLogger,
+    countdown: CountdownWithCancel,
+    user_choices: UserChoices,
+  ) -> None:
+    self._git_helper = git_helper
+    self._logger = logger
+    self._countdown = countdown
+    self._user_choices = user_choices
 
   async def check_for_local_updates(
     self,
@@ -71,8 +79,7 @@ class TelebotLocalUpdateCheckerAsync:
         ButtonNode(text = "No, restart later"),
       ]
 
-      button = await UserChoices.ask_choice(
-        bot = bot,
+      button = await self._user_choices.ask_choice(
         chat_id = chat_id,
         text = "The local repository has changed. "
         "For the changes to take effect, need to restart the bot. "
@@ -107,8 +114,7 @@ class TelebotLocalUpdateCheckerAsync:
         bot (AsyncTeleBot): The Telebot instance for sending messages.
         chat_id (int): The Telegram chat ID to send messages to.
     """
-    result = await CountdownWithCancel.show_countdown(
-      bot = bot,
+    result = await self._countdown.show_countdown(
       chat_id = chat_id,
       text = "Will restart in: ",
       seconds = 5,

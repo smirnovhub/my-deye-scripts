@@ -3,11 +3,9 @@ import telebot
 from abc import ABC, abstractmethod
 from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator
-from telebot.async_telebot import AsyncTeleBot
 
 from deye_telebot.src.choices.retry_choice import retry_choice
-from deye_telebot.src.git.telebot_local_update_checker_async import TelebotLocalUpdateCheckerAsync
-from deye_telebot.src.git.telebot_remote_update_checker_async import TelebotRemoteUpdateCheckerAsync
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler import TelebotMenuItemHandler
 from deye_telebot.src.telebot_utils import TelebotUtils
@@ -18,17 +16,20 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
   """
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
   ) -> None:
     """
-    Initialize the TelebotMenuItemHandler with a bot instance
+    Initialize the TelebotMenuItemHandlerAsync with bot, auth, update checkers, and logger
 
     Args:
-        bot (AsyncTeleBot): The Telegram bot instance
+        context (TelebotMenuContext): Shared context providing the dependencies
+            required by the menu handler.
     """
-    super().__init__(bot = bot)
-    self._local_update_checker = TelebotLocalUpdateCheckerAsync()
-    self._remote_update_checker = TelebotRemoteUpdateCheckerAsync()
+    super().__init__(context)
+    self.logger = context.logger
+    self._local_update_checker = context.local_update_checker
+    self._remote_update_checker = context.remote_update_checker
+    self._user_choices = context.user_choices
 
   def register_handlers(self) -> None:
     """
@@ -54,7 +55,7 @@ class TelebotMenuItemHandlerAsync(TelebotMenuItemHandler, ABC):
       if await self.has_updates(message):
         return
 
-      @retry_choice(bot = self.bot, chat_id = message.chat.id)
+      @retry_choice(user_choices = self._user_choices, chat_id = message.chat.id)
       async def process_with_retry() -> None:
         await self.process_message(message)
 

@@ -3,14 +3,25 @@ import asyncio
 from typing import List
 from telebot.async_telebot import AsyncTeleBot
 
+from common.utils.app_logger import AppLogger
 from deye_telebot.src.choices.telebot_advanced_choice_page import AdvancedChoicePage
+from deye_telebot.src.di.context.navigator_context import NavigatorContext
 from deye_telebot.src.navigator.buttons.telebot_buttons import ButtonNode
 from deye_telebot.src.navigator.telebot_page_navigator import TelebotPageNavigator
 
 class AdvancedChoice:
-  @staticmethod
-  async def ask_advanced_choice(
+  def __init__(
+    self,
     bot: AsyncTeleBot,
+    logger: AppLogger,
+    navigator_context: NavigatorContext,
+  ) -> None:
+    self._bot = bot
+    self._logger = logger
+    self._navigator_context = navigator_context
+
+  async def ask_advanced_choice(
+    self,
     chat_id: int,
     text: str,
     options: List[ButtonNode],
@@ -19,10 +30,11 @@ class AdvancedChoice:
     add_cancel_button: bool = True,
     edit_message_with_user_selection: bool = False,
   ) -> ButtonNode:
-    navigator = TelebotPageNavigator(bot)
+    navigator = TelebotPageNavigator(context = self._navigator_context)
 
     future = asyncio.get_running_loop().create_future()
     page = AdvancedChoicePage(
+      logger = self._logger,
       text = text,
       options = options,
       chat_id = chat_id,

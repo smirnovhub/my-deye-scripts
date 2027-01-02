@@ -4,11 +4,10 @@ from typing import List
 
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
+from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.telebot_constants import TelebotConstants
 from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
-from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
 
 class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
   """
@@ -34,27 +33,28 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
   """
   def __init__(
     self,
-    bot: TestableTelebot,
+    context: TestModuleContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self._test_users = context.test_users
 
   @property
   def description(self) -> str:
     return "allowed commands test"
 
   async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
-    if not self._loggers.is_test_loggers:
+    if not self._deye_loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
-    user = TelebotTestUsers().test_user3
+    user = self._test_users.test_user3
     registers = DeyeRegisters()
 
     allowed_commands: List[str] = [
-      TelebotMenuItem.deye_all_info.command.format(self._loggers.accumulated_registers_prefix),
-      TelebotMenuItem.deye_master_total_stat.command.format(self._loggers.master.name),
+      TelebotMenuItem.deye_all_info.command.format(self._deye_loggers.accumulated_registers_prefix),
+      TelebotMenuItem.deye_master_total_stat.command.format(self._deye_loggers.master.name),
     ]
 
-    for logger in self._loggers.slaves:
+    for logger in self._deye_loggers.slaves:
       allowed_commands.append(TelebotMenuItem.deye_slave_today_stat.command.format(logger.name))
 
     allowed_registers: List[str] = [
@@ -70,11 +70,11 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
         if register.name not in allowed_registers:
           disabled_registers.append(register.name)
 
-    self._log.info("Checking commands without arguments...")
+    self._logger.info("Checking commands without arguments...")
 
     for command in self.get_all_registered_commands():
       cmd = f"/{command}"
-      self._log.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
+      self._logger.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
       await self.send_text(user, cmd)
 
       titles = [
@@ -96,14 +96,14 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
       else:
         await self.wait_for_text("Command is not allowed")
 
-    self._log.info("Checking commands with arguments...")
+    self._logger.info("Checking commands with arguments...")
 
     for command in self.get_all_registered_commands():
       if command in allowed_registers or command in allowed_commands:
         continue
 
       cmd = f"/{command} {random.randint(1000, 9999)}"
-      self._log.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
+      self._logger.info(f"Sending command '{cmd}' from user {user.id} {user.name}")
       await self.send_text(user, cmd)
 
       if command in disabled_registers:
@@ -113,4 +113,4 @@ class TelebotAllowedCommandsTestModule(TelebotBaseTestModule):
       else:
         await self.wait_for_text("Command is not allowed")
 
-    self._log.info("Seems commands access rights processed correctly")
+    self._logger.info("Seems commands access rights processed correctly")

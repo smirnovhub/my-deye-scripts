@@ -1,9 +1,9 @@
 import time
-import logging
 import telebot
 
 from telebot.async_telebot import AsyncTeleBot
 
+from common.utils.app_logger import AppLogger
 from common.utils.env_utils import EnvUtils
 from common.utils.git_helper_async import GitHelperAsync
 from deye_telebot.src.choices.telebot_command_choice import CommandChoice
@@ -21,9 +21,15 @@ class TelebotRemoteUpdateCheckerAsync:
   """
   _last_remote_update_ask_time: float = 0
 
-  def __init__(self) -> None:
-    self._git_helper = GitHelperAsync()
-    self._logger = logging.getLogger()
+  def __init__(
+    self,
+    logger: AppLogger,
+    command_choice: CommandChoice,
+    git_helper: GitHelperAsync,
+  ) -> None:
+    self._logger = logger
+    self._command_choice = command_choice
+    self._git_helper = git_helper
 
   async def is_on_branch(self) -> bool:
     if EnvUtils.is_tests_on():
@@ -73,8 +79,7 @@ class TelebotRemoteUpdateCheckerAsync:
     # Check if the remote repository is up to date
     if not await self._git_helper.is_repository_up_to_date():
       # Prompt the user to update the bot
-      await CommandChoice.ask_command_choice(
-        bot,
+      await self._command_choice.ask_command_choice(
         message.chat.id,
         "<b>Telebot has updates. Do you want to update it now?</b>",
         {

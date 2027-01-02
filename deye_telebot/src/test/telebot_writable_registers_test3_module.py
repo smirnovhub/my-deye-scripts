@@ -4,9 +4,8 @@ from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
 from deye.src.solarman.server.solarman_test_server import SolarmanTestServer
 from deye.src.utils.deye_test_helper import DeyeTestHelper
+from deye_telebot.src.di.context.test_module_context import TestModuleContext
 from deye_telebot.src.test.telebot_base_test_module import TelebotBaseTestModule
-from deye_telebot.src.test.testable_telebot import TestableTelebot
-from deye_telebot.src.users.telebot_test_users import TelebotTestUsers
 
 class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
   """
@@ -32,20 +31,21 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
   """
   def __init__(
     self,
-    bot: TestableTelebot,
+    context: TestModuleContext,
   ) -> None:
-    super().__init__(bot)
+    super().__init__(context)
+    self._test_users = context.test_users
 
   @property
   def description(self) -> str:
     return "writable registers test 3"
 
   async def run_tests(self, servers: List[SolarmanTestServer]) -> None:
-    user = TelebotTestUsers().test_user1
+    user = self._test_users.test_user1
 
     registers = DeyeRegisters()
 
-    if not self._loggers.is_test_loggers:
+    if not self._deye_loggers.is_test_loggers:
       self.error("Your loggers are not test loggers")
 
     master_server = self.get_master_server(servers)
@@ -72,12 +72,12 @@ class TelebotWritableRegistersTest3Module(TelebotBaseTestModule):
       if isinstance(random_value.value, DeyeBaseEnum):
         value = random_value.value.pretty
 
-      self._log.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
-      self._log.info(f"Sending command '{command}'")
+      self._logger.info(f"Processing register '{register.name}' with value type {type(register.value).__name__}...")
+      self._logger.info(f"Sending command '{command}'")
 
       await self.send_text(user, command)
 
       suffix = f" {register.suffix}".rstrip()
       await self.wait_for_text(rf"New value ({value}{suffix}) is the same as old value. Nothing changed")
 
-    self._log.info("Seems all writable registers processed correctly")
+    self._logger.info("Seems all writable registers processed correctly")

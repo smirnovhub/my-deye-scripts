@@ -1,7 +1,5 @@
 import telebot
 
-from telebot.async_telebot import AsyncTeleBot
-
 from typing import Any, Awaitable, Callable, List, Optional
 from datetime import datetime
 
@@ -11,8 +9,7 @@ from deye.src.registers.deye_register import DeyeRegister
 from deye.src.registers.deye_registers import DeyeRegisters
 from deye.src.registers.deye_registers_holder_async import DeyeRegistersHolderAsync
 from deye.src.registers.enum.deye_base_enum import DeyeBaseEnum
-from deye_telebot.src.choices.telebot_command_choice import CommandChoice
-from deye_telebot.src.choices.telebot_user_choices import UserChoices
+from deye_telebot.src.di.context.telebot_menu_context import TelebotMenuContext
 from deye_telebot.src.menu.deye.telebot_deye_helper import TelebotDeyeHelper
 from deye_telebot.src.menu.telebot_menu_item import TelebotMenuItem
 from deye_telebot.src.menu.telebot_menu_item_handler_async import TelebotMenuItemHandlerAsync
@@ -24,9 +21,15 @@ from deye_telebot.src.telebot_utils import TelebotUtils
 class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   def __init__(
     self,
-    bot: AsyncTeleBot,
+    context: TelebotMenuContext,
+    async_step_manager: TelebotAsyncStepManager,
   ) -> None:
-    super().__init__(bot = bot)
+    super().__init__(context)
+    self._deye_loggers = context.deye_loggers
+    self._deye_helper = context.deye_helper
+    self._user_choices = context.user_choices
+    self._command_choice = context.command_choice
+    self._async_step_manager = async_step_manager
 
   @property
   def command(self) -> TelebotMenuItem:
@@ -89,7 +92,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
       time_diff = register.value - datetime.now()
       diff_seconds = int(abs(time_diff.total_seconds()))
       if diff_seconds > TelebotConstants.inverter_system_time_need_sync_difference.total_seconds():
-        return TelebotDeyeHelper.build_keyboard_for_register(register, [
+        return self._deye_helper.build_keyboard_for_register(register, [
           {
             TelebotConstants.sync_inverter_time_button_name: f"/{TelebotMenuItem.deye_sync_time.command}"
           },
@@ -97,7 +100,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
       else:
         return None
 
-    return TelebotDeyeHelper.get_keyboard_for_register(registers, register)
+    return self._deye_helper.get_keyboard_for_register(registers, register)
 
   async def process_read_write_register_step1(
     self,
@@ -118,11 +121,11 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     register = registers.get_register_by_name(register_name)
     if register is None:
       await self.bot.send_message(message.chat.id, f"Register {register_name} not found")
-      TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
+      self._async_step_manager.clear_step_handler_by_chat_id(message.chat.id)
       return
 
     if not self.auth_helper.is_writable_register_allowed(message.from_user.id, register_name):
-      available_registers = TelebotDeyeHelper.get_available_registers(
+      available_registers = self._deye_helper.get_available_registers(
         registers,
         self.auth_helper,
         message.from_user.id,
@@ -163,8 +166,8 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
         reply_markup = keyboard,
         parse_mode = "HTML",
       )
-      TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
-      TelebotAsyncStepManager.register_next_step_handler(message, next_step_callback, sent.message_id, registers)
+      self._async_step_manager.clear_step_handler_by_chat_id(message.chat.id)
+      self._async_step_manager.register_next_step_handler(message, next_step_callback, sent.message_id, registers)
     except Exception as e:
       self.logger.exception("Register write error")
       await self.bot.send_message(
@@ -201,7 +204,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     register = registers.get_register_by_name(register_name)
     if register is None:
       await self.bot.send_message(message.chat.id, f"Register {register_name} not found")
-      TelebotAsyncStepManager.clear_step_handler_by_chat_id(message.chat.id)
+      self._async_step_manager.clear_step_handler_by_chat_id(message.chat.id)
       return
 
     try:
@@ -216,7 +219,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
   async def get_register_value(self, register: DeyeRegister) -> str:
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = [self.loggers.master],
+      loggers = [self._deye_loggers.master],
       register_creator = lambda prefix: DeyeCustomSingleRegisters(register, prefix),
       **TelebotDeyeHelper.holder_kwargs,
     )
@@ -246,7 +249,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
 
     # should be local to avoid issues with locks
     holder = DeyeRegistersHolderAsync(
-      loggers = [self.loggers.master],
+      loggers = [self._deye_loggers.master],
       register_creator = lambda prefix: DeyeCustomSingleRegisters(register, prefix),
       **TelebotDeyeHelper.holder_kwargs,
     )
@@ -293,8 +296,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
 
       if isinstance(value, DeyeBaseEnum) and not is_undo_button_pressed:
         suffix = f" {register.suffix}".rstrip()
-        result = await UserChoices.ask_confirmation(
-          self.bot,
+        result = await self._user_choices.ask_confirmation(
           message.chat.id,
           f"Do you really want to change <b>{register.description}</b> "
           f"to {value.pretty}{suffix}?",
@@ -363,8 +365,7 @@ class TelebotMenuWritableRegisters(TelebotMenuItemHandlerAsync):
     ) is not None
 
     if old_value != register.value and not is_undo_button_pressed:
-      sent = await CommandChoice.ask_command_choice(
-        self.bot,
+      sent = await self._command_choice.ask_command_choice(
         message.chat.id,
         text,
         {TelebotConstants.undo_button_name: f"/{register.name} {pretty}"},
